@@ -95,6 +95,7 @@ import StudentNotification from "../student/student-settings/student-notificatio
 import StudentBillingAddress from "../student/student-settings/student-billing-address/studentBillingAddress";
 import StudentQuizQuestion from "../student/student-quiz-question/studentQuizQuestion";
 import InstructorProfileSettings from "../Instructor/instructor-settings/instructor-profile-settings/instructorProfile";
+import BlogDetails from "../blog/blog-details/blogDetails";
 
 const routes = all_routes;
 
@@ -838,6 +839,11 @@ export const privateRoutes = [
   {
     path: routes.blogRightSidebar,
     element: <BlogRightSidebar />,
+    route: Route,
+  },
+  {
+    path: routes.blogDetails,
+    element: <BlogDetails />,
     route: Route,
   },
   {

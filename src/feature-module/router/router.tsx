@@ -8,16 +8,16 @@ import { useAuth } from "../../context/AuthContext";
 const ALLRoutes: React.FC = () => {
 
   const {user,apiUser} = useAuth();
-  console.log("User in ALLRoutes:", apiUser);
+  // console.log("User in ALLRoutes:", apiUser);
   return (
     <Routes>
       {user ? (
-        // Private routes for authenticated users
-        <Route element={<Feature />}>
-          {privateRoutes.map((route, idx) => (
-            <Route path={route.path} element={route.element} key={idx} />
-          ))}
-        </Route>
+          // Private routes for authenticated users
+          <Route element={<Feature />}>
+            {privateRoutes.map((route, idx) => (
+              <Route path={route.path} element={route.element} key={idx} />
+            ))}
+          </Route>
       ) : (
         // Public and auth routes for unauthenticated users
         <>
@@ -26,12 +26,11 @@ const ALLRoutes: React.FC = () => {
               <Route path={route.path} element={route.element} key={idx} />
             ))}
           </Route>
-        <Route element={<Feature />}>
-
-          {publicRoutes.map((route, idx) => (
-            <Route path={route.path} element={route.element} key={idx} />
-          ))}
-        </Route>
+          <Route element={<Feature />}>
+            {publicRoutes.map((route, idx) => (
+              <Route path={route.path} element={route.element} key={idx} />
+            ))}
+          </Route>
         </>
       )}
     </Routes>
