@@ -96,6 +96,8 @@ import StudentBillingAddress from "../student/student-settings/student-billing-a
 import StudentQuizQuestion from "../student/student-quiz-question/studentQuizQuestion";
 import InstructorProfileSettings from "../Instructor/instructor-settings/instructor-profile-settings/instructorProfile";
 import BlogDetails from "../blog/blog-details/blogDetails";
+import AccessTokenCopy from "../sample/AccessTokenCopy";
+
 
 const routes = all_routes;
 
@@ -585,6 +587,13 @@ export const publicRoutes = [
 ];
 
 export const privateRoutes = [
+
+  // build routes
+  {
+    path: routes.getAccessToken,
+    element: <AccessTokenCopy />,
+    route: Route,
+  },
   {
     path: "/",
     name: "Root",

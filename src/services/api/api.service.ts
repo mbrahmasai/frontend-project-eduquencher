@@ -113,6 +113,16 @@ class ApiService {
       body: JSON.stringify(profileData),
     }, token);
   }
+
+
+  // blog
+  async getBlogs(token: string) {
+    return this.request(API_ENDPOINTS.blogs.list, {}, token);
+  }
+  async getBlogDetails(blogId: string, token: string) {
+    const endpoint = buildEndpoint(API_ENDPOINTS.blogs.detail, { id: blogId });
+    return this.request(endpoint, {}, token);
+  }
 }
 
 export const apiService = new ApiService();

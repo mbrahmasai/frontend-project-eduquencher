@@ -1,3 +1,4 @@
+import { get } from "http";
 
 export const all_routes = {
    
@@ -13,6 +14,9 @@ export const all_routes = {
 
     // API Testing
     apiDemo: "/api-demo",
+
+    // buildpages
+    getAccessToken: "/get-access-token",
 
     //Course Modules
     courseGrid:"/course/course-grid",

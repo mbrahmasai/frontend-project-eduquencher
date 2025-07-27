@@ -1,10 +1,25 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import Breadcrumb from '../../../core/common/Breadcrumb/breadcrumb'
 import { Link } from 'react-router-dom'
 import ImageWithBasePath from '../../../core/common/imageWithBasePath'
 import { all_routes } from '../../router/all_routes'
+import { blogService } from '../../../services/api/blog.service'
+import apiService from '../../../services/api/api.service'
+import { useAuth } from '../../../context/AuthContext'
 
 const BlogLeftSidebar = () => {
+  const { idToken } = useAuth();
+  useEffect(() => {
+    const fetchBlogs = async () => {
+      const res = await apiService.getBlogs(idToken as string);
+      console.log('Blogs fetched:', res);
+    };
+    fetchBlogs();
+    // setblogsdata(resizeBlogsData(res));
+    return () => {
+      document.body.classList.remove('blog-details-page');
+    };
+  }, []);
   return (
     <>
     <Breadcrumb title='Blog Left Sidebar' />

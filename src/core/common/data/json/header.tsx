@@ -58,6 +58,22 @@ export const header = [
     ],
   },
   {
+    tittle: "Get Access Token",
+    base: "api",
+    showAsTab: false,
+    separateRoute: true,
+    route: all_routes.getAccessToken,
+    menu: [
+      {
+        menuValue: "Copy Access Token",
+        route: all_routes.getAccessToken,
+        hasSubRoute: false,
+        showSubRoute: false,
+        subMenus: [],
+      },
+    ],
+  },
+  {
     tittle: "Courses",
     base: "course",
     showAsTab: false,

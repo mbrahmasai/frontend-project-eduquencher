@@ -5,6 +5,7 @@ import ImageWithBasePath from '../../../core/common/imageWithBasePath'
 import { all_routes } from '../../router/all_routes'
 
 const BlogDetailsLeftSidebar = () => {
+  
   return (
     <>
     <Breadcrumb title='Blog Details Left Sidebar'/>
