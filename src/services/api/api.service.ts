@@ -58,7 +58,9 @@ class ApiService {
     }
   }
 
-  // Authentication methods
+  // =============================
+  // Authentication APIs
+  // =============================
   async login(email: string, password: string) {
     return this.request(API_ENDPOINTS.auth.login, {
       method: 'POST',
@@ -85,7 +87,9 @@ class ApiService {
     });
   }
 
-  // Course methods
+  // =============================
+  // Course APIs
+  // =============================
   async getCourses() {
     return this.request(API_ENDPOINTS.courses.list);
   }
@@ -102,7 +106,9 @@ class ApiService {
     });
   }
 
-  // User methods
+  // =============================
+  // User APIs
+  // =============================
   async getProfile(token: string) {
     return this.request(API_ENDPOINTS.users.profile, {}, token);
   }
@@ -115,13 +121,80 @@ class ApiService {
   }
 
 
-  // blog
+  // =============================
+  // Blog APIs
+  // =============================
   async getBlogs(token: string) {
     return this.request(API_ENDPOINTS.blogs.list, {}, token);
   }
   async getBlogDetails(blogId: string, token: string) {
     const endpoint = buildEndpoint(API_ENDPOINTS.blogs.detail, { id: blogId });
     return this.request(endpoint, {}, token);
+  }
+
+  // Get blogs by category and filters
+  async getBlogsByCategory(params: {
+    category_id?: string;
+    is_public?: boolean;
+    limit?: number;
+    offset?: number;
+  }, token: string) {
+    // Build query string from params
+    const query = new URLSearchParams();
+    if (params.category_id) query.append('category_id', params.category_id);
+    if (params.is_public !== undefined) query.append('is_public', String(params.is_public));
+    if (params.limit !== undefined) query.append('limit', String(params.limit));
+    if (params.offset !== undefined) query.append('offset', String(params.offset));
+    const endpoint = `/user/blog?${query.toString()}`;
+    return this.request(endpoint, {}, token);
+  }
+
+  // Get blog categories
+  async getBlogCategories(token: string) {
+    return this.request('/user/blog/categories', {}, token);
+  }
+
+  // Create a new blog
+  async createBlog(blogData: any, token: string) {
+    return this.request(API_ENDPOINTS.blogs.create, {
+      method: 'POST',
+      body: JSON.stringify(blogData),
+    }, token);
+  }
+
+  // =============================
+  // Forum APIs
+  // =============================
+  async createForumTopic(topicData: any, token: string) {
+    return this.request(API_ENDPOINTS.forum.topics, {
+      method: 'POST',
+      body: JSON.stringify(topicData),
+    }, token);
+  }
+
+  // Forum: Post a comment to a topic
+  async postForumTopicComment(topicSlug: string, commentData: any, token: string) {
+    const endpoint = buildEndpoint(API_ENDPOINTS.forum.topicComments, { slug: topicSlug });
+    return this.request(endpoint, {
+      method: 'POST',
+      body: JSON.stringify(commentData),
+    }, token);
+  }
+
+  // Forum: Get topic details by slug
+  async getForumTopicDetails(topicSlug: string, token: string) {
+    const endpoint = buildEndpoint(API_ENDPOINTS.forum.topicDetails, { slug: topicSlug });
+    return this.request(endpoint, {}, token);
+  }
+
+  // Forum: Get all topics
+  async getForumTopics(token: string) {
+    return this.request(API_ENDPOINTS.forum.topics, {}, token);
+  }
+
+  // Forum: Get comments for a topic
+  async getForumTopicComments(topicSlug: string, token: string) {
+    return this.request(`/user/forum/topics/${topicSlug}/comments`, {}, token);
   }
 }
 

@@ -72,6 +72,11 @@ export interface ApiEndpoints {
     search: string;
     tags: string;
   };
+  forum: {
+    topics: string;
+    topicDetails: string;
+    topicComments: string;
+  };
 }
 
 // Get current environment configuration
@@ -157,21 +162,27 @@ export const API_ENDPOINTS: ApiEndpoints = {
   },
   blogs: {
     list: '/blog',
-    detail: '/blog/:id',
+    detail: '/blog/:slug',
     create: '/blog',
-    update: '/blog/:id',
-    delete: '/blog/:id',
+    update: '/blog/:slug',
+    delete: '/blog/:slug',
     categories: '/blog/categories',
     featured: '/blog/featured',
     popular: '/blog/popular',
     byAuthor: '/blog/author/:authorId',
-    like: '/blog/:id/like',
-    unlike: '/blog/:id/unlike',
-    save: '/blog/:id/save',
-    unsave: '/blog/:id/unsave',
+    like: '/blog/:slug/like',
+    unlike: '/blog/:slug/unlike',
+    save: '/blog/:slug/save',
+    unsave: '/blog/:slug/unsave',
     search: '/blog/search',
     tags: '/blog/tags',
   },
+  forum: {
+    topics: '/user/forum/topics',
+    topicDetails: '/user/forum/topics/:slug',
+    topicComments: '/user/forum/topics/:slug/comments',
+  },
+  
 };
 
 // Utility function to replace path parameters
