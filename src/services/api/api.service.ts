@@ -124,11 +124,12 @@ class ApiService {
   // =============================
   // Blog APIs
   // =============================
+
   async getBlogs(token: string) {
     return this.request(API_ENDPOINTS.blogs.list, {}, token);
   }
-  async getBlogDetails(blogId: string, token: string) {
-    const endpoint = buildEndpoint(API_ENDPOINTS.blogs.detail, { id: blogId });
+  async getBlogDetails(slug: string, token: string) {
+    const endpoint = buildEndpoint(API_ENDPOINTS.blogs.detail, { slug: slug });
     return this.request(endpoint, {}, token);
   }
 
@@ -145,13 +146,13 @@ class ApiService {
     if (params.is_public !== undefined) query.append('is_public', String(params.is_public));
     if (params.limit !== undefined) query.append('limit', String(params.limit));
     if (params.offset !== undefined) query.append('offset', String(params.offset));
-    const endpoint = `/user/blog?${query.toString()}`;
+    const endpoint = `${API_ENDPOINTS.blogs.list}?${query.toString()}`;
     return this.request(endpoint, {}, token);
   }
 
   // Get blog categories
   async getBlogCategories(token: string) {
-    return this.request('/user/blog/categories', {}, token);
+    return this.request(API_ENDPOINTS.blogs.categories, {}, token);
   }
 
   // Create a new blog
@@ -194,7 +195,7 @@ class ApiService {
 
   // Forum: Get comments for a topic
   async getForumTopicComments(topicSlug: string, token: string) {
-    return this.request(`/user/forum/topics/${topicSlug}/comments`, {}, token);
+    return this.request(API_ENDPOINTS.forum.topicComments, {}, token);
   }
 }
 

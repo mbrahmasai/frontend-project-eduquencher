@@ -178,9 +178,9 @@ export const API_ENDPOINTS: ApiEndpoints = {
     tags: '/blog/tags',
   },
   forum: {
-    topics: '/user/forum/topics',
-    topicDetails: '/user/forum/topics/:slug',
-    topicComments: '/user/forum/topics/:slug/comments',
+    topics: '/forum/topics',
+    topicDetails: '/forum/topics/:slug',
+    topicComments: '/forum/topics/:slug/comments',
   },
   
 };

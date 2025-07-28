@@ -127,4 +127,8 @@ export const all_routes = {
     blogDetailsLeftSidebar: "/blog/blog-details-left-sidebar",
     blogDetailsRightSidebar: "/blog/blog-details-right-sidebar",
 
+    
+    forumLeftSidebar: "/forum/forum-left-sidebar",
+    forumDetails: "/forum/forum-details",
+
 };

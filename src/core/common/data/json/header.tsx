@@ -61,7 +61,7 @@ export const header = [
     tittle: "Get Access Token",
     base: "api",
     showAsTab: false,
-    separateRoute: true,
+    separateRoute: false,
     route: all_routes.getAccessToken,
     menu: [
       {
@@ -71,6 +71,29 @@ export const header = [
         showSubRoute: false,
         subMenus: [],
       },
+    ],
+  },
+    {
+    tittle: "forums",
+    base: "api",
+    showAsTab: false,
+    separateRoute: false,
+    // route: all_routes.forumLeftSidebar,
+    menu: [
+      {
+        menuValue: "forum list",
+        route: all_routes.forumLeftSidebar,
+        hasSubRoute: false,
+        showSubRoute: false,
+        subMenus: [],
+      },
+      {
+        menuValue: "forum details",
+        route: all_routes.forumDetails,
+        hasSubRoute: false,
+        showSubRoute: false,
+        subMenus: [],
+      }, 
     ],
   },
   {

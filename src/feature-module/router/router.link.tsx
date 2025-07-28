@@ -97,6 +97,8 @@ import StudentQuizQuestion from "../student/student-quiz-question/studentQuizQue
 import InstructorProfileSettings from "../Instructor/instructor-settings/instructor-profile-settings/instructorProfile";
 import BlogDetails from "../blog/blog-details/blogDetails";
 import AccessTokenCopy from "../sample/AccessTokenCopy";
+import ForumLeftSidebar from "../forum/forumLeftSidebar";
+import ForumDetails from "../forum/forumDetails";
 
 
 const routes = all_routes;
@@ -851,7 +853,7 @@ export const privateRoutes = [
     route: Route,
   },
   {
-    path: routes.blogDetails,
+    path: `${routes.blogDetails}/:slug`,
     element: <BlogDetails />,
     route: Route,
   },
@@ -863,6 +865,16 @@ export const privateRoutes = [
   {
     path: routes.blogDetailsRightSidebar,
     element: <BlogDetailsRightSidebar />,
+    route: Route,
+  },
+  {
+    path: routes.forumLeftSidebar,
+    element: <ForumLeftSidebar />,
+    route: Route,
+  },
+  {
+    path: `${routes.forumDetails}/:slug`,
+    element: <ForumDetails />,
     route: Route,
   },
   {
