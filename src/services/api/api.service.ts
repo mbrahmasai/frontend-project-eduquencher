@@ -87,24 +87,7 @@ class ApiService {
     });
   }
 
-  // =============================
-  // Course APIs
-  // =============================
-  async getCourses() {
-    return this.request(API_ENDPOINTS.courses.list);
-  }
 
-  async getCourse(id: string) {
-    const endpoint = buildEndpoint(API_ENDPOINTS.courses.detail, { id });
-    return this.request(endpoint);
-  }
-
-  async enrollInCourse(courseId: string) {
-    const endpoint = buildEndpoint(API_ENDPOINTS.courses.enroll, { id: courseId });
-    return this.request(endpoint, {
-      method: 'POST',
-    });
-  }
 
   // =============================
   // User APIs
@@ -118,6 +101,43 @@ class ApiService {
       method: 'PUT',
       body: JSON.stringify(profileData),
     }, token);
+  }
+
+    // =============================
+  // Course APIs
+  // =============================
+
+  // Courses API (supports explore query params)
+  async getCourses(params?: {
+    page?: number;
+    limit?: number;
+    level?: string;
+    categoryId?: string;
+    search?: string;
+  }) {
+    let endpoint = '/user/explore/courses';
+    if (params) {
+      const query = new URLSearchParams();
+      if (params.page !== undefined) query.append('page', String(params.page));
+      if (params.limit !== undefined) query.append('limit', String(params.limit));
+      if (params.level) query.append('level', params.level);
+      if (params.categoryId) query.append('categoryId', params.categoryId);
+      if (params.search) query.append('search', params.search);
+      endpoint += `?${query.toString()}`;
+    }
+    return this.request(endpoint);
+  }
+
+  async getCourse(id: string) {
+    const endpoint = buildEndpoint(API_ENDPOINTS.courses.detail, { id });
+    return this.request(endpoint);
+  }
+
+  async enrollInCourse(courseId: string) {
+    const endpoint = buildEndpoint(API_ENDPOINTS.courses.enroll, { id: courseId });
+    return this.request(endpoint, {
+      method: 'POST',
+    });
   }
 
 
@@ -196,6 +216,33 @@ class ApiService {
   // Forum: Get comments for a topic
   async getForumTopicComments(topicSlug: string, token: string) {
     return this.request(API_ENDPOINTS.forum.topicComments, {}, token);
+  }
+
+  // =============================
+  // Chat APIs
+  // =============================
+  async startChat(payload: any, token: string) {
+    return this.request(API_ENDPOINTS.chats.start, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }, token);
+  }
+
+  async getChatMessages(chatId: string, token: string) {
+    const endpoint = buildEndpoint(API_ENDPOINTS.chats.messages, { chatId });
+    return this.request(endpoint, {}, token);
+  }
+
+  async sendChatMessage(chatId: string, messageData: any, token: string) {
+    const endpoint = buildEndpoint(API_ENDPOINTS.chats.messages, { chatId });
+    return this.request(endpoint, {
+      method: 'POST',
+      body: JSON.stringify(messageData),
+    }, token);
+  }
+
+  async getChats(token: string) {
+    return this.request(API_ENDPOINTS.chats.list, {}, token);
   }
 }
 

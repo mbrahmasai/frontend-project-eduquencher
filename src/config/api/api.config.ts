@@ -77,6 +77,11 @@ export interface ApiEndpoints {
     topicDetails: string;
     topicComments: string;
   };
+  chats: {
+    start: string;
+    messages: string;
+    list: string;
+  };
 }
 
 // Get current environment configuration
@@ -131,7 +136,7 @@ export const API_ENDPOINTS: ApiEndpoints = {
     uploadAvatar: '/users/avatar',
   },
   courses: {
-    list: '/courses',
+    list: '/explore/courses',
     detail: '/courses/:id',
     enroll: '/courses/:id/enroll',
     unenroll: '/courses/:id/unenroll',
@@ -181,6 +186,11 @@ export const API_ENDPOINTS: ApiEndpoints = {
     topics: '/forum/topics',
     topicDetails: '/forum/topics/:slug',
     topicComments: '/forum/topics/:slug/comments',
+  },
+  chats: {
+    start: '/user/chats/start',
+    messages: '/user/chats/:chatId/messages',
+    list: '/user/chats',
   },
   
 };

@@ -7,13 +7,14 @@ import { blogService } from '../../../services/api/blog.service'
 import apiService from '../../../services/api/api.service'
 import { useAuth } from '../../../context/AuthContext'
 import { i } from 'msw/lib/core/HttpResponse-DWu36LsY'
+import ProfileCard from '../../student/common/profileCard'
 
 const BlogLeftSidebar = () => {
   const { idToken } = useAuth();
   const [blogs, setBlogs] = useState<any[]>([]);
   const [categories, setCategories] = useState<any[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
-  const blogsPerPage = 3;
+  const blogsPerPage = 4;
   useEffect(() => {
     const fetchBlogs = async () => {
       const res = await apiService.getBlogs(idToken as string);
@@ -40,7 +41,7 @@ const BlogLeftSidebar = () => {
   const totalPages = Math.ceil(blogs.length / blogsPerPage)
   return (
     <>
-      <Breadcrumb title='Blog Left Sidebar' />
+      {/* <Breadcrumb title='Blog Left Sidebar' /> */}
       <div className="content">
         <div className="container">
           <div className="row">
@@ -224,6 +225,18 @@ const BlogLeftSidebar = () => {
             </div>
             {/* /Blog Sidebar */}
             <div className="col-lg-8">
+                    <div className="d-flex align-items-center justify-content-between flex-wrap page-title">
+                    <h5>Blogs</h5>
+                    <Link
+                      to={all_routes.blogCreateForm}
+                      className="btn btn-secondary rounded-pill"
+                      // data-bs-toggle="modal"
+                      data-bs-target="#add_ticket"
+                    >
+                      <i className="isax isax-add-circle me-2 fs-10" />
+                      Create blog
+                    </Link>
+                  </div>
               <div className="row">
                 {currentBlogs.map((blog) => (
                   <div className="col-md-6" key={blog.id}>

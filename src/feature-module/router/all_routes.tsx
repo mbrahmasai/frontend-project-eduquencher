@@ -1,4 +1,5 @@
 import { get } from "http";
+import BlogCreateForm from "../blog/blog-create/BlogCreateForm";
 
 export const all_routes = {
    
@@ -126,8 +127,9 @@ export const all_routes = {
     blogRightSidebar: "/blog/blog-right-sidebar",
     blogDetailsLeftSidebar: "/blog/blog-details-left-sidebar",
     blogDetailsRightSidebar: "/blog/blog-details-right-sidebar",
+    blogCreateForm: "/blog/blog-create-form",
 
-    
+
     forumLeftSidebar: "/forum/forum-left-sidebar",
     forumDetails: "/forum/forum-details",
 

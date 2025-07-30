@@ -99,6 +99,7 @@ import BlogDetails from "../blog/blog-details/blogDetails";
 import AccessTokenCopy from "../sample/AccessTokenCopy";
 import ForumLeftSidebar from "../forum/forumLeftSidebar";
 import ForumDetails from "../forum/forumDetails";
+import BlogCreateForm from "../blog/blog-create/BlogCreateForm";
 
 
 const routes = all_routes;
@@ -865,6 +866,11 @@ export const privateRoutes = [
   {
     path: routes.blogDetailsRightSidebar,
     element: <BlogDetailsRightSidebar />,
+    route: Route,
+  },
+  {
+    path: routes.blogCreateForm,
+    element: <BlogCreateForm />,
     route: Route,
   },
   {
