@@ -1,4 +1,4 @@
-// API Service - Example implementation
+
 import { getApiConfig, API_ENDPOINTS, buildEndpoint } from '../../config/api/api.config';
 import { useAuth } from '../../context/AuthContext';
 
@@ -115,7 +115,7 @@ class ApiService {
     categoryId?: string;
     search?: string;
   }) {
-    let endpoint = '/user/explore/courses';
+    let endpoint = API_ENDPOINTS.courses.list;
     if (params) {
       const query = new URLSearchParams();
       if (params.page !== undefined) query.append('page', String(params.page));
@@ -216,6 +216,23 @@ class ApiService {
   // Forum: Get comments for a topic
   async getForumTopicComments(topicSlug: string, token: string) {
     return this.request(API_ENDPOINTS.forum.topicComments, {}, token);
+  }
+
+  // Forum: Update a topic
+  async updateForumTopic(topicId: string, topicData: any, token: string) {
+    const endpoint = `/user/forum/topics/${topicId}`;
+    return this.request(endpoint, {
+      method: 'PATCH',
+      body: JSON.stringify(topicData),
+    }, token);
+  }
+
+  // Forum: Delete a topic
+  async deleteForumTopic(topicId: string, token: string) {
+    const endpoint = `/user/forum/topics/${topicId}`;
+    return this.request(endpoint, {
+      method: 'DELETE',
+    }, token);
   }
 
   // =============================

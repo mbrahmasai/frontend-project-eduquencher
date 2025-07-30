@@ -67,7 +67,7 @@ const CourseList = () => {
 
   const handlePageChange = async (page: number) => {
     try {
-      const token = localStorage.getItem('token') || '';
+      // const token = localStorage.getItem('token') || '';
       const response = await apiService.getCourses()
         // `${API_ENDPOINTS.users.exploreCourses}?page=${page}&limit=${meta.limit}`,
       // );

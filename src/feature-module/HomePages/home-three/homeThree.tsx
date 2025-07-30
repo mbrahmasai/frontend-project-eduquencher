@@ -1,6 +1,6 @@
 import React from 'react'
 import Footer from './footer'
-import Banner from './section/banner'
+import Banner from './section/banner_old'
 import Topcategories from './section/top-categories'
 import Feature from './section/feature'
 import Masterskill from './section/master-skill'
@@ -10,12 +10,12 @@ import Knowledge from './section/knowledge'
 import Testimonial from './section/testimonial'
 import Becomeinstructor from './section/become-instructor'
 import Latestblog from './section/latest-blog'
-
-
+import Master from './section/master'
 const HomeThree = () => {
   return (
     <>
       <Banner />
+      <Master />
       <Topcategories />
       <Feature />
       <Masterskill />

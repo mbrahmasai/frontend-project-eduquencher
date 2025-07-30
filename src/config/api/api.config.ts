@@ -188,9 +188,9 @@ export const API_ENDPOINTS: ApiEndpoints = {
     topicComments: '/forum/topics/:slug/comments',
   },
   chats: {
-    start: '/user/chats/start',
-    messages: '/user/chats/:chatId/messages',
-    list: '/user/chats',
+    start: '/chats/start',
+    messages: '/chats/:chatId/messages',
+    list: '/chats',
   },
   
 };

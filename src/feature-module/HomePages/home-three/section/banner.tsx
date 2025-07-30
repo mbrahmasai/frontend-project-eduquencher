@@ -5,6 +5,7 @@ import CustomSelect from '../../../../core/common/commonSelect'
 import CountUp from 'react-countup'
 import { all_routes } from '../../../router/all_routes'
 import { useNavigate } from 'react-router-dom'
+import { Link } from "react-router-dom";
 
 const Banner = () => {
     const route = all_routes
@@ -33,17 +34,30 @@ const Banner = () => {
                         <div className="col-lg-6">
                             <div className="home-slide-face aos" data-aos="fade-up">
                                 <div className="home-slide-text ">
-                                    <span className="fw-bold text-uppercase">
-                                        The Leader in Online Learning
+                                    <span className="fw-bold text-uppercase ">
+                                      <h1 className="text-secondary">EduQuencher</h1>
                                     </span>
                                     <h1 className="mt-4">
-                                        Engaging &amp; Accessible{" "}
-                                        <span className="text-secondary">Online Courses</span> For All
+                                        Quenching &amp; Your {" "}
+                                        <span className="text-secondary">Thirst for </span> Knowledge 
                                     </h1>
                                     <p className="mt-4">
-                                        Our specialized online courses are designed to bring the
-                                        classroom experience to you, no matter where you are.
+                                        EduQuencher is your all-in-one online learning platform. Whether you're a student looking for academic support, a professional focused on upskilling, or a parent searching for an affordable family plan, EduQuencher gives you the tools to learn, teach, and grow on your own terms.
                                     </p>
+                                    <div className="d-flex gap-3 my-5">
+                                            <Link
+                                                to="/dummy-category"
+                                                className="btn btn-secondary btn-xl"
+                                            >
+                                               Sign Up for Free
+                                            </Link>
+                                            <Link
+                                                to="/dummy-category"
+                                                className="btn btn-primary btn-xl"
+                                            >
+                                                Start Learning Now
+                                            </Link>
+                                        </div>
                                 </div>
                                 <div className="banner-content">
                                     <form onSubmit={handleSubmit} className="form">
