@@ -220,7 +220,7 @@ class ApiService {
 
   // Forum: Update a topic
   async updateForumTopic(topicId: string, topicData: any, token: string) {
-    const endpoint = `/user/forum/topics/${topicId}`;
+    const endpoint = buildEndpoint(API_ENDPOINTS.forum.updateTopic, { topicId });
     return this.request(endpoint, {
       method: 'PATCH',
       body: JSON.stringify(topicData),
@@ -229,7 +229,7 @@ class ApiService {
 
   // Forum: Delete a topic
   async deleteForumTopic(topicId: string, token: string) {
-    const endpoint = `/user/forum/topics/${topicId}`;
+    const endpoint = buildEndpoint(API_ENDPOINTS.forum.deleteTopic, { topicId });
     return this.request(endpoint, {
       method: 'DELETE',
     }, token);
