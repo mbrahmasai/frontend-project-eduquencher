@@ -6,12 +6,15 @@ import Institution from './section/institution'
 import Counter from './section/counter'
 import Testimonials from './section/testimonials'
 import Faq from './section/faq'
+import Master from './section/master'
 
 const AboutUs = () => {
   return (
     <>
          <Breadcrumb title="About Us" />
+         <Master />
          <AboutSection />
+         
          <Benefits />
          <Institution />
          <Counter />

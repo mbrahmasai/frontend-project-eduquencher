@@ -78,6 +78,8 @@ export interface ApiEndpoints {
     topicComments: string;
     updateTopic: string;
     deleteTopic: string;
+    updateComment: string;
+    deleteComment: string;
   };
   chats: {
     start: string;
@@ -190,6 +192,8 @@ export const API_ENDPOINTS: ApiEndpoints = {
     topicComments: '/forum/topics/:slug/comments',
     updateTopic: '/forum/topics/:topicId',
     deleteTopic: '/forum/topics/:topicId',
+    updateComment: '/forum/comments/:commentId',
+    deleteComment: '/forum/comments/:commentId',
   },
   chats: {
     start: '/chats/start',

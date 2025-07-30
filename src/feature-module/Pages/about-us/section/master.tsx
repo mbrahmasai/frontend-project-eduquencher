@@ -1,0 +1,502 @@
+import React from "react";
+import ImageWithBasePath from "../../../../core/common/imageWithBasePath";
+import { Link } from "react-router-dom";
+
+const Master = () => {
+  return (
+    <>
+      {/* Master Skills */}
+      <section className="master-skills-sec pt-5">
+        <div className="container">
+          <div className="row">
+            {/* What We Stand For - Content Only Section */}
+            <div className="skills-item  mt-5">
+              <div className="skills-wrap">
+                <div className="row align-items-center">
+                  <div className="col-12" data-aos="fade-up">
+                    <div className="mb-4 text-center">
+                      <h1>About EduQuencher </h1>
+                      <h2>Learn, Teach, and Grow on Your Own Terms </h2>
+                    </div>
+
+                    <p>
+                      EduQuencher is a modern online learning platform. We serve
+                      students, professionals, educators, and families through
+                      one accessible and flexible education platform. You can
+                      study, teach, upskill, or explore new ideas with tools
+                      that work for your goals and schedule.
+                      <br />
+                      <br />
+                      We offer live classes, recorded content, group learning,
+                      and skill-based certification courses. The platform works
+                      across age groups and learning levels. Whether you're
+                      looking to support your child, earn new credentials, or
+                      find a tutor online, EduQuencher has what you need.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* What We Stand For - Content Only Section */}
+            <div className="skills-item  mt-5">
+              <div className="skills-wrap">
+                <div className="row align-items-center">
+                  <div className="col-12" data-aos="fade-up">
+                    <h2>Why EduQuencher Exists </h2>
+                    <p>
+                      Access to quality education is still out of reach for many
+                      people. Students struggle to find the help they need.
+                      Working adults face high costs for upskilling. Families
+                      often rely on multiple apps or services to support
+                      learning.
+                      <br />
+                      <br />
+                      We built EduQuencher to solve those problems. We believe
+                      you should be able to learn and teach in one place. We
+                      created a single education platform that supports real
+                      learning without high costs or complex systems.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="skills-item  mt-5 mb-3">
+              <div className="skills-wrap">
+                <div className="row align-items-center">
+                  <div className="col-12" data-aos="fade-up">
+                    <h2>Who We Serve </h2>
+                    <p>
+                      EduQuencher was built for people at different stages of
+                      learning. We support:
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          {/* Course Info*/}
+          <div className="course-info-two">
+            <div className="skills-item bg-light rounded-4 p-5">
+              <div className="skills-wrap">
+                <div className="row row-gap-4 align-items-center">
+                  {/* Master skills Content */}
+                  <div
+                    className="col-xl-5 col-lg-6 col-md-12 order-lg-0 order-md-0 order-0"
+                    data-aos="fade-up"
+                  >
+                    <h3>Students </h3>
+                    <p>
+                      You can use our e-learning app for academics to find help
+                      with school subjects. Take live or recorded lessons,
+                      complete practice activities, and work with verified
+                      educators. The platform supports school success across
+                      grades and topics.
+                    </p>
+                  </div>
+                  {/* /Master skills Content */}
+                  {/* Master skills Image */}
+                  <div
+                    className="col-xl-7 col-lg-6 col-md-12 order-lg-1 order-md-1 order-1"
+                    data-aos="fade-up"
+                  >
+                    <div className="join-mentor-img">
+                      <ImageWithBasePath
+                        src="assets/img/feature/feature-18.jpg"
+                        alt="Img"
+                        className="img-fluid rounded-4"
+                      />
+                    </div>
+                  </div>
+                  {/* /Master skills Image */}
+                </div>
+              </div>
+            </div>
+            <hr className="border my-5" />
+            <div className="skills-item bg-light rounded-4 p-5">
+              <div className="skills-wrap skill-center">
+                <div className="row  row-gap-4 align-items-center">
+                  {/* Master skills Content */}
+                  <div
+                    className="col-xl-7 col-lg-7 col-md-12 order-lg-2 order-md-3 order-3"
+                    data-aos="fade-up"
+                  >
+                    <div className="join-mentor-img">
+                      <ImageWithBasePath
+                        src="assets/img/feature/feature-19.jpg"
+                        alt="Img"
+                        className="img-fluid rounded-4"
+                      />
+                    </div>
+                  </div>
+
+                  {/* /Master skills Content */}
+                  {/* Master skills Image */}
+                  <div
+                    className="col-xl-5 col-lg-5 col-md-12 order-lg-3 order-md-2 order-2"
+                    data-aos="fade-up"
+                  >
+                    <h3>Professionals </h3>
+                    <p>
+                      Use our e-learning application for professional courses to
+                      learn new skills for your career. Our platform includes
+                      self-paced classes, live sessions, and skill-based
+                      certification courses across business, coding, design, and
+                      more.
+                    </p>
+                  </div>
+                  {/* /Master skills Image */}
+                </div>
+              </div>
+            </div>
+            <hr className="border my-5" />
+            <div className="skills-item bg-light rounded-4 p-5">
+              <div className="skills-wrap">
+                <div className="row row-gap-4 align-items-center">
+                  {/* Master skills Content */}
+                  <div
+                    className="col-xl-5 col-lg-7 col-md-12 order-lg-4 order-md-4 order-4"
+                    data-aos="fade-up"
+                  >
+                    <h3>Families </h3>
+                    <p>
+                      With our family subscription education plan, you get
+                      access for children and adults in one account. You don't
+                      need to juggle different platforms or payments. We make it
+                      easy to manage learning at home.
+                    </p>
+                  </div>
+                  {/* /Master skills Content */}
+                  {/* Master skills Image */}
+                  <div
+                    className="col-xl-7 col-lg-5 col-md-12 order-lg-5 order-md-5 order-5"
+                    data-aos="fade-up"
+                  >
+                    <div className="join-mentor-img">
+                      <ImageWithBasePath
+                        src="assets/img/feature/feature-20.jpg"
+                        alt="Img"
+                        className="img-fluid rounded-4"
+                      />
+                    </div>
+                  </div>
+                  {/* /Master skills Image */}
+                </div>
+              </div>
+            </div>
+            <hr className="border my-5" />
+            <div className="skills-item bg-light rounded-4 p-5">
+              <div className="skills-wrap skill-center">
+                <div className="row  row-gap-4 align-items-center">
+                  {/* Master skills Content */}
+                  <div
+                    className="col-xl-7 col-lg-7 col-md-12 order-lg-2 order-md-3 order-3"
+                    data-aos="fade-up"
+                  >
+                    <div className="join-mentor-img">
+                      <ImageWithBasePath
+                        src="assets/img/feature/feature-19.jpg"
+                        alt="Img"
+                        className="img-fluid rounded-4"
+                      />
+                    </div>
+                  </div>
+
+                  {/* /Master skills Content */}
+                  {/* Master skills Image */}
+                  <div
+                    className="col-xl-5 col-lg-5 col-md-12 order-lg-3 order-md-2 order-2"
+                    data-aos="fade-up"
+                  >
+                    <h3>Tutors and Educators </h3>
+                    <p>
+                      Our marketplace for tutors helps you list classes, find
+                      learners, and earn income. You control your schedule, set
+                      your prices, and build your teaching profile. Whether you
+                      want to tutor part-time or offer full courses, you can
+                      grow here.
+                    </p>
+                  </div>
+                  {/* /Master skills Image */}
+                </div>
+              </div>
+            </div>
+            <hr className="border my-5" />
+            {/* What We Stand For - Content Only Section */}
+            <div className="skills-item bg-light rounded-4 p-5 mt-5">
+              <div className="skills-wrap">
+                <div className="row align-items-center">
+                  <div className="col-12" data-aos="fade-up">
+                    <h2>What EduQuencher Offers </h2>
+                    <p>
+                      We offer a complete set of tools for learning and
+                      teaching:
+                    </p>
+                    <ul className="list-unstyled heading-color mb-4">
+                      <li className="d-flex mb-3">
+                        <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
+                        Live and recorded classes
+                      </li>
+                      <li className="d-flex mb-3">
+                        <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
+                        On-demand video lessons
+                      </li>
+                      <li className="d-flex mb-3 aos-init">
+                        <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
+                        One-on-one online tutoring
+                      </li>
+                      <li className="d-flex mb-3 aos-init">
+                        <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
+                        Group projects and discussions
+                      </li>
+                      <li className="d-flex mb-3 aos-init">
+                        <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
+                        Practice quizzes and study tools
+                      </li>
+                      <li className="d-flex mb-3 aos-init">
+                        <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
+                        Skill-based learning options
+                      </li>
+                      <li className="d-flex mb-3 aos-init">
+                        <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
+                        Certification paths for career growth
+                      </li>
+                    </ul>
+                    <p>
+                      Our hybrid learning platform helps you learn in ways that
+                      match your life. You choose the pace and format. We
+                      provide the tools.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <hr className="border my-5" />
+            {/* What We Stand For - Content Only Section */}
+            <div className="skills-item bg-light rounded-4 p-5 mt-5">
+              <div className="skills-wrap">
+                <div className="row align-items-center">
+                  <div className="col-12" data-aos="fade-up">
+                    <h2 className="text-center">A Simple Way to Learn or Teach </h2>
+                    <p>EduQuencher gives you direct access to expert tutors and flexible learning content. You don’t need to browse different apps or wait for responses. Just use our tools to search, connect, and learn. </p>
+                    {/* Added Table Section */}
+                    <div className="table-responsive mb-4">
+                      <table className=" table-bordered align-middle text-center ">
+                        <tbody>
+                          <tr>
+                            <td className="px-3 py-4">
+                              <h4>Find a Tutor Online</h4> <br />
+                              Use filters to find a tutor by subject, price, or
+                              time. Connect through our tutoring platform and
+                              start right away.
+                            </td>
+                            <td className="px-3 py-4">
+                              <h4>Online Tutoring</h4>
+                              <br />
+                              Work one-on-one with a tutor who understands your
+                              goals. You can prepare for tests, review
+                              assignments, or explore new subjects.
+                            </td>
+                            <td className="px-3 py-4">
+                              <h4>Skill-Based Learning</h4> <br />
+                              Choose from dozens of practical learning paths.
+                              Our courses help you gain real-world skills that
+                              apply to work, business, and everyday life.
+                            </td>
+                            <td className="px-3 py-4">
+                              <h4>Skill-Based Certification Courses</h4> <br />
+                              Each course includes lessons, exercises, and a
+                              final test. When you finish, you earn a
+                              certificate that proves what you’ve learned. Use
+                              it for jobs, promotions, or personal growth.
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    {/* End Table Section */}
+
+                    <h2 className=" mb-3">
+                      Features That Support You
+                    </h2>
+                    <p>
+                      EduQuencher is designed to make learning feel personal, productive, and community-driven.
+                    </p>
+
+
+                    <h3>Hybrid Learning Platform</h3>
+
+                    <p>
+                      We combine live teaching, on-demand content, and social tools in one place. You get flexibility without losing structure.
+                    </p>
+
+
+                    <h3>Community-Powered Learning Platform </h3>
+
+                    <p>
+                      Our platform encourages group discussions, student-led feedback, and collaborative learning. You don’t have to learn alone.
+                    </p>
+
+                    <h3>Family Subscription Education </h3>
+
+                    <p>
+                      We offer one plan that covers multiple learners. Adults and kids can both use the same platform, with access to different tools.
+                    </p>
+
+                    <h3>Marketplace for Tutors </h3>
+
+                    <p>
+                      Educators can reach students, set their own prices, and grow on their terms. Learners can browse profiles, see reviews, and choose sessions that work for them.
+                    </p>
+
+
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+            <hr className="border my-5" />
+            {/* What We Stand For - Content Only Section */}
+            <div className="skills-item bg-light rounded-4 p-5 mt-5">
+              <div className="skills-wrap">
+                <div className="row align-items-center">
+                  <div className="col-12" data-aos="fade-up">
+
+
+                    <h2 className=" mb-3">
+                      Our Values
+                    </h2>
+                    <p>
+                      EduQuencher is more than an online learning platform. Every feature, decision, and update is guided by values that support real people and real learning. These principles shape how we serve students, professionals, tutors, and families.
+                    </p>
+
+
+                    <h3>Learner First </h3>
+
+                    <p>
+                      Your goals come first. We build tools to support your growth, not distract from it. Every feature is designed to help you learn with focus and purpose. Whether you're using our e-learning app for academics or our professional courses, we prioritize a learning experience that adapts to your pace and needs.
+                    </p>
+
+
+                    <h3>Inclusivity </h3>
+
+                    <p>
+                      Learning should be easy to reach. We design our education platform for all users, across age, background, and ability. You can use our tools on any device, from any location, without needing special access or software. Everyone belongs here.
+                    </p>
+
+                    <h3>Built on Trust  </h3>
+
+                    <p>
+                      We believe that trust builds strong learning communities. You deserve clear terms, honest communication, and strong data privacy. Whether you're a tutor listing a course or a student booking a session, you can count on a safe, stable, and respectful platform.
+                    </p>
+
+                    <h3>Continuous Growth </h3>
+
+                    <p>
+                      Feedback helps us grow. We listen to your reviews, questions, and ideas and use them to improve. EduQuencher supports your long-term goals by building features that reflect real needs. This mindset shapes our hybrid learning platform and every new course we add.
+                    </p>
+                    <h3>Stronger Together </h3>
+
+                    <p>
+                      We support shared learning. You can join discussions, vote for helpful tutors, and collaborate with others in live sessions. Our community-powered learning platform helps users connect and support one another through open learning.
+                    </p>
+                    <h3>Empowerment Through Education </h3>
+
+                    <p>
+                      Learning helps you move forward. Whether you're studying to pass a test, preparing for a job, or teaching others what you know, education gives you control. EduQuencher gives you the tools to turn effort into progress and progress into confidence.
+                    </p>
+
+
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+
+            <hr className="border my-5" />
+            {/* What We Stand For - Content Only Section */}
+            <div className="skills-item bg-light rounded-4 p-5 mt-5">
+              <div className="skills-wrap">
+                <div className="row align-items-center">
+                  <div className="col-12" data-aos="fade-up">
+
+
+                    <h2 className=" mb-3">
+                      A Platform That Adapts to You
+                    </h2>
+                    <p>
+                      You can use EduQuencher on your own time, from your own space. Learn in short sessions or long courses. Teach live or through recorded lessons. There’s no fixed schedule, no limits, and no pressure.
+                      <br />
+                      <br />
+                      We support online learning platforms for students who need school support. We also support online learning platforms for professionals who want to grow at work. You can choose what works for your pace and goals.
+                    </p>
+
+
+
+
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+            <hr className="border my-5" />
+            {/* What We Stand For - Content Only Section */}
+            <div className="skills-item bg-light rounded-4 p-5 mt-5">
+              <div className="skills-wrap">
+                <div className="row align-items-center">
+                  <div className="col-12" data-aos="fade-up">
+
+                    <h1 className="text-center mb-3">Sign Up Today </h1>
+                    <p>
+                      EduQuencher will keep growing. We're adding more courses, more teachers, and more tools. Your feedback helps shape every update. <br /><br />
+
+                      Our goal is to remain one of the best education apps for learners who value clarity, choice, and results. <br /><br />
+
+                      You can start small or aim high. You can teach, learn, or do both. EduQuencher gives you the space and tools to make it happen.
+                    </p>
+
+                    <div className="d-flex gap-3">
+                      <Link
+                        to="/dummy-category"
+                        className="btn btn-secondary btn-xl"
+                      >
+                        Start Learning Now
+                      </Link>
+                      <Link
+                        to="/dummy-category"
+                        className="btn btn-primary btn-xl"
+                      >
+                        Become a Tutor
+                      </Link>{" "}
+                      <Link
+                        to="/dummy-category"
+                        className="btn btn-secondary btn-xl"
+                      >
+                        Browse Courses
+                      </Link>
+                      <Link
+                        to="/dummy-category"
+                        className="btn btn-primary btn-xl"
+                      >
+                        Explore Certification Paths
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          {/* /Course Info */}
+        </div>
+      </section>
+      {/* /Master Skills */}
+    </>
+  );
+};
+
+export default Master;

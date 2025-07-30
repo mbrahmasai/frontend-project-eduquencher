@@ -58,6 +58,7 @@ class ApiService {
     }
   }
 
+
   // =============================
   // Authentication APIs
   // =============================
@@ -193,14 +194,6 @@ class ApiService {
     }, token);
   }
 
-  // Forum: Post a comment to a topic
-  async postForumTopicComment(topicSlug: string, commentData: any, token: string) {
-    const endpoint = buildEndpoint(API_ENDPOINTS.forum.topicComments, { slug: topicSlug });
-    return this.request(endpoint, {
-      method: 'POST',
-      body: JSON.stringify(commentData),
-    }, token);
-  }
 
   // Forum: Get topic details by slug
   async getForumTopicDetails(topicSlug: string, token: string) {
@@ -213,12 +206,7 @@ class ApiService {
     return this.request(API_ENDPOINTS.forum.topics, {}, token);
   }
 
-  // Forum: Get comments for a topic
-  async getForumTopicComments(topicSlug: string, token: string) {
-    return this.request(API_ENDPOINTS.forum.topicComments, {}, token);
-  }
-
-  // Forum: Update a topic
+    // Forum: Update a topic
   async updateForumTopic(topicId: string, topicData: any, token: string) {
     const endpoint = buildEndpoint(API_ENDPOINTS.forum.updateTopic, { topicId });
     return this.request(endpoint, {
@@ -234,6 +222,42 @@ class ApiService {
       method: 'DELETE',
     }, token);
   }
+
+  // =============================
+  // Forum comment APIs
+  // =============================
+
+  // Forum: Post a comment to a topic
+  async postForumTopicComment(topicSlug: string, commentData: any, token: string) {
+    const endpoint = buildEndpoint(API_ENDPOINTS.forum.topicComments, { slug: topicSlug });
+    return this.request(endpoint, {
+      method: 'POST',
+      body: JSON.stringify(commentData),
+    }, token);
+  }
+
+  // Forum: Get comments for a topic
+  async getForumTopicComments(topicSlug: string, token: string) {
+    return this.request(API_ENDPOINTS.forum.topicComments, {}, token);
+  }
+
+    // Forum: Update a comment
+  async updateForumComment(commentId: string, commentData: any, token: string) {
+    const endpoint = buildEndpoint(API_ENDPOINTS.forum.updateComment, { commentId });
+    return this.request(endpoint, {
+      method: 'PATCH',
+      body: JSON.stringify(commentData),
+    }, token);
+  }
+
+  // Forum: Delete a comment
+  async deleteForumComment(commentId: string, token: string) {
+    const endpoint = buildEndpoint(API_ENDPOINTS.forum.deleteComment, { commentId });
+    return this.request(endpoint, {
+      method: 'DELETE',
+    }, token);
+  }
+
 
   // =============================
   // Chat APIs
