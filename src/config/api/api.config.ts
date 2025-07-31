@@ -229,30 +229,30 @@ export const API_ENDPOINTS: ApiEndpoints = {
 
   tutor: {
     // TUTOR PROFILE MANAGEMENT
-    getProfile: '/user/booking/tutor/profile', // GET
-    createProfile: '/user/booking/tutor/profile', // POST
-    updateProfile: '/user/booking/tutor/profile', // PUT
+    getProfile: '/booking/tutor/profile', // GET
+    createProfile: '/booking/tutor/profile', // POST
+    updateProfile: '/booking/tutor/profile', // PUT
 
     // TUTOR AVAILABILITY MANAGEMENT
-    getAvailability: '/user/booking/tutor/availability', // GET (query params)
-    createAvailability: '/user/booking/tutor/availability', // POST
+    getAvailability: '/booking/tutor/availability', // GET (query params)
+    createAvailability: '/booking/tutor/availability', // POST
 
     // TUTOR BOOKING MANAGEMENT
-    getBookings: '/user/booking/tutor/bookings', // GET
+    getBookings: '/booking/tutor/bookings', // GET
   },
 
   learner: {
     // LEARNER TUTOR DISCOVERY
-    browseTutors: '/user/booking/learner/tutors', // GET (query params)
+    browseTutors: '/booking/learner/tutors', // GET (query params)
 
     // DETAILED TUTOR INFORMATION
-    basicTutorProfile: '/user/booking/learner/tutors/:tutor_id', // GET
-    comprehensiveTutorProfile: '/user/booking/learner/tutors/:tutor_id/profile', // GET
-    tutorExpertise: '/user/booking/learner/tutors/:tutor_id/expertise', // GET
-    tutorEducation: '/user/booking/learner/tutors/:tutor_id/education', // GET
-    tutorReviews: '/user/booking/learner/tutors/:tutor_id/reviews', // GET (query params)
-    tutorAvailabilityCalendar: '/user/booking/learner/tutors/:tutor_id/availability', // GET (query params)
-    tutorGroupCourses: '/user/booking/learner/tutors/:tutor_id/group-courses', // GET (query params)
+    basicTutorProfile: '/booking/learner/tutors/:tutor_id', // GET
+    comprehensiveTutorProfile: '/booking/learner/tutors/:tutor_id/profile', // GET
+    tutorExpertise: '/booking/learner/tutors/:tutor_id/expertise', // GET
+    tutorEducation: '/booking/learner/tutors/:tutor_id/education', // GET
+    tutorReviews: '/booking/learner/tutors/:tutor_id/reviews', // GET (query params)
+    tutorAvailabilityCalendar: '/booking/learner/tutors/:tutor_id/availability', // GET (query params)
+    tutorGroupCourses: '/booking/learner/tutors/:tutor_id/group-courses', // GET (query params)
   },
 };
 
