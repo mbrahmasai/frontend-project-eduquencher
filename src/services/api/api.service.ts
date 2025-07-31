@@ -5,6 +5,7 @@ import { useAuth } from '../../context/AuthContext';
 class ApiService {
 
 
+
   private config: any;
   private baseUrl: string = '';
 
@@ -284,6 +285,164 @@ class ApiService {
 
   async getChats(token: string) {
     return this.request(API_ENDPOINTS.chats.list, {}, token);
+  }
+
+    // =============================
+  // Tutor Profile Management APIs
+  // =============================
+  async getTutorProfile(token: string) {
+    return this.request(API_ENDPOINTS.tutor.getProfile, {}, token);
+  }
+
+  async createTutorProfile(profileData: any, token: string) {
+    return this.request(API_ENDPOINTS.tutor.createProfile, {
+      method: 'POST',
+      body: JSON.stringify(profileData),
+    }, token);
+  }
+
+  async updateTutorProfile(profileData: any, token: string) {
+    return this.request(API_ENDPOINTS.tutor.updateProfile, {
+      method: 'PUT',
+      body: JSON.stringify(profileData),
+    }, token);
+  }
+
+  // =============================
+  // Tutor Availability Management APIs
+  // =============================
+  async getTutorAvailability(params: {
+    start_date?: string;
+    end_date?: string;
+    subject?: string;
+    page?: number;
+    limit?: number;
+  }, token: string) {
+    let endpoint = API_ENDPOINTS.tutor.getAvailability;
+    if (params) {
+      const query = new URLSearchParams();
+      if (params.start_date) query.append('start_date', params.start_date);
+      if (params.end_date) query.append('end_date', params.end_date);
+      if (params.subject) query.append('subject', params.subject);
+      if (params.page !== undefined) query.append('page', String(params.page));
+      if (params.limit !== undefined) query.append('limit', String(params.limit));
+      endpoint += `?${query.toString()}`;
+    }
+    return this.request(endpoint, {}, token);
+  }
+
+  async createTutorAvailability(slotData: any, token: string) {
+    return this.request(API_ENDPOINTS.tutor.createAvailability, {
+      method: 'POST',
+      body: JSON.stringify(slotData),
+    }, token);
+  }
+
+  // =============================
+  // Tutor Booking Management APIs
+  // =============================
+  async getTutorBookings(token: string) {
+    return this.request(API_ENDPOINTS.tutor.getBookings, {}, token);
+  }
+
+  // =============================
+  // Learner Tutor Discovery APIs
+  // =============================
+  async browseTutors(params: {
+    subject?: string;
+    min_rating?: number;
+    max_rate?: number;
+    language?: string;
+    page?: number;
+    limit?: number;
+  }, token: string) {
+    let endpoint = API_ENDPOINTS.learner.browseTutors;
+    if (params) {
+      const query = new URLSearchParams();
+      if (params.subject) query.append('subject', params.subject);
+      if (params.min_rating !== undefined) query.append('min_rating', String(params.min_rating));
+      if (params.max_rate !== undefined) query.append('max_rate', String(params.max_rate));
+      if (params.language) query.append('language', params.language);
+      if (params.page !== undefined) query.append('page', String(params.page));
+      if (params.limit !== undefined) query.append('limit', String(params.limit));
+      endpoint += `?${query.toString()}`;
+    }
+    return this.request(endpoint, {}, token);
+  }
+
+  // =============================
+  // Detailed Tutor Information APIs
+  // =============================
+  async getBasicTutorProfile(tutorId: string, token: string) {
+    const endpoint = buildEndpoint(API_ENDPOINTS.learner.basicTutorProfile, { tutor_id: tutorId });
+    return this.request(endpoint, {}, token);
+  }
+
+  async getComprehensiveTutorProfile(tutorId: string, token: string) {
+    const endpoint = buildEndpoint(API_ENDPOINTS.learner.comprehensiveTutorProfile, { tutor_id: tutorId });
+    return this.request(endpoint, {}, token);
+  }
+
+  async getTutorExpertise(tutorId: string, token: string) {
+    const endpoint = buildEndpoint(API_ENDPOINTS.learner.tutorExpertise, { tutor_id: tutorId });
+    return this.request(endpoint, {}, token);
+  }
+
+  async getTutorEducation(tutorId: string, token: string) {
+    const endpoint = buildEndpoint(API_ENDPOINTS.learner.tutorEducation, { tutor_id: tutorId });
+    return this.request(endpoint, {}, token);
+  }
+
+  async getTutorReviews(tutorId: string, params: {
+    page?: number;
+    limit?: number;
+    rating_filter?: number;
+  }, token: string) {
+    let endpoint = buildEndpoint(API_ENDPOINTS.learner.tutorReviews, { tutor_id: tutorId });
+    if (params) {
+      const query = new URLSearchParams();
+      if (params.page !== undefined) query.append('page', String(params.page));
+      if (params.limit !== undefined) query.append('limit', String(params.limit));
+      if (params.rating_filter !== undefined) query.append('rating_filter', String(params.rating_filter));
+      endpoint += `?${query.toString()}`;
+    }
+    return this.request(endpoint, {}, token);
+  }
+
+  async getTutorAvailabilityCalendar(tutorId: string, params: {
+    start_date?: string;
+    end_date?: string;
+    subject?: string;
+    view?: string;
+  }, token: string) {
+    let endpoint = buildEndpoint(API_ENDPOINTS.learner.tutorAvailabilityCalendar, { tutor_id: tutorId });
+    if (params) {
+      const query = new URLSearchParams();
+      if (params.start_date) query.append('start_date', params.start_date);
+      if (params.end_date) query.append('end_date', params.end_date);
+      if (params.subject) query.append('subject', params.subject);
+      if (params.view) query.append('view', params.view);
+      endpoint += `?${query.toString()}`;
+    }
+    return this.request(endpoint, {}, token);
+  }
+
+  async getTutorGroupCourses(tutorId: string, params: {
+    subject?: string;
+    difficulty_level?: string;
+    page?: number;
+    limit?: number;
+  }, token: string) {
+    let endpoint = buildEndpoint(API_ENDPOINTS.learner.tutorGroupCourses, { tutor_id: tutorId });
+    if (params) {
+      const query = new URLSearchParams();
+      if (params.subject) query.append('subject', params.subject);
+      if (params.difficulty_level) query.append('difficulty_level', params.difficulty_level);
+      if (params.page !== undefined) query.append('page', String(params.page));
+      if (params.limit !== undefined) query.append('limit', String(params.limit));
+      endpoint += `?${query.toString()}`;
+    }
+    return this.request(endpoint, {}, token);
   }
 }
 

@@ -6,28 +6,155 @@ import ImageWithBasePath from '../../core/common/imageWithBasePath'
 import { all_routes } from '../router/all_routes'
 import { apiService } from '../../services/api/api.service'
 import { useAuth } from '../../context/AuthContext'
+import { buildEndpoint } from '../../config/api/api.config'
+
 
 const ForumDetails = () => {
   const [forumDetails, setForumDetails] = useState<any>(null);
-  const { idToken } = useAuth();
+  const [comments, setComments] = useState<any[]>([]); // State to store comments
+  const [comment, setComment] = useState('');
+  const [replyContent, setReplyContent] = useState('');
+  const [activeReplyCommentId, setActiveReplyCommentId] = useState<string | null>(null);
+  const [refreshFlag, setRefreshFlag] = useState(false);
+  const [editingCommentId, setEditingCommentId] = useState<string | null>(null);
+  const [editingContent, setEditingContent] = useState('');
+  const { user, apiUser, idToken } = useAuth();
   const { slug } = useParams();
   console.log('Slug from params:', slug);
+
+
+
 
   useEffect(() => {
     const fetchBlogDetails = async () => {
       if (typeof slug === 'string' && slug && typeof idToken === 'string' && idToken) {
         const res = await apiService.getForumTopicDetails(slug, idToken);
-        console.log('Forum Details:', res);
-        setForumDetails(res.data);
-      } else {
-        console.error('Invalid slug or idToken');
+
+        if (res.data && Array.isArray(res.data.comments)) {
+          const commentsArr = res.data.comments;
+          const commentMap: { [key: string]: any } = {};
+          const topLevel: any[] = [];
+          commentsArr.forEach((c: any) => {
+            commentMap[c.id] = { ...c, replies: [] };
+          });
+          commentsArr.forEach((c: any) => {
+            if (c.parent_id && commentMap[c.parent_id]) {
+              commentMap[c.parent_id].replies.push(commentMap[c.id]);
+            } else if (!c.parent_id) {
+              topLevel.push(commentMap[c.id]);
+            }
+          });
+          setForumDetails({ ...res.data, comments: topLevel });
+        } else {
+          setForumDetails(res.data);
+        }
       }
     };
     fetchBlogDetails();
     return () => {
       document.body.classList.remove('blog-details-page');
     };
-  }, [slug, idToken]);
+  }, [slug, idToken, refreshFlag]);
+
+  const handleCommentSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!comment) return;
+    if (typeof slug === 'string' && slug && typeof idToken === 'string' && idToken) {
+      const commentData = {
+        content: comment,
+      };
+      try {
+        const res = await apiService.postForumTopicComment(slug, commentData, idToken);
+        console.log('Forum Topic Comment Posted:', res);
+        setComment('');
+        setRefreshFlag(flag => !flag);
+      } catch (err) {
+        console.error('Failed to post forum topic comment:', err);
+      }
+    } else {
+      console.error('Invalid slug or idToken');
+    }
+  };
+
+  const handleReplySubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!replyContent || !activeReplyCommentId) return;
+    if (typeof slug === 'string' && slug && typeof idToken === 'string' && idToken) {
+      const replyData = {
+        content: replyContent,
+        parent_id: activeReplyCommentId,
+      };
+      try {
+        await apiService.postForumTopicComment(slug, replyData, idToken);
+        setReplyContent('');
+        setActiveReplyCommentId(null);
+        setRefreshFlag(flag => !flag);
+      } catch (err) {
+        console.error('Failed to post forum topic reply:', err);
+      }
+    }
+  };
+
+  const handleDeleteComment = async (commentId: any, comment: any) => {
+    try {
+      if (typeof idToken === 'string' && idToken) {
+        const response = await apiService.deleteForumComment(commentId, idToken);
+        if (response) {
+          console.log('Comment deleted successfully');
+          setRefreshFlag(flag => !flag);
+        } else {
+          console.error('Failed to delete comment:', response);
+        }
+      } else {
+        console.error('Invalid idToken: must be a non-null string');
+      }
+    } catch (error) {
+      console.error('Error deleting comment:', error);
+    }
+  };
+
+  // const handleUpdateComment = async (commentId: string, updatedContent: string) => {
+  //   try {
+  //     if (typeof idToken === 'string' && idToken) {
+  //       const response = await apiService.updateForumComment(commentId, { content: updatedContent }, idToken);
+  //       if (response && response.ok) {
+  //         console.log('Comment updated successfully');
+  //         setEditingCommentId(null);
+  //         setEditingContent('');
+  //         setRefreshFlag(flag => !flag);  // Refresh the comments list or UI
+  //       } else {
+  //         console.error('Failed to update comment:', response);
+  //       }
+  //     } else {
+  //       console.error('Invalid idToken: must be a non-null string');
+  //     }
+  //   } catch (error) {
+  //     console.error('Error updating comment:', error);
+  //   }
+  // };
+const handleUpdateComment = async (commentId: string, updatedContent: string) => {
+  try {
+    if (typeof idToken === 'string' && idToken) {
+      const response = await apiService.updateForumComment(commentId, { content: updatedContent }, idToken);
+      if (response && response.ok) {
+        console.log('Comment updated successfully:', response);
+        
+        setEditingCommentId(null);
+        setEditingContent('');
+        setRefreshFlag(flag => !flag);
+      } else {
+        const errorData = await response.json();  
+        console.error('Failed to update comment:', errorData);
+      }
+    } else {
+      
+      console.error('Invalid idToken: must be a non-null string');
+    }
+  } catch (error) {
+    
+    console.error('Error updating comment:', error);
+  }
+};
   return (
     <>
       <Breadcrumb title='Forum Details' />
@@ -70,11 +197,11 @@ const ForumDetails = () => {
                       src="./assets/img/icons/calendar.svg"
                       alt="img"
                     />
-                   <p>
-                     {forumDetails
-                       ? new Date(forumDetails.published_at || forumDetails.created_at).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
-                       : ''}
-                   </p>
+                    <p>
+                      {forumDetails
+                        ? new Date(forumDetails.published_at || forumDetails.created_at).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
+                        : ''}
+                    </p>
                   </li>
                   <li>
                     <ImageWithBasePath
@@ -215,69 +342,259 @@ const ForumDetails = () => {
                 </div>
               </div>
               <div className="blog-reviews mb-3">
+
+
+                {/* ------------------------DYNAMIC DATA ------------------------------------       */}
                 <h5 className="mb-3 fs-18">Reviews</h5>
-                <div className="review-item shadow-none mb-3">
-                  <div className="review-info">
-                    <div className="d-flex align-items-center justify-content-between flex-wrap gap-2">
-                      <div className="d-flex align-items-center mb-2">
-                        <span className="avatar avatar-lg me-2 flex-shrink-0">
-                          <Link to={all_routes.studentsDetails}>
-                            <ImageWithBasePath
-                              src="assets/img/user/user-05.jpg"
-                              className="rounded-circle"
-                              alt="img"
-                            />
-                          </Link>
-                        </span>
-                        <div>
-                          <h5 className="fs-16 fw-medium">
-                            <Link to={all_routes.studentsDetails}>Adrian Hendriques</Link>
-                          </h5>
-                          <div className="d-flex align-items-center flex-wrap date-info">
-                            <span className="mb-0 fs-14">2 days ago</span>
+                {forumDetails?.comments?.length > 0 ? (
+                  forumDetails.comments.map((comment: any) => (
+                    <div className="review-item shadow-none mb-3" key={comment.id}>
+                      <div className="review-info">
+                        <div className="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                          <div className="d-flex align-items-center mb-2">
+                            <span className="avatar avatar-lg me-2 flex-shrink-0">
+                              <Link to={all_routes.studentsDetails}>
+                                <img
+                                  src={comment?.author?.photo && comment.author.photo !== '' ? comment.author.photo : 'assets/img/user/user-05.jpg'}
+                                  className="rounded-circle"
+                                  alt="img"
+                                />
+                              </Link>
+
+                            </span>
+                            <div>
+                              <h5 className="fs-16 fw-medium">
+                                <Link to={all_routes.studentsDetails}>{comment?.author.name}</Link>
+                              </h5>
+                              <div className="d-flex align-items-center flex-wrap date-info">
+                                <span className="mb-0 fs-14">
+                                  {comment?.created_at
+                                    ? new Date(comment.created_at).toLocaleDateString('en-GB', {
+                                      day: '2-digit',
+                                      month: 'short',
+                                      year: 'numeric',
+                                    })
+                                    : 'Unknown date'}
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="d-flex align-items-left gap-2">
+                            <button
+                              className="btn btn-md d-inline-flex align-items-left text-gray-5"
+                              onClick={() => setActiveReplyCommentId(activeReplyCommentId === comment.id ? null : comment.id)}
+                              style={{ height: '40px' }}
+                            >
+                              <i className="isax isax-repeat me-1" />
+                              Reply
+                            </button>
+                            <div className="dropdown d-flex align-items-center">
+                              <button
+                                className="btn btn-link p-0 d-flex align-items-center"
+                                type="button"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false"
+                                style={{ boxShadow: 'none', height: '40px' }}
+                              >
+                                <i className="isax isax-more fs-20" />
+
+                              </button>
+                              <ul className="dropdown-menu dropdown-menu-end">
+                                <li>
+                                  <button className="dropdown-item" onClick={() => {
+                                    setEditingCommentId(comment.id);
+                                    setEditingContent(comment.content);
+                                  }}>
+                                    <i className="isax isax-edit me-2" />
+                                    Update
+                                  </button>
+                                </li>
+                                <li>
+                                  {/* Wire up Delete button for comments */}
+                                  <button className="dropdown-item text-danger" onClick={() => { console.log('Comment object:', comment); handleDeleteComment(comment.id, comment); }}>
+                                    <i className="isax isax-delete-2 me-2" />
+                                    Delete
+                                  </button>
+                                </li>
+                              </ul>
+                            </div>
                           </div>
                         </div>
                       </div>
-                      <Link
-                        to="#"
-                        className="btn btn-md d-inline-flex align-items-center me-2 mb-2 text-gray-5"
-                      >
-                        <i className="isax isax-repeat me-1" />
-                        Reply
-                      </Link>
+                      {editingCommentId === comment.id ? (
+                        <form
+                          onSubmit={e => {
+                            e.preventDefault();
+                            handleUpdateComment(comment.id, editingContent);  // Trigger update on form submit
+                          }}
+                          className="mt-2"
+                        >
+                          <textarea
+                            className="form-control"
+                            value={editingContent}
+                            onChange={e => setEditingContent(e.target.value)}  // Keep textarea updated
+                            required
+                          />
+                          <button type="submit" className="btn btn-primary mt-2">Save</button>
+                          <button type="button" className="btn btn-secondary mt-2 ms-2" onClick={() => {
+                            setEditingCommentId(null);
+                            setEditingContent('');
+                          }}>Cancel</button>
+                        </form>
+
+                      ) : (
+                        <p className="mb-2 mt-1">
+                          {comment?.content || 'No comment content available.'}
+                        </p>
+                      )}
+                      <div className="d-inline-flex align-items-center">
+                        <Link
+                          to="#"
+                          className="text-gray-5 d-inline-flex align-items-center me-3 fs-14"
+                        >
+                          <i className="isax isax-like-15 me-1" />
+                          21
+                        </Link>
+                        <Link
+                          to="#"
+                          className="text-gray-5 d-inline-flex align-items-center me-3 fs-14"
+                        >
+                          <i className="isax isax-dislike5 me-1" />
+                          50
+                        </Link>
+                        <Link
+                          to="#"
+                          className="text-gray-5 d-inline-flex align-items-center me-3 fs-14"
+                        >
+                          <i className="isax isax-heart5 text-danger me-1" />
+                          45
+                        </Link>
+                      </div>
+                      {/* Inline reply form for this comment */}
+                      {activeReplyCommentId === comment.id && (
+                        <form onSubmit={handleReplySubmit} className="mt-3">
+                          <textarea
+                            name="reply"
+                            className="form-control"
+                            placeholder="Add a reply..."
+                            value={replyContent}
+                            onChange={(e) => setReplyContent(e.target.value)}
+                            required
+                          />
+                          <button type="submit" className="btn btn-primary mt-2">Post Reply</button>
+                        </form>
+                      )}
+                      {comment.replies?.length > 0 && (
+                        <div className="review-info border-0 bg-light-900 reply mt-4 mb-4 p-3 rounded-2">
+                          {comment.replies.map((reply: any) => (
+                            <div key={reply.id}>
+                              <div className="d-flex align-items-center mb-2">
+                                <span className="avatar avatar-lg me-2 flex-shrink-0">
+                                  <Link to={all_routes.instructorDetails}>
+                                    <img
+                                      src={reply?.author?.photo && reply.author.photo !== '' ? reply.author.photo : 'assets/img/user/user-25.jpg'}
+                                      className="rounded-circle"
+                                      alt="img"
+                                    />
+                                  </Link>
+                                </span>
+                                <div>
+                                  <h6 className="fs-16 fw-medium">
+                                    <Link to={all_routes.instructorDetails}>{reply?.author?.name}</Link>
+                                  </h6>
+                                  <div className="d-flex align-items-center flex-wrap date-info">
+                                    <span className="mb-0 fs-14">
+                                      {reply?.created_at
+                                        ? new Date(reply.created_at).toLocaleDateString('en-GB', {
+                                          day: '2-digit',
+                                          month: 'short',
+                                          year: 'numeric',
+                                        })
+                                        : 'Unknown date'}
+                                    </span>
+                                  </div>
+
+
+                                </div>
+
+                                <div className="d-flex align-items-left gap-2">
+                                  <button
+                                    className="btn btn-md d-inline-flex align-items-left text-gray-5"
+                                    onClick={() => setActiveReplyCommentId(activeReplyCommentId === comment.id ? null : comment.id)}
+                                    style={{ height: '40px' }}
+                                  >
+                                    <i className="isax isax-repeat me-1" />
+                                    Reply
+                                  </button>
+                                  <div className="dropdown d-flex align-items-center">
+                                    <button
+                                      className="btn btn-link p-0 d-flex align-items-center"
+                                      type="button"
+                                      data-bs-toggle="dropdown"
+                                      aria-expanded="false"
+                                      style={{ boxShadow: 'none', height: '40px' }}
+                                    >
+                                      <i className="isax isax-more fs-20" />
+
+                                    </button>
+                                    <ul className="dropdown-menu dropdown-menu-end">
+                                      <li>
+                                        <button className="dropdown-item" onClick={() => { handleUpdateComment(reply.id, reply.content); }}>
+                                          <i className="isax isax-edit me-2" />
+                                          Update
+                                        </button>
+                                      </li>
+                                      <li>
+                                        {/* Wire up Delete button for replies */}
+                                        <button className="dropdown-item text-danger" onClick={() => { handleDeleteComment(reply.id, reply); }}>
+                                          <i className="isax isax-delete-2 me-2" />
+                                          Delete
+                                        </button>
+                                      </li>
+                                    </ul>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <p className="mb-2 mt-1">{reply?.content || 'No reply content available.'}</p>
+                              <div className="d-inline-flex align-items-center">
+                                <Link
+                                  to="#"
+                                  className="text-gray-5 d-inline-flex align-items-center me-3 fs-14"
+                                >
+                                  <i className="isax isax-like-15 me-1" />
+                                  21
+                                </Link>
+                                <Link
+                                  to="#"
+                                  className="text-gray-5 d-inline-flex align-items-center me-3 fs-14"
+                                >
+                                  <i className="isax isax-dislike5 me-1" />
+                                  50
+                                </Link>
+                                <Link
+                                  to="#"
+                                  className="text-gray-5 d-inline-flex align-items-center me-3 fs-14"
+                                >
+                                  <i className="isax isax-heart5 text-danger me-1" />
+                                  45
+                                </Link>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
                     </div>
-                    <p className="mb-2 mt-1">
-                      I highly recommend to anyone looking to learn . Their passion
-                      for the subject and dedication to students make them an
-                      outstanding instructor. I would definitely take another course
-                      with them in the future.
-                    </p>
-                    <div className="d-inline-flex align-items-center">
-                      <Link
-                        to="#"
-                        className="text-gray-5 d-inline-flex align-items-center me-3 fs-14"
-                      >
-                        <i className="isax isax-like-15 me-1" />
-                        21
-                      </Link>
-                      <Link
-                        to="#"
-                        className="text-gray-5 d-inline-flex align-items-center me-3 fs-14"
-                      >
-                        <i className="isax isax-dislike5 me-1" />
-                        50
-                      </Link>
-                      <Link
-                        to="#"
-                        className="text-gray-5 d-inline-flex align-items-center me-3 fs-14"
-                      >
-                        <i className="isax isax-heart5 text-danger me-1" />
-                        45
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-                <div className="review-item shadow-none mb-0">
+                  ))
+                ) : (
+                  <p>No reviews yet.</p>
+                )}
+              </div>
+
+              {/* Reply Form removed: only inline reply form per comment is shown */}
+
+              {/* static data --------------------------------------------------------- */}
+              {/* <div className="review-item shadow-none mb-0">
                   <div className="review-info">
                     <div className="d-flex align-items-center justify-content-between flex-wrap gap-2">
                       <div className="d-flex align-items-center mb-2">
@@ -292,7 +609,8 @@ const ForumDetails = () => {
                         </span>
                         <div>
                           <h5 className="fs-16 fw-medium">
-                            <Link to={all_routes.studentsDetails}>Adrian Hendriques</Link>
+                            <Link to={all_routes.studentsDetails}>tejas
+                              Hendriques</Link>
                           </h5>
                           <div className="d-flex align-items-center flex-wrap date-info">
                             <span className="mb-0 fs-14">2 days ago</span>
@@ -387,32 +705,34 @@ const ForumDetails = () => {
                         >
                           <i className="isax isax-heart5 text-danger me-1" />
                           45
-                        </Link>
-                      </div>
+                          </Link>
+                          </div>
                     </div>
                   </div>
-                </div>
-              </div>
+                </div> */}
+
+              {/* static data is ended *----------------------------------------------------- */}
+
               <div className="comment">
                 <h5 className="fs-18 mb-3">Leave a Comment</h5>
-                <form>
+                <form onSubmit={handleCommentSubmit}>
                   <div className="row">
                     <div className="col-lg-6">
                       <div className="mb-3">
                         <label className="form-label mb-1">Name</label>
-                        <input type="text" className="form-control" />
+                        <input type="text" className="form-control" value={apiUser?.data?.display_name || apiUser?.data?.name || user?.displayName || ''} readOnly />
                       </div>
                     </div>
                     <div className="col-lg-6">
                       <div className="mb-3">
                         <label className="form-label mb-1">Email</label>
-                        <input type="email" className="form-control" />
+                        <input type="email" className="form-control" value={apiUser?.data?.email || user?.email || ''} readOnly />
                       </div>
                     </div>
                     <div className="col-lg-12">
                       <div className="mb-3">
                         <label className="form-label mb-1">Comment</label>
-                        <textarea className="form-control" defaultValue={""} />
+                        <textarea className="form-control" value={comment} onChange={e => setComment(e.target.value)} />
                       </div>
                     </div>
                     <div className="col-lg-12">
@@ -426,7 +746,7 @@ const ForumDetails = () => {
                       </div>
                     </div>
                     <div className="col-lg-12">
-                      <button className="btn btn-secondary">Submit</button>
+                      <button className="btn btn-secondary" type="submit">Submit</button>
                     </div>
                   </div>
                 </form>
@@ -435,9 +755,10 @@ const ForumDetails = () => {
           </div>
         </div>
       </div>
-
     </>
   )
 }
 
 export default ForumDetails
+// Remove this duplicate/incorrect function declaration
+
