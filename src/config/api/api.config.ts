@@ -112,6 +112,9 @@ export interface ApiEndpoints {
     tutorAvailabilityCalendar: string;
     tutorGroupCourses: string;
   };
+  subscriptions: {
+    getSubscriptions: string;
+  };
 }
 
 // Get current environment configuration
@@ -253,6 +256,10 @@ export const API_ENDPOINTS: ApiEndpoints = {
     tutorReviews: '/booking/learner/tutors/:tutor_id/reviews', // GET (query params)
     tutorAvailabilityCalendar: '/booking/learner/tutors/:tutor_id/availability', // GET (query params)
     tutorGroupCourses: '/booking/learner/tutors/:tutor_id/group-courses', // GET (query params)
+  },
+
+  subscriptions: {
+    getSubscriptions: '/subscriptions', // GET
   },
 };
 

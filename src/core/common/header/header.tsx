@@ -160,47 +160,8 @@ const Header = () => {
             {header.map((mainMenus:any, mainIndex) => (
               <React.Fragment key={mainIndex}>
                 {mainMenus.separateRoute ? (
-                  <li
-                    key={mainIndex}
-                    className={
-                      `has-submenu megamenu ${location.pathname.includes('index')
-                        ? "active"
-                        : ""}`
-                    }
-                    onClick={()=>toggleSidebar(mainMenus.tittle)}
-                    onMouseOver={() => setIsMegaMenu(true)} onMouseLeave={() => setIsMegaMenu(false)}
-                  >
-                    <Link to='#'>{mainMenus.tittle}<i className={` ${basePath === 'instructor' || basePath === 'student' ? "isax isax-add" : "fas fa-chevron-down"}`} /></Link> 
-                    <ul className={`submenu mega-submenu ${subOpen === mainMenus.tittle ? "d-block" : ""}`} onMouseOver={() => setIsMegaMenu(true)} onMouseLeave={() => setIsMegaMenu(false)}>
-                <li>
-                  <div className="megamenu-wrapper">
-                    <div className="row">
-                    {mainMenus.menu.map((menu: any, idx: any) => (
-                        <div className="col-lg-2" key={idx}>
-                        <div className={`single-demo ${location.pathname === menu.route ? 'active' : ''}`}>
-                          <div className="demo-img">
-                            <Link to={menu.route} className="inner-demo-img">
-                              <ImageWithBasePath
-                                src={menu.img}
-                                className="img-fluid "
-                                alt="img"
-                              />
-                            </Link>
-                          </div>
-                          <div className="demo-info">
-                            <Link to={menu.route} className="inner-demo-img">
-                            {menu.menuValue}
-                            </Link>
-                          </div>
-                        </div>
-                      </div>
-                       ))}
-                      
-                      
-                    </div>
-                  </div>
-                </li>
-              </ul>
+                  <li key={mainIndex}>
+                    <Link to={mainMenus.route}>{mainMenus.tittle}</Link>
                   </li>
                 ) : (
                   <li
@@ -738,7 +699,7 @@ const Header = () => {
                 data-bs-toggle="dropdown"
               >
                 <span className="avatar">
-                  <ImageWithBasePath
+                  <Image
                     src={apiUser?.data?.photo_url || "assets/img/user/user-02.jpg"}
                     alt="Img"
                     className="img-fluid rounded-circle"
@@ -748,8 +709,8 @@ const Header = () => {
               <div className="dropdown-menu dropdown-menu-end">
                 <div className="profile-header d-flex align-items-center">
                   <div className="avatar">
-                    <ImageWithBasePath
-                      src="assets/img/user/user-01.jpg"
+                    <Image
+                      src={apiUser?.data?.photo_url || "assets/img/user/user-01.jpg"}
                       alt="Img"
                       className="img-fluid rounded-circle"
                     />
@@ -823,13 +784,13 @@ const Header = () => {
                     <i className="isax isax-arrow-2 me-2" />
                     Log in as Student
                   </Link>
-                  {/* <Link
+                  <Link
                     to={all_routes.homeone}
                     className="btn btn-secondary d-inline-flex align-items-center justify-content-center w-100"
                   >
                     <i className="isax isax-logout me-2" />
                     Logout
-                  </Link> */}
+                  </Link>
                   <button
                     className="btn btn-secondary d-inline-flex align-items-center justify-content-center w-100"
                     onClick={handleLogout}
