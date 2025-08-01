@@ -4,8 +4,6 @@ import { useAuth } from '../../context/AuthContext';
 
 class ApiService {
 
-
-
   private config: any;
   private baseUrl: string = '';
 
@@ -256,6 +254,7 @@ class ApiService {
     const endpoint = buildEndpoint(API_ENDPOINTS.forum.deleteComment, { commentId });
     return this.request(endpoint, {
       method: 'DELETE',
+      body: JSON.stringify({}),
     }, token);
   }
 
@@ -444,6 +443,83 @@ class ApiService {
     }
     return this.request(endpoint, {}, token);
   }
+
+
+    // =============================
+  // Questionnaire APIs
+  // =============================
+  async getQuestionnaireTemplates(token: string) {
+    return this.request(API_ENDPOINTS.questionnaire.getTemplates, {}, token);
+  }
+
+  async startQuestionnaireTemplate(templateId: string, token: string) {
+    const endpoint = buildEndpoint(API_ENDPOINTS.questionnaire.startTemplate, { templateId });
+    return this.request(endpoint, {}, token);
+  }
+
+  async getQuestionnaireSections(uqId: string, stepKey: string, token: string) {
+    const endpoint = buildEndpoint(API_ENDPOINTS.questionnaire.getSections, { uqId, stepKey });
+    return this.request(endpoint, {}, token);
+  }
+
+  async saveQuestionnaireAnswers(uqId: string, answers: any, token: string) {
+    const endpoint = buildEndpoint(API_ENDPOINTS.questionnaire.saveAnswers, { uqId });
+    return this.request(endpoint, {
+      method: 'POST',
+      body: JSON.stringify(answers),
+    }, token);
+  }
+
+  async submitQuestionnaireAnswers(uqId: string, token: string) {
+    const endpoint = buildEndpoint(API_ENDPOINTS.questionnaire.submitAnswers, { uqId });
+    return this.request(endpoint, {
+      method: 'POST',
+    }, token);
+  }
+
+  // =============================
+  // Explore (Landing/Tutors) APIs
+  // =============================
+  async getLandingCourses(token: string, params?: Record<string, any>) {
+    let endpoint = API_ENDPOINTS.landing.getCourses;
+    if (params) {
+      const query = new URLSearchParams(params).toString();
+      endpoint += `?${query}`;
+    }
+    return this.request(endpoint, {}, token);
+  }
+
+  async getLandingCategories(token: string) {
+    return this.request(API_ENDPOINTS.landing.getCategories, {}, token);
+  }
+
+  async getTutorsProfiles(token: string, params?: Record<string, any>) {
+    let endpoint = API_ENDPOINTS.tutors.getProfiles;
+    if (params) {
+      const query = new URLSearchParams(params).toString();
+      endpoint += `?${query}`;
+    }
+    return this.request(endpoint, {}, token);
+  }
+
+  // =============================
+  // Subscriptions APIs
+  // =============================
+  async getSubscriptions(token: string) {
+    return this.request(API_ENDPOINTS.subscriptions.getSubscriptions, {}, token);
+  }
+
+  // =============================
+  // Navigation APIs
+  // =============================
+  async getSideNavigation(token: string) {
+    return this.request(API_ENDPOINTS.navigation.sidenavigation, {}, token);
+  }
+
+  async getTopNavigation(token: string) {
+    return this.request(API_ENDPOINTS.navigation.topnavigation, {}, token);
+  }
+
 }
 
 export const apiService = new ApiService();

@@ -1,16 +1,25 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Breadcrumb from "../../../../core/common/Breadcrumb/breadcrumb";
 import { Link } from "react-router-dom";
 import ImageWithBasePath from "../../../../core/common/imageWithBasePath";
 import { Slider, SliderSingleProps } from "antd";
 import { all_routes } from "../../../router/all_routes";
+import apiService from "../../../../services/api/api.service";
+import { useAuth } from "../../../../context/AuthContext";
+import StudentSidebar from "../../../student/common/CommonSidebar";
 
 const InstructorGrid = () => {
   const formatter: NonNullable<SliderSingleProps["tooltip"]>["formatter"] = (
     value
   ) => `$${value}`;
+  const { idToken } = useAuth();
+  const [selectedItems, setSelectedItems] = useState<boolean[]>([]);
+  const [tutors, setTutors] = useState<any[]>([]);
+  const [meta, setMeta] = useState({ page: 1, limit: 10, total: 0 });
+  const params = { page: meta.page, limit: meta.limit };
 
-  const [selectedItems, setSelectedItems] = useState(Array(10).fill(false));
+  const route = all_routes;
+
   const handleItemClick = (index: number) => {
     setSelectedItems((prevSelectedItems) => {
       const updatedSelectedItems = [...prevSelectedItems];
@@ -19,11 +28,30 @@ const InstructorGrid = () => {
     });
   };
 
-  const route = all_routes;
+  const fetchTutors = async () => {
+    try {
+      const response = await apiService.browseTutors({}, idToken || '');
+      console.log('Fetched tutors:', response);
+      if (response.success && Array.isArray(response.data)) {
+        setTutors(response.data);
+        setMeta(response.meta);
+        setSelectedItems(Array(response.data.length).fill(false));
+      }
+    } catch (error) {
+      console.error('Failed to fetch tutors:', error);
+    }
+  };
+  useEffect(() => {
+    if (idToken) {
+      fetchTutors();
+    }
+  }, [idToken]);
 
   return (
     <>
       <Breadcrumb title="Instructor Grid" />
+                  {/* <StudentSidebar/> */}
+      
       <>
         {/* Instructor */}
         <section className="course-content">
@@ -370,544 +398,98 @@ const InstructorGrid = () => {
                 </div>
                 {/* /Filter */}
                 <div className="row course-list-cover">
-                  <div className="col-xl-4 col-md-6 d-flex">
-                    <div className="instructor-item instructor-item-six flex-fill">
-                      <div className="instructors-img ">
-                        <Link to={route.instructorDetails} tabIndex={0}>
-                          <ImageWithBasePath
-                            className="img-fluid"
-                            src="assets/img/user/user-61.jpg"
-                            alt="img"
-                          />
-                        </Link>
-                        <div
-                          className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-2"
-                          key={1}
-                          onClick={() => handleItemClick(1)}
-                        >
-                          <span className="verify">
-                            <ImageWithBasePath
-                              src="assets/img/icons/verify-icon.svg"
-                              alt="img"
-                              className="img-fluid"
-                            />
-                          </span>
-                          <Link
-                            to="#"
-                            className={`favourite ms-auto ${
-                              selectedItems[1] ? "selected" : ""
-                            }`}
-                            tabIndex={0}
-                          >
-                            <i className="isax isax-heart" />
-                          </Link>
-                        </div>
-                      </div>
-                      <div className="instructor-content">
-                        <div>
-                          <p className="rating mb-2">
-                            <i className="fas fa-star me-1" />
-                            4.9 (200 Reviews)
-                          </p>
-                          <h3 className="title mb-2">
-                            <Link to={route.instructorDetails}>
-                              Rolands Granger
+                  {tutors.length > 0 ? (
+                    tutors.map((tutor, idx) => (
+                      <div className="col-xl-4 col-md-6 d-flex" key={tutor.user_id}>
+                        <div className="instructor-item instructor-item-six flex-fill">
+                          <div className="instructors-img ">
+                            <Link to={route.instructorDetails.replace(":id", tutor.user_id)} tabIndex={0}>
+                              <ImageWithBasePath
+                                className="img-fluid"
+                                src={tutor.image || './assets/img/course/course-bg-2.svg'}
+                                alt={tutor.title}
+                              />
                             </Link>
-                          </h3>
-                          <span className="designation">Developer</span>
-                        </div>
-                        <div className="d-flex justify-content-between align-items-center instructor-bottom">
-                          <div className="d-flex align-items-center">
-                            <span className="d-flex align-items-center">
-                              <i className="isax isax-book-saved5 fs-16 text-secondary me-2" />
-                              12+ Lesson
-                            </span>
+                            <div
+                              className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-2"
+                              key={idx}
+                              onClick={() => handleItemClick(idx)}
+                            >
+                              <span className="verify">
+                                <ImageWithBasePath
+                                  src="assets/img/icons/verify-icon.svg"
+                                  alt="img"
+                                  className="img-fluid"
+                                />
+                              </span>
+                              <Link
+                                to="#"
+                                className={`favourite ms-auto ${selectedItems[idx] ? "selected" : ""}`}
+                                tabIndex={0}
+                              >
+                                <i className="isax isax-heart" />
+                              </Link>
+                            </div>
                           </div>
-                          <div className="d-flex align-items-center">
-                            <span className="d-flex align-items-center">
-                              <i className="isax isax-timer-start5 fs-16 text-primary me-2" />
-                              169hr 20min
-                            </span>
+                          <div className="instructor-content">
+                            <div>
+                              <p className="rating mb-2">
+                                <i className="fas fa-star me-1" />
+                                {parseFloat(tutor.avg_rating).toFixed(1)} ({tutor.total_reviews} Reviews)
+                              </p>
+                              <h3 className="title mb-2">
+                                <Link to={route.instructorDetails.replace(":id", tutor.user_id)}>
+                                  {tutor.title}
+                                </Link>
+                              </h3>
+                              <span className="designation">{tutor.specialization?.[0] || "Specialist"}</span>
+                            </div>
+                            <div className="d-flex justify-content-between align-items-center instructor-bottom">
+                              <div className="d-flex align-items-center">
+                                <span className="d-flex align-items-center">
+                                  <i className="isax isax-book-saved5 fs-16 text-secondary me-2" />
+                                  {tutor.total_sessions}+ Lesson
+                                </span>
+                              </div>
+                              <div className="d-flex align-items-center">
+                                <span className="d-flex align-items-center">
+                                  <i className="isax isax-timer-start5 fs-16 text-primary me-2" />
+                                  {tutor.total_hours_taught}hr
+                                </span>
+                              </div>
+                            </div>
                           </div>
                         </div>
                       </div>
+                    ))
+                  ) : (
+                    <div className="col-12 text-center">
+                      <p>No tutors found.</p>
                     </div>
-                  </div>
-                  <div className="col-xl-4 col-md-6 d-flex">
-                    <div className="instructor-item instructor-item-six flex-fill">
-                      <div className="instructors-img ">
-                        <Link to={route.instructorDetails} tabIndex={0}>
-                          <ImageWithBasePath
-                            className="img-fluid"
-                            src="assets/img/user/user-62.jpg"
-                            alt="img"
-                          />
-                        </Link>
-                        <div
-                          className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-2"
-                          key={2}
-                          onClick={() => handleItemClick(2)}
-                        >
-                          <Link
-                            to="#"
-                            className={`favourite ms-auto ${
-                              selectedItems[2] ? "selected" : ""
-                            }`}
-                            tabIndex={0}
-                          >
-                            <i className="isax isax-heart" />
-                          </Link>
-                        </div>
-                      </div>
-                      <div className="instructor-content">
-                        <div>
-                          <p className="rating mb-2">
-                            <i className="fas fa-star me-1" />
-                            4.4 (130 Reviews)
-                          </p>
-                          <h3 className="title mb-2">
-                            <Link to={route.instructorDetails}>Lisa Lopez</Link>
-                          </h3>
-                          <span className="designation">Finance</span>
-                        </div>
-                        <div className="d-flex justify-content-between align-items-center instructor-bottom">
-                          <div className="d-flex align-items-center">
-                            <span className="d-flex align-items-center">
-                              <i className="isax isax-book-saved5  me-2 fs-16 text-secondary" />
-                              22+ Lesson
-                            </span>
-                          </div>
-                          <div className="d-flex align-items-center">
-                            <span className="d-flex align-items-center">
-                              <i className="isax isax-timer-start5 me-2  fs-16 text-primary" />
-                              15hr 06min
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="col-xl-4 col-md-6 d-flex">
-                    <div className="instructor-item instructor-item-six flex-fill">
-                      <div className="instructors-img ">
-                        <Link to={route.instructorDetails} tabIndex={0}>
-                          <ImageWithBasePath
-                            className="img-fluid"
-                            src="assets/img/user/user-63.jpg"
-                            alt="img"
-                          />
-                        </Link>
-                        <div
-                          className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-2"
-                          key={3}
-                          onClick={() => handleItemClick(3)}
-                        >
-                          <Link
-                            to="#"
-                            className={`favourite ms-auto ${
-                              selectedItems[3] ? "selected" : ""
-                            }`}
-                            tabIndex={0}
-                          >
-                            <i className="isax isax-heart" />
-                          </Link>
-                        </div>
-                      </div>
-                      <div className="instructor-content">
-                        <div>
-                          <p className="rating mb-2">
-                            <i className="fas fa-star me-1" />
-                            4.5 (120 Reviews)
-                          </p>
-                          <h3 className="title mb-2">
-                            <Link to={route.instructorDetails}>
-                              Charles Ruiz
-                            </Link>
-                          </h3>
-                          <span className="designation">Cloud Engineer</span>
-                        </div>
-                        <div className="d-flex justify-content-between align-items-center instructor-bottom">
-                          <div className="d-flex align-items-center">
-                            <span className="d-flex align-items-center">
-                              <i className="isax isax-book-saved5 fs-16 text-secondary me-2" />
-                              16+ Lesson
-                            </span>
-                          </div>
-                          <div className="d-flex align-items-center">
-                            <span className="d-flex align-items-center">
-                              <i className="isax isax-timer-start5 fs-16 text-primary me-2" />
-                              2hr 25min
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="col-xl-4 col-md-6 d-flex">
-                    <div className="instructor-item instructor-item-six flex-fill">
-                      <div className="instructors-img ">
-                        <Link to={route.instructorDetails} tabIndex={0}>
-                          <ImageWithBasePath
-                            className="img-fluid"
-                            src="assets/img/user/user-44.jpg"
-                            alt="img"
-                          />
-                        </Link>
-                        <div
-                          className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-2"
-                          key={4}
-                          onClick={() => handleItemClick(4)}
-                        >
-                          <Link
-                            to="#"
-                            className={`favourite ms-auto ${
-                              selectedItems[4] ? "selected" : ""
-                            }`}
-                            tabIndex={0}
-                          >
-                            <i className="isax isax-heart" />
-                          </Link>
-                        </div>
-                      </div>
-                      <div className="instructor-content">
-                        <div>
-                          <p className="rating mb-2">
-                            <i className="fas fa-star me-1" />
-                            4.6 (180 Reviews)
-                          </p>
-                          <h3 className="title mb-2">
-                            <Link to={route.instructorDetails}>
-                              Rogerina Grogan
-                            </Link>
-                          </h3>
-                          <span className="designation">Vocational</span>
-                        </div>
-                        <div className="d-flex justify-content-between align-items-center instructor-bottom">
-                          <div className="d-flex align-items-center">
-                            <span className="d-flex align-items-center">
-                              <i className="isax isax-book-saved5 fs-16 text-secondary me-2" />
-                              06+ Lesson
-                            </span>
-                          </div>
-                          <div className="d-flex align-items-center">
-                            <span className="d-flex align-items-center">
-                              <i className="isax isax-timer-start5 fs-16 text-primary me-2" />
-                              19hr 30min
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="col-xl-4 col-md-6 d-flex">
-                    <div className="instructor-item instructor-item-six flex-fill">
-                      <div className="instructors-img ">
-                        <Link to={route.instructorDetails} tabIndex={0}>
-                          <ImageWithBasePath
-                            className="img-fluid"
-                            src="assets/img/user/user-45.jpg"
-                            alt="img"
-                          />
-                        </Link>
-                        <div
-                          className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-2"
-                          key={4}
-                          onClick={() => handleItemClick(4)}
-                        >
-                          <Link
-                            to="#"
-                            className={`favourite ms-auto ${
-                              selectedItems[4] ? "selected" : ""
-                            }`}
-                            tabIndex={0}
-                          >
-                            <i className="isax isax-heart" />
-                          </Link>
-                        </div>
-                      </div>
-                      <div className="instructor-content">
-                        <div>
-                          <p className="rating mb-2">
-                            <i className="fas fa-star me-1" />
-                            4.2 (210 Reviews)
-                          </p>
-                          <h3 className="title mb-2">
-                            <Link to={route.instructorDetails}>Ivana Tow</Link>
-                          </h3>
-                          <span className="designation">Corporate Trainer</span>
-                        </div>
-                        <div className="d-flex justify-content-between align-items-center instructor-bottom">
-                          <div className="d-flex align-items-center">
-                            <span className="d-flex align-items-center">
-                              <i className="isax isax-book-saved5 fs-16 text-secondary me-2" />
-                              25+ Lesson
-                            </span>
-                          </div>
-                          <div className="d-flex align-items-center">
-                            <span className="d-flex align-items-center">
-                              <i className="isax isax-timer-start5 fs-16 text-primary me-2" />
-                              4hr 20min
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="col-xl-4 col-md-6 d-flex">
-                    <div className="instructor-item instructor-item-six flex-fill">
-                      <div className="instructors-img ">
-                        <Link to={route.instructorDetails} tabIndex={0}>
-                          <ImageWithBasePath
-                            className="img-fluid"
-                            src="assets/img/user/user-46.jpg"
-                            alt="img"
-                          />
-                        </Link>
-                        <div
-                          className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-2"
-                          key={4}
-                          onClick={() => handleItemClick(4)}
-                        >
-                          <Link
-                            to="#"
-                            className={`favourite ms-auto ${
-                              selectedItems[4] ? "selected" : ""
-                            }`}
-                            tabIndex={0}
-                          >
-                            <i className="isax isax-heart" />
-                          </Link>
-                        </div>
-                      </div>
-                      <div className="instructor-content">
-                        <div>
-                          <p className="rating mb-2">
-                            <i className="fas fa-star me-1" />
-                            4.5 (140 Reviews)
-                          </p>
-                          <h3 className="title mb-2">
-                            <Link to={route.instructorDetails}>
-                              Kevin Leonard
-                            </Link>
-                          </h3>
-                          <span className="designation">Developer</span>
-                        </div>
-                        <div className="d-flex justify-content-between align-items-center instructor-bottom">
-                          <div className="d-flex align-items-center">
-                            <span className="d-flex align-items-center">
-                              <i className="isax isax-book-saved5 fs-16 text-secondary me-2" />
-                              11+ Lesson
-                            </span>
-                          </div>
-                          <div className="d-flex align-items-center">
-                            <span className="d-flex align-items-center">
-                              <i className="isax isax-timer-start5 fs-16 text-primary me-2" />
-                              7hr 10min
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="col-xl-4 col-md-6 d-flex">
-                    <div className="instructor-item instructor-item-six flex-fill">
-                      <div className="instructors-img ">
-                        <Link to={route.instructorDetails} tabIndex={0}>
-                          <ImageWithBasePath
-                            className="img-fluid"
-                            src="assets/img/user/user-47.jpg"
-                            alt="img"
-                          />
-                        </Link>
-                        <div
-                          className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-2"
-                          key={5}
-                          onClick={() => handleItemClick(5)}
-                        >
-                          <Link
-                            to="#"
-                            className={`favourite ms-auto ${
-                              selectedItems[5] ? "selected" : ""
-                            }`}
-                            tabIndex={0}
-                          >
-                            <i className="isax isax-heart" />
-                          </Link>
-                        </div>
-                      </div>
-                      <div className="instructor-content">
-                        <div>
-                          <p className="rating mb-2">
-                            <i className="fas fa-star me-1" />
-                            4.3 (190 Reviews)
-                          </p>
-                          <h3 className="title mb-2">
-                            <Link to={route.instructorDetails}>
-                              David Roccoz
-                            </Link>
-                          </h3>
-                          <span className="designation">Sports Coach</span>
-                        </div>
-                        <div className="d-flex justify-content-between align-items-center instructor-bottom">
-                          <div className="d-flex align-items-center">
-                            <span className="d-flex align-items-center">
-                              <i className="isax isax-book-saved5 fs-16 text-secondary me-2" />
-                              04+ Lesson
-                            </span>
-                          </div>
-                          <div className="d-flex align-items-center">
-                            <span className="d-flex align-items-center">
-                              <i className="isax isax-timer-start5 fs-16 text-primary me-2" />
-                              1hr 30min
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="col-xl-4 col-md-6 d-flex">
-                    <div className="instructor-item instructor-item-six flex-fill">
-                      <div className="instructors-img ">
-                        <Link to={route.instructorDetails} tabIndex={0}>
-                          <ImageWithBasePath
-                            className="img-fluid"
-                            src="assets/img/user/user-48.jpg"
-                            alt="img"
-                          />
-                        </Link>
-                        <div
-                          className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-2"
-                          key={5}
-                          onClick={() => handleItemClick(5)}
-                        >
-                          <Link
-                            to="#"
-                            className={`favourite ms-auto ${
-                              selectedItems[5] ? "selected" : ""
-                            }`}
-                            tabIndex={0}
-                          >
-                            <i className="isax isax-heart" />
-                          </Link>
-                        </div>
-                      </div>
-                      <div className="instructor-content">
-                        <div>
-                          <p className="rating mb-2">
-                            <i className="fas fa-star me-1" />
-                            4.3 (190 Reviews)
-                          </p>
-                          <h3 className="title mb-2">
-                            <Link to={route.instructorDetails}>
-                              Jeanette Dulaney
-                            </Link>
-                          </h3>
-                          <span className="designation">Technical Traine</span>
-                        </div>
-                        <div className="d-flex justify-content-between align-items-center instructor-bottom">
-                          <div className="d-flex align-items-center">
-                            <span className="d-flex align-items-center">
-                              <i className="isax isax-book-saved5 fs-16 text-secondary me-2" />
-                              08+ Lesson
-                            </span>
-                          </div>
-                          <div className="d-flex align-items-center">
-                            <span className="d-flex align-items-center">
-                              <i className="isax isax-timer-start5 fs-16 text-primary me-2" />
-                              4hr 35min
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="col-xl-4 col-md-6 d-flex">
-                    <div className="instructor-item instructor-item-six flex-fill">
-                      <div className="instructors-img ">
-                        <Link to={route.instructorDetails} tabIndex={0}>
-                          <ImageWithBasePath
-                            className="img-fluid"
-                            src="assets/img/user/user-49.jpg"
-                            alt="img"
-                          />
-                        </Link>
-                        <div
-                          className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-2"
-                          key={5}
-                          onClick={() => handleItemClick(5)}
-                        >
-                          <Link
-                            to="#"
-                            className={`favourite ms-auto ${
-                              selectedItems[5] ? "selected" : ""
-                            }`}
-                            tabIndex={0}
-                          >
-                            <i className="isax isax-heart" />
-                          </Link>
-                        </div>
-                      </div>
-                      <div className="instructor-content">
-                        <div>
-                          <p className="rating mb-2">
-                            <i className="fas fa-star me-1" />
-                            4.3 (190 Reviews)
-                          </p>
-                          <h3 className="title mb-2">
-                            <Link to={route.instructorDetails}>
-                              Debran Andrew
-                            </Link>
-                          </h3>
-                          <span className="designation">
-                            Health and Wellness
-                          </span>
-                        </div>
-                        <div className="d-flex justify-content-between align-items-center instructor-bottom">
-                          <div className="d-flex align-items-center">
-                            <span className="d-flex align-items-center">
-                              <i className="isax isax-book-saved5 fs-16 text-secondary me-2" />
-                              08+ Lesson
-                            </span>
-                          </div>
-                          <div className="d-flex align-items-center">
-                            <span className="d-flex align-items-center">
-                              <i className="isax isax-timer-start5 fs-16 text-primary me-2" />
-                              4hr 35min
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                  )}
                 </div>
                 {/* /pagination */}
                 <div className="row align-items-center">
                   <div className="col-md-2">
-                    <p className="pagination-text">Page 1 of 2</p>
+                    <p className="pagination-text">
+                      Page {meta.page} of {Math.ceil(meta.total / meta.limit)}
+                    </p>
                   </div>
                   <div className="col-md-10">
                     <ul className="pagination lms-page justify-content-center justify-content-md-end mt-2 mt-md-0">
-                      <li className="page-item prev">
+                      <li className={`page-item prev ${meta.page === 1 ? "disabled" : ""}`}>
                         <Link className="page-link" to="#" tabIndex={-1}>
                           <i className="fas fa-angle-left" />
                         </Link>
                       </li>
-                      <li className="page-item first-page active">
-                        <Link className="page-link" to="#">
-                          1
-                        </Link>
-                      </li>
-                      <li className="page-item">
-                        <Link className="page-link" to="#">
-                          2
-                        </Link>
-                      </li>
-                      <li className="page-item">
-                        <Link className="page-link" to="#">
-                          3
-                        </Link>
-                      </li>
-                      <li className="page-item next">
+                      {Array.from({ length: Math.ceil(meta.total / meta.limit) }, (_, i) => (
+                        <li key={i} className={`page-item ${meta.page === i + 1 ? "active" : ""}`}>
+                          <Link className="page-link" to="#">
+                            {i + 1}
+                          </Link>
+                        </li>
+                      ))}
+                      <li className={`page-item next ${meta.page === Math.ceil(meta.total / meta.limit) ? "disabled" : ""}`}>
                         <Link className="page-link" to="#">
                           <i className="fas fa-angle-right" />
                         </Link>

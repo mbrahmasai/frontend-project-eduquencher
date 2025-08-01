@@ -1,13 +1,45 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Breadcrumb from "../../../../core/common/Breadcrumb/breadcrumb";
 import ImageWithBasePath from "../../../../core/common/imageWithBasePath";
-import { Link } from "react-router-dom";
+import { Link, useParams, useLocation } from "react-router-dom";
 import Slider from "react-slick";
 import { all_routes } from "../../../router/all_routes";
+import apiService from "../../../../services/api/api.service";
+import { useAuth } from "../../../../context/AuthContext";
 
 const InstructorDetails = () => {
+  const route = all_routes;
 
-  const route = all_routes
+  // Support both /instructor-details/:id and /instructor-details (with state)
+  const { id } = useParams();
+  
+  const location = useLocation();
+  const { idToken } = useAuth();
+  const [tutor, setTutor] = useState<any>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  console.log("Fetching instructor details for ID:", tutor);
+
+  // Try to get user_id from state if not present in params
+  const tutorId = id || location.state?.tutor_id || location.state?.user_id;
+
+  useEffect(() => {
+    const fetchTutor = async () => {
+      if (!tutorId || !idToken) return;
+      setLoading(true);
+      setError("");
+      try {
+        const res = await apiService.getBasicTutorProfile(tutorId, idToken);
+        setTutor(res.data || res);
+      } catch (err) {
+        setError("Failed to load instructor details.");
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchTutor();
+  }, [tutorId, idToken]);
+
 
     const instructorDetailsSlider = {
         infinite: true,
@@ -41,8 +73,8 @@ const InstructorDetails = () => {
                     <div className="instructor-img">
                       <Link to="#">
                         <ImageWithBasePath
-                          src="assets/img/user/user-61.jpg"
-                          alt="img"
+                          src={tutor?.profile?.photo_url !== null ? tutor?.profile?.photo_url : "./assets/img/course/course-watch-01.jpg"}
+                          // alt={"./assets/img/course/course-watch-01.jpg"}
                           className="img-fluid"
                         />
                       </Link>
@@ -54,25 +86,20 @@ const InstructorDetails = () => {
                       <div className="pb-3 border-bottom mb-3">
                         <div className="d-flex align-items-center justify-content-between mb-1">
                           <h6 className="fw-bold">
-                            <Link to="#">Rolands Granger</Link>
+                            <Link to="#">{tutor?.profile?.display_name || tutor?.profile?.title}</Link>
                           </h6>
                         </div>
                         <div className="d-flex align-items-center mb-1">
                           <Link to="#" className="fs-14 me-2">
-                            Developer
+                            {tutor?.profile?.specialization?.join(", ")}
                           </Link>
                           <span className="me-2">
                             <i className="fa-solid fa-star text-warning" />
                           </span>
-                          <span className="fs-14">4.9 (200 Reviews)</span>
+                          <span className="fs-14">{parseFloat(tutor?.profile?.avg_rating || 0).toFixed(1)} ({tutor?.profile?.total_reviews} Reviews)</span>
                         </div>
                         <div>
-                          <p>
-                            I am a web developer with a vast array of knowledge
-                            in many different front end and back end languages,
-                            responsive frameworks, databases, and best code
-                            practices.
-                          </p>
+                          <p>{tutor?.profile?.bio}</p>
                         </div>
                       </div>
                       <div className="d-flex align-items-center justify-content-between flex-wrap">
@@ -81,57 +108,16 @@ const InstructorDetails = () => {
                             <span className="d-flex align-items-center">
                               <i className="isax isax-book-saved5 fs-16 text-secondary me-2" />
                             </span>
-                            12+ Lesson
+                            {tutor?.profile?.total_sessions}+ Lesson
                           </span>
                           <span className="d-flex align-items-center">
                             <span className="d-flex align-items-center">
                               <i className="isax isax-profile-2user5 fs-16 text-secondary me-2" />
                             </span>
-                            50 Students
+                            {tutor?.profile?.total_hours_taught}hr
                           </span>
                         </div>
-                        <div className="d-flex align-items-center">
-                          <span>
-                            <Link
-                              to="#"
-                              className="rounded-circle d-inline-flex align-items-center justify-content-center me-2"
-                            >
-                              <i className="fa-brands fa-facebook-f" />
-                            </Link>
-                          </span>
-                          <span>
-                            <Link
-                              to="#"
-                              className="rounded-circle d-inline-flex align-items-center justify-content-center me-2"
-                            >
-                              <i className="fa-brands fa-instagram" />
-                            </Link>
-                          </span>
-                          <span>
-                            <Link
-                              to="#"
-                              className="rounded-circle d-inline-flex align-items-center justify-content-center me-2"
-                            >
-                              <i className="fa-brands fa-x-twitter" />
-                            </Link>
-                          </span>
-                          <span>
-                            <Link
-                              to="#"
-                              className="rounded-circle d-inline-flex align-items-center justify-content-center me-2"
-                            >
-                              <i className="fa-brands fa-youtube" />
-                            </Link>
-                          </span>
-                          <span>
-                            <Link
-                              to="#"
-                              className="rounded-circle d-inline-flex align-items-center justify-content-center"
-                            >
-                              <i className="fa-brands fa-linkedin-in" />
-                            </Link>
-                          </span>
-                        </div>
+                        {/* Socials can be added here if available in API */}
                       </div>
                     </div>
                   </div>
