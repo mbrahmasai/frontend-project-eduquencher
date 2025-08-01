@@ -115,6 +115,24 @@ export interface ApiEndpoints {
   subscriptions: {
     getSubscriptions: string;
   };
+  questionnaire: {
+    getTemplates: string;
+    startTemplate: string;
+    getSections: string;
+    saveAnswers: string;
+    submitAnswers: string;
+  };
+  landing: {
+    getCourses: string;
+    getCategories: string;
+  };
+  tutors: {
+    getProfiles: string;
+  };
+  navigation: {
+    sidenavigation: string;
+    topnavigation: string;
+  };
 }
 
 // Get current environment configuration
@@ -261,6 +279,28 @@ export const API_ENDPOINTS: ApiEndpoints = {
   subscriptions: {
     getSubscriptions: '/subscriptions', // GET
   },
+
+  questionnaire: {
+    getTemplates: '/user/questionnaires/templates', // GET
+    startTemplate: '/user/questionnaires/:templateId/start', // GET
+    getSections: '/user/questionnaires/:uqId/sections/:stepKey', // GET
+    saveAnswers: '/user/questionnaires/:uqId/answers', // POST
+    submitAnswers: '/user/questionnaires/:uqId/complete', // POST
+  },
+
+  landing: {
+    getCourses: '/user/explore/courses', // GET
+    getCategories: '/user/explore/categories', // GET
+  },
+
+  tutors: {
+    getProfiles: '/user/explore/tutors/profiles', // GET
+  },
+
+  navigation:{
+    sidenavigation:'/navigation?navType=side',
+    topnavigation:'/navigation?navType=top'
+  }
 };
 
 // Utility function to replace path parameters
