@@ -14,7 +14,7 @@ const Footer = () => {
             {/* Footer Widget */}
             <div className="footer-widget footer-about">
               <div className="footer-logo">
-                <ImageWithBasePath src="assets/img/logo-white.svg" alt="logo" />
+                <ImageWithBasePath src="assets/img/logo.png" alt="logo" />
               </div>
               <div className="footer-about-content">
                 <p>
@@ -43,22 +43,22 @@ const Footer = () => {
           </div>
           <div className="col-lg-8">
             <div className="row row-gap-4">
-              <div className="col-lg-3 col-md-6">
+              <div className="col-lg-4 col-md-6">
                 {/* Footer Widget */}
                 <div className="footer-widget footer-menu">
-                  <h6 className="footer-title">Support</h6>
+                  <h6 className="footer-title">Engagement</h6>
                   <ul>
                     <li>
-                      <Link to={all_routes.courseGrid}>Education</Link>
+                      <Link to={all_routes.about_us}>About Us</Link>
                     </li>
                     <li>
-                      <Link to={all_routes.addNewCourse}>Enroll a Course</Link>
+                      <Link to={all_routes.blogDetailsRightSidebar}>Blogs</Link>
                     </li>
                     <li>
-                      <Link to={all_routes.register}>Orders</Link>
+                      <Link to={all_routes.register}>Careers</Link>
                     </li>
                     <li>
-                      <Link to={all_routes.pricingPlan}>Payments</Link>
+                      <Link to={all_routes.instructorTickets}>Provide Feedback</Link>
                     </li>
                     <li>
                       <Link to={all_routes.contactUs}>Contact Us</Link>
@@ -67,26 +67,24 @@ const Footer = () => {
                 </div>
                 {/* /Footer Widget */}
               </div>
-              <div className="col-lg-3 col-md-6">
+              <div className="col-lg-5 col-md-6">
                 {/* Footer Widget */}
                 <div className="footer-widget footer-menu">
-                  <h6 className="footer-title">About</h6>
+                  <h6 className="footer-title">Tutoring & Services</h6>
                   <ul>
                     <li>
-                      <Link to={all_routes.courseCategory}>Categories</Link>
+                      <Link to={all_routes.courseGrid}>Apply For Tutoring</Link>
                     </li>
                     <li>
-                      <Link to={all_routes.courseCategory}>Services</Link>
+                      <Link to={all_routes.becomeAnInstructor}>Apply For Trainer/Course Instructor</Link>
                     </li>
                     <li>
-                      <Link to={all_routes.about_us}>About Us</Link>
+                      <Link to={all_routes.instructorGrid}>Find a Tutor</Link>
                     </li>
                     <li>
-                      <Link to={all_routes.FAQ}>FAQ</Link>
+                      <Link to={all_routes.instructorChat}>Request a Tutor</Link>
                     </li>
-                    <li>
-                      <Link to={all_routes.blogGrid3}>Blog</Link>
-                    </li>
+                   
                   </ul>
                 </div>
                 {/* /Footer Widget */}
@@ -94,54 +92,20 @@ const Footer = () => {
               <div className="col-lg-3 col-md-6">
                 {/* Footer Widget */}
                 <div className="footer-widget footer-menu">
-                  <h6 className="footer-title">Useful Links</h6>
+                  <h6 className="footer-title">Course Categories</h6>
                   <ul>
                     <li>
-                      <Link to="#">Our values</Link>
+                      <Link to={all_routes.courseDetails}>Acadamics</Link>
                     </li>
                     <li>
-                      <Link to="#">Advisory board</Link>
+                      <Link to={all_routes.studentCertificates}>Professional Development</Link>
                     </li>
-                    <li>
-                      <Link to="#">Our partners</Link>
-                    </li>
-                    <li>
-                      <Link to="#">Become a partner</Link>
-                    </li>
-                    <li>
-                      <Link to="#">Future Learn</Link>
-                    </li>
+                    
                   </ul>
                 </div>
                 {/* /Footer Widget */}
               </div>
-              <div className="col-lg-3 col-md-6">
-                {/* Footer Widget */}
-                <div className="footer-widget footer-contact">
-                  <h6 className="footer-title">Contact Info</h6>
-                  <ul>
-                    <li>
-                      <div className="contact-infos">
-                        <span>Phone Number</span>
-                        <p>310-437-2766</p>
-                      </div>
-                    </li>
-                    <li>
-                      <div className="contact-infos">
-                        <span>Mail Address</span>
-                        <p>contact@example.com</p>
-                      </div>
-                    </li>
-                    <li>
-                      <div className="contact-infos">
-                        <span>Address</span>
-                        <p>706 Campfire Ave. Meriden, CT </p>
-                      </div>
-                    </li>
-                  </ul>
-                </div>
-                {/* /Footer Widget */}
-              </div>
+             
             </div>
           </div>
         </div>
@@ -203,7 +167,7 @@ const Footer = () => {
           <div className="col-md-4">
             <div className="privacy-link">
               <Link to={all_routes.termsConditions} className="mb-0">
-                Terms &amp; Policy
+                Terms &amp; Conditions
               </Link>
               <Link to={all_routes.privacyPolicy}>Privacy Policy</Link>
             </div>

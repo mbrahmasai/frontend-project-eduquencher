@@ -3,7 +3,8 @@ import { Link, useNavigate } from "react-router-dom";
 import Slider from "react-slick";
 import { all_routes } from "../../router/all_routes";
 import ImageWithBasePath from "../../../core/common/imageWithBasePath";
-import { loginWithGoogle } from "../../../services/auth/authService";
+import { loginWithEmail, loginWithGoogle, loginWithMicrosoft, loginWithFacebook } from "../../../services/auth/authService";
+import { useAuth } from '../../../context/AuthContext';
 import { Alert } from "react-bootstrap";
 type PasswordField = "password" | "confirmPassword";
 
@@ -32,6 +33,11 @@ const Login = () => {
   });
   const [isChecked, setIsChecked] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+
+
 
   const togglePasswordVisibility = (field: PasswordField) => {
     setPasswordVisibility((prevState) => ({
@@ -42,11 +48,28 @@ const Login = () => {
 
   const route = all_routes;
   const navigate = useNavigate();
-  const handleSubmit = (event: React.FormEvent) => {
-      event.preventDefault(); 
-      const Path = route.homeone; 
-      navigate(Path);
-    };
+
+
+  
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setError("");
+    setIsSubmitting(true);
+    try {
+      const { token, user } = await loginWithEmail(email, password) as { token: string, user: GoogleUser };
+      const rolesArray = user?.data?.roles ?? [];
+      const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
+      if (roleNames.includes('learner')) {
+        navigate(route.studentDashboard);
+      } else {
+        navigate(route.homethree);
+      }
+    } catch (err: any) {
+      setError(err?.message || "Login failed. Please check your credentials.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   const googleAuthHandler = async () => {
   // if (!isChecked) return; // Prevent sign-in if not accepted
@@ -62,7 +85,7 @@ const Login = () => {
     if (roleNames.includes('learner')) {
       navigate(route.studentDashboard)
     } else {
-      navigate(route.homethree);
+      navigate(route.about_us);
     }
   } catch (error: any) {
     // Alert.name = "Google Sign-In Error";
@@ -71,6 +94,46 @@ const Login = () => {
     setIsSubmitting(false);
   }
 };
+
+  const facebookAuthHandler = async () => {
+    try {
+      setIsSubmitting(true);
+      if (!loginWithFacebook) return;
+      const { token, user } = await loginWithFacebook();
+      const rolesArray = user?.data?.roles ?? [];
+      const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
+      if (roleNames.includes('learner')) {
+        navigate(route.studentDashboard);
+      } else {
+        navigate(route.about_us);
+      }
+    } catch (error: any) {
+      // Handle error if needed
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+
+  const microsoftAuthHandler = async () => {
+    try {
+      setIsSubmitting(true);
+      const { token, user } = await loginWithMicrosoft() as { token: string, user: GoogleUser };
+      const rolesArray = user?.data?.roles ?? [];
+      const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
+      console.log("User roles:", roleNames);
+      if (roleNames.includes('learner')) {
+        navigate(route.studentDashboard)
+      } else {
+        navigate(route.about_us);
+      }
+    } catch (error: any) {
+      // Handle error if needed
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
     <>
       {/* Main Wrapper */}
@@ -179,6 +242,9 @@ const Login = () => {
                           <input
                             type="email"
                             className="form-control form-control-lg"
+                            value={email}
+                            onChange={e => setEmail(e.target.value)}
+                            required
                           />
                           <span>
                             <i className="isax isax-sms input-icon text-gray-7 fs-14" />
@@ -195,6 +261,9 @@ const Login = () => {
                               passwordVisibility.password ? "text" : "password"
                             }
                             className="form-control form-control-lg pass-input"
+                            value={password}
+                            onChange={e => setPassword(e.target.value)}
+                            required
                           />
                           <span
                             className={`isax toggle-passwords fs-14 ${
@@ -227,12 +296,18 @@ const Login = () => {
                           </Link>
                         </div>
                       </div>
+                      {error && (
+                        <div className="alert alert-danger" role="alert">
+                          {error}
+                        </div>
+                      )}
                       <div className="d-grid">
                         <button
                           className="btn btn-secondary btn-lg"
                           type="submit"
+                          disabled={isSubmitting}
                         >
-                          Login <i className="isax isax-arrow-right-3 ms-1" />
+                          {isSubmitting ? "Logging in..." : (<><span>Login</span> <i className="isax isax-arrow-right-3 ms-1" /></>)}
                         </button>
                       </div>
                     </form>
@@ -253,14 +328,32 @@ const Login = () => {
                         />
                         Google
                       </button>
-                      <Link to="#" className="btn btn-light">
+                      <button
+                        type="button"
+                        className="btn btn-light me-2"
+                        onClick={microsoftAuthHandler}
+                        // disabled={isSubmitting}
+                      >
+                        <ImageWithBasePath
+                          src="assets/img/icons/microsoft.svg"
+                          alt="img"
+                          className="me-2"
+                        />
+                        Microsoft
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-light"
+                        onClick={facebookAuthHandler}
+                        // disabled={isSubmitting}
+                      >
                         <ImageWithBasePath
                           src="assets/img/icons/facebook.svg"
                           alt="img"
                           className="me-2"
                         />
                         Facebook
-                      </Link>
+                      </button>
                     </div>
                     <div className="fs-14 fw-normal d-flex align-items-center justify-content-center">
                       Don't you have an account?

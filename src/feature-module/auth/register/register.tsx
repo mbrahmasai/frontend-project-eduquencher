@@ -4,6 +4,8 @@ import { useState } from "react";
 import ImageWithBasePath from "../../../core/common/imageWithBasePath";
 import Slider from "react-slick";
 import { all_routes } from "../../router/all_routes";
+import { useAuth } from '../../../context/AuthContext';
+import { registerWithEmail, loginWithFacebook, loginWithGoogle, loginWithMicrosoft } from "../../../services/auth/authService";
 
 const hasNumber = (value: string): boolean => {
   return /[0-9]/.test(value);
@@ -32,16 +34,55 @@ const Register: React.FC = () => {
   const [validationError, setValidationError] = useState<number>(0);
   const [strength, setStrength] = useState<string>("");
   const [eyeConfirmPassword, setEyeConfirmPassword] = useState<boolean>(true);
+  const [email, setEmail] = useState<string>("");
+  const [fullName, setFullName] = useState<string>("");
+  const [error, setError] = useState<string>("");
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+
+
 
   const route = all_routes;
   const navigate = useNavigate();
-  const handleSubmit = (event: React.FormEvent) => {
-      event.preventDefault(); 
-      const Path = route.login; 
-      navigate(Path);
-    };
+
+
+
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setError("");
+    if (!email || !password || !confirmPassword) {
+      setError("Please fill all required fields.");
+      return;
+    }
+    if (password !== confirmPassword) {
+      setError("Passwords do not match.");
+      return;
+    }
+    setIsSubmitting(true);
+    try {
+      await registerWithEmail(email, password);
+      navigate(route.login);
+    } catch (err: any) {
+      setError(err?.message || "Registration failed. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
   const onEyeClick = () => {
     setEye((prev) => !prev);
+  };
+
+
+    const facebookAuthHandler = async () => {
+    try {
+      setIsSubmitting(true);
+      const { token, user } = await loginWithFacebook();
+      // You can add role-based navigation if needed, or just go to dashboard
+      navigate(route.studentDashboard);
+    } catch (error: any) {
+      setError(error?.message || "Facebook registration failed.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handlePasswordChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -272,6 +313,8 @@ const Register: React.FC = () => {
                           <input
                             type="text"
                             className="form-control form-control-lg"
+                            value={fullName}
+                            onChange={e => setFullName(e.target.value)}
                           />
                           <span>
                             <i className="isax isax-user input-icon text-gray-7 fs-14" />
@@ -286,6 +329,9 @@ const Register: React.FC = () => {
                           <input
                             type="email"
                             className="form-control form-control-lg"
+                            value={email}
+                            onChange={e => setEmail(e.target.value)}
+                            required
                           />
                           <span>
                             <i className="isax isax-sms input-icon text-gray-7 fs-14" />
@@ -300,7 +346,9 @@ const Register: React.FC = () => {
                           <input
                             className="form-control pass-input"
                             type={eye ? "password" : "text"}
+                            value={password}
                             onChange={handlePasswordChange}
+                            required
                           />
                           <span
                             onClick={onEyeClick}
@@ -342,6 +390,7 @@ const Register: React.FC = () => {
                             className="pass-inputa form-control form-control-lg"
                             value={confirmPassword}
                             onChange={(e) => setConfirmPassword(e.target.value)}
+                            required
                           />
                           <span
                             className={`isax toggle-passworda ${
@@ -383,12 +432,18 @@ const Register: React.FC = () => {
                           </label>
                         </div>
                       </div>
+                      {error && (
+                        <div className="alert alert-danger" role="alert">
+                          {error}
+                        </div>
+                      )}
                       <div className="d-grid">
                         <button
                           className="btn btn-secondary btn-lg"
                           type="submit"
+                          disabled={isSubmitting}
                         >
-                          Sign Up <i className="isax isax-arrow-right-3 ms-1" />
+                          {isSubmitting ? "Signing up..." : (<><span>Sign Up</span> <i className="isax isax-arrow-right-3 ms-1" /></>)}
                         </button>
                       </div>
                     </form>
@@ -404,14 +459,19 @@ const Register: React.FC = () => {
                         />
                         Google
                       </Link>
-                      <Link to="#" className="btn btn-light">
+                      <button
+                        type="button"
+                        className="btn btn-light"
+                        onClick={facebookAuthHandler}
+                        // disabled={isSubmitting}
+                      >
                         <ImageWithBasePath
                           src="assets/img/icons/facebook.svg"
                           alt="img"
                           className="me-2"
                         />
                         Facebook
-                      </Link>
+                      </button>
                     </div>
                     <div className="fs-14 fw-normal d-flex align-items-center justify-content-center">
                       Already you have an account?

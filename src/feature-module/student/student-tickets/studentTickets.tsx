@@ -1,7 +1,7 @@
 import React from "react";
 import Breadcrumb from "../../../core/common/Breadcrumb/breadcrumb";
 import ProfileCard from "../common/profileCard";
-import StudentSidebar from "../common/studentSidebar";
+import StudentSidebar from "../common/CommonSidebar";
 import { Link } from "react-router-dom";
 import Table from "../../../core/common/dataTable/index";
 import { StudentTicketsData } from "../../../core/common/data/json/studentTicketsData";

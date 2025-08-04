@@ -12,6 +12,18 @@ export const studentSidebarData = [
         route: all_routes.studentProfile
     },
     {
+        title:'Explore',
+        icon:'fa-solid fa-user',
+        // route: all_routes.studentProfile,
+        menu: [
+            {
+                title: 'Tutors',
+                icon: 'isax isax-teacher5',
+                route: all_routes.instructorGrid
+            },
+        ]
+    },
+    {
         title:'Enrolled Courses',
         icon:'isax isax-teacher5',
         route: all_routes.studentCourses

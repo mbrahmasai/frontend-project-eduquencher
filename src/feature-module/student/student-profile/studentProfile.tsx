@@ -3,7 +3,7 @@ import Breadcrumb from "../../../core/common/Breadcrumb/breadcrumb";
 import ImageWithBasePath from "../../../core/common/imageWithBasePath";
 import { Link } from "react-router-dom";
 import { all_routes } from "../../router/all_routes";
-import StudentSidebar from "../common/studentSidebar";
+import StudentSidebar from "../common/CommonSidebar";
 
 const StudentProfile = () => {
 
@@ -11,7 +11,7 @@ const StudentProfile = () => {
 
   return (
     <>
-      <Breadcrumb title="My Profile" />
+      {/* <Breadcrumb title="My Profile" /> */}
 
       <div className="content">
         <div className="container">
@@ -68,7 +68,7 @@ const StudentProfile = () => {
           {/* profile box */}
           <div className="row">
             {/* sidebar */}
-            <StudentSidebar/>
+            {/* <StudentSidebar/> */}
             {/* sidebar */}
             <div className="col-lg-9">
               <div className="page-title d-flex align-items-center justify-content-between">

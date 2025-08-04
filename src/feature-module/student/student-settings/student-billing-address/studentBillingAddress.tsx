@@ -2,7 +2,7 @@ import React from "react";
 import Breadcrumb from "../../../../core/common/Breadcrumb/breadcrumb";
 import { Link } from "react-router-dom";
 import ProfileCard from "../../common/profileCard";
-import StudentSidebar from "../../common/studentSidebar";
+import StudentSidebar from "../../common/CommonSidebar";
 import SettingsLinks from "../settingsLinks/settingsLinks";
 import SettingsModal from "../settingsModal/settingsModal";
 

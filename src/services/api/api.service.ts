@@ -445,7 +445,7 @@ class ApiService {
   }
 
 
-    // =============================
+  // =============================
   // Questionnaire APIs
   // =============================
   async getQuestionnaireTemplates(token: string) {
@@ -457,8 +457,8 @@ class ApiService {
     return this.request(endpoint, {}, token);
   }
 
-  async getQuestionnaireSections(uqId: string, stepKey: string, token: string) {
-    const endpoint = buildEndpoint(API_ENDPOINTS.questionnaire.getSections, { uqId, stepKey });
+  async getQuestionnaireSections(uqId: string, token: string) {
+    const endpoint = buildEndpoint(API_ENDPOINTS.questionnaire.getSections, { uqId });
     return this.request(endpoint, {}, token);
   }
 
@@ -520,6 +520,43 @@ class ApiService {
     return this.request(API_ENDPOINTS.navigation.topnavigation, {}, token);
   }
 
+
+  // =============================
+  // Subscription Management APIs
+  // =============================
+  async subscribePlan(body: any, token: string) {
+    return this.request(API_ENDPOINTS.subscribe.subscribePlan, {
+      method: 'POST',
+      body: JSON.stringify({ body }),
+    }, token);
+  }
+
+  // =============================
+  // Contact Us APIs
+  // =============================
+  async createContactTicket(ticketData: any, token: string) {
+    return this.request(API_ENDPOINTS.contactus.createTicket, {
+      method: 'POST',
+      body: JSON.stringify(ticketData),
+    }, token);
+  }
+  async checkTicketStatus(ticketId: string, token: string) {
+    const endpoint = buildEndpoint(API_ENDPOINTS.contactus.checkTicketStatus, { ticket_id: ticketId });
+    return this.request(endpoint, {}, token);
+  }
+  async uploadContactAttachment(file: File, token: string) {
+    const formData = new FormData();
+    formData.append('file', file);
+
+    return this.request(API_ENDPOINTS.contactus.uploadAttachment, {
+      method: 'POST',
+      body: formData,
+    }, token);
+  }
+
+  async getContactCategories(token: string) {
+    return this.request(API_ENDPOINTS.contactus.getCategories, {}, token);
+  }
 }
 
 export const apiService = new ApiService();

@@ -10,17 +10,19 @@ import { useAuth } from "../../../../context/AuthContext";
 const InstructorDetails = () => {
   const route = all_routes;
 
-  // Support both /instructor-details/:id and /instructor-details (with state)
   const { id } = useParams();
-  
+
   const location = useLocation();
   const { idToken } = useAuth();
   const [tutor, setTutor] = useState<any>(null);
+  const [availability, setAvailability] = useState<any>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  console.log("Fetching instructor details for ID:", tutor);
+  const [month, setMonth] = useState(new Date().getMonth());
+  const [year, setYear] = useState(new Date().getFullYear());
 
-  // Try to get user_id from state if not present in params
+
+
   const tutorId = id || location.state?.tutor_id || location.state?.user_id;
 
   useEffect(() => {
@@ -41,413 +43,517 @@ const InstructorDetails = () => {
   }, [tutorId, idToken]);
 
 
-    const instructorDetailsSlider = {
-        infinite: true,
-        slidesToShow: 2,
-        slidesToScroll: 1,
-        autoplay: true,
-        responsive: [
-          {
-            breakpoint: 768,
-            settings: {
-              slidesToShow: 1,
-              infinite: true,
-              dots: false,
-            },
-          },
-        ],
+
+  useEffect(() => {
+    const fetchAvailability = async () => {
+      if (!tutorId || !idToken) return;
+      // Fetch for selected month
+      const firstDayOfMonth = new Date(year, month, 1);
+      const lastDayOfMonth = new Date(year, month + 1, 0);
+      const start_date = firstDayOfMonth.toISOString().split('T')[0];
+      const end_date = lastDayOfMonth.toISOString().split('T')[0];
+      const params = {
+        start_date,
+        end_date,
+        view: 'calendar',
       };
-    
+      try {
+        const res = await apiService.getTutorAvailabilityCalendar(tutorId, params, idToken);
+        setAvailability(res.data || res);
+      } catch (err) { }
+    };
+    fetchAvailability();
+  }, [tutorId, idToken, month, year]);
+
+  const instructorDetailsSlider = {
+    infinite: true,
+    slidesToShow: 2,
+    slidesToScroll: 1,
+    autoplay: true,
+    responsive: [
+      {
+        breakpoint: 768,
+        settings: {
+          slidesToShow: 1,
+          infinite: true,
+          dots: false,
+        },
+      },
+    ],
+  };
 
   return (
     <>
-      <Breadcrumb title="Instructor Details" />
-     
-        {/* Instructor */}
-        <div className="instructor-detail-content">
-          <div className="container">
-            <div className="row">
-              <div className="col-lg-8">
-                <div className="card bg-light mb-4">
-                  <div className="card-body instructor-details">
-                    <div className="instructor-img">
-                      <Link to="#">
-                        <ImageWithBasePath
+      {/* <Breadcrumb title="Instructor Details" /> */}
+
+      {/* Instructor */}
+      <div className="instructor-detail-content">
+        <div className="container">
+          <div className="row">
+            <div className="col-lg-8">
+              <div className="card bg-light mb-4">
+                <div className="card-body instructor-details">
+                  <div className="instructor-img">
+                    <Link to="#">
+                      {/* <ImageWithBasePath
                           src={tutor?.profile?.photo_url !== null ? tutor?.profile?.photo_url : "./assets/img/course/course-watch-01.jpg"}
                           // alt={"./assets/img/course/course-watch-01.jpg"}
                           className="img-fluid"
-                        />
-                      </Link>
-                      <Link to="#" className="btn heart">
-                        <i className="isax isax-heart5 text-danger" />
-                      </Link>
-                    </div>
-                    <div className="flex-fill">
-                      <div className="pb-3 border-bottom mb-3">
-                        <div className="d-flex align-items-center justify-content-between mb-1">
-                          <h6 className="fw-bold">
-                            <Link to="#">{tutor?.profile?.display_name || tutor?.profile?.title}</Link>
-                          </h6>
-                        </div>
-                        <div className="d-flex align-items-center mb-1">
-                          <Link to="#" className="fs-14 me-2">
-                            {tutor?.profile?.specialization?.join(", ")}
-                          </Link>
-                          <span className="me-2">
-                            <i className="fa-solid fa-star text-warning" />
-                          </span>
-                          <span className="fs-14">{parseFloat(tutor?.profile?.avg_rating || 0).toFixed(1)} ({tutor?.profile?.total_reviews} Reviews)</span>
-                        </div>
-                        <div>
-                          <p>{tutor?.profile?.bio}</p>
-                        </div>
-                      </div>
-                      <div className="d-flex align-items-center justify-content-between flex-wrap">
-                        <div className="d-flex align-items-center counts-details">
-                          <span className="d-flex align-items-center me-4">
-                            <span className="d-flex align-items-center">
-                              <i className="isax isax-book-saved5 fs-16 text-secondary me-2" />
-                            </span>
-                            {tutor?.profile?.total_sessions}+ Lesson
-                          </span>
-                          <span className="d-flex align-items-center">
-                            <span className="d-flex align-items-center">
-                              <i className="isax isax-profile-2user5 fs-16 text-secondary me-2" />
-                            </span>
-                            {tutor?.profile?.total_hours_taught}hr
-                          </span>
-                        </div>
-                        {/* Socials can be added here if available in API */}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="card">
-                  <div className="card-body">
-                    <h5 className="mb-3">About Me</h5>
-                    <p className="mb-3">
-                      Very well thought out and articulate communication. Clear
-                      milestones, deadlines and fast work. Patience. Infinite
-                      patience. No shortcuts. Even if the client is being
-                      careless. Some quick example text to build on the card
-                      title and bulk the card's content Moltin gives you
-                      platform.
-                    </p>
-                    <Link to="#" className="read-more-btn">
-                      Read More
+                        /> */}
+                      <img
+                        src={tutor?.profile?.photo_url || "./assets/img/course/course-watch-01.jpg"}
+                        alt="Instructor"
+                        className="img-fluid"
+                      />
+                    </Link>
+                    <Link to="#" className="btn heart">
+                      <i className="isax isax-heart5 text-danger" />
                     </Link>
                   </div>
-                </div>
-                <div className="card">
-                  <div className="card-body">
-                    <h5 className="mb-3">Education</h5>
-                    <div className="education-flow">
-                      <div className="ps-4 pb-4 timeline-flow">
-                        <div>
-                          <h6 className="mb-1">
-                            BCA - Bachelor of Computer Applications
-                          </h6>
-                          <p className="fs-14">
-                            International University - (2004 - 2010)
-                          </p>
-                        </div>
-                      </div>
-                      <div className="ps-4 pb-4 timeline-flow">
-                        <div>
-                          <h6 className="mb-1">
-                            MCA - Master of Computer Application
-                          </h6>
-                          <p className="fs-14">
-                            International University - (2010 - 2012)
-                          </p>
-                        </div>
-                      </div>
-                      <div className="ps-4 timeline-flow">
-                        <div>
-                          <h6 className="mb-1">Design Communication Visual</h6>
-                          <p className="fs-14">
-                            International University - (2012-2015)
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="card">
-                  <div className="card-body">
-                    <h5 className="mb-3">Experience</h5>
-                    <div className="d-flex align-items-center mb-4">
-                      <span className="bg-light border avatar avatar-lg text-gray-9 flex-shrink-0 me-3">
-                        <i className="isax isax-briefcase" />
-                      </span>
-                      <div>
-                        <h6 className="mb-1">
-                          Web Design &amp; Development Team Leader
+                  <div className="flex-fill">
+                    <div className="pb-3 border-bottom mb-3">
+                      <div className="d-flex align-items-center justify-content-between mb-1">
+                        <h6 className="fw-bold">
+                          <Link to="#">{tutor?.profile?.display_name || tutor?.profile?.title}</Link>
                         </h6>
-                        <p>Creative Agency - (2013 - 2016)</p>
+                      </div>
+                      <div className="d-flex align-items-center mb-1">
+                        <Link to="#" className="fs-14 me-2">
+                          {tutor?.profile?.specialization?.join(", ")}
+                        </Link>
+                        <span className="me-2">
+                          <i className="fa-solid fa-star text-warning" />
+                        </span>
+                        <span className="fs-14">{parseFloat(tutor?.profile?.avg_rating || 0).toFixed(1)} ({tutor?.profile?.total_reviews} Reviews)</span>
+                      </div>
+                      <div>
+                        <p>{tutor?.profile?.bio}</p>
+                      </div>
+                      <div>
+                        <h3>{tutor?.profile?.hourly_rate}</h3>
+                      </div>
+                      <div>
+                        <h4>{tutor?.profile?.currency}/hr</h4>
                       </div>
                     </div>
-                    <div className="d-flex align-items-center">
-                      <span className="bg-light border avatar avatar-lg text-gray-9 flex-shrink-0 me-3">
-                        <i className="isax isax-briefcase" />
-                      </span>
-                      <div>
-                        <h6 className="mb-1">Project Manager</h6>
-                        <p>CJobcy Technology Pvt.Ltd - (Present)</p>
+                    <div className="d-flex align-items-center justify-content-between flex-wrap">
+                      <div className="d-flex align-items-center counts-details">
+                        <span className="d-flex align-items-center me-4">
+                          <span className="d-flex align-items-center">
+                            <i className="isax isax-book-saved5 fs-16 text-secondary me-2" />
+                          </span>
+                          {tutor?.profile?.total_sessions}+ Lesson
+                        </span>
+                        <span className="d-flex align-items-center">
+                          <span className="d-flex align-items-center">
+                            <i className="isax isax-profile-2user5 fs-16 text-secondary me-2" />
+                          </span>
+                          {tutor?.profile?.total_hours_taught}hr
+                        </span>
                       </div>
+                      {/* Socials can be added here if available in API */}
                     </div>
-                  </div>
-                </div>
-                <div className="card border-0">
-                  <div className="card-body p-0">
-                    <h5 className="mb-3">Courses</h5>
-                    <Slider {...instructorDetailsSlider} className="course-carousal">
-                      <div>
-                        <div className="course-item course-item-three mx-2 mb-0">
-                          <div className="course-carousal-img position-relative overflow-hidden rounded-3 mb-3">
-                            <Link to={route.courseDetails}>
-                              <ImageWithBasePath
-                                className="img-fluid rounded-3"
-                                src="./assets/img/course/course-02.jpg"
-                                alt="img"
-                              />
-                            </Link>
-                            <div className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-2">
-                              <Link className="like" to="#">
-                                <i className="isax isax-heart color-active" />
-                              </Link>
-                            </div>
-                          </div>
-                          <div className="d-flex flex-wrap align-items-center justify-content-between">
-                            <div className="d-flex align-items-center">
-                              <div className="avatar avatar-sm rounded-circle">
-                                <ImageWithBasePath
-                                  className="img-fluid rounded-circle object-fit-cover"
-                                  src="./assets/img/avatar/avatar2.jpg"
-                                  alt="img"
-                                />
-                              </div>
-                              <p className="ms-2">
-                                <Link to={route.instructorDetails}>Ana Reyes</Link>
-                              </p>
-                            </div>
-                            <span className="tag-btn">Wordpress</span>
-                          </div>
-                          <h5 className="mt-3 mb-2 text-truncate line-clamb-2">
-                            <Link to={route.courseDetails}>
-                              Wordpress for Beginners - Master Wordpress Quickly
-                            </Link>
-                          </h5>
-                          <div className="d-flex align-items-center">
-                            <i className="ti ti-star-filled text-warning" />
-                            <p className="ms-2">4.4 (160 Reviews)</p>
-                          </div>
-                          <div className="d-flex justify-content-between mt-3 align-items-center">
-                            <h6 className="fs-16 text-secondary">$140</h6>
-                            <Link
-                              to={route.courseGrid}
-                              className="btn view-course-btn"
-                            >
-                              View Course
-                              <i className="fs-8 fas fa-angle-right ms-2" />
-                            </Link>
-                          </div>
-                        </div>
-                      </div>
-                      <div>
-                        <div className="course-item course-item-three mx-2 mb-0">
-                          <div className="course-carousal-img position-relative overflow-hidden rounded-3 mb-3">
-                            <Link to={route.courseDetails}>
-                              <ImageWithBasePath
-                                className="img-fluid rounded-3"
-                                src="./assets/img/course/course-03.jpg"
-                                alt="img"
-                              />
-                            </Link>
-                            <div className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-2">
-                              <Link className="like" to="#">
-                                <i className="isax isax-heart color-active" />
-                              </Link>
-                            </div>
-                          </div>
-                          <div className="d-flex flex-wrap align-items-center justify-content-between">
-                            <div className="d-flex align-items-center">
-                              <div className="avatar avatar-sm rounded-circle">
-                                <ImageWithBasePath
-                                  className="img-fluid rounded-circle object-fit-cover"
-                                  src="./assets/img/avatar/avatar3.jpg"
-                                  alt="img"
-                                />
-                              </div>
-                              <p className="ms-2">
-                                <Link to={route.instructorDetails}>
-                                  Andrew Pirtle
-                                </Link>
-                              </p>
-                            </div>
-                            <span className="tag-btn">Design</span>
-                          </div>
-                          <h5 className="mt-3 mb-2 text-truncate line-clamb-2">
-                            <Link to={route.courseDetails}>
-                              Sketch from A to Z (2024): Become an app designer
-                            </Link>
-                          </h5>
-                          <div className="d-flex align-items-center">
-                            <i className="ti ti-star-filled text-warning" />
-                            <p className="ms-2">4.6 (170 Reviews)</p>
-                          </div>
-                          <div className="d-flex justify-content-between mt-3 align-items-center">
-                            <h6 className="fs-16 text-secondary">$160</h6>
-                            <Link
-                              to={route.courseGrid}
-                              className="btn view-course-btn"
-                            >
-                              View Course
-                              <i className="fs-8 fas fa-angle-right ms-2" />
-                            </Link>
-                          </div>
-                        </div>
-                      </div>
-                      <div>
-                        <div className="course-item course-item-three mx-2 mb-0">
-                          <div className="course-carousal-img position-relative overflow-hidden rounded-3 mb-3">
-                            <Link to={route.courseDetails}>
-                              <ImageWithBasePath
-                                className="img-fluid rounded-3"
-                                src="./assets/img/course/course-04.jpg"
-                                alt="img"
-                              />
-                            </Link>
-                            <div className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-2">
-                              <Link className="like" to="#">
-                                <i className="isax isax-heart color-active" />
-                              </Link>
-                            </div>
-                          </div>
-                          <div className="d-flex flex-wrap align-items-center justify-content-between">
-                            <div className="d-flex align-items-center">
-                              <div className="avatar avatar-sm rounded-circle">
-                                <ImageWithBasePath
-                                  className="img-fluid rounded-circle object-fit-cover"
-                                  src="./assets/img/avatar/avatar4.jpg"
-                                  alt="img"
-                                />
-                              </div>
-                              <p className="ms-2">
-                                <Link to={route.instructorDetails}>Christy</Link>
-                              </p>
-                            </div>
-                            <span className="tag-btn">Programming</span>
-                          </div>
-                          <h5 className="mt-3 mb-2">
-                            <Link
-                              to={route.courseDetails}
-                              className=" text-truncate line-clamb-2"
-                            >
-                              Build Responsive Real World Websites with Crash
-                              Course
-                            </Link>
-                          </h5>
-                          <div className="d-flex align-items-center">
-                            <i className="ti ti-star-filled text-warning" />
-                            <p className="ms-2">4.2 (220 Reviews)</p>
-                          </div>
-                          <div className="d-flex justify-content-between mt-3 align-items-center">
-                            <h6 className="fs-16 text-secondary">$200</h6>
-                            <Link
-                              to={route.courseGrid}
-                              className="btn view-course-btn"
-                            >
-                              View Course
-                              <i className="fs-8 fas fa-angle-right ms-2" />
-                            </Link>
-                          </div>
-                        </div>
-                      </div>
-                    </Slider>
                   </div>
                 </div>
               </div>
-              <div className="col-lg-4">
-                <div className="card">
-                  <div className="card-body">
-                    <h5 className="mb-3">Certifications</h5>
-                    <div className="d-flex align-items-center">
-                      <div className="certificate-img rounded-circle me-2">
-                        <ImageWithBasePath
-                          src="assets/img/certificates/certificate-01.svg"
-                          alt="img"
-                          className="img-fluid"
-                        />
+              <div className="card">
+                <div className="card-body">
+                  <h5 className="mb-3">About Me</h5>
+                  <p className="mb-3">
+                    {tutor?.profile?.bio || "No additional information available."}
+                  </p>
+                  <Link to="#" className="read-more-btn">
+                    Read More
+                  </Link>
+                </div>
+              </div>
+              <div className="card">
+                <div className="card-body">
+                  <h5 className="mb-3">Education</h5>
+                  <div className="education-flow">
+                    {Array.isArray(tutor?.profile?.education) && tutor.profile.education.length > 0 ? (
+                      tutor.profile.education.map((edu: string, idx: number) => (
+                        <div className="ps-4 pb-4 timeline-flow" key={idx}>
+                          <div>
+                            <h6 className="mb-1">{edu}</h6>
+                          </div>
+                          <p className="fs-16">
+                            International University - (2004 - 2010)
+                          </p>
+                        </div>
+                      ))
+                    ) : (
+                      <div className="ps-4 pb-4 timeline-flow">
+                        <div>
+                          <h6 className="mb-1">No education data available</h6>
+                        </div>
                       </div>
-                      <div className="certificate-img rounded-circle me-2">
-                        <ImageWithBasePath
-                          src="assets/img/certificates/certificate-02.svg"
-                          alt="img"
-                          className="img-fluid"
-                        />
-                      </div>
-                      <div className="certificate-img rounded-circle me-2">
-                        <ImageWithBasePath
-                          src="assets/img/certificates/certificate-03.svg"
-                          alt="img"
-                          className="img-fluid"
-                        />
-                      </div>
-                      <div className="certificate-img rounded-circle">
-                        <ImageWithBasePath
-                          src="assets/img/certificates/certificate-01.svg"
-                          alt="img"
-                          className="img-fluid"
-                        />
-                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+              <div className="card">
+                <div className="card-body">
+                  <h5 className="mb-3">Experience</h5>
+                  <div className="d-flex align-items-center mb-4">
+                    <span className="bg-light border avatar avatar-lg text-gray-9 flex-shrink-0 me-3">
+                      <i className="isax isax-briefcase" />
+                    </span>
+                    <div>
+                      <h6 className="mb-1">
+                        Web Design &amp; Development Team Leader
+                      </h6>
+                      <p>Creative Agency - (2013 - 2016)</p>
+                    </div>
+                  </div>
+                  <div className="d-flex align-items-center">
+                    <span className="bg-light border avatar avatar-lg text-gray-9 flex-shrink-0 me-3">
+                      <i className="isax isax-briefcase" />
+                    </span>
+                    <div>
+                      <h6 className="mb-1">Project Manager</h6>
+                      <p>CJobcy Technology Pvt.Ltd - (Present)</p>
                     </div>
                   </div>
                 </div>
-                <div className="card">
-                  <div className="card-body">
-                    <h5 className="mb-3">Contact Details</h5>
-                    <div className="d-flex align-items-center mb-4">
-                      <span className="contact-icon rounded-circle d-flex align-items-center justify-content-center me-3">
-                        <i className="fa-regular fa-envelope" />
-                      </span>
-                      <div>
-                        <h6 className="mb-0">Email</h6>
-                        <p className="mb-0">jennywilson@example.com</p>
+              </div>
+              <div className="card border-0">
+                <div className="card-body p-0">
+                  <h5 className="mb-3">Courses</h5>
+                  <Slider {...instructorDetailsSlider} className="course-carousal">
+                    <div>
+                      <div className="course-item course-item-three mx-2 mb-0">
+                        <div className="course-carousal-img position-relative overflow-hidden rounded-3 mb-3">
+                          <Link to={route.courseDetails}>
+                            <ImageWithBasePath
+                              className="img-fluid rounded-3"
+                              src="./assets/img/course/course-02.jpg"
+                              alt="img"
+                            />
+                          </Link>
+                          <div className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-2">
+                            <Link className="like" to="#">
+                              <i className="isax isax-heart color-active" />
+                            </Link>
+                          </div>
+                        </div>
+                        <div className="d-flex flex-wrap align-items-center justify-content-between">
+                          <div className="d-flex align-items-center">
+                            <div className="avatar avatar-sm rounded-circle">
+                              <ImageWithBasePath
+                                className="img-fluid rounded-circle object-fit-cover"
+                                src="./assets/img/avatar/avatar2.jpg"
+                                alt="img"
+                              />
+                            </div>
+                            <p className="ms-2">
+                              <Link to={route.instructorDetails}>Ana Reyes</Link>
+                            </p>
+                          </div>
+                          <span className="tag-btn">Wordpress</span>
+                        </div>
+                        <h5 className="mt-3 mb-2 text-truncate line-clamb-2">
+                          <Link to={route.courseDetails}>
+                            Wordpress for Beginners - Master Wordpress Quickly
+                          </Link>
+                        </h5>
+                        <div className="d-flex align-items-center">
+                          <i className="ti ti-star-filled text-warning" />
+                          <p className="ms-2">4.4 (160 Reviews)</p>
+                        </div>
+                        <div className="d-flex justify-content-between mt-3 align-items-center">
+                          <h6 className="fs-16 text-secondary">$140</h6>
+                          <Link
+                            to={route.courseGrid}
+                            className="btn view-course-btn"
+                          >
+                            View Course
+                            <i className="fs-8 fas fa-angle-right ms-2" />
+                          </Link>
+                        </div>
                       </div>
                     </div>
-                    <div className="d-flex align-items-center mb-4">
-                      <span className="contact-icon rounded-circle d-flex align-items-center justify-content-center me-3">
-                        <i className="isax isax-location" />
-                      </span>
-                      <div>
-                        <h6 className="fs-16 fw-medium text-gray-9 mb-0">
-                          Address
-                        </h6>
-                        <p className="mb-0 text-truncate">
-                          877 Ferry Street, Huntsville, Alabama
-                        </p>
+                    <div>
+                      <div className="course-item course-item-three mx-2 mb-0">
+                        <div className="course-carousal-img position-relative overflow-hidden rounded-3 mb-3">
+                          <Link to={route.courseDetails}>
+                            <ImageWithBasePath
+                              className="img-fluid rounded-3"
+                              src="./assets/img/course/course-03.jpg"
+                              alt="img"
+                            />
+                          </Link>
+                          <div className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-2">
+                            <Link className="like" to="#">
+                              <i className="isax isax-heart color-active" />
+                            </Link>
+                          </div>
+                        </div>
+                        <div className="d-flex flex-wrap align-items-center justify-content-between">
+                          <div className="d-flex align-items-center">
+                            <div className="avatar avatar-sm rounded-circle">
+                              <ImageWithBasePath
+                                className="img-fluid rounded-circle object-fit-cover"
+                                src="./assets/img/avatar/avatar3.jpg"
+                                alt="img"
+                              />
+                            </div>
+                            <p className="ms-2">
+                              <Link to={route.instructorDetails}>
+                                Andrew Pirtle
+                              </Link>
+                            </p>
+                          </div>
+                          <span className="tag-btn">Design</span>
+                        </div>
+                        <h5 className="mt-3 mb-2 text-truncate line-clamb-2">
+                          <Link to={route.courseDetails}>
+                            Sketch from A to Z (2024): Become an app designer
+                          </Link>
+                        </h5>
+                        <div className="d-flex align-items-center">
+                          <i className="ti ti-star-filled text-warning" />
+                          <p className="ms-2">4.6 (170 Reviews)</p>
+                        </div>
+                        <div className="d-flex justify-content-between mt-3 align-items-center">
+                          <h6 className="fs-16 text-secondary">$160</h6>
+                          <Link
+                            to={route.courseGrid}
+                            className="btn view-course-btn"
+                          >
+                            View Course
+                            <i className="fs-8 fas fa-angle-right ms-2" />
+                          </Link>
+                        </div>
                       </div>
                     </div>
-                    <div className="d-flex align-items-center">
-                      <span className="contact-icon rounded-circle d-flex align-items-center justify-content-center me-3">
-                        <i className="isax isax-call" />
-                      </span>
-                      <div>
-                        <h6 className="fs-16 fw-medium text-gray-9 mb-0">
-                          Phone
-                        </h6>
-                        <p className="mb-0">+1(452) 125-6789</p>
+                    <div>
+                      <div className="course-item course-item-three mx-2 mb-0">
+                        <div className="course-carousal-img position-relative overflow-hidden rounded-3 mb-3">
+                          <Link to={route.courseDetails}>
+                            <ImageWithBasePath
+                              className="img-fluid rounded-3"
+                              src="./assets/img/course/course-04.jpg"
+                              alt="img"
+                            />
+                          </Link>
+                          <div className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-2">
+                            <Link className="like" to="#">
+                              <i className="isax isax-heart color-active" />
+                            </Link>
+                          </div>
+                        </div>
+                        <div className="d-flex flex-wrap align-items-center justify-content-between">
+                          <div className="d-flex align-items-center">
+                            <div className="avatar avatar-sm rounded-circle">
+                              <ImageWithBasePath
+                                className="img-fluid rounded-circle object-fit-cover"
+                                src="./assets/img/avatar/avatar4.jpg"
+                                alt="img"
+                              />
+                            </div>
+                            <p className="ms-2">
+                              <Link to={route.instructorDetails}>Christy</Link>
+                            </p>
+                          </div>
+                          <span className="tag-btn">Programming</span>
+                        </div>
+                        <h5 className="mt-3 mb-2">
+                          <Link
+                            to={route.courseDetails}
+                            className=" text-truncate line-clamb-2"
+                          >
+                            Build Responsive Real World Websites with Crash
+                            Course
+                          </Link>
+                        </h5>
+                        <div className="d-flex align-items-center">
+                          <i className="ti ti-star-filled text-warning" />
+                          <p className="ms-2">4.2 (220 Reviews)</p>
+                        </div>
+                        <div className="d-flex justify-content-between mt-3 align-items-center">
+                          <h6 className="fs-16 text-secondary">$200</h6>
+                          <Link
+                            to={route.courseGrid}
+                            className="btn view-course-btn"
+                          >
+                            View Course
+                            <i className="fs-8 fas fa-angle-right ms-2" />
+                          </Link>
+                        </div>
                       </div>
                     </div>
+                  </Slider>
+                </div>
+              </div>
+            </div>
+            <div className="col-lg-4">
+              <div className="card">
+                <div className="card-body">
+                  <h5 className="mb-3">Certifications</h5>
+                  <div className="d-flex align-items-center">
+                    <div className="certificate-img rounded-circle me-2">
+                      <ImageWithBasePath
+                        src="assets/img/certificates/certificate-01.svg"
+                        alt="img"
+                        className="img-fluid"
+                      />
+                    </div>
+                    <div className="certificate-img rounded-circle me-2">
+                      <ImageWithBasePath
+                        src="assets/img/certificates/certificate-02.svg"
+                        alt="img"
+                        className="img-fluid"
+                      />
+                    </div>
+                    <div className="certificate-img rounded-circle me-2">
+                      <ImageWithBasePath
+                        src="assets/img/certificates/certificate-03.svg"
+                        alt="img"
+                        className="img-fluid"
+                      />
+                    </div>
+                    <div className="certificate-img rounded-circle">
+                      <h6>
+                        {tutor?.profile?.certifications.join(", ")}
+                        <br />
+                      </h6>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="card">
+                <div className="card-body">
+                  <h5 className="mb-3">Contact Details</h5>
+                  <div className="d-flex align-items-center mb-4">
+                    <span className="contact-icon rounded-circle d-flex align-items-center justify-content-center me-3">
+                      <i className="fa-regular fa-envelope" />
+                    </span>
+                    <div>
+                      <h6 className="mb-0">Email</h6>
+                      <p className="mb-0">{tutor?.profile?.email}</p>
+                    </div>
+                  </div>
+                  <div className="d-flex align-items-center mb-4">
+                    <span className="contact-icon rounded-circle d-flex align-items-center justify-content-center me-3">
+                      <i className="isax isax-location" />
+                    </span>
+                    <div>
+                      <h6 className="fs-16 fw-medium text-gray-9 mb-0">
+                        Address
+                      </h6>
+                      <p className="mb-0 text-truncate">
+                        877 Ferry Street, Huntsville, Alabama
+                      </p>
+                    </div>
+                  </div>
+                  <div className="d-flex align-items-center">
+                    <span className="contact-icon rounded-circle d-flex align-items-center justify-content-center me-3">
+                      <i className="isax isax-call" />
+                    </span>
+                    <div>
+                      <h6 className="fs-16 fw-medium text-gray-9 mb-0">
+                        Phone
+                      </h6>
+                      <p className="mb-0">{tutor?.profile?.phone_number || "N/A"} </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="card">
+                <div className="card-body">
+                  <h5 className="mb-3">Tutor Availability</h5>
+                  <div className="d-flex align-items-center justify-content-between mb-3">
+                    <button className="btn btn-outline-secondary btn-sm" onClick={() => {
+                      if (month === 0) {
+                        setMonth(11);
+                        setYear(year - 1);
+                      } else {
+                        setMonth(month - 1);
+                      }
+                    }}>Prev</button>
+                    <h5 className="mb-0">{new Date(year, month).toLocaleString('default', { month: 'long', year: 'numeric' })}</h5>
+                    <button className="btn btn-outline-secondary btn-sm" onClick={() => {
+                      if (month === 11) {
+                        setMonth(0);
+                        setYear(year + 1);
+                      } else {
+                        setMonth(month + 1);
+                      }
+                    }}>Next</button>
+                  </div>
+
+                  <div className="mb-3">
+                    {availability && Array.isArray(availability.availability) && availability.availability.length > 0 ? (
+                      availability.availability.map((slot: any, idx: number) => {
+                        const start = new Date(slot.start_time);
+                        const end = new Date(slot.end_time);
+                        const dateLabel = start.toISOString().slice(0, 10);
+                        const startTime = `${start.getUTCHours().toString().padStart(2, '0')}:${start.getUTCMinutes().toString().padStart(2, '0')}`;
+                        const endTime = `${end.getUTCHours().toString().padStart(2, '0')}:${end.getUTCMinutes().toString().padStart(2, '0')}`;
+                        return (
+                          <div key={idx} className="mb-3">
+                            <div className="mb-1" style={{ minHeight: 32, fontWeight: 700, fontSize: '1.1rem' }}>
+                              <strong>Date:</strong> {dateLabel} <span style={{ fontWeight: 400, color: '#888' }}>&rarr;</span> <strong>End Date:</strong> {end.toISOString().slice(0, 10)}
+                            </div>
+                            <div className="d-flex gap-3 mb-2">
+                              <div
+                                className="border rounded-2 p-2 text-center shadow-sm"
+                                style={{
+                                  minWidth: 90,
+                                  minHeight: 32,
+                                  display: 'flex',
+                                  flexDirection: 'column',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  background: '#f7f7f7',
+                                  border: '1.5px solid #e0e0e0',
+                                  fontWeight: 500,
+                                  fontSize: '1.05rem',
+                                  borderRadius: '6px',
+                                }}
+                              >
+                                <span style={{ fontSize: '0.85rem', color: '#555', fontWeight: 600, marginBottom: 2 }}>Start</span>
+                                <span>{startTime}</span>
+                              </div>
+                              <div
+                                className="border rounded-2 p-2 text-center shadow-sm"
+                                style={{
+                                  minWidth: 90,
+                                  minHeight: 32,
+                                  display: 'flex',
+                                  flexDirection: 'column',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  background: '#f7f7f7',
+                                  border: '1.5px solid #e0e0e0',
+                                  fontWeight: 500,
+                                  fontSize: '1.05rem',
+                                  borderRadius: '6px',
+                                }}
+                              >
+                                <span style={{ fontSize: '0.85rem', color: '#555', fontWeight: 600, marginBottom: 2 }}>End</span>
+                                <span>{endTime}</span>
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })
+                    ) : (
+                      <div className="text-muted">No slots available</div>
+                    )}
+                  </div>
+                  <div className="d-flex justify-content-center mb-3">
+                    <button className="btn btn-primary">Book Slot</button>
                   </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-        {/* /Instructor */}
-     
+      </div>
+      {/* /Instructor */}
+
     </>
   );
 };

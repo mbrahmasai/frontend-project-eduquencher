@@ -2,7 +2,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { onAuthStateChanged, User, getIdToken, signOut } from 'firebase/auth';
 import { auth } from '../config/firebase/firebase'; // Adjust the import path as necessary
-import { loginWithEmail as serviceLoginWithEmail, loginWithGoogle as serviceLoginWithGoogle } from '../services/auth/authService';
+import { loginWithEmail as serviceLoginWithEmail, loginWithGoogle as serviceLoginWithGoogle, loginWithMicrosoft as serviceLoginWithMicrosoft, registerWithEmail as serviceRegisterWithEmail, loginWithFacebook as serviceLoginWithFacebook } from '../services/auth/authService';
 // import { apiGet } from '../services/api';
 // import { API_ROUTES } from '../constants/api';
 import apiService from '../services/api/api.service';
@@ -10,17 +10,20 @@ import apiService from '../services/api/api.service';
 interface AuthContextType {
   user: User | null;
   idToken: string | null;
-  apiUser: any; // <-- Add this
+  apiUser: any;
   loading: boolean;
   logout: () => Promise<void>;
-  loginWithEmail: (email: string, password: string) => Promise<void>; // <-- Add this
-  loginWithGoogle: () => Promise<void>; // <-- Add this
+  loginWithEmail: (email: string, password: string) => Promise<void>;
+  loginWithGoogle: () => Promise<void>;
+  loginWithMicrosoft: () => Promise<void>;
+  loginWithFacebook: () => Promise<void>;
+  registerWithEmail: (email: string, password: string) => Promise<void>;
   roles: string[];
   activeRole: string;
   setActiveRole: (role: string) => void;
   setRoles: (roles: string[]) => void;
 }
-
+ 
 const AuthContext = createContext<AuthContextType>({
   user: null,
   idToken: null,
@@ -33,6 +36,10 @@ const AuthContext = createContext<AuthContextType>({
   activeRole: '',
   setActiveRole: () => {},
   setRoles: () => {},
+  loginWithMicrosoft: async () => {},
+  loginWithFacebook: async () => {},
+  registerWithEmail: async () => {},
+
 });
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -97,11 +104,35 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     console.log('User logged in:', apiUser);
   };
 
+    // Register with email
+  const registerWithEmail = async (email: string, password: string) => {
+    const { token, user } = await serviceRegisterWithEmail(email, password);
+    setIdToken(token);
+    setApiUser(user);
+    console.log('User registered:', user);
+  };
+
   const loginWithGoogle = async () => {
     const { token, user } = await serviceLoginWithGoogle();
     setIdToken(token);
     setApiUser(user);
     console.log('Google user logged in:', apiUser);
+  };
+
+    // Facebook login
+  const loginWithFacebook = async () => {
+    const { token, user } = await serviceLoginWithFacebook();
+    setIdToken(token);
+    setApiUser(user);
+    console.log('Facebook user logged in:', user);
+  };
+  
+  // Microsoft login using Firebase OAuthProvider
+  const loginWithMicrosoft = async () => {
+    const { token, user } = await serviceLoginWithMicrosoft();
+    setIdToken(token);
+    setApiUser(user);
+    console.log('Microsoft user logged in:', apiUser);
   };
 
     // ✅ Add logout function here
@@ -120,10 +151,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       logout,
       loginWithEmail,
       loginWithGoogle,
+      loginWithMicrosoft,
       roles,
       activeRole,
       setActiveRole,
       setRoles,
+      loginWithFacebook,
+      registerWithEmail,
     }}>
       {children}
     </AuthContext.Provider>

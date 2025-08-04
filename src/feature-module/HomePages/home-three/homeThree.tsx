@@ -1,6 +1,6 @@
 import React from 'react'
 import Footer from './footer'
-import Banner from './section/banner_old'
+import Banner from './section/banner'
 import Topcategories from './section/top-categories'
 import Feature from './section/feature'
 import Masterskill from './section/master-skill'

@@ -133,6 +133,15 @@ export interface ApiEndpoints {
     sidenavigation: string;
     topnavigation: string;
   };
+  subscribe: {
+    subscribePlan: string; // POST
+  };
+  contactus: {
+    createTicket: string; // POST
+    checkTicketStatus: string; // GET
+    uploadAttachment: string; // POST
+    getCategories: string; // GET
+  };
 }
 
 // Get current environment configuration
@@ -181,27 +190,27 @@ export const API_ENDPOINTS: ApiEndpoints = {
     verifyEmail: '/auth/verify-email',
   },
   users: {
-    profile: '/profile',
-    updateProfile: '/users/profile',
-    changePassword: '/users/change-password',
-    uploadAvatar: '/users/avatar',
+    profile: '/user/profile',
+    updateProfile: '/user/profile',
+    changePassword: '/user/change-password',
+    uploadAvatar: '/user/avatar',
   },
   courses: {
-    list: '/explore/courses',
-    detail: '/courses/:id',
-    enroll: '/courses/:id/enroll',
-    unenroll: '/courses/:id/unenroll',
-    progress: '/courses/:id/progress',
-    search: '/courses/search',
-    categories: '/courses/categories',
+    list: '/user/explore/courses',
+    detail: '/user/courses/:id',
+    enroll: '/user/courses/:id/enroll',
+    unenroll: '/user/courses/:id/unenroll',
+    progress: '/user/courses/:id/progress',
+    search: '/user/courses/search',
+    categories: '/user/courses/categories',
   },
   instructor: {
-    dashboard: '/instructor/dashboard',
-    courses: '/instructor/courses',
-    createCourse: '/instructor/courses',
-    updateCourse: '/instructor/courses/:id',
-    students: '/instructor/students',
-    analytics: '/instructor/analytics',
+    dashboard: '/user/instructor/dashboard',
+    courses: '/user/instructor/courses',
+    createCourse: '/user/instructor/courses',
+    updateCourse: '/user/instructor/courses/:id',
+    students: '/user/instructor/students',
+    analytics: '/user/instructor/analytics',
   },
   admin: {
     dashboard: '/admin/dashboard',
@@ -211,79 +220,79 @@ export const API_ENDPOINTS: ApiEndpoints = {
     settings: '/admin/settings',
   },
   payments: {
-    methods: '/payments/methods',
-    process: '/payments/process',
-    history: '/payments/history',
-    refund: '/payments/refund',
+    methods: '/user/payments/methods',
+    process: '/user/payments/process',
+    history: '/user/payments/history',
+    refund: '/user/payments/refund',
   },
   blogs: {
-    list: '/blog',
-    detail: '/blog/:slug',
-    create: '/blog',
-    update: '/blog/:slug',
-    delete: '/blog/:slug',
-    categories: '/blog/categories',
-    featured: '/blog/featured',
-    popular: '/blog/popular',
-    byAuthor: '/blog/author/:authorId',
-    like: '/blog/:slug/like',
-    unlike: '/blog/:slug/unlike',
-    save: '/blog/:slug/save',
-    unsave: '/blog/:slug/unsave',
-    search: '/blog/search',
-    tags: '/blog/tags',
+    list: '/user/blog',
+    detail: '/user/blog/:slug',
+    create: '/user/blog',
+    update: '/user/blog/:slug',
+    delete: '/user/blog/:slug',
+    categories: '/user/blog/categories',
+    featured: '/user/blog/featured',
+    popular: '/user/blog/popular',
+    byAuthor: '/user/blog/author/:authorId',
+    like: '/user/blog/:slug/like',
+    unlike: '/user/blog/:slug/unlike',
+    save: '/user/blog/:slug/save',
+    unsave: '/user/blog/:slug/unsave',
+    search: '/user/blog/search',
+    tags: '/user/blog/tags',
   },
   forum: {
-    topics: '/forum/topics',
-    topicDetails: '/forum/topics/:slug',
-    topicComments: '/forum/topics/:slug/comments',
-    updateTopic: '/forum/topics/:topicId',
-    deleteTopic: '/forum/topics/:topicId',
-    updateComment: '/forum/comments/:commentId',
-    deleteComment: '/forum/comments/:commentId',
+    topics: '/user/forum/topics',
+    topicDetails: '/user/forum/topics/:slug',
+    topicComments: '/user/forum/topics/:slug/comments',
+    updateTopic: '/user/forum/topics/:topicId',
+    deleteTopic: '/user/forum/topics/:topicId',
+    updateComment: '/user/forum/comments/:commentId',
+    deleteComment: '/user/forum/comments/:commentId',
   },
   chats: {
-    start: '/chats/start',
-    messages: '/chats/:chatId/messages',
-    list: '/chats',
+    start: '/user/chats/start',
+    messages: '/user/chats/:chatId/messages',
+    list: '/user/chats',
   },
 
   tutor: {
     // TUTOR PROFILE MANAGEMENT
-    getProfile: '/booking/tutor/profile', // GET
-    createProfile: '/booking/tutor/profile', // POST
-    updateProfile: '/booking/tutor/profile', // PUT
+    getProfile: '/user/booking/tutor/profile', // GET
+    createProfile: '/user/booking/tutor/profile', // POST
+    updateProfile: '/user/booking/tutor/profile', // PUT
 
     // TUTOR AVAILABILITY MANAGEMENT
-    getAvailability: '/booking/tutor/availability', // GET (query params)
-    createAvailability: '/booking/tutor/availability', // POST
+    getAvailability: '/user/booking/tutor/availability', // GET (query params)
+    createAvailability: '/user/booking/tutor/availability', // POST
 
     // TUTOR BOOKING MANAGEMENT
-    getBookings: '/booking/tutor/bookings', // GET
+    getBookings: '/user/booking/tutor/bookings', // GET
   },
 
   learner: {
     // LEARNER TUTOR DISCOVERY
-    browseTutors: '/booking/learner/tutors', // GET (query params)
+    browseTutors: '/user/booking/learner/tutors', // GET (query params)
 
     // DETAILED TUTOR INFORMATION
-    basicTutorProfile: '/booking/learner/tutors/:tutor_id', // GET
-    comprehensiveTutorProfile: '/booking/learner/tutors/:tutor_id/profile', // GET
-    tutorExpertise: '/booking/learner/tutors/:tutor_id/expertise', // GET
-    tutorEducation: '/booking/learner/tutors/:tutor_id/education', // GET
-    tutorReviews: '/booking/learner/tutors/:tutor_id/reviews', // GET (query params)
-    tutorAvailabilityCalendar: '/booking/learner/tutors/:tutor_id/availability', // GET (query params)
-    tutorGroupCourses: '/booking/learner/tutors/:tutor_id/group-courses', // GET (query params)
+    basicTutorProfile: '/user/booking/learner/tutors/:tutor_id', // GET
+    comprehensiveTutorProfile: '/user/booking/learner/tutors/:tutor_id/profile', // GET
+    tutorExpertise: '/user/booking/learner/tutors/:tutor_id/expertise', // GET
+    tutorEducation: '/user/booking/learner/tutors/:tutor_id/education', // GET
+    tutorReviews: '/user/booking/learner/tutors/:tutor_id/reviews', // GET (query params)
+    tutorAvailabilityCalendar: '/user/booking/learner/tutors/:tutor_id/availability', // GET (query params)
+    tutorGroupCourses: '/user/booking/learner/tutors/:tutor_id/group-courses', // GET (query params)
   },
 
   subscriptions: {
-    getSubscriptions: '/subscriptions', // GET
+    getSubscriptions: '/user/subscriptions', // GET
   },
 
   questionnaire: {
     getTemplates: '/user/questionnaires/templates', // GET
     startTemplate: '/user/questionnaires/:templateId/start', // GET
-    getSections: '/user/questionnaires/:uqId/sections/:stepKey', // GET
+    getSections: '/user/questionnaires/:uqId/sections', // GET
     saveAnswers: '/user/questionnaires/:uqId/answers', // POST
     submitAnswers: '/user/questionnaires/:uqId/complete', // POST
   },
@@ -298,9 +307,21 @@ export const API_ENDPOINTS: ApiEndpoints = {
   },
 
   navigation:{
-    sidenavigation:'/navigation?navType=side',
-    topnavigation:'/navigation?navType=top'
+    sidenavigation:'/user/navigation?navType=side',
+    topnavigation:'/user/navigation?navType=top'
+  },
+
+  subscribe:{
+    subscribePlan: '/user/subscribe', // POST
+  },
+
+  contactus: {
+    createTicket: '/contact-us', // POST
+    checkTicketStatus: '/contact-us/status/:ticket_id', // GET
+    uploadAttachment: '/contact-us/upload', // POST
+    getCategories: '/contact-us/categories', // GET
   }
+
 };
 
 // Utility function to replace path parameters

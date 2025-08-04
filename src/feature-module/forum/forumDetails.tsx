@@ -24,7 +24,6 @@ const ForumDetails = () => {
 
 
 
-
   useEffect(() => {
     const fetchBlogDetails = async () => {
       if (typeof slug === 'string' && slug && typeof idToken === 'string' && idToken) {
@@ -132,32 +131,32 @@ const ForumDetails = () => {
   //     console.error('Error updating comment:', error);
   //   }
   // };
-const handleUpdateComment = async (commentId: string, updatedContent: string) => {
-  try {
-    if (typeof idToken === 'string' && idToken) {
-      const response = await apiService.updateForumComment(commentId, { content: updatedContent }, idToken);
-      if (response && response.ok) {
-        console.log('Comment updated successfully:', response);
-        
-        setEditingCommentId(null);
-        setEditingContent('');
-        setRefreshFlag(flag => !flag);
+  const handleUpdateComment = async (commentId: string, updatedContent: string) => {
+    try {
+      if (typeof idToken === 'string' && idToken) {
+        const response = await apiService.updateForumComment(commentId, { content: updatedContent }, idToken);
+        if (response && response.ok) {
+          console.log('Comment updated successfully:', response);
+
+          setEditingCommentId(null);
+          setEditingContent('');
+          setRefreshFlag(flag => !flag);
+        } else {
+          const errorData = await response.json();
+          console.error('Failed to update comment:', errorData);
+        }
       } else {
-        const errorData = await response.json();  
-        console.error('Failed to update comment:', errorData);
+
+        console.error('Invalid idToken: must be a non-null string');
       }
-    } else {
-      
-      console.error('Invalid idToken: must be a non-null string');
+    } catch (error) {
+
+      console.error('Error updating comment:', error);
     }
-  } catch (error) {
-    
-    console.error('Error updating comment:', error);
-  }
-};
+  };
   return (
     <>
-      <Breadcrumb title='Forum Details' />
+      {/* <Breadcrumb title='Forum Details' /> */}
       <div className="blog-sec blog-details">
         <div className="container">
           <div className="row justify-content-center">
@@ -388,36 +387,37 @@ const handleUpdateComment = async (commentId: string, updatedContent: string) =>
                               <i className="isax isax-repeat me-1" />
                               Reply
                             </button>
-                            <div className="dropdown d-flex align-items-center">
-                              <button
-                                className="btn btn-link p-0 d-flex align-items-center"
-                                type="button"
-                                data-bs-toggle="dropdown"
-                                aria-expanded="false"
-                                style={{ boxShadow: 'none', height: '40px' }}
-                              >
-                                <i className="isax isax-more fs-20" />
-
-                              </button>
-                              <ul className="dropdown-menu dropdown-menu-end">
-                                <li>
-                                  <button className="dropdown-item" onClick={() => {
-                                    setEditingCommentId(comment.id);
-                                    setEditingContent(comment.content);
-                                  }}>
-                                    <i className="isax isax-edit me-2" />
-                                    Update
-                                  </button>
-                                </li>
-                                <li>
-                                  {/* Wire up Delete button for comments */}
-                                  <button className="dropdown-item text-danger" onClick={() => { console.log('Comment object:', comment); handleDeleteComment(comment.id, comment); }}>
-                                    <i className="isax isax-delete-2 me-2" />
-                                    Delete
-                                  </button>
-                                </li>
-                              </ul>
-                            </div>
+                            {comment?.author?.id === (apiUser?.data?.id || user?.uid) && (
+                              <div className="dropdown d-flex align-items-center">
+                                <button
+                                  className="btn btn-link p-0 d-flex align-items-center text-decoration-none"
+                                  type="button"
+                                  data-bs-toggle="dropdown"
+                                  aria-expanded="false"
+                                  style={{ boxShadow: 'none', height: '40px' }}
+                                >
+                                  <span className="fs-20" style={{ fontWeight: 'bold' }}>⋮</span>
+                                </button>
+                                <ul className="dropdown-menu dropdown-menu-end">
+                                  <li>
+                                    <button className="dropdown-item" onClick={() => {
+                                      setEditingCommentId(comment.id);
+                                      setEditingContent(comment.content);
+                                    }}>
+                                      <i className="isax isax-edit me-2" />
+                                      Update
+                                    </button>
+                                  </li>
+                                  <li>
+                                    {/* Wire up Delete button for comments */}
+                                    <button className="dropdown-item text-danger" onClick={() => { handleDeleteComment(comment.id, comment); }}>
+                                      <i className="isax isax-delete-2 me-2" />
+                                      Delete
+                                    </button>
+                                  </li>
+                                </ul>
+                              </div>
+                            )}
                           </div>
                         </div>
                       </div>
@@ -526,33 +526,34 @@ const handleUpdateComment = async (commentId: string, updatedContent: string) =>
                                     <i className="isax isax-repeat me-1" />
                                     Reply
                                   </button>
-                                  <div className="dropdown d-flex align-items-center">
-                                    <button
-                                      className="btn btn-link p-0 d-flex align-items-center"
-                                      type="button"
-                                      data-bs-toggle="dropdown"
-                                      aria-expanded="false"
-                                      style={{ boxShadow: 'none', height: '40px' }}
-                                    >
-                                      <i className="isax isax-more fs-20" />
-
-                                    </button>
-                                    <ul className="dropdown-menu dropdown-menu-end">
-                                      <li>
-                                        <button className="dropdown-item" onClick={() => { handleUpdateComment(reply.id, reply.content); }}>
-                                          <i className="isax isax-edit me-2" />
-                                          Update
-                                        </button>
-                                      </li>
-                                      <li>
-                                        {/* Wire up Delete button for replies */}
-                                        <button className="dropdown-item text-danger" onClick={() => { handleDeleteComment(reply.id, reply); }}>
-                                          <i className="isax isax-delete-2 me-2" />
-                                          Delete
-                                        </button>
-                                      </li>
-                                    </ul>
-                                  </div>
+                                  {reply?.author?.id === (apiUser?.data?.id || user?.uid) && (
+                                    <div className="dropdown d-flex align-items-center">
+                                      <button
+                                        className="btn btn-link p-0 d-flex align-items-center text-decoration-none"
+                                        type="button"
+                                        data-bs-toggle="dropdown"
+                                        aria-expanded="false"
+                                        style={{ boxShadow: 'none', height: '40px' }}
+                                      >
+                                        <span className="fs-20" style={{ fontWeight: 'bold' }}>⋮</span>
+                                      </button>
+                                      <ul className="dropdown-menu dropdown-menu-end">
+                                        <li>
+                                          <button className="dropdown-item" onClick={() => { setEditingCommentId(reply.id); setEditingContent(reply.content); }}>
+                                            <i className="isax isax-edit me-2" />
+                                            Update
+                                          </button>
+                                        </li>
+                                        <li>
+                                          {/* Wire up Delete button for replies */}
+                                          <button className="dropdown-item text-danger" onClick={() => { handleDeleteComment(reply.id, reply); }}>
+                                            <i className="isax isax-delete-2 me-2" />
+                                            Delete
+                                          </button>
+                                        </li>
+                                      </ul>
+                                    </div>
+                                  )}
                                 </div>
                               </div>
 

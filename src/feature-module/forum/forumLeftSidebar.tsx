@@ -40,12 +40,12 @@ const ForumLeftSidebar = () => {
   const totalPages = Math.ceil(forums.length / forumsPerPage);
   return (
     <>
-      <Breadcrumb title='Forum Left Sidebar' />
+      {/* <Breadcrumb title='Forum Left Sidebar' /> */}
       <div className="content">
         <div className="container">
           <div className="row">
             {/* Forum Sidebar */}
-            <div className="col-lg-4 sidebar-left mt-4 mt-lg-0 theiaStickySidebar">
+            <div className="col-lg-4 sidebar-right mt-4 mt-lg-0 theiaStickySidebar">
               {/* Search */}
               <div className="search-widget blog-search blog-widget">
                 <div>

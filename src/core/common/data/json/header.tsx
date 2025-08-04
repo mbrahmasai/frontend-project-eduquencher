@@ -74,6 +74,14 @@ export const header = [
     route: all_routes.about_us,
     // No menu property for direct navigation
   },
+      {
+    tittle: "Subscription",
+    base: "api",
+    showAsTab: false,
+    separateRoute: true,
+    route: all_routes.pricingPlan,
+    // No menu property for direct navigation
+  },
     {
     tittle: "forums",
     base: "api",

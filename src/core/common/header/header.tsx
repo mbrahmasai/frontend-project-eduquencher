@@ -157,7 +157,7 @@ const Header = () => {
             </Link>
           </div>
           <ul className={`main-nav ${isMegaMenu ? 'active' : ''}`}>
-            {header.map((mainMenus:any, mainIndex) => (
+            {header.map((mainMenus: any, mainIndex: number) => (
               <React.Fragment key={mainIndex}>
                 {mainMenus.separateRoute ? (
                   <li key={mainIndex}>
@@ -784,13 +784,13 @@ const Header = () => {
                     <i className="isax isax-arrow-2 me-2" />
                     Log in as Student
                   </Link>
-                  <Link
+                  {/* <Link
                     to={all_routes.homeone}
                     className="btn btn-secondary d-inline-flex align-items-center justify-content-center w-100"
                   >
                     <i className="isax isax-logout me-2" />
                     Logout
-                  </Link>
+                  </Link> */}
                   <button
                     className="btn btn-secondary d-inline-flex align-items-center justify-content-center w-100"
                     onClick={handleLogout}

@@ -3,7 +3,7 @@ import { all_routes } from "../../router/all_routes";
 import Breadcrumb from "../../../core/common/Breadcrumb/breadcrumb";
 import ImageWithBasePath from "../../../core/common/imageWithBasePath";
 import { Link } from "react-router-dom";
-import StudentSidebar from "../common/studentSidebar";
+import StudentSidebar from "../common/CommonSidebar";
 
 const StudentCertificates = () => {
   const route = all_routes;

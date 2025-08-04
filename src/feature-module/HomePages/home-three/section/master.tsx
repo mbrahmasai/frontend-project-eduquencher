@@ -202,7 +202,7 @@ const Master = () => {
                                     >
                                         <div className="join-mentor-img">
                                             <ImageWithBasePath
-                                                src="assets/img/feature/feature-18.jpg"
+                                                src="assets_new/images/Home/img1.png"
                                                 alt="Img"
                                                 className="img-fluid rounded-4"
                                             />
@@ -223,7 +223,7 @@ const Master = () => {
                                     >
                                         <div className="join-mentor-img">
                                             <ImageWithBasePath
-                                                src="assets/img/feature/feature-19.jpg"
+                                                src="assets_new/images/Home/img2.png"
                                                 alt="Img"
                                                 className="img-fluid rounded-4"
                                             />
@@ -339,7 +339,7 @@ const Master = () => {
                                     >
                                         <div className="join-mentor-img">
                                             <ImageWithBasePath
-                                                src="assets/img/feature/feature-20.jpg"
+                                                src="assets_new/images/Home/img3.png"
                                                 alt="Img"
                                                 className="img-fluid rounded-4"
                                             />
@@ -360,7 +360,7 @@ const Master = () => {
                                     >
                                         <div className="join-mentor-img">
                                             <ImageWithBasePath
-                                                src="assets/img/feature/feature-19.jpg"
+                                                src="assets_new/images/Home/img4.png"
                                                 alt="Img"
                                                 className="img-fluid rounded-4"
                                             />
@@ -490,7 +490,7 @@ const Master = () => {
                                     >
                                         <div className="join-mentor-img">
                                             <ImageWithBasePath
-                                                src="assets/img/feature/feature-20.jpg"
+                                                src="assets_new/images/Home/img5.png"
                                                 alt="Img"
                                                 className="img-fluid rounded-4"
                                             />
@@ -511,7 +511,7 @@ const Master = () => {
                                     >
                                         <div className="join-mentor-img">
                                             <ImageWithBasePath
-                                                src="assets/img/feature/feature-19.jpg"
+                                                src="assets_new/images/Home/img6.png"
                                                 alt="Img"
                                                 className="img-fluid rounded-4"
                                             />
@@ -681,7 +681,7 @@ const Master = () => {
                                         <p>
                                             These tools will help you feel ready, confident, and competitive in the workplace.
                                         </p>
-                                       
+
                                     </div>
                                 </div>
                             </div>
@@ -747,7 +747,7 @@ const Master = () => {
                                             >
                                                 View Subscription Plans
                                             </Link>
-                                              <Link
+                                            <Link
                                                 to="/dummy-category"
                                                 className="btn btn-secondary btn-xl"
                                             >
@@ -757,7 +757,7 @@ const Master = () => {
                                                 to="/dummy-category"
                                                 className="btn btn-primary btn-xl"
                                             >
-                                               Get Certified
+                                                Get Certified
                                             </Link>
                                         </div>
                                     </div>
@@ -765,73 +765,575 @@ const Master = () => {
                             </div>
                         </div>
 
+                        <hr className="border my-5" />
+                    </div>
+                </div>
 
-                         <hr className="border my-5" />
-                        {/* What We Stand For - Content Only Section */}
-                        <div className="skills-item bg-light rounded-4 p-5 mt-5">
-                            <div className="skills-wrap">
-                                <div className="row align-items-center">
-                                    <div className="col-12" data-aos="fade-up">
-                                        
-                                        <h2>Frequently Asked Questions</h2>
-                                        <h3 className="mt-2">How does EduQuencher work?</h3>
-                                        <p>
-                                           EduQuencher is an online learning platform that supports students, professionals, tutors, and families. You can sign up to learn, teach, or both. The platform includes live classes, recorded content, skill-based certification courses, and tools for collaboration. You choose how you want to learn and at what pace.
-                                        </p>
-                                        <h3>Who can use EduQuencher?</h3>
-                                        <p>
-                                           We welcome all learners. K–12 students, college learners, working professionals, and families can all use the platform. Tutors and educators can also join to teach, list sessions, or run courses. If you're looking for flexible, high-quality education, EduQuencher is built for you.
-                                        </p><h3>Can learners become tutors?</h3>
-                                        <p>
-                                          Yes. Learners can apply to become tutors once they meet the basic requirements. This helps users grow in confidence, reinforce their knowledge, and earn income by sharing what they know. You can teach part-time or create your own full course offerings through our marketplace for tutors.
-                                        </p><h3>What types of courses are available?</h3>
-                                        <p>
-                                           We offer academic support, skill-based learning, and professional development. Course topics include math, science, writing, coding, design, business, and finance. Users can take live classes, watch on-demand lessons, and complete certification paths. Every course is designed by a verified educator.
-                                        </p><h3>What is the family subscription plan?</h3>
-                                        <p>
-                                           Our family subscription education plan allows one account to support both children and adults. This plan offers full access to academic tutoring and professional courses. Families save time and money by managing learning in one place. It's ideal for parents who want to help their kids with school and grow their own skills.
-                                        </p><h3>How do I find a tutor online?</h3>
-                                        <p>
-                                           Use our search filters to browse tutor profiles by subject, price, availability, and reviews. Once you find a match, you can book a session, send a message, and meet directly through the platform. Tutors are verified, and every session includes tools to support learning.
-                                        </p><h3>Is online tutoring available for all subjects?</h3>
-                                        <p>
-                                           Yes. Our tutoring platform includes support across a wide range of academic and professional subjects. Whether you need help with algebra, coding, writing, or public speaking, you'll find qualified educators ready to help.
-                                        </p><h3>What are skill-based certification courses?</h3>
-                                        <p>
-                                           These courses are built to help professionals gain job-ready skills. Each one includes structured lessons, quizzes, and a final exam or project. When you finish, you earn a certificate of completion that shows what you've learned. These courses work well for job seekers, career changers, or anyone wanting to grow.
-                                        </p><h3>What tools are available for professionals?</h3>
-                                        <p>
-                                          Professionals can access resume-building templates, AI-powered interview simulations, and gamified content to make learning more engaging. These tools help users stay motivated and prepare for real-world job opportunities.
-                                        </p><h3>Is there a free trial or demo available?</h3>
-                                        <p>
-                                           We offer a free account option where users can explore courses, see available tutors, and access select materials. Full access is available through affordable subscription plans. You can upgrade at any time based on your needs.
-                                        </p><h3>What is gamification and how does it work on EduQuencher?</h3>
-                                        <p>
-                                         Gamification refers to features like points, badges, leaderboards, and rewards that make learning more interactive. Professionals using our platform can earn badges and track progress while completing key tasks. It adds motivation and makes the learning process more enjoyable.
-                                        </p>
 
-                                        <h3>Do I need to install software to use EduQuencher?</h3>
-                                        <p>
-                                         No. EduQuencher works in your browser. You can access the platform on a laptop, tablet, or phone. There’s no need to install anything.
-                                        </p><h3>Can I cancel my subscription at any time?</h3>
-                                        <p>
-                                         Yes. You can cancel your subscription anytime through your account settings. There are no long-term commitments. We believe learning should be flexible and pressure-free.
-                                        </p><h3>How are tutors verified?</h3>
-                                        <p>
-                                        All tutors are screened before being listed on the platform. We review qualifications, subject knowledge, and prior teaching experience. You can also check user reviews and ratings before booking a session.
-                                        </p><h3>Can professionals use EduQuencher for career growth?</h3>
-                                        <p>
-                                         Absolutely. EduQuencher offers skill-based certification courses, resume tools, interview practice, and flexible learning formats that support professional goals. It’s designed for all the people who want practical learning that they can use immediately.
-                                        </p><h3>How does EduQuencher protect my data?</h3>
-                                        <p>
-                                         Your data and activity are protected with strong security measures. We follow strict privacy guidelines and never sell your information. We believe in trust and transparency for all users. 
-                                        </p>
-                                                      
+
+
+                {/* faq */}
+                <div className="faq-section faq-banner-bg">
+                    <ImageWithBasePath
+                        src="assets/img/bg/bg-21.svg"
+                        alt="img"
+                        className="d-lg-flex d-none faq-bg2"
+                    />
+                    <ImageWithBasePath
+                        src="assets/img/bg/bg-22.svg"
+                        alt="img"
+                        className="d-lg-flex d-none faq-bg3"
+                    />
+                    <div className="container">
+                        <div className="row align-items-center">
+                            <div className="col-lg-6">
+                                <div className="faq-img" data-aos="fade-up">
+                                    <ImageWithBasePath
+                                        className="img-fluid rounded-5"
+                                        src="assets\img\slider-02.png"
+                                        alt="img"
+                                    />
+                                    <span>
+                                        <i className="isax isax-message-question5" />
+                                    </span>
+                                </div>
+                            </div>
+                            <div className="col-lg-6">
+                                <div className="faq-content">
+                                    <div className="section-header" data-aos="fade-up">
+                                        <span className="fw-medium text-secondary text-decoration-underline mb-2 d-inline-block">
+                                            Your Questions are Answered
+                                        </span>
+                                        <h2 className="mb-1">Frequently Asked Questions</h2>
+
+                                    </div>
+                                    <div
+                                        className="accordion accordion-customicon1 accordions-items-seperate"
+                                        id="accordioncustomicon1Example"
+                                    >
+                                        <div className="accordion-item" data-aos="fade-up">
+                                            <h2 className="accordion-header" id="headingcustomicon1One">
+                                                <Link
+                                                    to="#"
+                                                    className="accordion-button"
+                                                    data-bs-toggle="collapse"
+                                                    data-bs-target="#collapsecustomicon1One"
+                                                    aria-expanded="true"
+                                                    aria-controls="collapsecustomicon1One"
+                                                >
+                                                    How does EduQuencher work?{" "}
+                                                    <i className="isax isax-add fs-20 fw-semibold ms-1" />
+                                                </Link>
+                                            </h2>
+                                            <div
+                                                id="collapsecustomicon1One"
+                                                className="accordion-collapse collapse show"
+                                                aria-labelledby="headingcustomicon1One"
+                                                data-bs-parent="#accordioncustomicon1Example"
+                                            >
+                                                <div className="accordion-body pt-0">
+                                                    <p>
+                                                        EduQuencher is an online learning platform that supports students, professionals, tutors, and families. You can sign up to learn, teach, or both. The platform includes live classes, recorded content, skill-based certification courses, and tools for collaboration. You choose how you want to learn and at what pace.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div
+                                            className="accordion-item"
+                                            data-aos="fade-up"
+                                            data-aos-delay={250}
+                                        >
+                                            <h2 className="accordion-header" id="headingcustomicon1Two">
+                                                <Link
+                                                    to="#"
+                                                    className="accordion-button collapsed"
+                                                    data-bs-toggle="collapse"
+                                                    data-bs-target="#collapsecustomicon1Two"
+                                                    aria-expanded="false"
+                                                    aria-controls="collapsecustomicon1One"
+                                                >
+                                                    Who can use EduQuencher?{" "}
+                                                    <i className="isax isax-add fs-20 fw-semibold ms-1" />
+                                                </Link>
+                                            </h2>
+                                            <div
+                                                id="collapsecustomicon1Two"
+                                                className="accordion-collapse collapse"
+                                                aria-labelledby="headingcustomicon1Two"
+                                                data-bs-parent="#accordioncustomicon1Example"
+                                            >
+                                                <div className="accordion-body pt-0">
+                                                    <p>
+                                                        We welcome all learners. K–12 students, college learners, working professionals, and families can all use the platform. Tutors and educators can also join to teach, list sessions, or run courses. If you're looking for flexible, high-quality education, EduQuencher is built for you.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div
+                                            className="accordion-item"
+                                            data-aos="fade-up"
+                                            data-aos-delay={250}
+                                        >
+                                            <h2 className="accordion-header" id="headingcustomicon1Three">
+                                                <Link
+                                                    to="#"
+                                                    className="accordion-button collapsed"
+                                                    data-bs-toggle="collapse"
+                                                    data-bs-target="#collapsecustomicon1Three"
+                                                    aria-expanded="false"
+                                                    aria-controls="collapsecustomicon1One"
+                                                >
+                                                    Can learners become tutors?{" "}
+                                                    <i className="isax isax-add fs-20 fw-semibold ms-1" />
+                                                </Link>
+                                            </h2>
+                                            <div
+                                                id="collapsecustomicon1Three"
+                                                className="accordion-collapse collapse"
+                                                aria-labelledby="headingcustomicon1Three"
+                                                data-bs-parent="#accordioncustomicon1Example"
+                                            >
+                                                <div className="accordion-body pt-0">
+                                                    <p>
+                                                        Yes. Learners can apply to become tutors once they meet the basic requirements. This helps users grow in confidence, reinforce their knowledge, and earn income by sharing what they know. You can teach part-time or create your own full course offerings through our marketplace for tutors.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div
+                                            className="accordion-item"
+                                            data-aos="fade-up"
+                                            data-aos-delay={250}
+                                        >
+                                            <h2 className="accordion-header" id="headingcustomicon1Four">
+                                                <Link
+                                                    to="#"
+                                                    className="accordion-button collapsed"
+                                                    data-bs-toggle="collapse"
+                                                    data-bs-target="#collapsecustomicon1Four"
+                                                    aria-expanded="false"
+                                                    aria-controls="collapsecustomicon1One"
+                                                >
+                                                    What types of courses are available?{" "}
+                                                    <i className="isax isax-add fs-20 fw-semibold ms-1" />
+                                                </Link>
+                                            </h2>
+                                            <div
+                                                id="collapsecustomicon1Four"
+                                                className="accordion-collapse collapse"
+                                                aria-labelledby="headingcustomicon1Four"
+                                                data-bs-parent="#accordioncustomicon1Example"
+                                            >
+                                                <div className="accordion-body pt-0">
+                                                    <p>
+                                                        We offer academic support, skill-based learning, and professional development. Course topics include math, science, writing, coding, design, business, and finance. Users can take live classes, watch on-demand lessons, and complete certification paths. Every course is designed by a verified educator.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div
+                                            className="accordion-item"
+                                            data-aos="fade-up"
+                                            data-aos-delay={250}
+                                        >
+                                            <h2 className="accordion-header" id="headingcustomicon1Five">
+                                                <Link
+                                                    to="#"
+                                                    className="accordion-button collapsed"
+                                                    data-bs-toggle="collapse"
+                                                    data-bs-target="#collapsecustomicon1Five"
+                                                    aria-expanded="false"
+                                                    aria-controls="collapsecustomicon1One"
+                                                >
+                                                    What is the family subscription plan?{" "}
+                                                    <i className="isax isax-add fs-20 fw-semibold ms-1" />
+                                                </Link>
+                                            </h2>
+                                            <div
+                                                id="collapsecustomicon1Five"
+                                                className="accordion-collapse collapse"
+                                                aria-labelledby="headingcustomicon1Five"
+                                                data-bs-parent="#accordioncustomicon1Example"
+                                            >
+                                                <div className="accordion-body pt-0">
+                                                    <p>
+                                                        Our family subscription education plan allows one account to support both children and adults. This plan offers full access to academic tutoring and professional courses. Families save time and money by managing learning in one place. It's ideal for parents who want to help their kids with school and grow their own skills.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div
+                                            className="accordion-item"
+                                            data-aos="fade-up"
+                                            data-aos-delay={250}
+                                        >
+                                            <h2 className="accordion-header" id="headingcustomicon1Six">
+                                                <Link
+                                                    to="#"
+                                                    className="accordion-button collapsed"
+                                                    data-bs-toggle="collapse"
+                                                    data-bs-target="#collapsecustomicon1Six"
+                                                    aria-expanded="false"
+                                                    aria-controls="collapsecustomicon1One"
+                                                >
+                                                    How do I find a tutor online?{" "}
+                                                    <i className="isax isax-add fs-20 fw-semibold ms-1" />
+                                                </Link>
+                                            </h2>
+                                            <div
+                                                id="collapsecustomicon1Six"
+                                                className="accordion-collapse collapse"
+                                                aria-labelledby="headingcustomicon1Six"
+                                                data-bs-parent="#accordioncustomicon1Example"
+                                            >
+                                                <div className="accordion-body pt-0">
+                                                    <p>
+                                                        Use our search filters to browse tutor profiles by subject, price, availability, and reviews. Once you find a match, you can book a session, send a message, and meet directly through the platform. Tutors are verified, and every session includes tools to support learning.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div
+                                            className="accordion-item"
+                                            data-aos="fade-up"
+                                            data-aos-delay={250}
+                                        >
+                                            <h2 className="accordion-header" id="headingcustomicon1Seven">
+                                                <Link
+                                                    to="#"
+                                                    className="accordion-button collapsed"
+                                                    data-bs-toggle="collapse"
+                                                    data-bs-target="#collapsecustomicon1Seven"
+                                                    aria-expanded="false"
+                                                    aria-controls="collapsecustomicon1One"
+                                                >
+                                                    Is online tutoring available for all subjects?{" "}
+                                                    <i className="isax isax-add fs-20 fw-semibold ms-1" />
+                                                </Link>
+                                            </h2>
+                                            <div
+                                                id="collapsecustomicon1Seven"
+                                                className="accordion-collapse collapse"
+                                                aria-labelledby="headingcustomicon1Seven"
+                                                data-bs-parent="#accordioncustomicon1Example"
+                                            >
+                                                <div className="accordion-body pt-0">
+                                                    <p>
+                                                        Yes. Our tutoring platform includes support across a wide range of academic and professional subjects. Whether you need help with algebra, coding, writing, or public speaking, you'll find qualified educators ready to help.
+
+
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div
+                                            className="accordion-item"
+                                            data-aos="fade-up"
+                                            data-aos-delay={250}
+                                        >
+                                            <h2 className="accordion-header" id="headingcustomicon1Eight">
+                                                <Link
+                                                    to="#"
+                                                    className="accordion-button collapsed"
+                                                    data-bs-toggle="collapse"
+                                                    data-bs-target="#collapsecustomicon1Eight"
+                                                    aria-expanded="false"
+                                                    aria-controls="collapsecustomicon1One"
+                                                >
+                                                    What are skill-based certification courses?{" "}
+                                                    <i className="isax isax-add fs-20 fw-semibold ms-1" />
+                                                </Link>
+                                            </h2>
+                                            <div
+                                                id="collapsecustomicon1Eight"
+                                                className="accordion-collapse collapse"
+                                                aria-labelledby="headingcustomicon1Eight"
+                                                data-bs-parent="#accordioncustomicon1Example"
+                                            >
+                                                <div className="accordion-body pt-0">
+                                                    <p>
+                                                        These courses are built to help professionals gain job-ready skills. Each one includes structured lessons, quizzes, and a final exam or project. When you finish, you earn a certificate of completion that shows what you've learned. These courses work well for job seekers, career changers, or anyone wanting to grow.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div
+                                            className="accordion-item"
+                                            data-aos="fade-up"
+                                            data-aos-delay={250}
+                                        >
+                                            <h2 className="accordion-header" id="headingcustomicon1Nine">
+                                                <Link
+                                                    to="#"
+                                                    className="accordion-button collapsed"
+                                                    data-bs-toggle="collapse"
+                                                    data-bs-target="#collapsecustomicon1Nine"
+                                                    aria-expanded="false"
+                                                    aria-controls="collapsecustomicon1One"
+                                                >
+                                                    What tools are available for professionals?{" "}
+                                                    <i className="isax isax-add fs-20 fw-semibold ms-1" />
+                                                </Link>
+                                            </h2>
+                                            <div
+                                                id="collapsecustomicon1Nine"
+                                                className="accordion-collapse collapse"
+                                                aria-labelledby="headingcustomicon1Nine"
+                                                data-bs-parent="#accordioncustomicon1Example"
+                                            >
+                                                <div className="accordion-body pt-0">
+                                                    <p>
+                                                        Professionals can access resume-building templates, AI-powered interview simulations, and gamified content to make learning more engaging. These tools help users stay motivated and prepare for real-world job opportunities.
+
+
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div
+                                            className="accordion-item"
+                                            data-aos="fade-up"
+                                            data-aos-delay={250}
+                                        >
+                                            <h2 className="accordion-header" id="headingcustomicon1Ten">
+                                                <Link
+                                                    to="#"
+                                                    className="accordion-button collapsed"
+                                                    data-bs-toggle="collapse"
+                                                    data-bs-target="#collapsecustomicon1Ten"
+                                                    aria-expanded="false"
+                                                    aria-controls="collapsecustomicon1One"
+                                                >
+                                                    Is there a free trial or demo available?{" "}
+                                                    <i className="isax isax-add fs-20 fw-semibold ms-1" />
+                                                </Link>
+                                            </h2>
+                                            <div
+                                                id="collapsecustomicon1Ten"
+                                                className="accordion-collapse collapse"
+                                                aria-labelledby="headingcustomicon1Ten"
+                                                data-bs-parent="#accordioncustomicon1Example"
+                                            >
+                                                <div className="accordion-body pt-0">
+                                                    <p>
+                                                        We offer a free account option where users can explore courses, see available tutors, and access select materials. Full access is available through affordable subscription plans. You can upgrade at any time based on your needs.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div
+                                            className="accordion-item"
+                                            data-aos="fade-up"
+                                            data-aos-delay={250}
+                                        >
+                                            <h2 className="accordion-header" id="headingcustomicon1Eleven">
+                                                <Link
+                                                    to="#"
+                                                    className="accordion-button collapsed"
+                                                    data-bs-toggle="collapse"
+                                                    data-bs-target="#collapsecustomicon1Eleven"
+                                                    aria-expanded="false"
+                                                    aria-controls="collapsecustomicon1One"
+                                                >
+                                                    What is gamification and how does it work on EduQuencher?{" "}
+                                                    <i className="isax isax-add fs-20 fw-semibold ms-1" />
+                                                </Link>
+                                            </h2>
+                                            <div
+                                                id="collapsecustomicon1Eleven"
+                                                className="accordion-collapse collapse"
+                                                aria-labelledby="headingcustomicon1Eleven"
+                                                data-bs-parent="#accordioncustomicon1Example"
+                                            >
+                                                <div className="accordion-body pt-0">
+                                                    <p>
+                                                        Gamification refers to features like points, badges, leaderboards, and rewards that make learning more interactive. Professionals using our platform can earn badges and track progress while completing key tasks. It adds motivation and makes the learning process more enjoyable.
+
+
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div
+                                            className="accordion-item"
+                                            data-aos="fade-up"
+                                            data-aos-delay={250}
+                                        >
+                                            <h2 className="accordion-header" id="headingcustomicon1Twelve">
+                                                <Link
+                                                    to="#"
+                                                    className="accordion-button collapsed"
+                                                    data-bs-toggle="collapse"
+                                                    data-bs-target="#collapsecustomicon1Twelve"
+                                                    aria-expanded="false"
+                                                    aria-controls="collapsecustomicon1One"
+                                                >
+                                                    Do I need to install software to use EduQuencher?
+                                                    {" "}
+                                                    <i className="isax isax-add fs-20 fw-semibold ms-1" />
+                                                </Link>
+                                            </h2>
+                                            <div
+                                                id="collapsecustomicon1Twelve"
+                                                className="accordion-collapse collapse"
+                                                aria-labelledby="headingcustomicon1Twelve"
+                                                data-bs-parent="#accordioncustomicon1Example"
+                                            >
+                                                <div className="accordion-body pt-0">
+                                                    <p>
+                                                        No. EduQuencher works in your browser. You can access the platform on a laptop, tablet, or phone. There’s no need to install anything.
+
+
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div
+                                            className="accordion-item"
+                                            data-aos="fade-up"
+                                            data-aos-delay={250}
+                                        >
+                                            <h2 className="accordion-header" id="headingcustomicon1Theirteen">
+                                                <Link
+                                                    to="#"
+                                                    className="accordion-button collapsed"
+                                                    data-bs-toggle="collapse"
+                                                    data-bs-target="#collapsecustomicon1Theirteen"
+                                                    aria-expanded="false"
+                                                    aria-controls="collapsecustomicon1One"
+                                                >
+                                                    Can I cancel my subscription at any time? {" "}
+                                                    <i className="isax isax-add fs-20 fw-semibold ms-1" />
+                                                </Link>
+                                            </h2>
+                                            <div
+                                                id="collapsecustomicon1Theirteen"
+                                                className="accordion-collapse collapse"
+                                                aria-labelledby="headingcustomicon1Theirteen"
+                                                data-bs-parent="#accordioncustomicon1Example"
+                                            >
+                                                <div className="accordion-body pt-0">
+                                                    <p>
+                                                        Yes. You can cancel your subscription anytime through your account settings. There are no long-term commitments. We believe learning should be flexible and pressure-free.
+
+
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div
+                                            className="accordion-item"
+                                            data-aos="fade-up"
+                                            data-aos-delay={250}
+                                        >
+                                            <h2 className="accordion-header" id="headingcustomicon1Fourteen">
+                                                <Link
+                                                    to="#"
+                                                    className="accordion-button collapsed"
+                                                    data-bs-toggle="collapse"
+                                                    data-bs-target="#collapsecustomicon1Fourteen"
+                                                    aria-expanded="false"
+                                                    aria-controls="collapsecustomicon1One"
+                                                >
+                                                    How are tutors verified?
+                                                    {" "}
+                                                    <i className="isax isax-add fs-20 fw-semibold ms-1" />
+                                                </Link>
+                                            </h2>
+                                            <div
+                                                id="collapsecustomicon1Fourteen"
+                                                className="accordion-collapse collapse"
+                                                aria-labelledby="headingcustomicon1Fourteen"
+                                                data-bs-parent="#accordioncustomicon1Example"
+                                            >
+                                                <div className="accordion-body pt-0">
+                                                    <p>
+                                                        All tutors are screened before being listed on the platform. We review qualifications, subject knowledge, and prior teaching experience. You can also check user reviews and ratings before booking a session.
+
+
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div
+                                            className="accordion-item"
+                                            data-aos="fade-up"
+                                            data-aos-delay={250}
+                                        >
+                                            <h2 className="accordion-header" id="headingcustomicon1Fivteen">
+                                                <Link
+                                                    to="#"
+                                                    className="accordion-button collapsed"
+                                                    data-bs-toggle="collapse"
+                                                    data-bs-target="#collapsecustomicon1Fivteen"
+                                                    aria-expanded="false"
+                                                    aria-controls="collapsecustomicon1One"
+                                                >
+                                                    Can professionals use EduQuencher for career growth?
+                                                    {" "}
+                                                    <i className="isax isax-add fs-20 fw-semibold ms-1" />
+                                                </Link>
+                                            </h2>
+                                            <div
+                                                id="collapsecustomicon1Fivteen"
+                                                className="accordion-collapse collapse"
+                                                aria-labelledby="headingcustomicon1Fivteen"
+                                                data-bs-parent="#accordioncustomicon1Example"
+                                            >
+                                                <div className="accordion-body pt-0">
+                                                    <p>
+                                                        Absolutely. EduQuencher offers skill-based certification courses, resume tools, interview practice, and flexible learning formats that support professional goals. It’s designed for all the people who want practical learning that they can use immediately.
+
+
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div
+                                            className="accordion-item"
+                                            data-aos="fade-up"
+                                            data-aos-delay={250}
+                                        >
+                                            <h2 className="accordion-header" id="headingcustomicon1Sixteen">
+                                                <Link
+                                                    to="#"
+                                                    className="accordion-button collapsed"
+                                                    data-bs-toggle="collapse"
+                                                    data-bs-target="#collapsecustomicon1Sixteen"
+                                                    aria-expanded="false"
+                                                    aria-controls="collapsecustomicon1One"
+                                                >
+                                                    How does EduQuencher protect my data?
+                                                    {" "}
+                                                    <i className="isax isax-add fs-20 fw-semibold ms-1" />
+                                                </Link>
+                                            </h2>
+                                            <div
+                                                id="collapsecustomicon1Sixteen"
+                                                className="accordion-collapse collapse"
+                                                aria-labelledby="headingcustomicon1Sixteen"
+                                                data-bs-parent="#accordioncustomicon1Example"
+                                            >
+                                                <div className="accordion-body pt-0">
+                                                    <p>
+                                                        Your data and activity are protected with strong security measures. We follow strict privacy guidelines and never sell your information. We believe in trust and transparency for all users.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
+                    </div>
+                </div>
 
+
+                {/* faq */}
+                <div className="container">
+                    <div className="row">
                         <hr className="border my-5" />
                         {/* What We Stand For - Content Only Section */}
                         <div className="skills-item bg-light rounded-4 p-5 mt-5">

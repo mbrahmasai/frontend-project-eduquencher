@@ -1,5 +1,7 @@
 import { get } from "http";
 import BlogCreateForm from "../blog/blog-create/BlogCreateForm";
+import { message } from "antd";
+import explore from "../Main/Explore";
 
 export const all_routes = {
    
@@ -68,7 +70,7 @@ export const all_routes = {
 
 
 
-    studentDashboard:'/student/student-dashboard',
+    studentDashboard:'/dashboard',
     studentProfile:'/student/student-profile',
     studentsGrid:'/instructor/students',
     studentsDetails:'/instructor/students-details',
@@ -83,12 +85,14 @@ export const all_routes = {
     studentQuizQuestion:'/student/student-quiz-questions',
     studentReferral:'/student/student-referral',
     studentTickets:'/student/student-tickets',
-    studentSettings:'/student/student-settings',
+    studentSettings:'/settings',
     studentChangePassword:'/student/student-change-password',
     studentSocialProfile:'/student/student-social-profile',
     studentLinkedAccounts:'/student/student-linked-accounts',
     studentNotification:'/student/student-notifications',
     studentBillingAddress:'/student/student-billing-address',
+
+    studentexploretutors: '/student/explore/instructors',
 
     cart:'/cart',
     login:'/login',
@@ -111,7 +115,7 @@ export const all_routes = {
     becomeAnInstructor: "/pages/become-an-instructor",
     instructorList:'/pages/instructor-list',
     instructorGrid:'/pages/instructor-grid',
-    instructorDetails:'/pages/instructor-details',
+    instructorDetails:'/pages/instructor-details/:id',
     notification:'/pages/notifications',
     testimonials:'/pages/testimonials',
     
@@ -123,14 +127,22 @@ export const all_routes = {
     blogDetails: "/blog/blog-details",
     blogCarousal: "/blog/blog-carousal",
     blogMasonry: "/blog/blog-masonry",
-    blogLeftSidebar: "/blog/blog-left-sidebar",
+    blogLeftSidebar: "/blog",
     blogRightSidebar: "/blog/blog-right-sidebar",
     blogDetailsLeftSidebar: "/blog/blog-details-left-sidebar",
     blogDetailsRightSidebar: "/blog/blog-details-right-sidebar",
     blogCreateForm: "/blog/blog-create-form",
 
 
-    forumLeftSidebar: "/forum/forum-left-sidebar",
+    forumLeftSidebar: "/forum",
     forumDetails: "/forum/forum-details",
+
+    // Main app pages
+    message : "/messages",
+    dashboard: "/dashboard",
+    explore : "/explore",
+    requestTutor: "/request-tutor",
+    dashboardSettings: "/dashboard/settings",
+    
 
 };

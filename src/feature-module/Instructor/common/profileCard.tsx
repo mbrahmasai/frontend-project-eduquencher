@@ -2,29 +2,32 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { all_routes } from '../../router/all_routes'
 import ImageWithBasePath from '../../../core/common/imageWithBasePath'
+import { Image } from 'react-bootstrap'
+import { useAuth } from '../../../context/AuthContext'
 
 const ProfileCard = () => {
+  const { apiUser } = useAuth(); // Assuming you have a useAuth hook to get the user data
   return (
     <div className="instructor-profile">
-    <div className="instructor-profile-bg">
-      <ImageWithBasePath
-        src="assets/img/bg/card-bg-01.png"
+    {/* <div className="instructor-profile-bg">
+      <Image
+        src={apiUser?.data?.photo_url || "assets/img/bg/card-bg-01.png"}
         className="instructor-profile-bg-1"
         alt=""
       />
-    </div>
+    </div> */}
     <div className="row align-items-center row-gap-3">
       <div className="col-md-6">
         <div className="d-flex align-items-center">
           <span className="avatar flex-shrink-0 avatar-xxl avatar-rounded me-3 border border-white border-3 position-relative">
-            <ImageWithBasePath src="assets/img/user/user-01.jpg" alt="img" />
+            <Image src={apiUser?.data?.photo_url || "assets/img/user/user-01.jpg"} alt="img" />
             <span className="verify-tick">
               <i className="isax isax-verify5" />
             </span>
           </span>
           <div>
             <h5 className="mb-1 text-white d-inline-flex align-items-center">
-              Eugene Andre
+              {apiUser?.data?.display_name || "Instructor Name"}
               <Link
                 to={all_routes.instructorProfile}
                 className="link-light fs-16 ms-2"

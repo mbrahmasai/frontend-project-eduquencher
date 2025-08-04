@@ -4,7 +4,7 @@ export const environment = {
   
   // API Configuration
   api: {
-    baseUrl: 'http://44.211.182.40/user',
+    baseUrl: 'http://44.211.182.40',
     timeout: 30000,
     retryAttempts: 3,
     retryDelay: 1000,

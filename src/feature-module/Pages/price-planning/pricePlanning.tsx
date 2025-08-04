@@ -1,357 +1,120 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Breadcrumb from "../../../core/common/Breadcrumb/breadcrumb";
 import ImageWithBasePath from "../../../core/common/imageWithBasePath";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { all_routes } from "../../router/all_routes";
+import { apiService } from "../../../services/api/api.service";
+
 
 const PricePlanning = () => {
+  const route = all_routes;
+  const navigate = useNavigate();
+  const [plans, setPlans] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-    const route = all_routes;
+  useEffect(() => {
+    const fetchPlans = async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        // Replace with your token logic
+        const token = localStorage.getItem('accessToken') || '';
+        const response = await apiService.getSubscriptions(token);
+        // Use response.data as the plans array
+        // Filter out the 'User' plan
+        const filteredPlans = (response.data || []).filter((plan: any) => plan.name !== 'User');
+        setPlans(filteredPlans);
+      } catch (err: any) {
+        setError(err.message || 'Failed to fetch plans');
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchPlans();
+  }, []);
 
   return (
     <>
-      <Breadcrumb title="Pricing Plan" />
-
+      {/* <Breadcrumb title="Pricing Plan" /> */}
       <section className="pricing-plan-sec">
         <div className="container">
           <div className="row">
             <div className="col-lg-5 mx-auto">
               <div className="text-center">
-                <p className="fw-medium text-secondary mb-2">
-                  We keep it simple
-                </p>
+                <p className="fw-medium text-secondary mb-2">We keep it simple</p>
                 <h2 className="main-title mb-2">Choose The Right Plan</h2>
-                <p>
-                  Improve the way your work, discover a brand new tool and drop
-                  the hassle once and for all.
-                </p>
+                <p>Improve the way your work, discover a brand new tool and drop the hassle once and for all.</p>
                 <div className="text-end">
-                  <ImageWithBasePath
-                    src="./assets/img/icons/save-10.svg"
-                    alt="img"
-                  />
+                  <ImageWithBasePath src="./assets/img/icons/save-10.svg" alt="img" />
                 </div>
                 <div className="enable-item d-flex align-items-center justify-content-center text-gray-9">
                   <label className="mb-0 me-2">Monthly</label>
                   <div className="form-check form-switch check-on m-0">
-                    <input
-                      className="form-check-input"
-                      type="checkbox"
-                      id="flexSwitchCheckChecked"
-                    />
+                    <input className="form-check-input" type="checkbox" id="flexSwitchCheckChecked" />
                   </div>
                   <label className="mb-0 ms-2">Annualy</label>
                 </div>
               </div>
             </div>
           </div>
-          <div className="row pricing-cover">
-            <div className="col-xl-3 col-md-6 px-2 d-flex">
-              <div className="pricing-item flex-fill">
-                <h5 className="mb-2">Basic</h5>
-                <h1 className="mb-2">
-                  <sup className="fs-24 me-1">$</sup>10
-                </h1>
-                <p>
-                  Perfect for individuals or small teams taking their first step
-                  into online.
-                </p>
-                <div className="border-top pt-3 mt-3">
-                  <p className="d-flex align-items-center mb-3">
-                    <i className="fa-solid fa-circle fs-5 me-2" />
-                    10 active courses
-                  </p>
-                  <p className="d-flex align-items-center mb-3">
-                    <i className="fa-solid fa-circle fs-5 me-2" />
-                    Basic course creation tools
-                  </p>
-                  <p className="d-flex align-items-center mb-3">
-                    <i className="fa-solid fa-circle fs-5 me-2" />
-                    Student progress tracking
-                  </p>
-                  <p className="d-flex align-items-center mb-3">
-                    <i className="fa-solid fa-circle fs-5 me-2" />1 GB storage
-                  </p>
-                  <p className="d-flex align-items-center mb-3">
-                    <i className="fa-solid fa-circle fs-5 me-2" />
-                    Email notifications
-                  </p>
-                  <p className="d-flex align-items-center mb-3">
-                    <i className="fa-solid fa-circle fs-5 me-2" />
-                    Community support
-                  </p>
-                  <Link to={route.courseCheckout} className="btn btn-start-free w-100">
-                    Buy Now
-                  </Link>
+          <div className="row pricing-cover justify-content-center">
+            {loading ? (
+              <div className="col-12 text-center py-5">Loading plans...</div>
+            ) : error ? (
+              <div className="col-12 text-center text-danger py-5">{error}</div>
+            ) : plans.length === 0 ? (
+              <div className="col-12 text-center py-5">No plans available.</div>
+            ) : (
+              plans.map((plan: any, idx: number) => (
+                <div className="col-xl-3 col-md-6 px-2 d-flex" key={plan.id || idx}>
+                  <div className="pricing-item flex-fill d-flex flex-column h-100">
+                    <h5 className="mb-2">{plan.name}</h5>
+                    <h1 className="mb-2">
+                      <sup className="fs-24 me-1">{plan.currency}</sup>{plan.display_price}
+                    </h1>
+                    <p>
+                      {plan.subscription_type === 'default' ? 'Free access to basic features.' : `Billed ${plan.billing_type}, ${plan.trial_days} days free trial.`}
+                    </p>
+                    <div className="border-top pt-3 mt-3 flex-grow-1">
+                      {Array.isArray(plan.features) && plan.features.length > 0 ? (
+                        plan.features.map((feature: string, fidx: number) => (
+                          <p className="d-flex align-items-center mb-3" key={fidx}>
+                            <i className="fa-solid fa-circle fs-5 me-2" />
+                            {feature}
+                          </p>
+                        ))
+                      ) : (
+                        <p className="d-flex align-items-center mb-3 text-muted">
+                          <i className="fa-solid fa-circle fs-5 me-2" />
+                          No extra features
+                        </p>
+                      )}
+                      <div className="mb-2">
+                        {plan.has_offer && plan.offer_price !== "0.00" ? (
+                          <span className="badge bg-success me-2">Offer: {plan.currency}{plan.offer_price}</span>
+                        ) : null}
+                        {plan.original_price ? (
+                          <span className="badge bg-secondary">Original: {plan.currency}{plan.original_price}</span>
+                        ) : null}
+                      </div>
+                    </div>
+                    {plan.subscription_type === 'default' ? (
+                      <Link to={route.courseCheckout} className="btn btn-start-free w-100 mt-auto">
+                        Start For Free
+                      </Link>
+                    ) : (
+                      <button
+                        className="btn btn-start-free w-100 mt-auto"
+                        onClick={() => navigate(route.courseCheckout, { state: { plan } })}
+                      >
+                        Buy Now
+                      </button>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </div>
-            <div className="col-xl-3 col-md-6 px-2 d-flex">
-              <div className="pricing-item flex-fill">
-                <h5 className="mb-2">Standard</h5>
-                <h1 className="mb-2">
-                  <sup className="fs-24 me-1">$</sup>50
-                </h1>
-                <p>
-                  Ideal for growing institutions that need advanced tools and
-                  greater flexibility.
-                </p>
-                <div className="border-top pt-3 mt-3">
-                  <p className="d-flex align-items-center mb-3">
-                    <i className="fa-solid fa-circle fs-5 me-2" />
-                    Access to 20 courses
-                  </p>
-                  <p className="d-flex align-items-center mb-3">
-                    <i className="fa-solid fa-circle fs-5 me-2" />
-                    Custom course certificates
-                  </p>
-                  <p className="d-flex align-items-center mb-3">
-                    <i className="fa-solid fa-circle fs-5 me-2" />
-                    Basic analytics
-                  </p>
-                  <p className="d-flex align-items-center mb-3">
-                    <i className="fa-solid fa-circle fs-5 me-2" />
-                    10 GB storage
-                  </p>
-                  <p className="d-flex align-items-center mb-3">
-                    <i className="fa-solid fa-circle fs-5 me-2" />
-                    Course scheduling
-                  </p>
-                  <p className="d-flex align-items-center mb-3">
-                    <i className="fa-solid fa-circle fs-5 me-2" />
-                    Priority email and chat support
-                  </p>
-                  <Link to={route.courseCheckout} className="btn btn-start-free w-100">
-                    Buy Now
-                  </Link>
-                </div>
-              </div>
-            </div>
-            <div className="col-xl-3 col-md-6 px-2 d-flex">
-              <div className="pricing-item flex-fill">
-                <h5 className="mb-2">Premium</h5>
-                <h1 className="mb-2">
-                  <sup className="fs-24 me-1">$</sup>100
-                </h1>
-                <p>
-                  Designed for large-scale learning with robust features and
-                  custom branding.
-                </p>
-                <div className="border-top pt-3 mt-3">
-                  <p className="d-flex align-items-center mb-3">
-                    <i className="fa-solid fa-circle fs-5 me-2" />
-                    Unlimited courses
-                  </p>
-                  <p className="d-flex align-items-center text-truncate mb-3">
-                    <i className="fa-solid fa-circle fs-5 me-2" />
-                    Advanced course creation tools
-                  </p>
-                  <p className="d-flex align-items-center mb-3">
-                    <i className="fa-solid fa-circle fs-5 me-2" />
-                    Detailed student analytics
-                  </p>
-                  <p className="d-flex align-items-center mb-3">
-                    <i className="fa-solid fa-circle fs-5 me-2" />
-                    100 GB storage
-                  </p>
-                  <p className="d-flex align-items-center text-truncate mb-3">
-                    <i className="fa-solid fa-circle fs-5 me-2" />
-                    Integration with third-party tools
-                  </p>
-                  <p className="d-flex align-items-center mb-3">
-                    <i className="fa-solid fa-circle fs-5 me-2" />
-                    Completion certificates
-                  </p>
-                  <Link to={route.courseCheckout} className="btn btn-start-free w-100">
-                    Buy Now
-                  </Link>
-                </div>
-              </div>
-            </div>
-            <div className="col-xl-3 col-md-6 px-2 d-flex">
-              <div className="pricing-item flex-fill">
-                <h5 className="fw-bold mb-2 pb-2">Benefits</h5>
-                <p className="d-flex align-items-center mb-3">
-                  <i className="fa-solid fa-circle fs-5 me-2" />
-                  Access to slack community
-                </p>
-                <p className="d-flex align-items-center mb-3">
-                  <i className="fa-solid fa-circle fs-5 me-2" />
-                  Access to support team
-                </p>
-                <p className="d-flex align-items-center mb-3">
-                  <i className="fa-solid fa-circle fs-5 me-2" />
-                  Algorithmic bidding
-                </p>
-                <p className="d-flex align-items-center mb-3">
-                  <i className="fa-solid fa-circle fs-5 me-2" />
-                  Keyword and ASIN harvesting
-                </p>
-                <h5 className="fw-bold mb-2 pb-2 mt-4">Features</h5>
-                <p className="d-flex align-items-center mb-3">
-                  <i className="fa-solid fa-circle fs-5 me-2" />
-                  Search term isolation
-                </p>
-                <p className="d-flex align-items-center mb-3">
-                  <i className="fa-solid fa-circle fs-5 me-2" />
-                  Total Sales Analytics
-                </p>
-                <p className="d-flex align-items-center mb-3">
-                  <i className="fa-solid fa-circle fs-5 me-2" />
-                  Best seller rank
-                </p>
-                <p className="d-flex align-items-center mb-3">
-                  <i className="fa-solid fa-circle fs-5 me-2" />
-                  Placement optimization
-                </p>
-                <Link to={route.courseCheckout} className="btn btn-start-free w-100">
-                  Start For Free
-                </Link>
-              </div>
-            </div>
-          </div>
-          <div className="table-responsive mt-4">
-            <table className="table table-price">
-              <thead>
-                <tr>
-                  <th className="bg-transparent" />
-                  <th className="bg-primary-100 text-primary">
-                    Self-Employed &amp; Freelance
-                  </th>
-                  <th className="bg-primary-100 text-primary" colSpan={2}>
-                    Small businesses that need accounting, invoicing or payroll
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr className="basic">
-                  <td className="border-0" />
-                  <td className="text-center">Basic</td>
-                  <td className="text-center">Team</td>
-                  <td className="text-center">Pro</td>
-                </tr>
-                <tr>
-                  <td>Separate business/personal</td>
-                  <td className="text-center">
-                    <i className="isax isax-tick-circle5 fs-24 text-success" />
-                  </td>
-                  <td className="text-center">
-                    <i className="isax isax-tick-circle5 fs-24 text-success" />
-                  </td>
-                  <td className="text-center">
-                    <i className="isax isax-tick-circle5 fs-24 text-success" />
-                  </td>
-                </tr>
-                <tr>
-                  <td>Track deductible mileage</td>
-                  <td className="text-center">
-                    <i className="isax isax-tick-circle5 fs-24 text-success" />
-                  </td>
-                  <td className="text-center">
-                    <i className="isax isax-tick-circle5 fs-24 text-success" />
-                  </td>
-                  <td className="text-center">
-                    <i className="isax isax-tick-circle5 fs-24 text-success" />
-                  </td>
-                </tr>
-                <tr>
-                  <td>Download online banking</td>
-                  <td className="text-center">
-                    <i className="isax isax-tick-circle5 fs-24 text-success" />
-                  </td>
-                  <td className="text-center">
-                    <i className="isax isax-tick-circle5 fs-24 text-success" />
-                  </td>
-                  <td className="text-center">
-                    <i className="isax isax-tick-circle5 fs-24 text-success" />
-                  </td>
-                </tr>
-                <tr>
-                  <td>Multi-device</td>
-                  <td className="text-center">
-                    <i className="isax isax-close-circle5 fs-24 text-danger" />
-                  </td>
-                  <td className="text-center">
-                    <i className="isax isax-tick-circle5 fs-24 text-success" />
-                  </td>
-                  <td className="text-center">
-                    <i className="isax isax-tick-circle5 fs-24 text-success" />
-                  </td>
-                </tr>
-                <tr>
-                  <td>Create invoices &amp; estimates</td>
-                  <td className="text-center">
-                    <i className="isax isax-close-circle5 fs-24 text-danger" />
-                  </td>
-                  <td className="text-center">
-                    <i className="isax isax-tick-circle5 fs-24 text-success" />
-                  </td>
-                  <td className="text-center">
-                    <i className="isax isax-tick-circle5 fs-24 text-success" />
-                  </td>
-                </tr>
-                <tr>
-                  <td>Manage VAT</td>
-                  <td className="text-center">
-                    <i className="isax isax-close-circle5 fs-24 text-danger" />
-                  </td>
-                  <td className="text-center">
-                    <i className="isax isax-tick-circle5 fs-24 text-success" />
-                  </td>
-                  <td className="text-center">
-                    <i className="isax isax-tick-circle5 fs-24 text-success" />
-                  </td>
-                </tr>
-                <tr>
-                  <td>Manage bills &amp; payments</td>
-                  <td className="text-center">
-                    <i className="isax isax-close-circle5 fs-24 text-danger" />
-                  </td>
-                  <td className="text-center">
-                    <i className="isax isax-close-circle5 fs-24 text-danger" />
-                  </td>
-                  <td className="text-center">
-                    <i className="isax isax-tick-circle5 fs-24 text-success" />
-                  </td>
-                </tr>
-                <tr>
-                  <td>Multiple currencies</td>
-                  <td className="text-center">
-                    <i className="isax isax-close-circle5 fs-24 text-danger" />
-                  </td>
-                  <td className="text-center">
-                    <i className="isax isax-close-circle5 fs-24 text-danger" />
-                  </td>
-                  <td className="text-center">
-                    <i className="isax isax-tick-circle5 fs-24 text-success" />
-                  </td>
-                </tr>
-                <tr>
-                  <td>Create budgets</td>
-                  <td className="text-center">
-                    <i className="isax isax-close-circle5 fs-24 text-danger" />
-                  </td>
-                  <td className="text-center">
-                    <i className="isax isax-close-circle5 fs-24 text-danger" />
-                  </td>
-                  <td className="text-center">
-                    <i className="isax isax-tick-circle5 fs-24 text-success" />
-                  </td>
-                </tr>
-                <tr>
-                  <td>Track time</td>
-                  <td className="text-center">
-                    <i className="isax isax-close-circle5 fs-24 text-danger" />
-                  </td>
-                  <td className="text-center">
-                    <i className="isax isax-close-circle5 fs-24 text-danger" />
-                  </td>
-                  <td className="text-center">
-                    <i className="isax isax-tick-circle5 fs-24 text-success" />
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+              ))
+            )}
           </div>
         </div>
       </section>
@@ -360,3 +123,4 @@ const PricePlanning = () => {
 };
 
 export default PricePlanning;
+// export default PricePlanning;

@@ -2,7 +2,7 @@ import React from "react";
 import Breadcrumb from "../../../core/common/Breadcrumb/breadcrumb";
 import { Link } from "react-router-dom";
 import { all_routes } from "../../router/all_routes";
-import StudentSidebar from "../common/studentSidebar";
+import StudentSidebar from "../common/CommonSidebar";
 import ProfileCard from "../common/profileCard";
 
 const StudentQuiz = () => {

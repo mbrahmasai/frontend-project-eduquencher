@@ -3,7 +3,7 @@ import Breadcrumb from "../../../core/common/Breadcrumb/breadcrumb";
 import { Link } from "react-router-dom";
 import { all_routes } from "../../router/all_routes";
 import ImageWithBasePath from "../../../core/common/imageWithBasePath";
-import StudentSidebar from "../common/studentSidebar";
+import StudentSidebar from "../common/CommonSidebar";
 import Table from "../../../core/common/dataTable/index";
 import { StudentRefferalData } from "../../../core/common/data/json/studentRefferalData";
 

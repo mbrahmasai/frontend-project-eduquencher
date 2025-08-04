@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import Breadcrumb from "../../../../core/common/Breadcrumb/breadcrumb";
 import SettingsLinks from "../settingsLinks/settingsLinks";
 import ProfileCard from "../../common/profileCard";
-import StudentSidebar from "../../common/studentSidebar";
+import StudentSidebar from "../../common/CommonSidebar";
 import ImageWithBasePath from "../../../../core/common/imageWithBasePath";
 import { Link } from "react-router-dom";
 

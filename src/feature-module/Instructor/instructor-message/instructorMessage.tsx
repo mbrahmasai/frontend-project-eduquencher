@@ -7,6 +7,7 @@ import { Link } from 'react-router-dom'
 import { all_routes } from '../../router/all_routes'
 import apiService from '../../../services/api/api.service'
 import { useAuth } from '../../../context/AuthContext'
+import { url } from 'inspector'
 
 const InstructorMessage = () => {
   const [showSearch, setShowSearch] = useState<any>(false);
@@ -127,12 +128,13 @@ const InstructorMessage = () => {
                                 onClick={() => handleChatClick(msg)}
                               >
                                 <div className="d-flex align-items-center">
+                                  {msg}
                                   <div className="avatar avatar-lg online avatar-rounded flex-shrink-0 me-2">
-                                    <ImageWithBasePath src="assets/img/user/user-29.jpg" alt="User Image" />
+                                    <ImageWithBasePath src={msg.tutor.photo} alt="User Image" />
                                   </div>
                                   <div>
                                     <h6 className="fs-16 fw-medium mb-1 d-flex align-items-center">
-                                      {msg.id || "Tutor"}
+                                      {msg.tutor.name || "Tutor"}
                                       <span className="msg-count badge badge-secondary d-flex align-items-center justify-content-center rounded-circle ms-2">
                                         {msg.unread_count || 0}
                                       </span>
@@ -181,7 +183,7 @@ const InstructorMessage = () => {
                                   <ImageWithBasePath src="assets/img/user/user-02.jpg" alt="User" />
                                 </div>
                                 <div>
-                                  <h6 className="fs-16 mb-1">Chat</h6>
+                                  <h6 className="fs-16 mb-1"> User Name</h6>
                                 </div>
                                 <div className="d-flex align-items-center send-action">
                                   <Link
@@ -256,7 +258,7 @@ const InstructorMessage = () => {
                             <ul className="list-unstyled p-0">
                               {chatMessages.length > 0 ? (
                                 chatMessages.map((message: any, idx: number) => (
-                                  <li key={message.id || idx} className={message.sender === 'me' ? 'sent-message-group' : 'media received'}>
+                                  <li key={message.tutor.name || idx} className={message.sender === 'me' ? 'sent-message-group' : 'media received'}>
                                     {message.sender !== 'me' ? (
                                       <ul>
                                         <li className="media sent d-flex align-items-end">
@@ -264,7 +266,7 @@ const InstructorMessage = () => {
                                             <div className="msg-box">
                                               <div className="d-flex align-items-end justify-content-end mb-1">
                                                 <div className="avatar avatar-md avatar-rounded flex-shrink-0 ms-2">
-                                                  <ImageWithBasePath src="assets/img/user/user-01.jpg" alt="User Image " />
+                                                  <ImageWithBasePath src={message.tutor.photo} alt="User Image " />
                                                 </div>
                                                 <div className="position-relative">
                                                   <div className="d-flex align-items-center justify-content-end mb-1">
@@ -289,7 +291,7 @@ const InstructorMessage = () => {
                                     ) : (
                                       <div className="d-flex align-items-end mb-1">
                                         <div className="avatar avatar-md avatar-rounded flex-shrink-0 me-2">
-                                          <ImageWithBasePath src="assets/img/user/user-02.jpg" alt="User Image " />
+                                          <ImageWithBasePath src={message.learner.photo} alt="User Image " />
                                         </div>
                                         <div className="media-body flex-grow-1">
                                           <div className="d-flex align-items-center mb-1">

@@ -1,8 +1,33 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Breadcrumb from "../../../core/common/Breadcrumb/breadcrumb";
 import { Link } from "react-router-dom";
+import { apiService } from '../../../services/api/api.service';
+import { useAuth } from "../../../context/AuthContext";
 
 const ContactUs = () => {
+  const [categories, setCategories] = useState<string[]>([]);
+  const [selectedCategory, setSelectedCategory] = useState('');
+  const [loadingCategories, setLoadingCategories] = useState(false);
+  const [catError, setCatError] = useState<string | null>(null);
+  const {idToken} = useAuth();
+
+
+  useEffect(() => {
+    const fetchCategories = async () => {
+      setLoadingCategories(true);
+      setCatError(null);
+      try {
+        const response = await apiService.getContactCategories(idToken || '');
+        setCategories(response.categories || []);
+      } catch (err: any) {
+        setCatError('Failed to load categories');
+      } finally {
+        setLoadingCategories(false);
+      }
+    };
+    fetchCategories();
+  }, []);
+
   return (
     <>
       <Breadcrumb title="Contact Us" />
@@ -141,6 +166,26 @@ const ContactUs = () => {
                             />
                           </div>
                         </div>
+                      </div>
+                      <div className="mb-4">
+                        <label className="form-label">Category <span className="ms-1 text-danger">*</span></label>
+                        {loadingCategories ? (
+                          <div>Loading categories...</div>
+                        ) : catError ? (
+                          <div className="text-danger">{catError}</div>
+                        ) : (
+                          <select
+                            className="form-control form-control-lg"
+                            value={selectedCategory}
+                            onChange={e => setSelectedCategory(e.target.value)}
+                            required
+                          >
+                            <option value="">Select a category</option>
+                            {categories.map((cat, idx) => (
+                              <option key={idx} value={cat}>{cat}</option>
+                            ))}
+                          </select>
+                        )}
                       </div>
                       <div className="mb-4">
                         <label className="form-label">Your Message</label>

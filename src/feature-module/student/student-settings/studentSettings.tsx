@@ -2,7 +2,7 @@ import React from "react";
 import { all_routes } from "../../router/all_routes";
 import Breadcrumb from "../../../core/common/Breadcrumb/breadcrumb";
 import ProfileCard from "../common/profileCard";
-import StudentSidebar from "../common/studentSidebar";
+import StudentSidebar from "../common/CommonSidebar";
 import { Link } from "react-router-dom";
 import SettingsLinks from "./settingsLinks/settingsLinks";
 import ImageWithBasePath from "../../../core/common/imageWithBasePath";
@@ -21,15 +21,15 @@ const StudentSettings = () => {
 
   return (
     <>
-      <Breadcrumb title="Settings" />
+      {/* <Breadcrumb title="Settings" /> */}
       <div className="content">
         <div className="container">
           {/* profile box */}
-          <ProfileCard />
+          {/* <ProfileCard /> */}
           {/* profile box */}
           <div className="row">
             {/* sidebar */}
-            <StudentSidebar />
+            {/* <StudentSidebar /> */}
             {/* sidebar */}
             <div className="col-lg-9">
               <div className="mb-3">

@@ -103,7 +103,7 @@ const Master = () => {
                   >
                     <div className="join-mentor-img">
                       <ImageWithBasePath
-                        src="assets/img/feature/feature-18.jpg"
+                        src="assets_new/images/aboutus/AboutUsImg1.png"
                         alt="Img"
                         className="img-fluid rounded-4"
                       />
@@ -124,7 +124,7 @@ const Master = () => {
                   >
                     <div className="join-mentor-img">
                       <ImageWithBasePath
-                        src="assets/img/feature/feature-19.jpg"
+                        src="assets_new/images/aboutus/AboutUsImg2.png"
                         alt="Img"
                         className="img-fluid rounded-4"
                       />
@@ -175,7 +175,7 @@ const Master = () => {
                   >
                     <div className="join-mentor-img">
                       <ImageWithBasePath
-                        src="assets/img/feature/feature-20.jpg"
+                        src="assets_new/images/aboutus/AboutUsImg3.png"
                         alt="Img"
                         className="img-fluid rounded-4"
                       />
@@ -196,7 +196,7 @@ const Master = () => {
                   >
                     <div className="join-mentor-img">
                       <ImageWithBasePath
-                        src="assets/img/feature/feature-19.jpg"
+                        src="assets_new/images/aboutus/AboutUsImg4.png"
                         alt="Img"
                         className="img-fluid rounded-4"
                       />

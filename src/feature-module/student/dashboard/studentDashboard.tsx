@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import Breadcrumb from '../../../core/common/Breadcrumb/breadcrumb'
 import ProfileCard from '../common/profileCard'
-import StudentSidebar from '../common/studentSidebar'
+import StudentSidebar from '../common/CommonSidebar'
 import CircleProgress from '../../Instructor/instructor-dashboard/circleProgress'
 import { Link } from 'react-router-dom'
 import ImageWithBasePath from '../../../core/common/imageWithBasePath'
@@ -18,15 +18,18 @@ const StudentDashboard = () => {
     };
   return (
     <>
-    <Breadcrumb title='Dashboard'/>
+    {/* <Breadcrumb title='Dashboard'/> */}
     <div className="content">
   <div className="container">
     {/* profile box */}
-   <ProfileCard/>
+   {/* <ProfileCard/> */}
     {/* profile box */}
+
     <div className="row">
       {/* sidebar */}
-      <StudentSidebar/>
+      {/* <CommonSidebar/> */}
+      {/* <StudentSidebar/> */}
+
       {/* sidebar */}
       <div className="col-lg-9">
         <div className="card bg-light quiz-ans-card">
