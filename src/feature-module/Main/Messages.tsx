@@ -58,32 +58,35 @@ const Message = () => {
     }
   };
 
-  // Handle chat click: start chat and load messages
+  // Handle chat click: only start chat if no existing chatId, otherwise just load messages
   const handleChatClick = async (chat: any) => {
-    startChat(chat);
-  };
-  const startChat = async (chat: any) => {
     setLoadingChat(true);
     try {
-      // Pass learner_id and tutor_id from chat object
-      const payload = {
-        learner_id: chat.learner_id,
-        tutor_id: chat.tutor_id,
-      };
-      const startResponse = await apiService.startChat(payload, idToken||'');
-      const chatId = startResponse.data?.id;
-      // Only proceed if chatId is valid (not empty string or null/undefined)
-      if (chatId) {
-        setActiveChatId(chatId);
-        const response = await apiService.getChatMessages(chatId, idToken||'');
+      // If chat.id exists, just load messages for that chat
+      if (chat.id) {
+        setActiveChatId(chat.id);
+        const response = await apiService.getChatMessages(chat.id, idToken||'');
         setChatMessages(response.data || []);
       } else {
-        setActiveChatId(null);
-        setChatMessages([]);
-        console.error('No valid chatId returned from startChat');
+        // No existing chat, so start a new one
+        const payload = {
+          learner_id: chat.learner_id,
+          tutor_id: chat.tutor_id,
+        };
+        const startResponse = await apiService.startChat(payload, idToken||'');
+        const chatId = startResponse.data?.id;
+        if (chatId) {
+          setActiveChatId(chatId);
+          const response = await apiService.getChatMessages(chatId, idToken||'');
+          setChatMessages(response.data || []);
+        } else {
+          setActiveChatId(null);
+          setChatMessages([]);
+          console.error('No valid chatId returned from startChat');
+        }
       }
     } catch (error) {
-      console.error('Error starting chat:', error);
+      console.error('Error starting or loading chat:', error);
       setChatMessages([]);
     } finally {
       setLoadingChat(false);
@@ -96,7 +99,7 @@ const Message = () => {
       <div className="content">
         <div className="container">
           {/* <ProfileCard /> */}
-          <div className="row">
+          <div className="row h-100">
             {/* <InstructorSidebar /> */}
             <div className="col-lg-9">
               <div className="instructor-message">
