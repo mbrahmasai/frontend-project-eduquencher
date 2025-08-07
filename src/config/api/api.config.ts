@@ -121,6 +121,9 @@ export interface ApiEndpoints {
     getSections: string;
     saveAnswers: string;
     submitAnswers: string;
+    getProgress: string;
+    getSectionByStep: string;
+    getSectionAnswers: string;
   };
   landing: {
     getCourses: string;
@@ -312,6 +315,9 @@ export const API_ENDPOINTS: ApiEndpoints = {
     getSections: '/user/questionnaires/:uqId/sections', // GET
     saveAnswers: '/user/questionnaires/:uqId/answers', // POST
     submitAnswers: '/user/questionnaires/:uqId/complete', // POST
+    getProgress: '/user/questionnaires/:uqId/progress', // GET
+    getSectionByStep: '/user/questionnaires/:uqId/sections/:stepkey', // GET
+    getSectionAnswers: '/user/questionnaires/:uqId/sections/:stepkey/answers', // GET
   },
 
   landing: {

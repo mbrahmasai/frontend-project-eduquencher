@@ -478,6 +478,25 @@ class ApiService {
   }
 
   // =============================
+  // Questionnaire Progress & Sections APIs
+  // =============================
+
+  async getQuestionnaireProgress(uqId: string, token: string) {
+    const endpoint = buildEndpoint(API_ENDPOINTS.questionnaire.getProgress, { uqId });
+    return this.request(endpoint, {}, token);
+  }
+
+  async getQuestionnaireSectionByStep(uqId: string, stepkey: string, token: string) {
+    const endpoint = buildEndpoint(API_ENDPOINTS.questionnaire.getSectionByStep, { uqId, stepkey });
+    return this.request(endpoint, {}, token);
+  }
+
+  async getQuestionnaireSectionAnswers(uqId: string, stepkey: string, token: string) {
+    const endpoint = buildEndpoint(API_ENDPOINTS.questionnaire.getSectionAnswers, { uqId, stepkey });
+    return this.request(endpoint, {}, token);
+  }
+
+  // =============================
   // Explore (Landing/Tutors) APIs
   // =============================
   async getLandingCourses(token: string, params?: Record<string, any>) {
