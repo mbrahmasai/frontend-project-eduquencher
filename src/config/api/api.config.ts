@@ -142,6 +142,23 @@ export interface ApiEndpoints {
     uploadAttachment: string; // POST
     getCategories: string; // GET
   };
+  talentlms: {
+    createUser: string; // POST
+  };
+  booking: {
+    createBooking: string; // POST
+    getBooking: string; // GET
+    getBookingDetails: string; // GET
+    confirmBooking: string; // PUT
+    completeBooking: string; // PUT
+    updateBooking: string; // PUT
+    cancelBooking: string; // DELETE
+  };
+  calendar: {
+    getEvents: string; // GET (query params: start_date, end_date, view)
+    getStats: string; // GET
+  };
+  
 }
 
 // Get current environment configuration
@@ -316,11 +333,31 @@ export const API_ENDPOINTS: ApiEndpoints = {
   },
 
   contactus: {
-    createTicket: '/contact-us', // POST
-    checkTicketStatus: '/contact-us/status/:ticket_id', // GET
-    uploadAttachment: '/contact-us/upload', // POST
-    getCategories: '/contact-us/categories', // GET
-  }
+    createTicket: '/user/contact-us', // POST
+    checkTicketStatus: '/user/contact-us/status/:ticket_id', // GET
+    uploadAttachment: '/user/contact-us/upload', // POST
+    getCategories: '/user/contact-us/categories', // GET
+  },
+
+
+  talentlms: {
+    createUser: '/talentlms/user', // POST
+  },
+
+  booking: {
+    createBooking: '/user/booking/create', // POST
+    getBooking: '/user/booking/:booking_id', // GET
+    getBookingDetails: '/user/booking/bookings/:booking_id', // GET
+    confirmBooking: '/user/booking/bookings/:booking_id/confirm', // PUT
+    cancelBooking: '/user/booking/bookings/:booking_id/cancel', // PUT
+    completeBooking: '/user/booking/bookings/:booking_id/complete', // PUT
+    updateBooking: '/user/booking/:booking_id', // PUT
+  },
+
+  calendar: {
+    getEvents: '/user/booking/calendar/events', // GET (query params: start_date, end_date, view)
+    getStats: '/user/booking/calendar/stats', // GET
+  },
 
 };
 

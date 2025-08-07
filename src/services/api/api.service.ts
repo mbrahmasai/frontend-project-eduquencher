@@ -1,4 +1,3 @@
-
 import { getApiConfig, API_ENDPOINTS, buildEndpoint } from '../../config/api/api.config';
 import { useAuth } from '../../context/AuthContext';
 
@@ -470,10 +469,11 @@ class ApiService {
     }, token);
   }
 
-  async submitQuestionnaireAnswers(uqId: string, token: string) {
+  async submitQuestionnaireAnswers(uqId: string, answers: any, token: string) {
     const endpoint = buildEndpoint(API_ENDPOINTS.questionnaire.submitAnswers, { uqId });
     return this.request(endpoint, {
       method: 'POST',
+      body: JSON.stringify(answers),
     }, token);
   }
 
@@ -557,6 +557,106 @@ class ApiService {
   async getContactCategories(token: string) {
     return this.request(API_ENDPOINTS.contactus.getCategories, {}, token);
   }
+
+  // =============================
+  // Bookings
+  // =============================
+
+
+
+
+
+  // =============================
+  // Bookings APIs
+  // =============================
+
+  async getBookingDetails(bookingId: string, token: string) {
+    const endpoint = buildEndpoint(API_ENDPOINTS.booking.getBookingDetails, { booking_id: bookingId });
+    return this.request(endpoint, {}, token);
+  }
+
+  async confirmBooking(bookingId: string, token: string) {
+    const endpoint = buildEndpoint(API_ENDPOINTS.booking.confirmBooking, { booking_id: bookingId });
+    return this.request(endpoint, {
+      method: 'PUT',
+    }, token);
+  }
+
+  async cancelBooking(bookingId: string, token: string) {
+    const endpoint = buildEndpoint(API_ENDPOINTS.booking.cancelBooking, { booking_id: bookingId });
+    return this.request(endpoint, {
+      method: 'PUT',
+    }, token);
+  }
+
+  async completeBooking(bookingId: string, token: string) {
+    const endpoint = buildEndpoint(API_ENDPOINTS.booking.completeBooking, { booking_id: bookingId });
+    return this.request(endpoint, {
+      method: 'PUT',
+    }, token);
+  }
+
+  // =============================
+  // Calendar APIs
+  // =============================
+
+  async getCalendarEvents(params: {
+    start_date: string;
+    end_date: string;
+    view?: string;
+  }, token: string) {
+    let endpoint = API_ENDPOINTS.calendar.getEvents;
+    const query = new URLSearchParams();
+    query.append('start_date', params.start_date);
+    query.append('end_date', params.end_date);
+    if (params.view) query.append('view', params.view);
+    endpoint += `?${query.toString()}`;
+    return this.request(endpoint, {}, token);
+  }
+
+  async getCalendarStats(token: string) {
+    return this.request(API_ENDPOINTS.calendar.getStats, {}, token);
+  }
+
+  // =============================
+  // TalentLMS APIs
+  // =============================
+
+  /**
+   * Create a TalentLMS user via API (form-data, Basic Auth)
+   * @param userData { first_name, last_name, email, login, password }
+   * @param basicAuth Basic Auth string (e.g. 'Basic ...')
+   */
+  async signupTalentLmsUser(userData: {
+    first_name: string;
+    last_name: string;
+    email: string;
+    login: string;
+    password: string;
+  }, basicAuth: string) {
+    const formData = new FormData();
+    formData.append('first_name', userData.first_name);
+    formData.append('last_name', userData.last_name);
+    formData.append('email', userData.email);
+    formData.append('login', userData.login);
+    formData.append('password', userData.password);
+
+    const endpoint = 'https://eduquencher.talentlms.com/api/v1/usersignup';
+
+    return fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Authorization': basicAuth
+      },
+      body: formData
+    }).then(async (res) => {
+      if (!res.ok) throw new Error(`TalentLMS signup failed: ${res.status}`);
+      return await res.json();
+    });
+  }
+
+
+
 }
 
 export const apiService = new ApiService();
