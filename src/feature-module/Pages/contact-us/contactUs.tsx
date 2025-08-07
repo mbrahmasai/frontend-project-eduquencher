@@ -30,11 +30,11 @@ const ContactUs = () => {
 
   return (
     <>
-      <Breadcrumb title="Contact Us" />
+      {/* <Breadcrumb title="Contact Us" /> */}
 
-      <section className="contact-sec">
+      {/* <section className="contact-sec"> */}
         <div className="container">
-          <div className="contact-info">
+          <div className="contact-info col-lg-12">
             <div className="row row-gap-3">
               {/* Address info */}
               <div className="col-lg-4 col-md-6">
@@ -103,8 +103,8 @@ const ContactUs = () => {
             </div>
           </div>
           <div className="bg-light border rounded-4 p-4 p-sm-5 p-md-6">
-            <div className="row align-items-center">
-              <div className="col-lg-6">
+            <div className="col align-items-center">
+              <div className="col-lg-12">
                 <div className="contact-details">
                   <div className="section-header">
                     <span className="section-badge">Contact Us</span>
@@ -117,7 +117,7 @@ const ContactUs = () => {
                   </div>
                 </div>
               </div>
-              <div className="col-lg-6">
+              <div className="col-lg-12">
                 <div className="card mb-0">
                   <div className="card-body p-4 p-sm-5 p-md-6">
                     <h4 className="mb-3">Send Us Message</h4>
@@ -218,7 +218,7 @@ const ContactUs = () => {
             />
           </div>
         </div>
-      </section>
+      {/* </section> */}
     </>
   );
 };
