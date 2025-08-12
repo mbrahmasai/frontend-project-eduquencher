@@ -154,5 +154,10 @@ export const all_routes = {
 
     // Tutor
     CreateTutorProfile: "/tutor/create-profile",
-    createtutoravailability: "/tutor/create-availability"
+    createtutoravailability: "/tutor/create-availability",
+
+    // payment
+    createPayment: "/payment",
+    paymentSuccess: "/payment/success",
+    paymentFailure: "/payment/failure"
 };

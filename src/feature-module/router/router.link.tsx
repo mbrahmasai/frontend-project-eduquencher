@@ -111,6 +111,7 @@ import EventDetails from "../Main/Calendar/EventDetails";
 import MSCourseDetails from "../Main/CourseDetails";
 import CreateTutorAvailability from "../Main/Tutor/CreateTutorAvailability";
 import CreateTutorProfile from "../Main/Tutor/createtutorprofile";
+import StripeCheckoutForm from "../Payments/StripeCheckoutForm";
 
 
 const routes = all_routes;
@@ -228,6 +229,11 @@ export const publicRoutes = [
     element: <PrivacyPolicy />,
     route: Route,
   },
+  {
+    path: routes.createPayment,
+    element: <StripeCheckoutForm />,
+    route: Route,
+  }
 ];
 
 export const privateRoutes = [
@@ -746,6 +752,11 @@ export const privateRoutes = [
   {
     path: routes.CreateTutorProfile,
     element: <CreateTutorProfile />,
+    route: Route,
+  },
+  {
+    path: routes.createPayment,
+    element: <StripeCheckoutForm />,
     route: Route,
   }
 
