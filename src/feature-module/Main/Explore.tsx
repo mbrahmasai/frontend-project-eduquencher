@@ -2,6 +2,7 @@ import React from "react";
 import CourseList from "../Courses/course-list/courseList";
 import CourseGrid from "../Courses/courses-grid/courseGrid";
 import InstructorGrid from "../student/explore/instructorGrid";
+import MicrosoftCourses from "./MicrosoftCourses";
 
 const explore = () => {
     return (
@@ -11,6 +12,7 @@ const explore = () => {
             <CourseGrid />
             <h1>Explore Tutors</h1>
             <InstructorGrid />
+            <MicrosoftCourses />
         </div>
     );
 }

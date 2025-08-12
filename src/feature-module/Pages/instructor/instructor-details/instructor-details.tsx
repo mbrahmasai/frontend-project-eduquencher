@@ -84,7 +84,7 @@ const InstructorDetails = () => {
 
   return (
     <>
-      {/* <Breadcrumb title="Instructor Details" /> */}
+      <Breadcrumb title="Instructor Details" />
 
       {/* Instructor */}
       <div className="instructor-detail-content">

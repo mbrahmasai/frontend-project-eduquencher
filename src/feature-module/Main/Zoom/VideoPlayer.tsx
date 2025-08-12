@@ -1,0 +1,279 @@
+import React, { useEffect, useState, useRef } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import uitoolkit from "@zoom/videosdk-ui-toolkit";
+import "@zoom/videosdk-ui-toolkit/dist/videosdk-ui-toolkit.css";
+
+const VideoPlayer: React.FC = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  // Recording state and refs
+  const [isRecording, setIsRecording] = useState(false);
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const recordedChunksRef = useRef<Blob[]>([]);
+
+  // Whiteboard overlay state
+  const [showWhiteboard, setShowWhiteboard] = useState(false);
+  const [penColor, setPenColor] = useState("#000000");
+  const [isEraserOn, setIsEraserOn] = useState(false);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const ctxRef = useRef<CanvasRenderingContext2D | null>(null);
+  const drawing = useRef(false);
+
+  // Session joined state — controls button visibility
+  const [sessionStarted, setSessionStarted] = useState(false);
+
+  useEffect(() => {
+    const searchParams = new URLSearchParams(location.search);
+    const sessionNameFromUrl = searchParams.get("sessionName");
+    const userNameFromUrl = searchParams.get("userName");
+    const isHostFromUrl = searchParams.get("isHost") === "true";
+
+    const {
+      sessionName: sessionNameFromState,
+      userName: userNameFromState,
+      sessionPasscode: sessionPasscodeFromState,
+      isHost: isHostFromState,
+    } = (location.state as any) || {};
+
+    const sessionName = sessionNameFromState || sessionNameFromUrl;
+    const userName = userNameFromState || userNameFromUrl;
+    const isHost = typeof isHostFromState === "boolean" ? isHostFromState : isHostFromUrl;
+    const sessionPasscode = sessionPasscodeFromState || "";
+
+    if (!sessionName) {
+      window.alert("Session name is required.");
+      navigate("/");
+      return;
+    }
+
+    const role = isHost ? 1 : 0;
+    const name = userName || `User_${Math.floor(Math.random() * 1000)}`;
+    const passcode = sessionPasscode;
+
+    async function startSession() {
+      try {
+        const res = await fetch(
+          `http://localhost:4000/generate_jwt?sessionName=${encodeURIComponent(sessionName)}&role=${role}`
+        );
+        const data = await res.json();
+        const token = data.token;
+
+        const sessionContainer = document.getElementById("sessionContainer");
+
+        const config = {
+          videoSDKJWT: token,
+          sessionName,
+          userName: name,
+          sessionPasscode: passcode,
+          features: [
+            "video",
+            "audio",
+            "chat",
+            "share",
+            "preview",
+            "users",
+            "settings",
+            "viewMode",
+            "leave",
+            "header",
+            "footer",
+          ],
+        };
+
+        uitoolkit.joinSession(sessionContainer, config);
+
+        uitoolkit.onSessionJoined(() => {
+          setSessionStarted(true);
+        });
+
+        uitoolkit.onSessionDestroyed(() => {
+          uitoolkit.destroy();
+          setSessionStarted(false);
+          navigate("/");
+        });
+      } catch (err) {
+        console.error(err);
+        window.alert("Failed to join session. See console for details.");
+        navigate("/");
+      }
+    }
+
+    startSession();
+  }, [location, navigate]);
+
+  // Recording functions
+  const startRecording = async () => {
+    try {
+      const stream = await navigator.mediaDevices.getDisplayMedia({
+        video: {
+          displaySurface: "browser",
+          logicalSurface: true,
+          preferCurrentTab: true,
+        },
+        audio: true,
+      });
+
+      recordedChunksRef.current = [];
+
+      const mediaRecorder = new MediaRecorder(stream);
+      mediaRecorderRef.current = mediaRecorder;
+
+      mediaRecorder.ondataavailable = (event: BlobEvent) => {
+        if (event.data.size > 0) {
+          recordedChunksRef.current.push(event.data);
+        }
+      };
+
+      mediaRecorder.onstop = () => {
+        const blob = new Blob(recordedChunksRef.current, { type: "video/webm" });
+        const url = URL.createObjectURL(blob);
+
+        const a = document.createElement("a");
+        a.style.display = "none";
+        a.href = url;
+        a.download = `zoom-recording-${Date.now()}.webm`;
+        document.body.appendChild(a);
+        a.click();
+        window.URL.revokeObjectURL(url);
+        a.remove();
+      };
+
+      mediaRecorder.start();
+      setIsRecording(true);
+    } catch (err) {
+      window.alert("Recording permission denied or failed to start.");
+      console.error(err);
+    }
+  };
+
+  const stopRecording = () => {
+    if (mediaRecorderRef.current) {
+      mediaRecorderRef.current.stop();
+      setIsRecording(false);
+    }
+  };
+
+  // Setup canvas size once when whiteboard opens
+  useEffect(() => {
+    if (showWhiteboard && canvasRef.current) {
+      const canvas = canvasRef.current;
+      canvas.width = window.innerWidth * 0.7;
+      canvas.height = window.innerHeight * 0.7;
+      const ctx = canvas.getContext("2d");
+      if (ctx) {
+        ctx.lineCap = "round";
+        ctxRef.current = ctx;
+      }
+    }
+  }, [showWhiteboard]);
+
+  // Update stroke style & width dynamically on penColor or eraser toggle
+  useEffect(() => {
+    if (ctxRef.current) {
+      ctxRef.current.lineWidth = isEraserOn ? 10 : 3;
+      ctxRef.current.strokeStyle = isEraserOn ? "white" : penColor;
+    }
+  }, [penColor, isEraserOn]);
+
+  // Drawing handlers
+  const startDrawing = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    drawing.current = true;
+    const rect = canvasRef.current!.getBoundingClientRect();
+    ctxRef.current!.beginPath();
+    ctxRef.current!.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+  };
+
+  const draw = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    if (!drawing.current) return;
+    const rect = canvasRef.current!.getBoundingClientRect();
+    ctxRef.current!.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+    ctxRef.current!.stroke();
+  };
+
+  const stopDrawing = () => {
+    drawing.current = false;
+  };
+
+  const clearWhiteboard = () => {
+    if (canvasRef.current && ctxRef.current) {
+      ctxRef.current.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
+    }
+  };
+
+  return (
+    <>
+      {/* Controls only shown after session joined */}
+      {sessionStarted && (
+        <div className="position-fixed top-0 end-0 p-4" style={{ zIndex: 999 }}>
+          <div className="d-flex flex-column gap-2 align-items-end">
+            {!isRecording ? (
+              <button className="btn btn-success mb-2" onClick={startRecording}>
+                <i className="isax isax-record-circle me-2" /> Start Recording
+              </button>
+            ) : (
+              <button className="btn btn-danger mb-2" onClick={stopRecording}>
+                <i className="isax isax-stop me-2" /> Stop & Save
+              </button>
+            )}
+            <button className="btn btn-primary mb-2" onClick={() => setShowWhiteboard(true)}>
+              <i className="isax isax-edit-2 me-2" /> Whiteboard
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Zoom session container */}
+      <div id="sessionContainer" style={{ width: "100%", height: "100vh" }}></div>
+
+      {/* Whiteboard Modal Overlay */}
+      {showWhiteboard && (
+        <div
+          className="position-fixed top-0 start-0 w-100 h-100 d-flex justify-content-center align-items-center"
+          style={{ background: "rgba(0,0,0,0.3)", zIndex: 10000 }}
+        >
+          <div
+            className="bg-white border border-primary rounded shadow p-3"
+            style={{ width: "70vw", height: "70vh", display: "flex", flexDirection: "column", userSelect: "none" }}
+          >
+            <div className="d-flex justify-content-between align-items-center mb-2">
+              <h3 className="mb-0">Whiteboard</h3>
+              <div className="d-flex align-items-center gap-2">
+                <input
+                  type="color"
+                  value={penColor}
+                  onChange={e => setPenColor(e.target.value)}
+                  title="Select pen color"
+                  disabled={isEraserOn}
+                  style={{ cursor: isEraserOn ? "not-allowed" : "pointer", width: 40, height: 30, border: "none" }}
+                />
+                <button
+                  className={`btn ${isEraserOn ? "btn-danger" : "btn-primary"} btn-sm`}
+                  onClick={() => setIsEraserOn(!isEraserOn)}
+                >
+                  {isEraserOn ? "Pen" : "Eraser"}
+                </button>
+                <button className="btn btn-primary btn-sm" onClick={clearWhiteboard}>
+                  Clear
+                </button>
+                <button className="btn btn-danger btn-sm" onClick={() => setShowWhiteboard(false)}>
+                  Close
+                </button>
+              </div>
+            </div>
+            <canvas
+              ref={canvasRef}
+              style={{ flex: 1, border: "1px solid #ccc", borderRadius: 5, cursor: "crosshair" }}
+              onMouseDown={startDrawing}
+              onMouseMove={draw}
+              onMouseUp={stopDrawing}
+              onMouseLeave={stopDrawing}
+            />
+          </div>
+        </div>
+      )}
+    </>
+  );
+};
+
+export default VideoPlayer;

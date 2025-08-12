@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Button, Form, InputGroup } from 'react-bootstrap';
 import { useAuth } from '../../context/AuthContext';
 
@@ -20,6 +20,7 @@ const AccessTokenCopy: React.FC = () => {
     navigator.clipboard.writeText(idToken || '');
     setCopied(true);
   };
+
 
   return (
     <div className="container mt-5">

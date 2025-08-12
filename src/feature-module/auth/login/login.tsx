@@ -50,7 +50,7 @@ const Login = () => {
   const navigate = useNavigate();
 
 
-  
+
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
     setError("");
@@ -59,10 +59,14 @@ const Login = () => {
       const { token, user } = await loginWithEmail(email, password) as { token: string, user: GoogleUser };
       const rolesArray = user?.data?.roles ?? [];
       const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
+
+      console.log("User roles:", roleNames);
       if (roleNames.includes('learner')) {
         navigate(route.studentDashboard);
+      } else if (roleNames.includes('tutor')) {
+        navigate(route.studentDashboard);
       } else {
-        navigate(route.homethree);
+        navigate(route.about_us);
       }
     } catch (err: any) {
       setError(err?.message || "Login failed. Please check your credentials.");

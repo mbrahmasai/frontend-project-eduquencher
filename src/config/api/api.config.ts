@@ -339,10 +339,10 @@ export const API_ENDPOINTS: ApiEndpoints = {
   },
 
   contactus: {
-    createTicket: '/user/contact-us', // POST
-    checkTicketStatus: '/user/contact-us/status/:ticket_id', // GET
-    uploadAttachment: '/user/contact-us/upload', // POST
-    getCategories: '/user/contact-us/categories', // GET
+    createTicket: '/contact-us', // POST
+    checkTicketStatus: '/contact-us/status/:ticket_id', // GET
+    uploadAttachment: '/contact-us/upload', // POST
+    getCategories: '/contact-us/categories', // GET
   },
 
 

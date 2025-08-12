@@ -10,10 +10,13 @@ import { i } from 'msw/lib/core/HttpResponse-DWu36LsY'
 import ProfileCard from '../../student/common/profileCard'
 
 const BlogLeftSidebar = () => {
+  const [sortBy, setSortBy] = useState('desc'); // 'desc' for latest, 'asc' for oldest
   const { idToken } = useAuth();
   const [blogs, setBlogs] = useState<any[]>([]);
   const [categories, setCategories] = useState<any[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('');
   const blogsPerPage = 4;
   useEffect(() => {
     const fetchBlogs = async () => {
@@ -35,48 +38,98 @@ const BlogLeftSidebar = () => {
     blogcategories();
   }, [idToken]);
 
+  // Filter blogs by search term and category
+  const filteredBlogs = blogs.filter(blog => {
+    const search = searchTerm.trim().toLowerCase();
+    const matchesSearch = !search || (
+      (blog.title && blog.title.toLowerCase().includes(search)) ||
+      (blog.summary && blog.summary.toLowerCase().includes(search)) ||
+      (blog.category_name && blog.category_name.toLowerCase().includes(search)) ||
+      (blog.meta_tags?.author && blog.meta_tags.author.toLowerCase().includes(search))
+    );
+    const matchesCategory = !selectedCategory || String(blog.category_id) === selectedCategory;
+    return matchesSearch && matchesCategory;
+  });
+
+  // Show all categories in the dropdown, regardless of selection or filtering
+  const allCategories = categories;
+  // console.log('All Categories:', allCategories);
   const indexOfLastBlog = currentPage * blogsPerPage;
   const indexOfFirstBlog = indexOfLastBlog - blogsPerPage;
-  const currentBlogs = blogs.slice(indexOfFirstBlog, indexOfLastBlog);
-  const totalPages = Math.ceil(blogs.length / blogsPerPage)
+  // Helper to parse 'DD MMM YYYY' or ISO, fallback to published_at if available
+  function parseCustomDate(dateStr: string | undefined) {
+    if (!dateStr) return new Date(0);
+    // Try ISO first
+    const iso = Date.parse(dateStr);
+    if (!isNaN(iso)) return new Date(iso);
+    // Try 'DD MMM YYYY'
+    const parts = dateStr.split(' ');
+    if (parts.length === 3) {
+      const [day, monthStr, year] = parts;
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const month = months.indexOf(monthStr);
+      if (month !== -1) {
+        return new Date(Number(year), month, Number(day));
+      }
+    }
+    return new Date(0);
+  }
+  // Sort blogs by created_at or published_at before paginating
+  const sortedBlogs = [...filteredBlogs].sort((a, b) => {
+    // Prefer published_at if available, else created_at
+    const dateA = parseCustomDate(a.published_at || a.created_at);
+    const dateB = parseCustomDate(b.published_at || b.created_at);
+    return sortBy === 'asc' ? dateA.getTime() - dateB.getTime() : dateB.getTime() - dateA.getTime();
+  });
+  const currentBlogs = sortedBlogs.slice(indexOfFirstBlog, indexOfLastBlog);
+  const totalPages = Math.ceil(filteredBlogs.length / blogsPerPage);
   return (
     <>
       {/* <Breadcrumb title='Blog Left Sidebar' /> */}
       <div className="content">
         <div className="container">
           <div className="row">
-            {/* Blog Sidebar */}
-            <div className="col-lg-4 sidebar-left mt-4 mt-lg-0 theiaStickySidebar">
-              {/* Search */}
-              <div className="search-widget blog-search blog-widget">
-                <div>
-                  <h5 className="mb-3 fs-18">Search</h5>
-                  <form className="search-form">
-                    <div className="position-relative">
-                      <input
-                        type="text"
-                        placeholder="Search..."
-                        className="form-control"
-                      />
-                      <button type="submit" className="search-btn">
-                        <i className="isax isax-search-normal-1" />
-                      </button>
-                    </div>
-                  </form>
+
+            {/* /Blog Sidebar */}
+            {/* <div className="col-lg-8"> */}
+              {/* Search and Categories in a row */}
+              {/* <div className="d-flex align-items-start mb-4" style={{ gap: '1rem' }}> */}
+                {/* Search */}
+                {/* <div className="search-widget blog-search blog-widget flex-fill" style={{ minWidth: 0 }}>
+                  <div>
+                    <h5 className="mb-3 fs-18">Search</h5>
+                    <form className="search-form" onSubmit={e => e.preventDefault()}>
+                      <div className="position-relative">
+                        <input
+                          type="text"
+                          placeholder="Search..."
+                          className="form-control"
+                          value={searchTerm}
+                          onChange={e => {
+                            setSearchTerm(e.target.value);
+                            setCurrentPage(1);
+                          }}
+                        />
+                        <button type="submit" className="search-btn">
+                          <i className="isax isax-search-normal-1" />
+                        </button>
+                      </div>
+                    </form>
+                  </div>
                 </div>
-              </div>
+              </div> */}
               {/* /Search */}
               {/* Categories */}
-              <div className="blog-widget">
+              {/* <div className="blog-widget">
                 <h5 className="fs-18 mb-3">Categories</h5>
                 <div className="categories-list">
-                  <h6>
+                  <h6> */}
                     {/* <Link to="#">
                       <i className="isax isax-arrow-right-3 fs-14 text-secondary fw-bold" />{" "}
                       Business<span className="float-end">04</span>{" "}
                     </Link> */}
 
-                    {categories.length === 0 ? (
+                    {/* {categories.length === 0 ? (
                       <p className="text-muted">No categories found.</p>
                     ) : (
                       categories.map((category) => (
@@ -90,7 +143,7 @@ const BlogLeftSidebar = () => {
                       ))
                     )}
 
-                  </h6>
+                  </h6> */}
                   {/* <h6>
                     <Link to="#">
                       <i className="isax isax-arrow-right-3 fs-14 text-secondary fw-bold" />{" "}
@@ -115,11 +168,11 @@ const BlogLeftSidebar = () => {
                       Web Design<span className="float-end">15</span>
                     </Link>
                   </h6> */}
-                </div>
-              </div>
+                {/* </div> */}
+              {/* </div> */}
               {/* /Categories */}
               {/* Latest Posts */}
-              <div className="blog-widget">
+              {/* <div className="blog-widget">
                 <h5 className="fs-18 mb-3">Recent Blogs</h5>
                 <ul className="recent-blog-list">
                   {blogs.map((blog) => (
@@ -155,10 +208,10 @@ const BlogLeftSidebar = () => {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </div> */}
               {/* /Latest Posts */}
               {/* Tags */}
-              <div className="blog-widget">
+              {/* <div className="blog-widget">
                 <h5 className="fs-18 mb-3">Latest Tags</h5>
                 <div className="card-body">
                   <ul className="latest-tags">
@@ -220,331 +273,131 @@ const BlogLeftSidebar = () => {
                     </li>
                   </ul>
                 </div>
-              </div>
+              </div> */}
               {/* /Tags */}
-            </div>
+            {/* </div> */}
             {/* /Blog Sidebar */}
-            <div className="col-lg-8">
-                    <div className="d-flex align-items-center justify-content-between flex-wrap page-title">
-                    <h5>Blogs</h5>
-                    <Link
-                      to={all_routes.blogCreateForm}
-                      className="btn btn-secondary rounded-pill"
-                      // data-bs-toggle="modal"
-                      data-bs-target="#add_ticket"
-                    >
-                      <i className="isax isax-add-circle me-2 fs-10" />
-                      Create blog
-                    </Link>
-                  </div>
-              <div className="row">
-                {currentBlogs.map((blog) => (
-                  <div className="col-md-6" key={blog.id}>
-                    <div className="blog">
-                      <div className="blog-image">
-                        <Link to={all_routes.blogDetails}>
-                          <ImageWithBasePath
-                            className="img-fluid"
-                            src="./assets/img/blog/blog-7.jpg"
-                            alt="img"
-                          />
-                        </Link>
+
+            <div className="col-lg-12">
+              {/* Search and Categories in a row */}
+              <div className="d-flex align-items-start mb-4" style={{ gap: '1rem' }}>
+                {/* Search */}
+                <div className="search-widget blog-search flex-fill" style={{ minWidth: 0 }}>
+                  <div>
+                    <form className="search-form" onSubmit={e => e.preventDefault()}>
+                      <div className="position-relative">
+                        <input
+                          type="text"
+                          placeholder="Search..."
+                          className="form-control"
+                          value={searchTerm}
+                          onChange={e => {
+                            setSearchTerm(e.target.value);
+                            setCurrentPage(1);
+                          }}
+                        />
+                        <button type="submit" className="search-btn">
+                          <i className="isax isax-search-normal-1" />
+                        </button>
                       </div>
-                      <div className="blog-item">
-                        <span className="badge bg-success mb-2">{blog.category_name}</span>
-                        <h5 className="mb-2">
-                          {/* <Link to={`${all_routes.blogDetails}/${blog.slug}`}>{blog.title}</Link> */}
-                          <Link to={`${all_routes.blogDetails}/${blog.slug}`}>{blog.title}</Link>
-                        </h5>
-                        <p className="text-truncate line-clamb-2">{blog.summary}</p>
-                        <div className="blog-info">
-                          <div className="d-flex align-items-center flex-wrap justify-content-between">
-                            <div className="d-flex align-items-center user-profile">
-                              <Link to={all_routes.blogDetails} className="user-img">
-                                <ImageWithBasePath
-                                  className="rounded-pill w-auto"
-                                  src="./assets/img/user/user-52.jpg"
-                                  alt="img"
-                                />
-                              </Link>
-                              <span className="user-name">{blog.meta_tags?.author || 'Unknown'}</span>
-                            </div>
-                            <ul className="d-flex align-items-center flex-wrap gap-2">
-                              <li>
-                                <ImageWithBasePath
-                                  className="me-1"
-                                  src="./assets/img/icons/calendar.svg"
-                                  alt="img"
-                                />
-                                <p>{new Date(blog.published_at || blog.created_at).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</p>
-                              </li>
-                            </ul>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
+                    </form>
                   </div>
-                ))}
+                </div>
+                {/* Sort By Row */}
+                <div className="d-flex align-items-center" style={{ minWidth: 220, gap: '0.5rem' }}>
+                  <span style={{ whiteSpace: 'nowrap', fontWeight: 500 }}>Sort by:</span>
+                  <select className="form-select" style={{ minWidth: 120 }} value={sortBy} onChange={e => { setSortBy(e.target.value); setCurrentPage(1); }}>
+                    <option value="desc">Latest</option>
+                    <option value="asc">Oldest</option>
+                  </select>
+                </div>
+                {/* Categories Dropdown */}
+                <div className="" style={{ minWidth: 200 }}>
+                  <div className="categories-list">
+                    <select className="form-select" value={selectedCategory} onChange={e => { setSelectedCategory(e.target.value); setCurrentPage(1); }}>
+                      <option value="">Select Category</option>
+                      {allCategories.length === 0 ? (
+                        <option disabled>No categories found.</option>
+                      ) : (
+                        allCategories.map((category) => (
+                          <option value={String(category.id)} key={category.id}>
+                            {category.name} ({category.blogCount || 0})
+                          </option>
+                        ))
+                      )}
+                    </select>
+                  </div>
+                </div>
               </div>
-              {/* <div className="col-md-6">
-                  <div className="blog">
-                    <div className="blog-image">
-                      <Link to={all_routes.blogDetails}>
-                        <ImageWithBasePath
-                          className="img-fluid"
-                          src="./assets/img/blog/blog-8.jpg"
-                          alt="img"
-                        />
-                      </Link>
-                    </div>
-                    <div className="blog-item">
-                      <span className="badge bg-success mb-2">Guides</span>
-                      <h5 className="mb-2">
-                        <Link to={all_routes.blogDetails}>
-                          Expand Your Career Opportunities With Python
-                        </Link>
-                      </h5>
-                      <p className="text-truncate line-clamb-2">
-                        Unlock limitless career opportunities by mastering Python, one
-                        of the most versatile and in-demand ...
-                      </p>
-                      <div className="blog-info">
-                        <div className="d-flex align-items-center flex-wrap justify-content-between">
-                          <div className="d-flex align-items-center user-profile">
-                            <Link to={all_routes.instructorDetails} className="user-img">
-                              <ImageWithBasePath
-                                className="rounded-pill w-auto"
-                                src="./assets/img/user/user-01.jpg"
-                                alt="img"
-                              />
-                            </Link>
-                            <Link to={all_routes.instructorDetails} className="user-name">
-                              Cedric Glenn
-                            </Link>
+              <div className="d-flex align-items-center justify-content-between flex-wrap page-title">
+                <h5>Blogs</h5>
+                <Link
+                  to={all_routes.blogCreateForm}
+                  className="btn btn-secondary rounded-pill"
+                  // data-bs-toggle="modal"
+                  data-bs-target="#add_ticket"
+                >
+                  <i className="isax isax-add-circle me-2 fs-10" />
+                  Create blog
+                </Link>
+              </div>
+              <div className="row">
+                {currentBlogs.length === 0 ? (
+                  <div className="col-12 text-center py-5 text-muted">No blog found</div>
+                ) : (
+                  currentBlogs.map((blog) => (
+                    <div className="col-md-6" key={blog.id}>
+                      <div className="blog p-3" style={{ borderRadius: '10px' }}>
+                        <div className="blog-image">
+                          <Link to={all_routes.blogDetails}>
+                            <ImageWithBasePath
+                              className="img-fluid"
+                              src="./assets/img/course/course-watch-01.jpg"
+                              alt="img"
+                            />
+                          </Link>
+                        </div>
+                        <div className="blog-item">
+                          <span className="badge bg-success mb-2">{blog.category_name}</span>
+                        <h5 className="mb-2 text-truncate" style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                            {/* <Link to={`${all_routes.blogDetails}/${blog.slug}`}>{blog.title}</Link> */}
+                            <Link to={`${all_routes.blogDetails}/${blog.slug}`}>{blog.title}</Link>
+                          </h5>
+                          <p className="text-truncate line-clamb-2">{blog.summary}</p>
+                          <div className="blog-info">
+                            <div className="d-flex align-items-center flex-wrap justify-content-between">
+                              <div className="d-flex align-items-center user-profile">
+                                <Link to={all_routes.blogDetails} className="user-img">
+                                  <ImageWithBasePath
+                                    className="rounded-pill w-auto"
+                                    src="./assets/img/user/user-52.jpg"
+                                    alt="img"
+                                  />
+                                </Link>
+                                <span className="user-name">{blog.meta_tags?.author || 'Unknown'}</span>
+                              </div>
+                              <ul className="d-flex align-items-center flex-wrap gap-2">
+                                <li>
+                                  <ImageWithBasePath
+                                    className="me-1"
+                                    src="./assets/img/icons/calendar.svg"
+                                    alt="img"
+                                  />
+                                  <p>{new Date(blog.published_at || blog.created_at).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</p>
+                                </li>
+                              </ul>
+                            </div>
                           </div>
-                          <ul className="d-flex align-items-center flex-wrap gap-2">
-                            <li>
-                              <ImageWithBasePath
-                                className="me-1"
-                                src="./assets/img/icons/calendar.svg"
-                                alt="img"
-                              />
-                              <p>20 Apr 2024</p>
-                            </li>
-                          </ul>
                         </div>
                       </div>
                     </div>
-                  </div>
-                </div> */}
-              {/* <div className="col-md-6">
-                  <div className="blog">
-                    <div className="blog-image">
-                      <Link to={all_routes.blogDetails}>
-                        <ImageWithBasePath
-                          className="img-fluid"
-                          src="./assets/img/blog/blog-9.jpg"
-                          alt="img"
-                        />
-                      </Link>
-                    </div>
-                    <div className="blog-item">
-                      <span className="badge bg-success mb-2">Technical</span>
-                      <h5 className="mb-2">
-                        <Link to={all_routes.blogDetails}>
-                          Learn Mobile Applications Development from Experts
-                        </Link>
-                      </h5>
-                      <p className="text-truncate line-clamb-2">
-                        Elevate your skills with expert-led training in mobile
-                        application development! Learn to design, develop ...
-                      </p>
-                      <div className="blog-info">
-                        <div className="d-flex align-items-center flex-wrap justify-content-between">
-                          <div className="d-flex align-items-center user-profile">
-                            <Link to={all_routes.instructorDetails} className="user-img">
-                              <ImageWithBasePath
-                                className="rounded-pill w-auto"
-                                src="./assets/img/user/user-02.jpg"
-                                alt="img"
-                              />
-                            </Link>
-                            <Link to={all_routes.instructorDetails} className="user-name">
-                              John Reyes
-                            </Link>
-                          </div>
-                          <ul className="d-flex align-items-center flex-wrap gap-2">
-                            <li>
-                              <ImageWithBasePath
-                                className="me-1"
-                                src="./assets/img/icons/calendar.svg"
-                                alt="img"
-                              />
-                              <p>04 Apr 2024</p>
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div> */}
-              {/* <div className="col-md-6">
-                  <div className="blog">
-                    <div className="blog-image">
-                      <Link to={all_routes.blogDetails}>
-                        <ImageWithBasePath
-                          className="img-fluid"
-                          src="./assets/img/blog/blog-10.jpg"
-                          alt="img"
-                        />
-                      </Link>
-                    </div>
-                    <div className="blog-item">
-                      <span className="badge bg-success mb-2">Guides</span>
-                      <h5 className="mb-2">
-                        <Link to={all_routes.blogDetails}>
-                          Complete PHP Programming Career Guideline
-                        </Link>
-                      </h5>
-                      <p className="text-truncate line-clamb-2">
-                        Master PHP programming with our comprehensive career
-                        guideline! Learn the fundamentals, explore ...
-                      </p>
-                      <div className="blog-info">
-                        <div className="d-flex align-items-center flex-wrap justify-content-between">
-                          <div className="d-flex align-items-center user-profile">
-                            <Link to={all_routes.instructorDetails} className="user-img">
-                              <ImageWithBasePath
-                                className="rounded-pill w-auto"
-                                src="./assets/img/user/user-03.jpg"
-                                alt="img"
-                              />
-                            </Link>
-                            <Link to={all_routes.instructorDetails} className="user-name">
-                              Donald Vesely
-                            </Link>
-                          </div>
-                          <ul className="d-flex align-items-center flex-wrap gap-2">
-                            <li>
-                              <ImageWithBasePath
-                                className="me-1"
-                                src="./assets/img/icons/calendar.svg"
-                                alt="img"
-                              />
-                              <p>24 Mar 2024</p>
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div> */}
-              {/* <div className="col-md-6">
-                  <div className="blog">
-                    <div className="blog-image">
-                      <Link to={all_routes.blogDetails}>
-                        <ImageWithBasePath
-                          className="img-fluid"
-                          src="./assets/img/blog/blog-11.jpg"
-                          alt="img"
-                        />
-                      </Link>
-                    </div>
-                    <div className="blog-item">
-                      <span className="badge bg-success mb-2">Education</span>
-                      <h5 className="mb-2">
-                        <Link to={all_routes.blogDetails}>
-                          The Complete JavaScript Course for Beginners
-                        </Link>
-                      </h5>
-                      <p className="text-truncate line-clamb-2">
-                        Dive into the world of JavaScript with our complete
-                        beginner-friendly course! Learn essential concepts...
-                      </p>
-                      <div className="blog-info">
-                        <div className="d-flex align-items-center flex-wrap justify-content-between">
-                          <div className="d-flex align-items-center user-profile">
-                            <Link to={all_routes.instructorDetails} className="user-img">
-                              <ImageWithBasePath
-                                className="rounded-pill w-auto"
-                                src="./assets/img/user/user-05.jpg"
-                                alt="img"
-                              />
-                            </Link>
-                            <Link to={all_routes.instructorDetails} className="user-name">
-                              Richard Garza
-                            </Link>
-                          </div>
-                          <ul className="d-flex align-items-center flex-wrap gap-2">
-                            <li>
-                              <ImageWithBasePath
-                                className="me-1"
-                                src="./assets/img/icons/calendar.svg"
-                                alt="img"
-                              />
-                              <p>16 Mar 2024</p>
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div> */}
-              {/* <div className="col-md-6">
-                  <div className="blog">
-                    <div className="blog-image">
-                      <Link to={all_routes.blogDetails}>
-                        <ImageWithBasePath
-                          className="img-fluid"
-                          src="./assets/img/blog/blog-12.jpg"
-                          alt="img"
-                        />
-                      </Link>
-                    </div>
-                    <div className="blog-item">
-                      <span className="badge bg-success mb-2">Guides</span>
-                      <h5 className="mb-2">
-                        <Link to={all_routes.blogDetails}>
-                          Programming Content Guideline For Beginners
-                        </Link>
-                      </h5>
-                      <p className="text-truncate line-clamb-2">
-                        Kickstart your programming journey with beginner-friendly
-                        guidelines designed to simplify coding ...
-                      </p>
-                      <div className="blog-info">
-                        <div className="d-flex align-items-center flex-wrap justify-content-between">
-                          <div className="d-flex align-items-center user-profile">
-                            <Link to={all_routes.instructorDetails} className="user-img">
-                              <ImageWithBasePath
-                                className="rounded-pill w-auto"
-                                src="./assets/img/user/user-06.jpg"
-                                alt="img"
-                              />
-                            </Link>
-                            <Link to={all_routes.instructorDetails} className="user-name">
-                              Lewis Devine
-                            </Link>
-                          </div>
-                          <ul className="d-flex align-items-center flex-wrap gap-2">
-                            <li>
-                              <ImageWithBasePath
-                                className="me-1"
-                                src="./assets/img/icons/calendar.svg"
-                                alt="img"
-                              />
-                              <p>10 Mar 2024</p>
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div> */}
+                  ))
+                )}
+              </div>
               {/* /pagination */}
               <div className="row align-items-center">
                 <div className="col-md-12">
-                  <ul className="pagination justify-content-center">
+                  <ul className="pagination justify-content-center  py-3" style={{ paddingBottom: '2rem' }}>
                     <li className={`page-item prev${currentPage === 1 ? ' disabled' : ''}`}>
                       <Link
                         className="page-link"

@@ -58,16 +58,28 @@ const CommonSidebar = () => {
             <div className="text-danger py-3">{error}</div>
           ) : (
             <ul className="mb-3 pb-1">
-              {Array.isArray(sidebarData.menus) && sidebarData.menus.filter((menu: any) => menu.enabled).map((menu: any, index: number) => (
-                <SidebarMenuItem
-                  key={menu.id || index}
-                  menu={menu}
-                  index={index}
-                  openMenu={openMenu}
-                  setOpenMenu={setOpenMenu}
-                  location={location}
-                />
-              ))}
+              {Array.isArray(sidebarData.menus) && sidebarData.menus
+                .filter((menu: any) => {
+                  // Only show if enabled
+                  if (!menu.enabled) return false;
+                  // Only show if always_visible is true
+                  if (!menu.is_always_visible) return false;
+                  // If menu is role restricted, check activeRole
+                  if (menu.is_role_restricted && Array.isArray(menu.access_roles) && menu.access_roles.length > 0) {
+                    if (!activeRole || !menu.access_roles.includes(activeRole.toLowerCase())) return false;
+                  }
+                  return true;
+                })
+                .map((menu: any, index: number) => (
+                  <SidebarMenuItem
+                    key={menu.id || index}
+                    menu={menu}
+                    index={index}
+                    openMenu={openMenu}
+                    setOpenMenu={setOpenMenu}
+                    location={location}
+                  />
+                ))}
             </ul>
           )}
           <hr />

@@ -15,9 +15,14 @@ const InstructorGrid = () => {
   const { idToken } = useAuth();
   const [selectedItems, setSelectedItems] = useState<boolean[]>([]);
   const [tutors, setTutors] = useState<any[]>([]);
+  // Filter states
+  const [selectedCategory, setSelectedCategory] = useState('');
+  const [selectedInstructor, setSelectedInstructor] = useState('');
+  const [selectedPrice, setSelectedPrice] = useState('');
+  const [selectedLevel, setSelectedLevel] = useState('');
+  const [selectedRange, setSelectedRange] = useState<[number, number]>([0, 1000]);
   const [meta, setMeta] = useState({ page: 1, limit: 10, total: 0 });
   const params = { page: meta.page, limit: meta.limit };
-
   const route = all_routes;
 
   const handleItemClick = (index: number) => {
@@ -31,7 +36,7 @@ const InstructorGrid = () => {
   const fetchTutors = async () => {
     try {
       const response = await apiService.browseTutors({}, idToken || '');
-      console.log('Fetched tutors:', response);
+      // console.log('Fetched tutors:', response);
       if (response.success && Array.isArray(response.data)) {
         setTutors(response.data);
         setMeta(response.meta);
@@ -50,308 +55,116 @@ const InstructorGrid = () => {
   return (
     <>
       {/* <Breadcrumb title="Instructor Grid" /> */}
-                  {/* <StudentSidebar/> */}
-      
+      {/* <StudentSidebar/> */}
       <>
         {/* Instructor */}
         <section className="course-content">
           <div className="container">
             <div className="row align-items-baseline">
-              <div className="col-lg-3 theiaStickySidebar">
-                <div className="filter-clear">
-                  <div className="clear-filter mb-4 pb-lg-2 d-flex align-items-center justify-content-between">
-                    <h5>
-                      <i className="feather-filter me-2" />
-                      Filters
-                    </h5>
-                    <Link to="#" className="clear-text">
-                      Clear
-                    </Link>
+              {/* Filter Row: All five fields as dropdowns */}
+              <div className="col-lg-12">
+                {/* Filter header and Clear link inside component scope */}
+                <div className="clear-filter mb-4 pb-lg-2 d-flex align-items-center justify-content-between">
+                  <h5>
+                    <i className="feather-filter me-2" />
+                    Filters
+                  </h5>
+                  <Link to="#" className="clear-text"
+                    onClick={e => {
+                      e.preventDefault();
+                      setSelectedCategory('');
+                      setSelectedInstructor('');
+                      setSelectedPrice('');
+                      setSelectedLevel('');
+                      // Reset range to min/max
+                      const rates = tutors.map(t => Number(t.hourly_rate)).filter(r => !isNaN(r));
+                      const minRate = rates.length ? Math.min(...rates) : 0;
+                      const maxRate = rates.length ? Math.max(...rates) : 1000;
+                      setSelectedRange([minRate, maxRate]);
+                    }}
+                  >
+                    Clear
+                  </Link>
+                </div>
+                <div className="d-flex flex-wrap align-items-center mb-4" style={{ gap: '1rem' }}>
+                  {/* Categories Dropdown - dynamic from tutors' specialization */}
+                  <div style={{ minWidth: 180 }}>
+                    <select className="form-select" value={selectedCategory} onChange={e => setSelectedCategory(e.target.value)}>
+                      <option value="">Select Categories</option>
+                      {/* Get unique specializations from all tutors */}
+                      {Array.from(new Set(tutors.flatMap(t => t.specialization || []))).map((spec, idx) => (
+                        <option key={idx} value={spec}>{spec}</option>
+                      ))}
+                    </select>
                   </div>
-                  <div className="accordion accordion-customicon1 accordions-items-seperate">
-                    <div className="accordion-item">
-                      <h2
-                        className="accordion-header"
-                        id="headingcustomicon1One"
-                      >
-                        <Link
-                          to="#"
-                          className="accordion-button"
-                          data-bs-toggle="collapse"
-                          data-bs-target="#collapsecustomicon1One"
-                          aria-expanded="false"
-                          aria-controls="collapsecustomicon1One"
-                        >
-                          Categories <i className="fa-solid fa-chevron-down" />
-                        </Link>
-                      </h2>
-                      <div
-                        id="collapsecustomicon1One"
-                        className="accordion-collapse collapse show"
-                        aria-labelledby="headingcustomicon1One"
-                        data-bs-parent="#accordioncustomicon1Example"
-                        style={{}}
-                      >
-                        <div className="accordion-body">
-                          <div>
-                            <label className="custom_check">
-                              <input type="checkbox" name="select_specialist" />
-                              <span className="checkmark" /> Backend (3)
-                            </label>
-                          </div>
-                          <div>
-                            <label className="custom_check">
-                              <input type="checkbox" name="select_specialist" />
-                              <span className="checkmark" /> CSS (2)
-                            </label>
-                          </div>
-                          <div>
-                            <label className="custom_check">
-                              <input type="checkbox" name="select_specialist" />
-                              <span className="checkmark" /> Frontend (2)
-                            </label>
-                          </div>
-                          <div>
-                            <label className="custom_check">
-                              <input type="checkbox" name="select_specialist" />
-                              <span className="checkmark" /> General (2)
-                            </label>
-                          </div>
-                          <div>
-                            <label className="custom_check">
-                              <input
-                                type="checkbox"
-                                name="select_specialist"
-                                defaultChecked
-                              />
-                              <span className="checkmark" /> IT &amp; Software
-                              (2)
-                            </label>
-                          </div>
-                          <div>
-                            <label className="custom_check">
-                              <input type="checkbox" name="select_specialist" />
-                              <span className="checkmark" /> Photography (2)
-                            </label>
-                          </div>
-                          <div>
-                            <label className="custom_check">
-                              <input type="checkbox" name="select_specialist" />
-                              <span className="checkmark" /> Programming
-                              Language (3)
-                            </label>
-                          </div>
-                          <div>
-                            <label className="custom_check mb-0">
-                              <input type="checkbox" name="select_specialist" />
-                              <span className="checkmark" /> Technology (2)
-                            </label>
-                          </div>
-                          <Link to="#" className="see-more-btn">
-                            See More
-                          </Link>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="accordion-item">
-                      <h2
-                        className="accordion-header"
-                        id="headingcustomicon1Two"
-                      >
-                        <Link
-                          to="#"
-                          className="accordion-button"
-                          data-bs-toggle="collapse"
-                          data-bs-target="#collapsecustomicon1Two"
-                          aria-expanded="false"
-                          aria-controls="collapsecustomicon1Two"
-                        >
-                          Instructors
-                          <i className="fa-solid fa-chevron-down" />
-                        </Link>
-                      </h2>
-                      <div
-                        id="collapsecustomicon1Two"
-                        className="accordion-collapse collapse show"
-                        aria-labelledby="headingcustomicon1Two"
-                        data-bs-parent="#accordioncustomicon1Example"
-                      >
-                        <div className="accordion-body">
-                          <div>
-                            <label className="custom_check">
-                              <input type="checkbox" name="select_specialist" />
-                              <span className="checkmark" /> Keny White (10)
-                            </label>
-                          </div>
-                          <div>
-                            <label className="custom_check">
-                              <input type="checkbox" name="select_specialist" />
-                              <span className="checkmark" /> Hinata Hyuga (5)
-                            </label>
-                          </div>
-                          <div>
-                            <label className="custom_check">
-                              <input type="checkbox" name="select_specialist" />
-                              <span className="checkmark" /> John Doe (3)
-                            </label>
-                          </div>
-                          <div>
-                            <label className="custom_check mb-0">
-                              <input
-                                type="checkbox"
-                                name="select_specialist"
-                                defaultChecked
-                              />
-                              <span className="checkmark" /> Nicole Brown
-                            </label>
-                          </div>
-                          <Link to="#" className="see-more-btn">
-                            See More
-                          </Link>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="accordion-item">
-                      <h2
-                        className="accordion-header"
-                        id="headingcustomicon1Three"
-                      >
-                        <Link
-                          to="#"
-                          className="accordion-button"
-                          data-bs-toggle="collapse"
-                          data-bs-target="#collapsecustomicon1Three"
-                          aria-expanded="false"
-                          aria-controls="collapsecustomicon1Three"
-                        >
-                          Price
-                          <i className="fa-solid fa-chevron-down" />
-                        </Link>
-                      </h2>
-                      <div
-                        id="collapsecustomicon1Three"
-                        className="accordion-collapse collapse show"
-                        aria-labelledby="headingcustomicon1Three"
-                        data-bs-parent="#accordioncustomicon1Example"
-                      >
-                        <div className="accordion-body">
-                          <div>
-                            <label className="custom_check custom_one">
-                              <input type="checkbox" name="select_specialist" />
-                              <span className="checkmark" /> All (10)
-                            </label>
-                          </div>
-                          <div>
-                            <label className="custom_check custom_one">
-                              <input type="checkbox" name="select_specialist" />
-                              <span className="checkmark" /> Free (5)
-                            </label>
-                          </div>
-                          <div>
-                            <label className="custom_check custom_one mb-0">
-                              <input type="checkbox" name="select_specialist" />
-                              <span className="checkmark" /> Paid (3)
-                            </label>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="accordion-item">
-                      <h2
-                        className="accordion-header"
-                        id="headingcustomicon1Four"
-                      >
-                        <Link
-                          to="#"
-                          className="accordion-button"
-                          data-bs-toggle="collapse"
-                          data-bs-target="#collapsecustomicon1Four"
-                          aria-expanded="false"
-                          aria-controls="collapsecustomicon1Four"
-                        >
-                          Range
-                          <i className="fa-solid fa-chevron-down" />
-                        </Link>
-                      </h2>
-                      <div
-                        id="collapsecustomicon1Four"
-                        className="accordion-collapse collapse show"
-                        aria-labelledby="headingcustomicon1Four"
-                        data-bs-parent="#accordioncustomicon1Example"
-                      >
-                        <div className="accordion-body">
-                          <div className="filter-range">
-                            <Slider
-                              range
-                              tooltip={{ formatter }}
-                              min={50}
-                              max={5695}
-                              defaultValue={[50, 2000]}
-                            />
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="accordion-item">
-                      <h2
-                        className="accordion-header"
-                        id="headingcustomicon1Five"
-                      >
-                        <Link
-                          to="#"
-                          className="accordion-button"
-                          data-bs-toggle="collapse"
-                          data-bs-target="#collapsecustomicon1Five"
-                          aria-expanded="false"
-                          aria-controls="collapsecustomicon1Five"
-                        >
-                          Level
-                          <i className="fa-solid fa-chevron-down" />
-                        </Link>
-                      </h2>
-                      <div
-                        id="collapsecustomicon1Five"
-                        className="accordion-collapse collapse show"
-                        aria-labelledby="headingcustomicon1Five"
-                        data-bs-parent="#accordioncustomicon1Example"
-                      >
-                        <div className="accordion-body">
-                          <div>
-                            <label className="custom_check custom_one">
-                              <input type="checkbox" name="select_specialist" />
-                              <span className="checkmark" />
-                              Beginner (10)
-                            </label>
-                          </div>
-                          <div>
-                            <label className="custom_check custom_one">
-                              <input type="checkbox" name="select_specialist" />
-                              <span className="checkmark" /> Intermediate (5)
-                            </label>
-                          </div>
-                          <div>
-                            <label className="custom_check custom_one">
-                              <input type="checkbox" name="select_specialist" />
-                              <span className="checkmark" />
-                              Advanced (21)
-                            </label>
-                          </div>
-                          <div>
-                            <label className="custom_check custom_one mb-0">
-                              <input type="checkbox" name="select_specialist" />
-                              <span className="checkmark" />
-                              Expert (3)
-                            </label>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
+                  {/* Instructors Dropdown - dynamic from tutors' titles */}
+                  <div style={{ minWidth: 180 }}>
+                    <select className="form-select" value={selectedInstructor} onChange={e => setSelectedInstructor(e.target.value)}>
+                      <option value="">Select Instructors</option>
+                      {Array.from(new Set(tutors.map(t => t.title))).map((title, idx) => (
+                        <option key={idx} value={title}>{title}</option>
+                      ))}
+                    </select>
+                  </div>
+                  {/* Price Dropdown - dynamic count from tutors */}
+                  <div style={{ minWidth: 140 }}>
+                    <select className="form-select" value={selectedPrice} onChange={e => setSelectedPrice(e.target.value)}>
+                      <option value="">Select Price</option>
+                      {(() => {
+                        const freeCount = tutors.filter(t => t.hourly_rate === '0.00' || t.hourly_rate === 0 || t.hourly_rate === '0').length;
+                        const paidCount = tutors.filter(t => t.hourly_rate !== '0.00' && t.hourly_rate !== 0 && t.hourly_rate !== '0').length;
+                        const totalCount = tutors.length;
+                        return [
+                          <option key="all" value="all">All ({totalCount})</option>,
+                          <option key="free" value="free">Free ({freeCount})</option>,
+                          <option key="paid" value="paid">Paid ({paidCount})</option>
+                        ];
+                      })()}
+                    </select>
+                  </div>
+                  {/* Level Dropdown - dynamic from tutors' experience_years */}
+                  <div style={{ minWidth: 140 }}>
+                    <select className="form-select" value={selectedLevel} onChange={e => setSelectedLevel(e.target.value)}>
+                      <option value="">Select Level</option>
+                      {(() => {
+                        // Define experience ranges
+                        const beginner = tutors.filter(t => Number(t.experience_years) >= 0 && Number(t.experience_years) < 2).length;
+                        const intermediate = tutors.filter(t => Number(t.experience_years) >= 2 && Number(t.experience_years) < 5).length;
+                        const advanced = tutors.filter(t => Number(t.experience_years) >= 5 && Number(t.experience_years) < 10).length;
+                        const expert = tutors.filter(t => Number(t.experience_years) >= 10).length;
+                        return [
+                          <option key="beginner" value="beginner">Beginner ({beginner})</option>,
+                          <option key="intermediate" value="intermediate">Intermediate ({intermediate})</option>,
+                          <option key="advanced" value="advanced">Advanced ({advanced})</option>,
+                          <option key="expert" value="expert">Expert ({expert})</option>
+                        ];
+                      })()}
+                    </select>
+                  </div>
+                  {/* Range Slider - bind to hourly_rate from tutors */}
+                  <div style={{ minWidth: 180 }}>
+                    <label className="mb-1">Select Range</label>
+                    {(() => {
+                      // Get all numeric hourly rates
+                      const rates = tutors.map(t => Number(t.hourly_rate)).filter(r => !isNaN(r));
+                      const minRate = rates.length ? Math.min(...rates) : 0;
+                      const maxRate = rates.length ? Math.max(...rates) : 1000;
+                      return (
+                        <Slider
+                          range
+                          tooltip={{ formatter }}
+                          min={minRate}
+                          max={maxRate}
+                          value={selectedRange}
+                          onChange={val => setSelectedRange(val as [number, number])}
+                          style={{ width: '140px' }}
+                        />
+                      );
+                    })()}
                   </div>
                 </div>
-              </div>
-              <div className="col-lg-9">
                 {/* Filter */}
-                <div className="showing-list mb-4">
+                {/* <div className="showing-list mb-4">
                   <div className="row align-items-center">
                     <div className="col-lg-4">
                       <div className="show-result text-center text-lg-start">
@@ -395,78 +208,111 @@ const InstructorGrid = () => {
                       </div>
                     </div>
                   </div>
-                </div>
+                </div> */}
                 {/* /Filter */}
                 <div className="row course-list-cover">
-                  {tutors.length > 0 ? (
-                    tutors.map((tutor, idx) => (
-                      <div className="col-xl-4 col-md-6 d-flex" key={tutor.user_id}>
-                        <div className="instructor-item instructor-item-six flex-fill">
-                          <div className="instructors-img ">
-                            <Link to={route.instructorDetails.replace(":id", tutor.user_id)} tabIndex={0}>
-                              <ImageWithBasePath
-                                className="img-fluid"
-                                src={tutor.image || './assets/img/course/course-bg-2.svg'}
-                                alt={tutor.title}
-                              />
-                            </Link>
-                            <div
-                              className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-2"
-                              key={idx}
-                              onClick={() => handleItemClick(idx)}
-                            >
-                              <span className="verify">
+                  {(() => {
+                    // Filter tutors by all selected filters
+                    let filtered = tutors;
+                    if (selectedCategory) {
+                      filtered = filtered.filter(t => (t.specialization || []).includes(selectedCategory));
+                    }
+                    if (selectedInstructor) {
+                      filtered = filtered.filter(t => t.title === selectedInstructor);
+                    }
+                    if (selectedPrice) {
+                      if (selectedPrice === 'free') {
+                        filtered = filtered.filter(t => t.hourly_rate === '0.00' || t.hourly_rate === 0 || t.hourly_rate === '0');
+                      } else if (selectedPrice === 'paid') {
+                        filtered = filtered.filter(t => t.hourly_rate !== '0.00' && t.hourly_rate !== 0 && t.hourly_rate !== '0');
+                      }
+                    }
+                    if (selectedLevel) {
+                      filtered = filtered.filter(t => {
+                        const exp = Number(t.experience_years);
+                        if (selectedLevel === 'beginner') return exp >= 0 && exp < 2;
+                        if (selectedLevel === 'intermediate') return exp >= 2 && exp < 5;
+                        if (selectedLevel === 'advanced') return exp >= 5 && exp < 10;
+                        if (selectedLevel === 'expert') return exp >= 10;
+                        return true;
+                      });
+                    }
+                    if (selectedRange) {
+                      filtered = filtered.filter(t => {
+                        const rate = Number(t.hourly_rate);
+                        return !isNaN(rate) && rate >= selectedRange[0] && rate <= selectedRange[1];
+                      });
+                    }
+                    return filtered.length > 0 ? (
+                      filtered.map((tutor, idx) => (
+                        <div className="col-xl-4 col-md-6 d-flex" key={tutor.user_id}>
+                          <div className="instructor-item instructor-item-six flex-fill">
+                            <div className="instructors-img ">
+                              <Link to={route.instructorDetails.replace(":id", tutor.user_id)} tabIndex={0}>
                                 <ImageWithBasePath
-                                  src="assets/img/icons/verify-icon.svg"
-                                  alt="img"
                                   className="img-fluid"
+                                  src={tutor.image || './assets/img/course/course-bg-2.svg'}
+                                  alt={tutor.title}
                                 />
-                              </span>
-                              <Link
-                                to="#"
-                                className={`favourite ms-auto ${selectedItems[idx] ? "selected" : ""}`}
-                                tabIndex={0}
-                              >
-                                <i className="isax isax-heart" />
                               </Link>
-                            </div>
-                          </div>
-                          <div className="instructor-content">
-                            <div>
-                              <p className="rating mb-2">
-                                <i className="fas fa-star me-1" />
-                                {parseFloat(tutor.avg_rating).toFixed(1)} ({tutor.total_reviews} Reviews)
-                              </p>
-                              <h3 className="title mb-2">
-                                <Link to={route.instructorDetails.replace(":id", tutor.user_id)}>
-                                  {tutor.title}
+                              <div
+                                className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-2"
+                                key={idx}
+                                onClick={() => handleItemClick(idx)}
+                              >
+                                <span className="verify">
+                                  <ImageWithBasePath
+                                    src="assets/img/icons/verify-icon.svg"
+                                    alt="img"
+                                    className="img-fluid"
+                                  />
+                                </span>
+                                <Link
+                                  to="#"
+                                  className={`favourite ms-auto ${selectedItems[idx] ? "selected" : ""}`}
+                                  tabIndex={0}
+                                >
+                                  <i className="isax isax-heart" />
                                 </Link>
-                              </h3>
-                              <span className="designation">{tutor.specialization?.[0] || "Specialist"}</span>
-                            </div>
-                            <div className="d-flex justify-content-between align-items-center instructor-bottom">
-                              <div className="d-flex align-items-center">
-                                <span className="d-flex align-items-center">
-                                  <i className="isax isax-book-saved5 fs-16 text-secondary me-2" />
-                                  {tutor.total_sessions}+ Lesson
-                                </span>
                               </div>
-                              <div className="d-flex align-items-center">
-                                <span className="d-flex align-items-center">
-                                  <i className="isax isax-timer-start5 fs-16 text-primary me-2" />
-                                  {tutor.total_hours_taught}hr
-                                </span>
+                            </div>
+                            <div className="instructor-content">
+                              <div>
+                                <p className="rating mb-2">
+                                  <i className="fas fa-star me-1" />
+                                  {parseFloat(tutor.avg_rating).toFixed(1)} ({tutor.total_reviews} Reviews)
+                                </p>
+                                <h3 className="title mb-2">
+                                  <Link to={route.instructorDetails.replace(":id", tutor.user_id)}>
+                                    {tutor.title}
+                                  </Link>
+                                </h3>
+                                <span className="designation">{tutor.specialization?.[0] || "Specialist"}</span>
+                              </div>
+                              <div className="d-flex justify-content-between align-items-center instructor-bottom">
+                                <div className="d-flex align-items-center">
+                                  <span className="d-flex align-items-center">
+                                    <i className="isax isax-book-saved5 fs-16 text-secondary me-2" />
+                                    {tutor.total_sessions}+ Lesson
+                                  </span>
+                                </div>
+                                <div className="d-flex align-items-center">
+                                  <span className="d-flex align-items-center">
+                                    <i className="isax isax-timer-start5 fs-16 text-primary me-2" />
+                                    {tutor.total_hours_taught}hr
+                                  </span>
+                                </div>
                               </div>
                             </div>
                           </div>
                         </div>
+                      ))
+                    ) : (
+                      <div className="col-12 text-center">
+                        <p>No tutors found.</p>
                       </div>
-                    ))
-                  ) : (
-                    <div className="col-12 text-center">
-                      <p>No tutors found.</p>
-                    </div>
-                  )}
+                    );
+                  })()}
                 </div>
                 {/* /pagination */}
                 <div className="row align-items-center">

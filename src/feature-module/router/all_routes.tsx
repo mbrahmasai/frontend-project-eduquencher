@@ -2,8 +2,10 @@ import { get } from "http";
 import BlogCreateForm from "../blog/blog-create/BlogCreateForm";
 import { message } from "antd";
 import explore from "../Main/Explore";
+import CreateTutorProfile from "../Main/Tutor/createtutorprofile";
 
 export const all_routes = {
+
    
    
    
@@ -114,7 +116,7 @@ export const all_routes = {
     comingSoon: "/pages/coming-soon",
     becomeAnInstructor: "/pages/become-an-instructor",
     instructorList:'/pages/instructor-list',
-    instructorGrid:'/pages/instructor-grid',
+    instructorGrid:'/explore/tutors',
     instructorDetails:'/pages/instructor-details/:id',
     notification:'/pages/notifications',
     testimonials:'/pages/testimonials',
@@ -143,6 +145,14 @@ export const all_routes = {
     explore : "/explore",
     requestTutor: "/request-tutor",
     dashboardSettings: "/dashboard/settings",
-    
+    questionnaire: "/questionnaire",
+    microsoftCourses: "/explore/microsoft-courses",
+    mainCourseDetails: "/main/course-details",
+    talentlms: "/talentlms",
+    calendar: "/calendar",
+    eventDetails: "/event/:id",
 
+    // Tutor
+    CreateTutorProfile: "/tutor/create-profile",
+    createtutoravailability: "/tutor/create-availability"
 };

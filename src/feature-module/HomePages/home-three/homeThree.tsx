@@ -25,7 +25,7 @@ const HomeThree = () => {
       <Testimonial />
       <Becomeinstructor />
       <Latestblog />
-      <Footer />
+      {/* <Footer /> */}
     </>
   )
 }

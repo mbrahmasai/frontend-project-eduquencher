@@ -45,7 +45,7 @@ const PricePlanning = () => {
                 <p className="fw-medium text-secondary mb-2">We keep it simple</p>
                 <h2 className="main-title mb-2">Choose The Right Plan</h2>
                 <p>Improve the way your work, discover a brand new tool and drop the hassle once and for all.</p>
-                <div className="text-end">
+                {/* <div className="text-end">
                   <ImageWithBasePath src="./assets/img/icons/save-10.svg" alt="img" />
                 </div>
                 <div className="enable-item d-flex align-items-center justify-content-center text-gray-9">
@@ -54,7 +54,7 @@ const PricePlanning = () => {
                     <input className="form-check-input" type="checkbox" id="flexSwitchCheckChecked" />
                   </div>
                   <label className="mb-0 ms-2">Annualy</label>
-                </div>
+                </div> */}
               </div>
             </div>
           </div>

@@ -31,7 +31,7 @@ const StudentDashboard = () => {
       {/* <StudentSidebar/> */}
 
       {/* sidebar */}
-      <div className="col-lg-9">
+      <div className="col-lg-12">
         <div className="card bg-light quiz-ans-card">
           <ImageWithBasePath
             src="./assets/img/shapes/withdraw-bg1.svg"

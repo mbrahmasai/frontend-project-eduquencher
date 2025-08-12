@@ -20,12 +20,8 @@ export async function loginWithEmail(email: string, password: string) {
     console.log('User logged in:', userCredential.user);
 
     // Call your backend API to fetch user info
-    const userData = await apiService.request('/profile', {
-      method: 'GET',
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
+  const userData = await apiService.getProfile(token);
+
 
     console.log('User data from backend:', userData);
 
@@ -94,13 +90,23 @@ export async function loginWithFacebook() {
 // Microsoft login
 export async function loginWithMicrosoft() {
   const provider = new OAuthProvider('microsoft.com');
+  provider.addScope('User.Read');
+  provider.addScope('AppCatalog.Read.All');
   const result = await signInWithPopup(auth, provider);
+
   const user = result.user;
-  const token = await user.getIdToken();
-  // Fetch backend user profile if needed
+  const token = await user.getIdToken(); // For your backend
+
+  // 👇 Get the Microsoft OAuth credential
+  const credential = OAuthProvider.credentialFromResult(result);
+  const msAccessToken = credential?.accessToken; // This is what you use for Microsoft Graph API
+
+  // Optional: If you need profile from your backend (with Firebase auth)
   const userData = await apiService.getProfile(token);
-  console.log('Microsoft user logged in:', userData);
-  return { token, user: userData };
+
+  console.log('Microsoft user logged in:', msAccessToken);
+
+  return { token, msAccessToken, user: userData };
 }
 
 

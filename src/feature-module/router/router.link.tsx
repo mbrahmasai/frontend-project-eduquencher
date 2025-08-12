@@ -103,6 +103,14 @@ import BlogCreateForm from "../blog/blog-create/BlogCreateForm";
 import path from "path";
 import Message from "../Main/Messages";
 import Explore from "../Main/Explore";
+import Questionnaire from "../Main/Quesstionnaires/Questionnaire";
+import MicrosoftCourses from "../Main/MicrosoftCourses";
+import Talentlms from "../Main/Talentlms";
+import Calendar from "../Main/Calendar/Calendar";
+import EventDetails from "../Main/Calendar/EventDetails";
+import MSCourseDetails from "../Main/CourseDetails";
+import CreateTutorAvailability from "../Main/Tutor/availability";
+import CreateTutorProfile from "../Main/Tutor/createtutorprofile";
 
 
 const routes = all_routes;
@@ -194,10 +202,26 @@ export const publicRoutes = [
     path: routes.homesix,
     element: <HomeSix />,
     route: Route,
-  } 
+  },  
+  {
+    path: routes.about_us,
+    element: <AboutUs />,
+    route: Route,
+  },
+  {
+    path: routes.contactUs,
+    element: <ContactUs />,
+    route: Route,
+  },
+  {
+    path: routes.pricingPlan,
+    element: <PricePlanning />,
+    route: Route,
+  },
 ];
 
 export const privateRoutes = [
+
 
   // build routes
   {
@@ -208,7 +232,7 @@ export const privateRoutes = [
   {
     path: "/",
     name: "Root",
-    element: <Navigate to="/index-3" />,
+    element: <Navigate to={all_routes.about_us} />,
     route: Route,
   },
   {
@@ -673,7 +697,48 @@ export const privateRoutes = [
     path: routes.requestTutor,
     element: <ContactUs />,
     route: Route,
+  },
+  // {
+  //   path: routes.questionnaire,
+  //   element: <Questionnaire uqId={questionnaireUqId} />,
+  //   route: Route,
+  // },
+  {
+    path: routes.calendar,
+    element: <Calendar />,
+    route: Route,
+  },
+  {
+    path: routes.eventDetails,
+    element: <EventDetails />,
+    route: Route,
+  }, 
+  {
+    path: routes.microsoftCourses,
+    element: <MicrosoftCourses />,
+    route: Route,
+  },
+  {
+    path: routes.mainCourseDetails,
+    element: <MSCourseDetails />,
+    route: Route,
+  },
+  {
+    path: routes.talentlms,
+    element: <Talentlms />,
+    route: Route,
+  },
+  {
+    path: routes.createtutoravailability,
+    element: <CreateTutorAvailability />,
+    route: Route,
+  },
+  {
+    path: routes.CreateTutorProfile,
+    element: <CreateTutorProfile />,
+    route: Route,
   }
+
 ];
 
 

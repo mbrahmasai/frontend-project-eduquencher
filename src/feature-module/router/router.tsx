@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import {  Route, Routes } from "react-router";
 import { authRoutes, privateRoutes, publicRoutes } from "./router.link";
 import Feature from "../feature";
@@ -7,8 +7,14 @@ import { useAuth } from "../../context/AuthContext";
 
 const ALLRoutes: React.FC = () => {
 
-  const {user,apiUser} = useAuth();
+  const {user,apiUser, idToken} = useAuth();
   // console.log("User in ALLRoutes:", apiUser);
+
+  useEffect(() => {
+    // You can perform side effects here, such as logging user info
+    console.log("User in ALLRoutes:", user);
+  }, [user, idToken]);
+
   return (
     <Routes>
       {user ? (

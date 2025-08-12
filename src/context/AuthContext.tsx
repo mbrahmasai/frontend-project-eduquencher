@@ -61,18 +61,30 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         // Fetch apiUser from backend
         try {
           console.log('Fetching API user data...');
-          // const userData = await apiService.getProfile();
-            const userData = await apiService.getProfile(token);
-          
+          const userData = await apiService.getProfile(token);
           console.log('API User data:', userData);
-
           setApiUser(userData);
+
+          // Set roles and default activeRole based on priority
+          const rolesArr = userData?.data?.roles?.map((r: any) => r.name) || [];
+          setRoles(rolesArr);
+          // Priority: learner > tutor > professional > user
+          let defaultRole = '';
+          if (rolesArr.includes('learner')) defaultRole = 'learner';
+          else if (rolesArr.includes('tutor')) defaultRole = 'tutor';
+          else if (rolesArr.includes('professional')) defaultRole = 'professional';
+          else if (rolesArr.includes('User')) defaultRole = 'User';
+          setActiveRole(defaultRole);
         } catch (err) {
           setApiUser(null);
+          setRoles([]);
+          setActiveRole('');
         }
       } else {
         setIdToken(null);
         setApiUser(null);
+        setRoles([]);
+        setActiveRole('');
       }
       setLoading(false);
     });

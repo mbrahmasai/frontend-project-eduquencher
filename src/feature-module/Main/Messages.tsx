@@ -12,6 +12,9 @@ import InstructorSidebar from '../Instructor/common/instructorSidebar'
 const Message = () => {
   const [showSearch, setShowSearch] = useState<any>(false);
   const [messages, setMessages] = useState<any>([]);
+  const [tutors, setTutors] = useState<any[]>([]);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [searchResults, setSearchResults] = useState<any[]>([]);
   const { idToken, apiUser } = useAuth();
   // console.log('+++', idToken)
   // let idToken = 'eyJhbGciOiJSUzI1NiIsImtpZCI6Ijk1MWRkZTkzMmViYWNkODhhZmIwMDM3YmZlZDhmNjJiMDdmMDg2NmIiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoidmluYXkgYmFuZGFyYXB1IiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0xnMmRkcFdxQk1pUFpwcFhqUFNwbkZkX0QxaVpBSnVmRkdtU3V3clhvcm15eEVPdz1zOTYtYyIsImlzcyI6Imh0dHBzOi8vc2VjdXJldG9rZW4uZ29vZ2xlLmNvbS9lZHVxdWVuY2hlci1kZXYiLCJhdWQiOiJlZHVxdWVuY2hlci1kZXYiLCJhdXRoX3RpbWUiOjE3NTM2Njg0MzUsInVzZXJfaWQiOiI1M3FZYWd6c1pqUld6cFdvTVBSQ3E5blMzMG8yIiwic3ViIjoiNTNxWWFnenNaalJXenBXb01QUkNxOW5TMzBvMiIsImlhdCI6MTc1Mzg4NjEzNCwiZXhwIjoxNzUzODg5NzM0LCJlbWFpbCI6ImJhbmRhcmFwdXZpbmF5QGdtYWlsLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjp0cnVlLCJmaXJlYmFzZSI6eyJpZGVudGl0aWVzIjp7Imdvb2dsZS5jb20iOlsiMTEzMzYyNTAxNTUzNTA0MzQ0NjkyIl0sImVtYWlsIjpbImJhbmRhcmFwdXZpbmF5QGdtYWlsLmNvbSJdfSwic2lnbl9pbl9wcm92aWRlciI6Imdvb2dsZS5jb20ifX0.GPCym58HFz6VVGfAb_sqOVAW4jKvWkXriG2fajmBJwZ4_m_rbcwrXgm_PBBFhU5xu9c0zPgKK75roBc9lHCzdc-TAgl3evGxwlUL2YtJFr2an444LDfv5G3PzCCfn3V_f8BYVjaMa7KeNPyppj059nujiWjtABmhQP8ZZi_87Vp-UFS_wUWdy5HQTNmZJ3b_i-XtjGy7AMXE2gfsU5I7Lthf-peAy7cTmFSJqTD6m_JHIyq46DDhEYO8ZoP3w1jzH4KKj1-pQrmigdZ64wJYCjXRHElV-r4s79e6CfDwl9P1NyLZUHuk-sLfnkZHG_N-JROrsrp3hTnXchsDAK_ybw';
@@ -42,7 +45,20 @@ const Message = () => {
 
   useEffect(() => {
     fetchMessages();
+    fetchTutors();
   }, [idToken]);
+
+  useEffect(() => {
+    if (searchTerm.trim() === '') {
+      setSearchResults([]);
+    } else {
+      const filtered = tutors.filter((tutor: any) =>
+        tutor.title?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        tutor.email?.toLowerCase().includes(searchTerm.toLowerCase())
+      );
+      setSearchResults(filtered);
+    }
+  }, [searchTerm, tutors]);
 
   const fetchMessages = async () => {
     try {
@@ -58,6 +74,17 @@ const Message = () => {
     }
   };
 
+  // Fetch all tutors for search
+  const fetchTutors = async () => {
+    try {
+      const response = await apiService.browseTutors({}, idToken || '');
+      console.log('Fetched tutors:', response.data);
+      setTutors(response.data || []);
+    } catch (error) {
+      console.error('Error fetching tutors:', error);
+    }
+  };
+
   // Handle chat click: only start chat if no existing chatId, otherwise just load messages
   const handleChatClick = async (chat: any) => {
     setLoadingChat(true);
@@ -69,11 +96,15 @@ const Message = () => {
         setChatMessages(response.data || []);
       } else {
         // No existing chat, so start a new one
+        console.log('chat:', chat);
         const payload = {
           learner_id: chat.learner_id,
           tutor_id: chat.tutor_id,
         };
+
+        console.log('Starting chat with payload', payload);
         const startResponse = await apiService.startChat(payload, idToken||'');
+        console.log('Start chat response:', startResponse);
         const chatId = startResponse.data?.id;
         if (chatId) {
           setActiveChatId(chatId);
@@ -99,9 +130,9 @@ const Message = () => {
       <div className="content">
         <div className="container">
           {/* <ProfileCard /> */}
-          <div className="row h-100">
+          <div className="row h-full">
             {/* <InstructorSidebar /> */}
-            <div className="col-lg-9">
+            <div className="col-lg-12">
               <div className="instructor-message">
                 <h5 className="page-title">Messages</h5>
                 <div className="row">
@@ -115,48 +146,81 @@ const Message = () => {
                               <i className="isax isax-search-normal-1 fs-14" />
                             </span>
                             <input
-                              type="email"
+                              type="text"
                               className="form-control form-control-md"
-                              placeholder="Search"
+                              placeholder="Search tutors..."
+                              value={searchTerm}
+                              onChange={e => setSearchTerm(e.target.value)}
                             />
                           </div>
                         </div>
                         <div className="chat-body chat-users-list chat-scroll">
-                          {messages && messages.length > 0 ? (
-                            messages.map((msg: any) => (
-                              <div
-                                key={msg.id}
-                                className="d-flex justify-content-between align-items-center chat-member"
-                                style={{ cursor: 'pointer' }}
-                                onClick={() => handleChatClick(msg)}
-                              >
-                                <div className="d-flex align-items-center">
-                                  <div className="avatar avatar-lg online avatar-rounded flex-shrink-0 me-2">
-                                    <ImageWithBasePath src={msg.tutor.photo} alt="User Image" />
-                                  </div>
-                                  <div>
-                                    <h6 className="fs-16 fw-medium mb-1 d-flex align-items-center">
-                                      {msg.tutor.name || "Tutor"}
-                                      <span className="msg-count badge badge-secondary d-flex align-items-center justify-content-center rounded-circle ms-2">
-                                        {msg.unread_count || 0}
-                                      </span>
-                                    </h6>
-                                    <p>{msg.last_message_at ? new Date(msg.last_message_at).toLocaleString() : "Just Now"}</p>
-                                  </div>
-                                </div>
-                                <div className="flex-grow-1">
-                                  <div className="text-end">
-                                    <div className="d-flex align-items-center justify-content-end">
-                                      <i className="fa-solid fa-check" />
+                          {searchTerm.trim() !== '' ? (
+                            searchResults.length > 0 ? (
+                              searchResults.map((tutor: any) => (
+                                <div
+                                  key={tutor.id}
+                                  className="d-flex justify-content-between align-items-center chat-member"
+                                  style={{ cursor: 'pointer' }}
+                                  onClick={() => handleChatClick({
+                                    id: null,
+                                    learner_id: apiUser?.data?.id,
+                                    tutor_id: tutor.id,
+                                    tutor: tutor
+                                  })}
+                                >
+                                  <div className="d-flex align-items-center">
+                                    <div className="avatar avatar-lg online avatar-rounded flex-shrink-0 me-2">
+                                      <ImageWithBasePath src={tutor.photo || 'assets/img/user/user-02.jpg'} alt="User Image" />
+                                    </div>
+                                    <div>
+                                      <h6 className="fs-16 fw-medium mb-1 d-flex align-items-center">
+                                        {tutor.name || "Tutor"}
+                                      </h6>
+                                      <p>{tutor.email}</p>
                                     </div>
                                   </div>
                                 </div>
-                              </div>
-                            ))
+                              ))
+                            ) : (
+                              <div className="text-center w-100 py-4">No tutors found.</div>
+                            )
                           ) : (
-                            <div className="text-center w-100 py-4">No messages found.</div>
+                            messages && messages.length > 0 ? (
+                              messages.map((msg: any) => (
+                                <div
+                                  key={msg.id}
+                                  className="d-flex justify-content-between align-items-center chat-member"
+                                  style={{ cursor: 'pointer' }}
+                                  onClick={() => handleChatClick(msg)}
+                                >
+                                  <div className="d-flex align-items-center">
+                                    <div className="avatar avatar-lg online avatar-rounded flex-shrink-0 me-2">
+                                      <ImageWithBasePath src={msg.tutor.photo} alt="User Image" />
+                                    </div>
+                                    <div>
+                                      <h6 className="fs-16 fw-medium mb-1 d-flex align-items-center">
+                                        {msg.tutor.name || "Tutor"}
+                                        <span className="msg-count badge badge-secondary d-flex align-items-center justify-content-center rounded-circle ms-2">
+                                          {msg.unread_count || 0}
+                                        </span>
+                                      </h6>
+                                      <p>{msg.last_message_at ? new Date(msg.last_message_at).toLocaleString() : "Just Now"}</p>
+                                    </div>
+                                  </div>
+                                  <div className="flex-grow-1">
+                                    <div className="text-end">
+                                      <div className="d-flex align-items-center justify-content-end">
+                                        <i className="fa-solid fa-check" />
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              ))
+                            ) : (
+                              <div className="text-center w-100 py-4">No messages found.</div>
+                            )
                           )}
-
                         </div>
                       </div>
                     </div>
