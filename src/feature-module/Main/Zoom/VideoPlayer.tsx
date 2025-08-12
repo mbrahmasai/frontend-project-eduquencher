@@ -106,11 +106,7 @@ const VideoPlayer: React.FC = () => {
   const startRecording = async () => {
     try {
       const stream = await navigator.mediaDevices.getDisplayMedia({
-        video: {
-          displaySurface: "browser",
-          logicalSurface: true,
-          preferCurrentTab: true,
-        },
+        video: true,
         audio: true,
       });
 

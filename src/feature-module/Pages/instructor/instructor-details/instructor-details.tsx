@@ -20,6 +20,8 @@ const InstructorDetails = () => {
   const [error, setError] = useState("");
   const [month, setMonth] = useState(new Date().getMonth());
   const [year, setYear] = useState(new Date().getFullYear());
+  const [selectedSlotIdx, setSelectedSlotIdx] = useState<number | null>(null);
+  const [bookError, setBookError] = useState<string>("");
 
 
 
@@ -491,51 +493,41 @@ const InstructorDetails = () => {
                         const dateLabel = start.toISOString().slice(0, 10);
                         const startTime = `${start.getUTCHours().toString().padStart(2, '0')}:${start.getUTCMinutes().toString().padStart(2, '0')}`;
                         const endTime = `${end.getUTCHours().toString().padStart(2, '0')}:${end.getUTCMinutes().toString().padStart(2, '0')}`;
+                        const isSelected = selectedSlotIdx === idx;
                         return (
                           <div key={idx} className="mb-3">
-                            <div className="mb-1" style={{ minHeight: 32, fontWeight: 700, fontSize: '1.1rem' }}>
-                              <strong>Date:</strong> {dateLabel} <span style={{ fontWeight: 400, color: '#888' }}>&rarr;</span> <strong>End Date:</strong> {end.toISOString().slice(0, 10)}
-                            </div>
-                            <div className="d-flex gap-3 mb-2">
-                              <div
-                                className="border rounded-2 p-2 text-center shadow-sm"
-                                style={{
-                                  minWidth: 90,
-                                  minHeight: 32,
-                                  display: 'flex',
-                                  flexDirection: 'column',
-                                  alignItems: 'center',
-                                  justifyContent: 'center',
-                                  background: '#f7f7f7',
-                                  border: '1.5px solid #e0e0e0',
-                                  fontWeight: 500,
-                                  fontSize: '1.05rem',
-                                  borderRadius: '6px',
-                                }}
-                              >
-                                <span style={{ fontSize: '0.85rem', color: '#555', fontWeight: 600, marginBottom: 2 }}>Start</span>
-                                <span>{startTime}</span>
-                              </div>
-                              <div
-                                className="border rounded-2 p-2 text-center shadow-sm"
-                                style={{
-                                  minWidth: 90,
-                                  minHeight: 32,
-                                  display: 'flex',
-                                  flexDirection: 'column',
-                                  alignItems: 'center',
-                                  justifyContent: 'center',
-                                  background: '#f7f7f7',
-                                  border: '1.5px solid #e0e0e0',
-                                  fontWeight: 500,
-                                  fontSize: '1.05rem',
-                                  borderRadius: '6px',
-                                }}
-                              >
-                                <span style={{ fontSize: '0.85rem', color: '#555', fontWeight: 600, marginBottom: 2 }}>End</span>
-                                <span>{endTime}</span>
-                              </div>
-                            </div>
+                            <button
+                              type="button"
+                              className="w-100"
+                              style={{
+                                minWidth: 120,
+                                minHeight: 40,
+                                display: 'flex',
+                                flexDirection: 'column',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                background: isSelected ? '#e3f0ff' : '#f7f7f7',
+                                border: isSelected ? '2px solid #1976d2' : '1.5px solid #e0e0e0',
+                                fontWeight: 500,
+                                fontSize: '1.05rem',
+                                borderRadius: '6px',
+                                cursor: 'pointer',
+                                outline: isSelected ? '2px solid #1976d2' : 'none',
+                                boxShadow: isSelected ? '0 0 0 2px #b3d0f7' : 'none',
+                                transition: 'all 0.15s',
+                                marginBottom: 0,
+                                marginTop: 0,
+                              }}
+                              onClick={() => {
+                                setSelectedSlotIdx(idx);
+                                setBookError("");
+                              }}
+                            >
+                              <span style={{ fontSize: '1rem', color: '#222', fontWeight: 700, marginBottom: 2 }}>{dateLabel} | {startTime} - {endTime}</span>
+                              <span style={{ fontSize: '0.95rem', color: '#555', fontWeight: 600, marginTop: 4 }}>
+                                Price: {slot.price_override ? `$${slot.price_override}` : '50'}
+                              </span>
+                            </button>
                           </div>
                         );
                       })
@@ -543,8 +535,22 @@ const InstructorDetails = () => {
                       <div className="text-muted">No slots available</div>
                     )}
                   </div>
-                  <div className="d-flex justify-content-center mb-3">
-                    <button className="btn btn-primary">Book Slot</button>
+                  <div className="d-flex flex-column align-items-center mb-3">
+                    {bookError && <div style={{ color: '#b02a37', marginBottom: 8, fontWeight: 500 }}>{bookError}</div>}
+                    <button
+                      className="btn btn-primary"
+                      onClick={() => {
+                        if (selectedSlotIdx === null) {
+                          setBookError('Please select a slot first.');
+                          return;
+                        }
+                        setBookError("");
+      
+                        alert('Proceed to book slot: ' + JSON.stringify(availability.availability[selectedSlotIdx]));
+                      }}
+                    >
+                      Book Slot
+                    </button>
                   </div>
                 </div>
               </div>
@@ -552,7 +558,7 @@ const InstructorDetails = () => {
           </div>
         </div>
       </div>
-      {/* /Instructor */}
+ 
 
     </>
   );
