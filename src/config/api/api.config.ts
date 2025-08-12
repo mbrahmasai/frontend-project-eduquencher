@@ -1,3 +1,4 @@
+
 import { environment } from '../environments/environment.dev';
 
 export interface ApiConfig {
@@ -89,6 +90,7 @@ export interface ApiEndpoints {
   tutor: {
     // TUTOR PROFILE MANAGEMENT
     getProfile: string;
+    getAllMyTutorProfiles: string;
     createProfile: string;
     updateProfile: string;
 
@@ -280,6 +282,7 @@ export const API_ENDPOINTS: ApiEndpoints = {
   tutor: {
     // TUTOR PROFILE MANAGEMENT
     getProfile: '/user/booking/tutor/profile', // GET
+    getAllMyTutorProfiles: '/user/booking/tutor/profiles', // GET
     createProfile: '/user/booking/tutor/profile', // POST
     updateProfile: '/user/booking/tutor/profile', // PUT
 

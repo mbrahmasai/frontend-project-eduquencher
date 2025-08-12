@@ -1,5 +1,7 @@
 
 import React, { useState } from 'react';
+import apiService from '../../../services/api/api.service';
+import { useAuth } from '../../../context/AuthContext';
 
 const initialState = {
   title: '',
@@ -14,9 +16,11 @@ const initialState = {
   timezone: '',
 };
 
+
 function CreateTutorProfile() {
   const [form, setForm] = useState(initialState);
   const [chipInput, setChipInput] = useState({ specialization: '', education: '', certifications: '', languages: '' });
+  const { idToken } = useAuth();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -34,9 +38,14 @@ function CreateTutorProfile() {
     setForm((prev) => ({ ...prev, [field]: prev[field].filter((_, i) => i !== idx) }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    alert('Profile Created!\n' + JSON.stringify(form, null, 2));
+    try {
+      await apiService.createTutorProfile(form, idToken);
+      alert('Profile Created!');
+    } catch (err) {
+      alert('Failed to create profile.');
+    }
   };
 
   const inputStyle = {
@@ -166,7 +175,7 @@ function CreateTutorProfile() {
             <button
               type="submit"
               style={{
-                padding: '10px 20px',
+                padding: '10px 15px',
                 background: 'linear-gradient(90deg, #1976d2 60%, #64b5f6 100%)',
                 color: '#fff',
                 fontWeight: 400,

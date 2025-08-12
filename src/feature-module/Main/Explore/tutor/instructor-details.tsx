@@ -25,7 +25,7 @@ const InstructorDetails = () => {
 
 
 
-  const tutorId = id || location.state?.tutor_id || location.state?.user_id;
+  const tutorId = id ;
 
   useEffect(() => {
     const fetchTutor = async () => {

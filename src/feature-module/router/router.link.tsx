@@ -51,9 +51,9 @@ import BlogLeftSidebar from "../blog/blog-layouts/blogLeftSidebar";
 import BlogRightSidebar from "../blog/blog-layouts/blogRightSidebar";
 import BlogDetailsLeftSidebar from "../blog/blog-details/blogDetailsLeftSidebar";
 import BlogDetailsRightSidebar from "../blog/blog-details/blogDetailsRightSidebar";
-import InstructorGrid from "../Pages/instructor/instructor-grid/instructorGrid";
+import InstructorGrid from "../Main/Explore/tutor/instructorGrid";
 import InstructorList from "../Pages/instructor/instructor-list/instructorList";
-import InstructorDetails from "../Pages/instructor/instructor-details/instructor-details";
+import InstructorDetails from "../Main/Explore/tutor/instructor-details";
 import AboutUs from "../Pages/about-us/aboutUs";
 import ContactUs from "../Pages/contact-us/contactUs";
 import Notification from "../Pages/notification/notification";
@@ -104,12 +104,12 @@ import path from "path";
 import Message from "../Main/Messages";
 import Explore from "../Main/Explore";
 import Questionnaire from "../Main/Quesstionnaires/Questionnaire";
-import MicrosoftCourses from "../Main/MicrosoftCourses";
+import MicrosoftCourses from "../Main/Explore/professionalCourses/MicrosoftCourses";
 import Talentlms from "../Main/Talentlms";
 import Calendar from "../Main/Calendar/Calendar";
 import EventDetails from "../Main/Calendar/EventDetails";
 import MSCourseDetails from "../Main/CourseDetails";
-import CreateTutorAvailability from "../Main/Tutor/availability";
+import CreateTutorAvailability from "../Main/Tutor/CreateTutorAvailability";
 import CreateTutorProfile from "../Main/Tutor/createtutorprofile";
 
 
@@ -216,6 +216,16 @@ export const publicRoutes = [
   {
     path: routes.pricingPlan,
     element: <PricePlanning />,
+    route: Route,
+  },
+  {
+    path: routes.termsConditions,
+    element: <TermsCondition />,
+    route: Route,
+  },
+  {
+    path: routes.privacyPolicy,
+    element: <PrivacyPolicy />,
     route: Route,
   },
 ];

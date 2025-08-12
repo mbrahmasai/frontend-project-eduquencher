@@ -2,7 +2,7 @@ import React from "react";
 import CourseList from "../Courses/course-list/courseList";
 import CourseGrid from "../Courses/courses-grid/courseGrid";
 import InstructorGrid from "../student/explore/instructorGrid";
-import MicrosoftCourses from "./MicrosoftCourses";
+import MicrosoftCourses from "./Explore/professionalCourses/MicrosoftCourses";
 
 const explore = () => {
     return (

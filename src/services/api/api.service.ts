@@ -285,11 +285,11 @@ class ApiService {
     return this.request(API_ENDPOINTS.chats.list, {}, token);
   }
 
-    // =============================
+  // =============================
   // Tutor Profile Management APIs
   // =============================
-  async getTutorProfile(token: string) {
-    return this.request(API_ENDPOINTS.tutor.getProfile, {}, token);
+  async getAllMyTutorProfiles(token: string) {
+    return this.request(API_ENDPOINTS.tutor.getAllMyTutorProfiles, {}, token);
   }
 
   async createTutorProfile(profileData: any, token: string) {
@@ -512,14 +512,14 @@ class ApiService {
     return this.request(API_ENDPOINTS.landing.getCategories, {}, token);
   }
 
-  async getTutorsProfiles(token: string, params?: Record<string, any>) {
-    let endpoint = API_ENDPOINTS.tutors.getProfiles;
-    if (params) {
-      const query = new URLSearchParams(params).toString();
-      endpoint += `?${query}`;
-    }
-    return this.request(endpoint, {}, token);
-  }
+  // async getmyTutorsProfiles(token: string, params?: Record<string, any>) {
+  //   let endpoint = API_ENDPOINTS.tutor.ge;
+  //   if (params) {
+  //     const query = new URLSearchParams(params).toString();
+  //     endpoint += `?${query}`;
+  //   }
+  //   return this.request(endpoint, {}, token);
+  // }
 
   // =============================
   // Subscriptions APIs
