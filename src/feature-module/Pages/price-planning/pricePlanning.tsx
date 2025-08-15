@@ -71,17 +71,17 @@ const PricePlanning = () => {
                   <div className="pricing-item flex-fill d-flex flex-column h-100">
                     <h5 className="mb-2">{plan.name}</h5>
                     <h1 className="mb-2">
-                      <sup className="fs-24 me-1">{plan.currency}</sup>{plan.display_price}
+                      <sup className="fs-24 me-1">{plan.currency}</sup>{plan.price}
                     </h1>
                     <p>
-                      {plan.subscription_type === 'default' ? 'Free access to basic features.' : `Billed ${plan.billing_type}, ${plan.trial_days} days free trial.`}
+                      {plan.subscription_type === 'default' ? 'Free access to basic features.' : `Billed ${plan.billing_interval}, ${plan.trial_period_days} days free trial.`}
                     </p>
                     <div className="border-top pt-3 mt-3 flex-grow-1">
-                      {Array.isArray(plan.features) && plan.features.length > 0 ? (
-                        plan.features.map((feature: string, fidx: number) => (
-                          <p className="d-flex align-items-center mb-3" key={fidx}>
+                      {Array.isArray(plan.plan_features) && plan.plan_features.length > 0 ? (
+                        plan.plan_features.map((feature: any, fidx: number) => (
+                          <p className="d-flex align-items-center mb-3" key={feature.id || fidx}>
                             <i className="fa-solid fa-circle fs-5 me-2" />
-                            {feature}
+                            {feature.name}
                           </p>
                         ))
                       ) : (
@@ -90,14 +90,14 @@ const PricePlanning = () => {
                           No extra features
                         </p>
                       )}
-                      <div className="mb-2">
+                      {/* <div className="mb-2">
                         {plan.has_offer && plan.offer_price !== "0.00" ? (
                           <span className="badge bg-success me-2">Offer: {plan.currency}{plan.offer_price}</span>
                         ) : null}
-                        {plan.original_price ? (
-                          <span className="badge bg-secondary">Original: {plan.currency}{plan.original_price}</span>
+                        {plan.price ? (
+                          <span className="badge bg-secondary">Original: {plan.currency}{plan.price}</span>
                         ) : null}
-                      </div>
+                      </div> */}
                     </div>
                     {plan.subscription_type === 'default' ? (
                       <Link to={route.courseCheckout} className="btn btn-start-free w-100 mt-auto">

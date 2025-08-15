@@ -159,5 +159,10 @@ export const all_routes = {
     // payment
     createPayment: "/payment",
     paymentSuccess: "/payment/success",
-    paymentFailure: "/payment/failure"
+    paymentFailure: "/payment/failure",
+
+
+    // blogs
+    staticBlogDetail: "/blog/static-blog-detail",
+    staticBlogDetail2: "/blog/static-blog-detail-2",
 };

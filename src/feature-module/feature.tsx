@@ -131,7 +131,7 @@ const Feature = () => {
               : null
           ) : (
             <>
-              {showProfileCard ? <ProfileCard  /> : null}
+              {/* {showProfileCard ? <ProfileCard  /> : null} */}
               <div className="row">
                 {showSidebar ? <CommonSidebar  /> : null}
                 <div className={showSidebar ? "col-lg-9" : "col-12"}>

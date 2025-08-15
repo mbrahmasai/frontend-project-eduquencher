@@ -112,6 +112,8 @@ import MSCourseDetails from "../Main/CourseDetails";
 import CreateTutorAvailability from "../Main/Tutor/CreateTutorAvailability";
 import CreateTutorProfile from "../Main/Tutor/createtutorprofile";
 import StripeCheckoutForm from "../Payments/StripeCheckoutForm";
+import StaticBlogDetail from "../blog/blog-details/StaticBlogDetail";
+import StaticBlogDetail2 from "../blog/blog-details/StaticBlogDetail2";
 
 
 const routes = all_routes;
@@ -232,6 +234,16 @@ export const publicRoutes = [
   {
     path: routes.createPayment,
     element: <StripeCheckoutForm />,
+    route: Route,
+  },
+  {
+    path: routes.staticBlogDetail,
+    element: <StaticBlogDetail />,
+    route: Route,
+  },
+  {
+    path: routes.staticBlogDetail2,
+    element: <StaticBlogDetail2 />,
     route: Route,
   }
 ];

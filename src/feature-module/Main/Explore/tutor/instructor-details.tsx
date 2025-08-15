@@ -34,6 +34,7 @@ const InstructorDetails = () => {
       setError("");
       try {
         const res = await apiService.getBasicTutorProfile(tutorId, idToken);
+        console.log("Fetched tutor details:", res);
         setTutor(res.data || res);
       } catch (err) {
         setError("Failed to load instructor details.");

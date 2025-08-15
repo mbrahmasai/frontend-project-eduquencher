@@ -80,71 +80,31 @@ const Master = () => {
           <div className="course-info-two">
             <div className="skills-item bg-light rounded-4 p-5">
               <div className="skills-wrap">
-                <div className="row row-gap-4 align-items-center">
+                <div className="row row-gap-4 align-items-center justify-content-center text-center">
                   {/* Master skills Content */}
                   <div
-                    className="col-xl-5 col-lg-6 col-md-12 order-lg-0 order-md-0 order-0"
+                    className="col-xl-5 col-lg-6 col-md-12 order-lg-0 order-md-0 order-0 d-flex flex-column justify-content-center align-items-start"
                     data-aos="fade-up"
                   >
-                    <h3>Students </h3>
-                    <p>
-                      You can use our e-learning app for academics to find help
-                      with school subjects. Take live or recorded lessons,
-                      complete practice activities, and work with verified
-                      educators. The platform supports school success across
-                      grades and topics.
+                    <h2>Students </h2>
+                    <p className="text-start" style={{ fontSize: '1.5rem' }}>
+                      You can use our e-learning app for academics to find help with school subjects. Take live or recorded lessons, complete practice activities, and work with verified educators. The platform supports school success across grades and topics.
                     </p>
                   </div>
                   {/* /Master skills Content */}
                   {/* Master skills Image */}
                   <div
-                    className="col-xl-7 col-lg-6 col-md-12 order-lg-1 order-md-1 order-1"
+                    className="col-xl-7 col-lg-6 col-md-12 order-lg-1 order-md-1 order-1 d-flex justify-content-center align-items-center"
                     data-aos="fade-up"
                   >
-                    <div className="join-mentor-img">
+                    <div className="join-mentor-img d-flex justify-content-center align-items-center">
                       <ImageWithBasePath
                         src="assets_new/images/aboutus/AboutUsImg1.png"
                         alt="Img"
                         className="img-fluid rounded-4"
+                        width={550}
                       />
                     </div>
-                  </div>
-                  {/* /Master skills Image */}
-                </div>
-              </div>
-            </div>
-            <hr className="border my-5" />
-            <div className="skills-item bg-light rounded-4 p-5">
-              <div className="skills-wrap skill-center">
-                <div className="row  row-gap-4 align-items-center">
-                  {/* Master skills Content */}
-                  <div
-                    className="col-xl-7 col-lg-7 col-md-12 order-lg-2 order-md-3 order-3"
-                    data-aos="fade-up"
-                  >
-                    <div className="join-mentor-img">
-                      <ImageWithBasePath
-                        src="assets_new/images/aboutus/AboutUsImg2.png"
-                        alt="Img"
-                        className="img-fluid rounded-4"
-                      />
-                    </div>
-                  </div>
-
-                  {/* /Master skills Content */}
-                  {/* Master skills Image */}
-                  <div
-                    className="col-xl-5 col-lg-5 col-md-12 order-lg-3 order-md-2 order-2"
-                    data-aos="fade-up"
-                  >
-                    <h3>Professionals </h3>
-                    <p>
-                      Use our e-learning application for professional courses to
-                      learn new skills for your career. Our platform includes
-                      self-paced classes, live sessions, and skill-based
-                      certification courses across business, coding, design, and
-                      more.
-                    </p>
                   </div>
                   {/* /Master skills Image */}
                 </div>
@@ -153,31 +113,62 @@ const Master = () => {
             <hr className="border my-5" />
             <div className="skills-item bg-light rounded-4 p-5">
               <div className="skills-wrap">
-                <div className="row row-gap-4 align-items-center">
-                  {/* Master skills Content */}
+                <div className="row row-gap-4 align-items-center justify-content-center text-center">
+                  {/* Master skills Image */}
                   <div
-                    className="col-xl-5 col-lg-7 col-md-12 order-lg-4 order-md-4 order-4"
+                    className="col-xl-7 col-lg-6 col-md-12 order-lg-0 order-md-0 order-0 d-flex justify-content-center align-items-center"
                     data-aos="fade-up"
                   >
-                    <h3>Families </h3>
-                    <p>
-                      With our family subscription education plan, you get
-                      access for children and adults in one account. You don't
-                      need to juggle different platforms or payments. We make it
-                      easy to manage learning at home.
+                    <div className="join-mentor-img d-flex justify-content-center align-items-center">
+                      <ImageWithBasePath
+                        src="assets_new/images/aboutus/AboutUsImg2.png"
+                        alt="Img"
+                        className="img-fluid rounded-4"
+                        width={550}
+                      />
+                    </div>
+                  </div>
+                  {/* /Master skills Image */}
+                  {/* Master skills Content */}
+                  <div
+                    className="col-xl-5 col-lg-6 col-md-12 order-lg-1 order-md-1 order-1 d-flex flex-column justify-content-center align-items-start"
+                    data-aos="fade-up"
+                  >
+                    <h2>Professionals </h2>
+                    <p className="text-start" style={{ fontSize: '1.5rem' }}>
+                      Use our e-learning application for professional courses to learn new skills for your career. Our platform includes self-paced classes, live sessions, and skill-based certification courses across business, coding, design, and more.
+                    </p>
+                  </div>
+                  {/* /Master skills Content */}
+                </div>
+              </div>
+            </div>
+            <hr className="border my-5" />
+            <div className="skills-item bg-light rounded-4 p-5">
+              <div className="skills-wrap">
+                <div className="row row-gap-4 align-items-center justify-content-center text-center">
+                  {/* Master skills Content */}
+                  <div
+                    className="col-xl-5 col-lg-6 col-md-12 order-lg-0 order-md-0 order-0 d-flex flex-column justify-content-center align-items-start"
+                    data-aos="fade-up"
+                  >
+                    <h2>Families </h2>
+                    <p className="text-start" style={{ fontSize: '1.5rem' }}>
+                      With our family subscription education plan, you get access for children and adults in one account. You don't need to juggle different platforms or payments. We make it easy to manage learning at home.
                     </p>
                   </div>
                   {/* /Master skills Content */}
                   {/* Master skills Image */}
                   <div
-                    className="col-xl-7 col-lg-5 col-md-12 order-lg-5 order-md-5 order-5"
+                    className="col-xl-7 col-lg-6 col-md-12 order-lg-1 order-md-1 order-1 d-flex justify-content-center align-items-center"
                     data-aos="fade-up"
                   >
-                    <div className="join-mentor-img">
+                    <div className="join-mentor-img d-flex justify-content-center align-items-center">
                       <ImageWithBasePath
                         src="assets_new/images/aboutus/AboutUsImg3.png"
                         alt="Img"
                         className="img-fluid rounded-4"
+                        width={550}
                       />
                     </div>
                   </div>
@@ -187,38 +178,34 @@ const Master = () => {
             </div>
             <hr className="border my-5" />
             <div className="skills-item bg-light rounded-4 p-5">
-              <div className="skills-wrap skill-center">
-                <div className="row  row-gap-4 align-items-center">
-                  {/* Master skills Content */}
+              <div className="skills-wrap">
+                <div className="row row-gap-4 align-items-center justify-content-center text-center">
+                  {/* Master skills Image */}
                   <div
-                    className="col-xl-7 col-lg-7 col-md-12 order-lg-2 order-md-3 order-3"
+                    className="col-xl-7 col-lg-6 col-md-12 order-lg-0 order-md-0 order-0 d-flex justify-content-center align-items-center"
                     data-aos="fade-up"
                   >
-                    <div className="join-mentor-img">
+                    <div className="join-mentor-img d-flex justify-content-center align-items-center">
                       <ImageWithBasePath
                         src="assets_new/images/aboutus/AboutUsImg4.png"
                         alt="Img"
                         className="img-fluid rounded-4"
+                        width={550}
                       />
                     </div>
                   </div>
-
-                  {/* /Master skills Content */}
-                  {/* Master skills Image */}
+                  {/* /Master skills Image */}
+                  {/* Master skills Content */}
                   <div
-                    className="col-xl-5 col-lg-5 col-md-12 order-lg-3 order-md-2 order-2"
+                    className="col-xl-5 col-lg-6 col-md-12 order-lg-1 order-md-1 order-1 d-flex flex-column justify-content-center align-items-start"
                     data-aos="fade-up"
                   >
-                    <h3>Tutors and Educators </h3>
-                    <p>
-                      Our marketplace for tutors helps you list classes, find
-                      learners, and earn income. You control your schedule, set
-                      your prices, and build your teaching profile. Whether you
-                      want to tutor part-time or offer full courses, you can
-                      grow here.
+                    <h2>Tutors and Educators </h2>
+                    <p className="text-start" style={{ fontSize: '1.5rem' }}>
+                      Our marketplace for tutors helps you list classes, find learners, and earn income. You control your schedule, set your prices, and build your teaching profile. Whether you want to tutor part-time or offer full courses, you can grow here.
                     </p>
                   </div>
-                  {/* /Master skills Image */}
+                  {/* /Master skills Content */}
                 </div>
               </div>
             </div>
@@ -318,39 +305,53 @@ const Master = () => {
                     </div>
                     {/* End Table Section */}
 
-                    <h2 className=" mb-3">
-                      Features That Support You
-                    </h2>
-                    <p>
-                      EduQuencher is designed to make learning feel personal, productive, and community-driven.
-                    </p>
+                    <div className="features-item bg-light rounded-4 p-5 mt-5">
+                      <div className="features-wrap">
+                        <div className="row">
+                          <div className="col-12" data-aos="fade-up">
+                            <h2 className="mb-3">Features That Support You</h2>
+                            <p className="mb-5">
+                              EduQuencher is designed to make learning feel personal, productive, and community-driven.
+                            </p>
 
-
-                    <h3>Hybrid Learning Platform</h3>
-
-                    <p>
-                      We combine live teaching, on-demand content, and social tools in one place. You get flexibility without losing structure.
-                    </p>
-
-
-                    <h3>Community-Powered Learning Platform </h3>
-
-                    <p>
-                      Our platform encourages group discussions, student-led feedback, and collaborative learning. You don’t have to learn alone.
-                    </p>
-
-                    <h3>Family Subscription Education </h3>
-
-                    <p>
-                      We offer one plan that covers multiple learners. Adults and kids can both use the same platform, with access to different tools.
-                    </p>
-
-                    <h3>Marketplace for Tutors </h3>
-
-                    <p>
-                      Educators can reach students, set their own prices, and grow on their terms. Learners can browse profiles, see reviews, and choose sessions that work for them.
-                    </p>
-
+                            <div className="row row-cols-1 row-cols-md-2 row-cols-lg-2 g-4">
+                              {[
+                                {
+                                  title: "Hybrid Learning Platform",
+                                  desc: "We combine live teaching, on-demand content, and social tools in one place. You get flexibility without losing structure.",
+                                  icon: "isax isax-monitor-mobbile"
+                                },
+                                {
+                                  title: "Community-Powered Learning Platform",
+                                  desc: "Our platform encourages group discussions, student-led feedback, and collaborative learning. You don’t have to learn alone.",
+                                  icon: "isax isax-people"
+                                },
+                                {
+                                  title: "Family Subscription Education",
+                                  desc: "We offer one plan that covers multiple learners. Adults and kids can both use the same platform, with access to different tools.",
+                                  icon: "isax isax-home-wifi"
+                                },
+                                {
+                                  title: "Marketplace for Tutors",
+                                  desc: "Educators can reach students, set their own prices, and grow on their terms. Learners can browse profiles, see reviews, and choose sessions that work for them.",
+                                  icon: "isax isax-shop"
+                                }
+                              ].map((item, index) => (
+                                <div className="col" key={index}>
+                                  <div className="p-4 h-100 bg-white border rounded-4 shadow-sm">
+                                    <div className="d-flex align-items-start mb-3">
+                                      <i className={`${item.icon} text-secondary fs-24 me-3`} />
+                                      <h5 className="mb-0">{item.title}</h5>
+                                    </div>
+                                    <p className="mb-0 text-muted">{item.desc}</p>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
 
                   </div>
                 </div>
@@ -364,56 +365,51 @@ const Master = () => {
               <div className="skills-wrap">
                 <div className="row align-items-center">
                   <div className="col-12" data-aos="fade-up">
-
-
-                    <h2 className=" mb-3">
-                      Our Values
-                    </h2>
-                    <p>
+                    <h2 className="mb-3">Our Values</h2>
+                    <p className="mb-5">
                       EduQuencher is more than an online learning platform. Every feature, decision, and update is guided by values that support real people and real learning. These principles shape how we serve students, professionals, tutors, and families.
                     </p>
 
-
-                    <h3>Learner First </h3>
-
-                    <p>
-                      Your goals come first. We build tools to support your growth, not distract from it. Every feature is designed to help you learn with focus and purpose. Whether you're using our e-learning app for academics or our professional courses, we prioritize a learning experience that adapts to your pace and needs.
-                    </p>
-
-
-                    <h3>Inclusivity </h3>
-
-                    <p>
-                      Learning should be easy to reach. We design our education platform for all users, across age, background, and ability. You can use our tools on any device, from any location, without needing special access or software. Everyone belongs here.
-                    </p>
-
-                    <h3>Built on Trust  </h3>
-
-                    <p>
-                      We believe that trust builds strong learning communities. You deserve clear terms, honest communication, and strong data privacy. Whether you're a tutor listing a course or a student booking a session, you can count on a safe, stable, and respectful platform.
-                    </p>
-
-                    <h3>Continuous Growth </h3>
-
-                    <p>
-                      Feedback helps us grow. We listen to your reviews, questions, and ideas and use them to improve. EduQuencher supports your long-term goals by building features that reflect real needs. This mindset shapes our hybrid learning platform and every new course we add.
-                    </p>
-                    <h3>Stronger Together </h3>
-
-                    <p>
-                      We support shared learning. You can join discussions, vote for helpful tutors, and collaborate with others in live sessions. Our community-powered learning platform helps users connect and support one another through open learning.
-                    </p>
-                    <h3>Empowerment Through Education </h3>
-
-                    <p>
-                      Learning helps you move forward. Whether you're studying to pass a test, preparing for a job, or teaching others what you know, education gives you control. EduQuencher gives you the tools to turn effort into progress and progress into confidence.
-                    </p>
-
-
+                    <div className="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                      {[
+                        {
+                          title: "Learner First",
+                          desc: "Your goals come first. We build tools to support your growth, not distract from it. Every feature is designed to help you learn with focus and purpose. Whether you're using our e-learning app for academics or our professional courses, we prioritize a learning experience that adapts to your pace and needs.",
+                        },
+                        {
+                          title: "Inclusivity",
+                          desc: "Learning should be easy to reach. We design our education platform for all users, across age, background, and ability. You can use our tools on any device, from any location, without needing special access or software. Everyone belongs here.",
+                        },
+                        {
+                          title: "Built on Trust",
+                          desc: "We believe that trust builds strong learning communities. You deserve clear terms, honest communication, and strong data privacy. Whether you're a tutor listing a course or a student booking a session, you can count on a safe, stable, and respectful platform.",
+                        },
+                        {
+                          title: "Continuous Growth",
+                          desc: "Feedback helps us grow. We listen to your reviews, questions, and ideas and use them to improve. EduQuencher supports your long-term goals by building features that reflect real needs. This mindset shapes our hybrid learning platform and every new course we add.",
+                        },
+                        {
+                          title: "Stronger Together",
+                          desc: "We support shared learning. You can join discussions, vote for helpful tutors, and collaborate with others in live sessions. Our community-powered learning platform helps users connect and support one another through open learning.",
+                        },
+                        {
+                          title: "Empowerment Through Education",
+                          desc: "Learning helps you move forward. Whether you're studying to pass a test, preparing for a job, or teaching others what you know, education gives you control. EduQuencher gives you the tools to turn effort into progress and progress into confidence.",
+                        },
+                      ].map((item, index) => (
+                        <div className="col" key={index}>
+                          <div className="p-4 h-100 bg-white border rounded-4 shadow-sm">
+                            <h5 className="mb-2 text-primary">{item.title}</h5>
+                            <p className="mb-0 text-muted">{item.desc}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
+
 
 
 
@@ -462,17 +458,17 @@ const Master = () => {
 
                     <div className="d-flex gap-3">
                       <Link
-                        to="/dummy-category"
+                        to="/pages/pricing-plan"
                         className="btn btn-secondary btn-xl"
                       >
                         Start Learning Now
                       </Link>
                       <Link
-                        to="/dummy-category"
+                        to="/become-tutor"
                         className="btn btn-primary btn-xl"
                       >
                         Become a Tutor
-                      </Link>{" "}
+                      </Link>
                       <Link
                         to="/dummy-category"
                         className="btn btn-secondary btn-xl"

@@ -13,48 +13,37 @@ const Latestblog = () => {
         speed: 3000,
         arrows: false,
         responsive: [
-          {
-            breakpoint: 1199,
-            settings: {
-              slidesToShow: 6,
-              slidesToScroll: 1,
-              infinite: true,
+            {
+                breakpoint: 1199,
+                settings: {
+                    slidesToShow: 6,
+                    slidesToScroll: 1,
+                    infinite: true,
+                },
             },
-          },
-          {
-            breakpoint: 767,
-            settings: {
-              slidesToShow: 5,
-              slidesToScroll: 2,
+            {
+                breakpoint: 767,
+                settings: {
+                    slidesToShow: 5,
+                    slidesToScroll: 2,
+                },
             },
-          },
-          {
-            breakpoint: 576,
-            settings: {
-              slidesToShow: 2,
-              slidesToScroll: 1,
+            {
+                breakpoint: 576,
+                settings: {
+                    slidesToShow: 2,
+                    slidesToScroll: 1,
+                },
             },
-          },
         ],
-      };
-      const route = all_routes
+    };
+    const route = all_routes
 
     return (
         <>
             {/* Latest Blog */}
-            <div className="section latest-blog">
-                <div className="home-three-sec-bg">
-                    <ImageWithBasePath
-                        src="assets/img/bg/bg-3.png"
-                        alt="img"
-                        className="img-fluid sec-bg-01"
-                    />
-                    <ImageWithBasePath
-                        src="assets/img/bg/bg-4.png"
-                        alt="img"
-                        className="img-fluid sec-bg-02"
-                    />
-                </div>
+            <div className="section latest-blog mt-5">
+
                 <div className="container">
                     <div className="section-header text-center aos" data-aos="fade-up">
                         <h2>Latest Blogs</h2>
@@ -66,16 +55,16 @@ const Latestblog = () => {
                         <div className="col-md-6 col-lg-4">
                             <div className="blog-wrap shadow-sm mb-0">
                                 <div className="blog-img">
-                                    <Link to={route.blogGrid}>
+                                    <Link to="/blog/static-blog-detail-2">
                                         <ImageWithBasePath
                                             className="img-fluid"
                                             alt="Img"
-                                            src="assets/img/blog/blog-40.jpg"
+                                            src="assets_new/images/Home/homeblog1.jpeg"
                                         />
                                     </Link>
                                 </div>
                                 <div className="blog-content">
-                                    <div className="blog-info mb-3">
+                                    {/* <div className="blog-info mb-3">
                                         <Link to="#" className="blog-category">
                                             Marketing
                                         </Link>
@@ -83,10 +72,10 @@ const Latestblog = () => {
                                             <i className="isax isax-calendar-1" />
                                             May 15, 2020
                                         </p>
-                                    </div>
-                                    <h5>
-                                        <Link to={route.blogGrid}>
-                                            How to Find the Perfect Mentor for Your Academic Journey
+                                    </div> */}
+                                    <h5 style={{ minHeight: '64px', display: 'flex', alignItems: 'center', lineHeight: 1.3, wordBreak: 'break-word', whiteSpace: 'normal' }}>
+                                        <Link to="/blog/static-blog-detail">
+                                            Train Like a Pro: How EduQuencher’s AI Communication Coach Helps You Speak with Confidence
                                         </Link>
                                     </h5>
                                 </div>
@@ -95,16 +84,16 @@ const Latestblog = () => {
                         <div className="col-md-6 col-lg-4">
                             <div className="blog-wrap shadow-sm mb-0">
                                 <div className="blog-img">
-                                    <Link to={route.blogGrid}>
+                                    <Link to="/blog/static-blog-detail">
                                         <ImageWithBasePath
                                             className="img-fluid"
                                             alt="Img"
-                                            src="assets/img/blog/blog-41.jpg"
+                                            src="assets_new/images/Home/homeblog2.jpeg"
                                         />
                                     </Link>
                                 </div>
-                                <div className="blog-content">
-                                    <div className="blog-info mb-3">
+                                <div className="blog-content ">
+                                    {/* <div className="blog-info mb-3">
                                         <Link to="#" className="blog-category">
                                             Statistics
                                         </Link>
@@ -112,46 +101,18 @@ const Latestblog = () => {
                                             <i className="isax isax-calendar-1" />
                                             May 15, 2020
                                         </p>
-                                    </div>
-                                    <h5>
-                                        <Link to={route.blogGrid}>
-                                            Unlocking Your Potential in School and Beyond
+                                    </div> */}
+                                    <h5 style={{ minHeight: '64px', display: 'flex', alignItems: 'center', lineHeight: 1.3, wordBreak: 'break-word', whiteSpace: 'normal' }}>
+                                        <Link to="/blog/static-blog-detail-2">
+                                            Launch Your Career with Confidence: How EduQuencher’s Career Studio Sets You Up for Success
                                         </Link>
                                     </h5>
                                 </div>
                             </div>
                         </div>
-                        <div className="col-md-6 col-lg-4">
-                            <div className="blog-wrap shadow-sm mb-0">
-                                <div className="blog-img">
-                                    <Link to={route.blogGrid}>
-                                        <ImageWithBasePath
-                                            className="img-fluid"
-                                            alt="Img"
-                                            src="assets/img/blog/blog-42.jpg"
-                                        />
-                                    </Link>
-                                </div>
-                                <div className="blog-content">
-                                    <div className="blog-info mb-3">
-                                        <Link to="#" className="blog-category">
-                                            Learning
-                                        </Link>
-                                        <p className="blog-date">
-                                            <i className="isax isax-calendar-1" />
-                                            May 15, 2020
-                                        </p>
-                                    </div>
-                                    <h5>
-                                        <Link to={route.blogGrid}>
-                                            11 Tips to Help You Get New Clients with the design knowledge
-                                        </Link>
-                                    </h5>
-                                </div>
-                            </div>
-                        </div>
+
                     </div>
-                    <div className="enroll-group aos" data-aos="fade-up">
+                    {/* <div className="enroll-group aos" data-aos="fade-up">
                         <div className="row row-gap-3 justify-content-center">
                             <div className="col-lg-4 col-md-6">
                                 <div className="enroll-course d-flex align-items-center">
@@ -205,8 +166,8 @@ const Latestblog = () => {
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div className="lab-course">
+                    </div> */}
+                    {/* <div className="lab-course">
                         <Slider {...latestblogslider}>
                             <div>
                                 <ImageWithBasePath
@@ -265,7 +226,7 @@ const Latestblog = () => {
                                 />
                             </div>
                         </Slider>
-                    </div>
+                    </div> */}
                 </div>
             </div>
             {/* /Latest Blog */}

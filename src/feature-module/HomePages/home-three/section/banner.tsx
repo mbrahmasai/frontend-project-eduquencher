@@ -19,7 +19,7 @@ const Banner = () => {
         <>
             {/* Home Banner */}
             <section className="banner-section-three d-flex align-items-center">
-                <ImageWithBasePath
+                {/* <ImageWithBasePath
                     src="assets/img/bg/bg-3.png"
                     alt="img"
                     className="img-fluid banner-bg-01"
@@ -28,7 +28,7 @@ const Banner = () => {
                     src="assets/img/bg/bg-4.png"
                     alt="img"
                     className="img-fluid banner-bg-02"
-                />
+                /> */}
                 <div className="container">
                     <div className="row align-items-center">
                         <div className="col-lg-6">
@@ -59,7 +59,8 @@ const Banner = () => {
                                             </Link>
                                         </div>
                                 </div>
-                                <div className="banner-content">
+
+                                {/* <div className="banner-content">
                                     <form onSubmit={handleSubmit} className="form">
                                         <div className="form-inner">
                                             <div className="input-group">
@@ -100,12 +101,14 @@ const Banner = () => {
                                             <i className="fas fa-star filled" />
                                         </div>
                                     </div>
-                                </div>
+                                </div> */}
+
+
                             </div>
                         </div>
                         <div className="col-lg-6 d-flex align-items-center">
                             <div className="banner-image aos" data-aos="fade-up">
-                                <ImageWithBasePath src="assets/img/hero/hero-2.png" alt="Img" />
+                                <ImageWithBasePath src="assets_new/images/Home/hero-2.jpg" alt="Img" />
                             </div>
                         </div>
                     </div>

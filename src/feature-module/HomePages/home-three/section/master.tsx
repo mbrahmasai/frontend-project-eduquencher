@@ -16,17 +16,15 @@ const Master = () => {
                         <div className="skills-item  mt-5">
                             <div className="skills-wrap">
                                 <div className="row align-items-center">
-                                    <div className="col-12" data-aos="fade-up">
+                                    <div className="col-lg-6 col-12" data-aos="fade-up">
                                         <span className="fw-medium text-secondary fs-18 fw-bold mb-2 d-inline-block">
                                             What Makes EduQuencher Different
                                         </span>
                                         <h2>One Education Platform for All Learners</h2>
                                         <p>
                                             EduQuencher is designed to support academic, professional, and family learners. It seamlessly combines live classes, on-demand content, certification courses, and community learning.
-
                                             <br />
                                             <br />
-
                                             Unlike other education platforms, we do more than just host content. We help you stay engaged, motivated, and moving forward.
                                         </p>
                                         <ul className="list-unstyled heading-color mb-4">
@@ -36,7 +34,6 @@ const Master = () => {
                                             </li>
                                             <li className="d-flex mb-3">
                                                 <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
-
                                                 Affordable plans, including family subscription education
                                             </li>
                                             <li className="d-flex mb-3 aos-init">
@@ -66,6 +63,11 @@ const Master = () => {
                                             </Link>
                                         </div>
                                     </div>
+                                    <div className="col-lg-6 d-flex align-items-center justify-content-center">
+                                        <div className="banner-image aos" data-aos="fade-up">
+                                            <ImageWithBasePath src="assets_new/images/Home/herosection-3.jpg" alt="Img" />
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -74,7 +76,7 @@ const Master = () => {
                         <div className="skills-item  mt-5">
                             <div className="skills-wrap">
                                 <div className="row align-items-center">
-                                    <div className="col-12" data-aos="fade-up">
+                                    <div className="col-lg-6 col-12" data-aos="fade-up">
                                         <span className="fw-medium text-secondary fs-18 fw-bold mb-2 d-inline-block">
                                             Who It's For
                                         </span>
@@ -102,6 +104,11 @@ const Master = () => {
                                             >
                                                 Browse Courses
                                             </Link>
+                                        </div>
+                                    </div>
+                                    <div className="col-lg-6 d-flex align-items-center justify-content-center">
+                                        <div className="banner-image aos" data-aos="fade-up">
+                                            <ImageWithBasePath src="assets_new/images/Home/herosection-4.jpg" alt="Img" />
                                         </div>
                                     </div>
                                 </div>
@@ -575,7 +582,7 @@ const Master = () => {
 
                         <hr className="border my-5" />
                         {/* What We Stand For - Content Only Section */}
-                        <div className="skills-item bg-light rounded-4 p-5 mt-5">
+                        {/* <div className="skills-item bg-light rounded-4 p-5 mt-5">
                             <div className="skills-wrap">
                                 <div className="row align-items-center">
                                     <div className="col-12" data-aos="fade-up">
@@ -641,8 +648,72 @@ const Master = () => {
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </div> */}
+                        <div className="skills-item bg-light rounded-4 p-5 mt-5">
+                            <div className="skills-wrap">
+                                <div className="row">
+                                    <div className="col-12" data-aos="fade-up">
+                                        <span className="text-secondary fs-18 fw-bold d-inline-block mb-2">
+                                            What We Stand For
+                                        </span>
+                                        <h2 className="mb-3">Understand Our Core Values at EduQuencher</h2>
+                                        <p className="mb-4">
+                                            EduQuencher was built with more than just learning in mind.
+                                            Our core values guide every choice we make, from how we design
+                                            our features to how we serve every student, educator, and family.
+                                        </p>
 
+                                        <div className="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mb-5">
+                                            {[
+                                                {
+                                                    title: 'Learner First',
+                                                    desc: 'We place learners at the heart of everything we do. Every feature is built to support personal goals, growth, and success.'
+                                                },
+                                                {
+                                                    title: 'Inclusivity',
+                                                    desc: 'Education should be for everyone. Our platform welcomes users of all backgrounds, abilities, and locations without barriers.'
+                                                },
+                                                {
+                                                    title: 'Built on Trust',
+                                                    desc: 'We’re committed to transparency, honesty, and top-tier privacy standards in every interaction.'
+                                                },
+                                                {
+                                                    title: 'Continuous Growth',
+                                                    desc: 'Lifelong learning drives everything we do. Curiosity, feedback, and progress keep us moving forward.'
+                                                },
+                                                {
+                                                    title: 'Stronger Together',
+                                                    desc: 'We believe in the power of community. Students, educators, and creators thrive when they connect and support each other.'
+                                                },
+                                                {
+                                                    title: 'Empowerment Through Education',
+                                                    desc: 'Knowledge gives people power. We’re here to equip every learner with the tools to succeed in school, work, and life.'
+                                                },
+                                            ].map((item, index) => (
+                                                <div className="col" key={index}>
+                                                    <div className="p-4 h-100 border rounded-3 bg-white shadow-sm">
+                                                        <div className="d-flex align-items-start mb-2">
+                                                            <i className="isax isax-tick-circle5 text-success fs-24 me-3" />
+                                                            <h5 className="mb-0">{item.title}</h5>
+                                                        </div>
+                                                        <p className="mb-0 text-muted">{item.desc}</p>
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+
+                                        <div className="d-flex justify-content-start">
+                                            <Link
+                                                to="/dummy-category"
+                                                className="btn btn-secondary btn-xl"
+                                            >
+                                                Learn More About Our Values
+                                            </Link>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
 
                         <hr className="border my-5" />
                         {/* What We Stand For - Content Only Section */}
@@ -773,33 +844,11 @@ const Master = () => {
 
 
                 {/* faq */}
-                <div className="faq-section faq-banner-bg">
-                    <ImageWithBasePath
-                        src="assets/img/bg/bg-21.svg"
-                        alt="img"
-                        className="d-lg-flex d-none faq-bg2"
-                    />
-                    <ImageWithBasePath
-                        src="assets/img/bg/bg-22.svg"
-                        alt="img"
-                        className="d-lg-flex d-none faq-bg3"
-                    />
+                <div className="faq-section">
                     <div className="container">
-                        <div className="row align-items-center">
-                            <div className="col-lg-6">
-                                <div className="faq-img" data-aos="fade-up">
-                                    <ImageWithBasePath
-                                        className="img-fluid rounded-5"
-                                        src="assets\img\slider-02.png"
-                                        alt="img"
-                                    />
-                                    <span>
-                                        <i className="isax isax-message-question5" />
-                                    </span>
-                                </div>
-                            </div>
-                            <div className="col-lg-6">
-                                <div className="faq-content">
+                        <div className="row justify-content-center">
+                            <div className="col-lg-10 mx-auto">
+                                <div className="faq-content" style={{ fontSize: '1.2rem' }}>
                                     <div className="section-header" data-aos="fade-up">
                                         <span className="fw-medium text-secondary text-decoration-underline mb-2 d-inline-block">
                                             Your Questions are Answered

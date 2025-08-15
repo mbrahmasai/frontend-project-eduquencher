@@ -75,7 +75,7 @@ const ContactUs = () => {
                   <div className="ps-3">
                     <h5 className="mb-1">Address</h5>
                     <address className="mb-0">
-                      1364 Still Water Dr, AK 99801.
+                      Manalapan, NJ - 07726
                     </address>
                   </div>
                 </div>
@@ -97,7 +97,7 @@ const ContactUs = () => {
                         to="#"
                         className="text-gray-5 text-primary-hover text-decoration-underline mb-0"
                       >
-                        +1 (907) 789-7623
+                        +1 732-845-5185
                       </Link>
                     </p>
                   </div>
@@ -120,7 +120,7 @@ const ContactUs = () => {
                         to="#"
                         className="text-gray-5 text-primary-hover text-decoration-underline mb-0"
                       >
-                        contact@example.com
+                        info@eduquencher.com
                       </Link>
                     </p>
                   </div>

@@ -16,10 +16,10 @@ const AboutUs = () => {
          <AboutSection />
          
          <Benefits />
-         <Institution />
-         <Counter />
+         {/* <Institution />
+         <Counter /> */}
          <Testimonials />
-         <Faq />
+         {/* <Faq /> */}
     </>
   )
 }
