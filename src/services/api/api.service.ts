@@ -443,6 +443,11 @@ class ApiService {
     return this.request(endpoint, {}, token);
   }
 
+  async getLearnerBookings(token: string) {
+    let endpoint = API_ENDPOINTS.learner.learnerBooking;
+    return this.request(endpoint, {}, token);
+  }
+
 
   // =============================
   // Questionnaire APIs
@@ -674,7 +679,141 @@ class ApiService {
     });
   }
 
+  // =============================
+  // Session APIs
+  // =============================
 
+  async getGroupSessions(
+    params: {
+      session_type?: string;
+      subject?: string;
+      difficulty_level?: string;
+      page?: number;
+      limit?: number;
+    },
+    token: string
+  ) {
+    const query = new URLSearchParams();
+
+    if (params.session_type) query.append("session_type", params.session_type);
+    if (params.subject) query.append("subject", params.subject);
+    if (params.difficulty_level)
+      query.append("difficulty_level", params.difficulty_level);
+    if (params.page !== undefined) query.append("page", String(params.page));
+    if (params.limit !== undefined) query.append("limit", String(params.limit));
+
+    const endpoint = `${
+      API_ENDPOINTS.sessions.groupSessions
+    }?${query.toString()}`;
+    return this.request(endpoint, {}, token);
+  }
+
+ async calculateGroupSessionCost(
+  groupSessionId: string,
+  participants: number,
+  useCredits: boolean,
+  creditsToUse: number,
+  discountCode: string | null,
+  token: string
+  ) {
+    const endpoint = API_ENDPOINTS.sessions.groupSessionCost;
+    
+    const body = {
+      session_id: groupSessionId,
+      participants,
+      use_credits: useCredits,
+      credits_to_use: creditsToUse,
+      discount_code: discountCode
+    };
+
+    return this.request(
+      endpoint,
+      {
+        method: "POST",
+        body: JSON.stringify(body),
+      },
+      token
+    );
+  }
+
+  async createGroupSessionPaymentIntent(
+    groupSessionId: string,
+    useCredits: boolean,
+    creditsToUse: number,
+    token: string
+  ) {
+    const endpoint = API_ENDPOINTS.sessions.groupSessionPaymentIntent;
+
+    const body = {
+      session_id: groupSessionId,
+      use_credits: useCredits,
+      credits_to_use: creditsToUse
+    };
+
+    return this.request(
+      endpoint,
+      {
+        method: "POST",
+        body: JSON.stringify(body),
+      },
+      token
+    );
+  }
+
+  async confirmGroupSessionPayment(
+    stripePaymentIntentId: string,
+    groupSessionId: string,
+    participantNotes: string,
+    specialRequests: string,
+    useCredits: boolean,
+    creditsToUse: number,
+    token: string
+  ) {
+    const endpoint = API_ENDPOINTS.sessions.groupSessionConfirmPayment;
+
+    const body = {
+      stripe_payment_intent_id: stripePaymentIntentId,
+      session_id: groupSessionId,
+      participant_notes: participantNotes,
+      special_requests: specialRequests,
+      use_credits: useCredits,
+      credits_to_use: creditsToUse
+    };
+
+    return this.request(
+      endpoint,
+      {
+        method: "POST",
+        body: JSON.stringify(body),
+      },
+      token
+    );
+  }
+
+  // =============================
+  // Tutor APIs
+  // =============================
+  async getTutorDetails(
+    token: string
+  ) {
+    return this.request(API_ENDPOINTS.tutor.details, {}, token);
+  }
+
+  async getTutorFilterOptions(
+    token: string
+  ) {
+    return this.request(API_ENDPOINTS.tutor.filterOptions, {}, token);
+  }
+
+  async getTutorProfileById(id: string, token: string) {
+    const url = API_ENDPOINTS.tutor.getProfileById.replace(":id", id);
+    return this.request(url, {}, token);
+  }
+
+  async getTutorReviewsById(id: string, token: string) {
+    const url = API_ENDPOINTS.tutor.getReviewsById.replace(":id", id);
+    return this.request(url, {}, token);
+  }
 
 }
 

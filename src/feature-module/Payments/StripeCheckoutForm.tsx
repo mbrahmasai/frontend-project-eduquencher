@@ -1,7 +1,15 @@
 import React, { useState } from "react";
 import { CardElement, useStripe, useElements } from "@stripe/react-stripe-js";
 
-const StripeCheckoutForm: React.FC = () => {
+interface StripeCheckoutFormProps {
+  clientSecret: string;
+  onPaymentSuccess: () => void;
+}
+
+const StripeCheckoutForm: React.FC<StripeCheckoutFormProps> = ({
+  clientSecret,
+  onPaymentSuccess,
+}) => {
   const stripe = useStripe();
   const elements = useElements();
   const [loading, setLoading] = useState(false);
@@ -22,7 +30,6 @@ const StripeCheckoutForm: React.FC = () => {
 
     // You should create a PaymentIntent on your backend and get its clientSecret
     // For demo, we'll use a placeholder
-    const clientSecret = "YOUR_CLIENT_SECRET_FROM_BACKEND";
 
     const cardElement = elements.getElement(CardElement);
     if (!cardElement) {
@@ -41,6 +48,7 @@ const StripeCheckoutForm: React.FC = () => {
       setError(stripeError.message || "Payment failed.");
     } else if (paymentIntent && paymentIntent.status === "succeeded") {
       setSuccess("Payment successful!");
+      onPaymentSuccess();
     } else {
       setError("Payment could not be completed.");
     }

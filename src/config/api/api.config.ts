@@ -100,6 +100,11 @@ export interface ApiEndpoints {
 
     // TUTOR BOOKING MANAGEMENT
     getBookings: string;
+
+    details: string;
+    filterOptions: string;
+    getProfileById: string;
+    getReviewsById: string;
   };
   learner: {
     // LEARNER TUTOR DISCOVERY
@@ -113,6 +118,8 @@ export interface ApiEndpoints {
     tutorReviews: string;
     tutorAvailabilityCalendar: string;
     tutorGroupCourses: string;
+
+    learnerBooking: string;
   };
   subscriptions: {
     getSubscriptions: string;
@@ -140,6 +147,7 @@ export interface ApiEndpoints {
   };
   subscribe: {
     subscribePlan: string; // POST
+    verifySubscription: string; // GET
   };
   contactus: {
     createTicket: string; // POST
@@ -163,7 +171,12 @@ export interface ApiEndpoints {
     getEvents: string; // GET (query params: start_date, end_date, view)
     getStats: string; // GET
   };
-  
+  sessions: {
+    groupSessions: string;
+    groupSessionCost: string;
+    groupSessionPaymentIntent: string;
+    groupSessionConfirmPayment: string;
+  };
 }
 
 // Get current environment configuration
@@ -292,6 +305,11 @@ export const API_ENDPOINTS: ApiEndpoints = {
 
     // TUTOR BOOKING MANAGEMENT
     getBookings: '/user/booking/tutor/bookings', // GET
+
+    details: "/booking/tutor/profile",
+    filterOptions: "/tutors/filters",
+    getProfileById: "/user/booking/learner/tutors/:id",
+    getReviewsById: "/user/booking/learner/tutors/:id/reviews",
   },
 
   learner: {
@@ -306,6 +324,8 @@ export const API_ENDPOINTS: ApiEndpoints = {
     tutorReviews: '/user/booking/learner/tutors/:tutor_id/reviews', // GET (query params)
     tutorAvailabilityCalendar: '/user/booking/learner/tutors/:tutor_id/availability', // GET (query params)
     tutorGroupCourses: '/user/booking/learner/tutors/:tutor_id/group-courses', // GET (query params)
+
+    learnerBooking: '/user/booking/learner/bookings', // GET
   },
 
   subscriptions: {
@@ -339,6 +359,7 @@ export const API_ENDPOINTS: ApiEndpoints = {
 
   subscribe:{
     subscribePlan: '/user/subscribe', // POST
+    verifySubscription: '/user/subscribe/verify', // GET
   },
 
   contactus: {
@@ -367,6 +388,13 @@ export const API_ENDPOINTS: ApiEndpoints = {
     getEvents: '/user/booking/calendar/events', // GET (query params: start_date, end_date, view)
     getStats: '/user/booking/calendar/stats', // GET
   },
+
+  sessions: {
+    groupSessions: "/user/explore/tutors/group-sessions",
+    groupSessionCost: "/user/booking/learner/booking/group-session/calculate-cost",
+    groupSessionPaymentIntent: "/user/booking/learner/booking/group-session/create-payment-intent",
+    groupSessionConfirmPayment: "/user/booking/learner/booking/group-session/confirm-payment",
+  }
 
 };
 

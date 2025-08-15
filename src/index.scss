@@ -514,4 +514,36 @@
       }
     }
   }
+
+
+  .discount-input-group {
+    display: flex;
+    width: 100%;
+  }
+ 
+  .discount-input-group input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #ccc;
+    border-right: none;
+    padding: 8px 12px;
+    border-radius: 20px 0 0 20px;
+    outline: none;
+  }
+ 
+  .discount-input-group button {
+    flex-shrink: 0;
+    background-color: #4b2aad;
+    color: white;
+    border: 1px solid #4b2aad;
+    padding: 8px 16px;
+    border-radius: 0 20px 20px 0;
+    cursor: pointer;
+  }
+ 
+  .discount-input-group button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  
 }

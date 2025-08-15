@@ -4,13 +4,22 @@ import { loadStripe } from "@stripe/stripe-js";
 import StripeCheckoutForm from "./StripeCheckoutForm";
 
 const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY!);
-
-const StripePaymentPage: React.FC = () => {
+interface StripePaymentProps { 
+  clientSecret: string;
+  onPaymentSuccess: () => void;
+}
+const StripePaymentPage: React.FC<StripePaymentProps> = ({
+  clientSecret,
+  onPaymentSuccess,
+}) => {
   return (
     <div className="container py-5">
       <h2 className="mb-4">Stripe Payment</h2>
       <Elements stripe={stripePromise}>
-        <StripeCheckoutForm />
+        <StripeCheckoutForm
+          clientSecret={clientSecret}
+          onPaymentSuccess={onPaymentSuccess}
+        />
       </Elements>
     </div>
   );

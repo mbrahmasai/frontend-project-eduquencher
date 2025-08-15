@@ -37,6 +37,10 @@ export const all_routes = {
     courseCheckout:"/course/checkout",
     addNewCourse:"/course/add-course",
 
+    //Session Modules
+  groupSession: "/session/group-session",
+  sessionDetails: "/session/details",
+  sessionConfirmation: "/session/confirmation",
 
     //Instructor Modules
     instructorDashboard:'/instructor/instructor-dashboard',
@@ -152,17 +156,20 @@ export const all_routes = {
     calendar: "/calendar",
     eventDetails: "/event/:id",
 
+    // Group sessions
+    // groupSession: "/session/group-session",
+    // sessionDetails: "/session/details",
+
     // Tutor
     CreateTutorProfile: "/tutor/create-profile",
     createtutoravailability: "/tutor/create-availability",
 
+    // staticblogs
+    staticBlogDetail: "/blog/static-blog-detail",
+    staticBlogDetail2: "/blog/static-blog-detail-2",
+
     // payment
     createPayment: "/payment",
     paymentSuccess: "/payment/success",
-    paymentFailure: "/payment/failure",
-
-
-    // blogs
-    staticBlogDetail: "/blog/static-blog-detail",
-    staticBlogDetail2: "/blog/static-blog-detail-2",
+    paymentFailure: "/payment/failure"
 };

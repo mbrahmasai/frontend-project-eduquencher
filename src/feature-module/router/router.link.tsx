@@ -114,6 +114,14 @@ import CreateTutorProfile from "../Main/Tutor/createtutorprofile";
 import StripeCheckoutForm from "../Payments/StripeCheckoutForm";
 import StaticBlogDetail from "../blog/blog-details/StaticBlogDetail";
 import StaticBlogDetail2 from "../blog/blog-details/StaticBlogDetail2";
+import GroupSession from "../Main/Explore/Groupsessions/GroupSession";
+import SessionConfirmation from "../Main/Explore/Groupsessions/SessionConfirmation";
+import SessionDetails from "../Main/Explore/Groupsessions/SessionDetails";
+
+import { Elements } from '@stripe/react-stripe-js';
+import { loadStripe } from '@stripe/stripe-js';
+
+const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY!);
 
 
 const routes = all_routes;
@@ -231,11 +239,11 @@ export const publicRoutes = [
     element: <PrivacyPolicy />,
     route: Route,
   },
-  {
-    path: routes.createPayment,
-    element: <StripeCheckoutForm />,
-    route: Route,
-  },
+  // {
+  //   path: routes.createPayment,
+  //   element: <StripeCheckoutForm />,
+  //   route: Route,
+  // },
   {
     path: routes.staticBlogDetail,
     element: <StaticBlogDetail />,
@@ -244,6 +252,14 @@ export const publicRoutes = [
   {
     path: routes.staticBlogDetail2,
     element: <StaticBlogDetail2 />,
+    route: Route,
+  },
+    {
+    path: routes.createPayment,
+    element: <StripeCheckoutForm
+      clientSecret={""}
+      onPaymentSuccess={() => {}}
+    />,
     route: Route,
   }
 ];
@@ -768,9 +784,32 @@ export const privateRoutes = [
   },
   {
     path: routes.createPayment,
-    element: <StripeCheckoutForm />,
+    element: <StripeCheckoutForm 
+      clientSecret="YOUR_CLIENT_SECRET"
+      onPaymentSuccess={() => console.log("Payment successful!")}
+    />,
     route: Route,
-  }
+  },
+
+  {
+    path: routes.groupSession,
+    element: <GroupSession />,
+    route: Route,
+  },
+  {
+    path: routes.sessionDetails,
+    element: (
+      <Elements stripe={stripePromise}>
+        <SessionDetails />
+      </Elements>
+    ),
+    route: Route,
+  },
+  {
+    path: routes.sessionConfirmation,
+    element: <SessionConfirmation />,
+    route: Route,
+  },
 
 ];
 

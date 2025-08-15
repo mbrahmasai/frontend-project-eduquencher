@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Breadcrumb from "../../../../core/common/Breadcrumb/breadcrumb";
 import ImageWithBasePath from "../../../../core/common/imageWithBasePath";
-import { Link, useParams, useLocation } from "react-router-dom";
+import { Link, useParams, useLocation, useNavigate } from "react-router-dom";
 import Slider from "react-slick";
 import { all_routes } from "../../../router/all_routes";
 import apiService from "../../../../services/api/api.service";
@@ -14,6 +14,7 @@ const InstructorDetails = () => {
 
   const location = useLocation();
   const { idToken } = useAuth();
+  const navigate = useNavigate();
   const [tutor, setTutor] = useState<any>(null);
   const [availability, setAvailability] = useState<any>(null);
   const [loading, setLoading] = useState(false);
@@ -25,7 +26,7 @@ const InstructorDetails = () => {
 
 
 
-  const tutorId = id ;
+  const tutorId = id || location.state?.tutor_id || location.state?.user_id;
 
   useEffect(() => {
     const fetchTutor = async () => {
@@ -34,7 +35,6 @@ const InstructorDetails = () => {
       setError("");
       try {
         const res = await apiService.getBasicTutorProfile(tutorId, idToken);
-        console.log("Fetched tutor details:", res);
         setTutor(res.data || res);
       } catch (err) {
         setError("Failed to load instructor details.");
@@ -536,18 +536,56 @@ const InstructorDetails = () => {
                       <div className="text-muted">No slots available</div>
                     )}
                   </div>
+
+                </div>
+              </div>
+               <div className="card">
+                <div className="card-body">
+                  <h5 className="mb-3">Cost Breakdown</h5>
+                  {/* Discount Coupon Box */}
+                  <div className="card mb-3" style={{maxWidth: 400, margin: '0 auto', boxShadow: '0 2px 12px #0001'}}>
+                    <div className="card-body">
+                      <div className="mb-2 fw-bold" style={{fontSize: '1.1rem'}}>Have a discount coupon?</div>
+                      <div className="input-group mb-2">
+                        <input type="text" className="form-control" placeholder="Enter coupon code" style={{maxWidth: 180}} />
+                        <button className="btn btn-outline-secondary" type="button">Apply</button>
+                      </div>
+                    </div>
+                  </div>
+                  {/* Cost Breakdown Box */}
+                  <div className="card mb-3" style={{maxWidth: 400, margin: '0 auto', boxShadow: '0 2px 12px #0001'}}>
+                    <div className="card-body p-3">
+                      <div className="fw-bold mb-2" style={{fontSize: '1.08rem'}}>Cost Breakdown</div>
+                      <div className="d-flex justify-content-between mb-1">
+                        <span>Base Price</span>
+                        <span>{selectedSlotIdx !== null ? (availability.availability[selectedSlotIdx].price_override ? `$${availability.availability[selectedSlotIdx].price_override}` : '$50') : '--'}</span>
+                      </div>
+                      <div className="d-flex justify-content-between mb-1">
+                        <span>Discount</span>
+                        <span>- $0</span>
+                      </div>
+                      <hr className="my-2" />
+                      <div className="d-flex justify-content-between fw-bold">
+                        <span>Total</span>
+                        <span>{selectedSlotIdx !== null ? (availability.availability[selectedSlotIdx].price_override ? `$${availability.availability[selectedSlotIdx].price_override}` : '$50') : '--'}</span>
+                      </div>
+                    </div>
+                  </div>
+                  {/* Book Slot Button */}
                   <div className="d-flex flex-column align-items-center mb-3">
                     {bookError && <div style={{ color: '#b02a37', marginBottom: 8, fontWeight: 500 }}>{bookError}</div>}
                     <button
                       className="btn btn-primary"
+                      style={{minWidth: 180, fontWeight: 600, fontSize: '1.08rem'}}
                       onClick={() => {
                         if (selectedSlotIdx === null) {
                           setBookError('Please select a slot first.');
                           return;
                         }
                         setBookError("");
-      
-                        alert('Proceed to book slot: ' + JSON.stringify(availability.availability[selectedSlotIdx]));
+                        const selectedSlot = availability.availability[selectedSlotIdx];
+                      
+                        navigate('/checkout', { state: { slot: selectedSlot, tutor: tutor?.profile } });
                       }}
                     >
                       Book Slot
@@ -555,12 +593,11 @@ const InstructorDetails = () => {
                   </div>
                 </div>
               </div>
+
             </div>
           </div>
         </div>
       </div>
- 
-
     </>
   );
 };
