@@ -18,7 +18,12 @@ export default function CreateTutorAvailability() {
     price_override: '',
     is_available: true,
     session_type: '1on1',
-    max_participants: 1
+    max_participants: 1,
+    is_recurring: false,
+    meeting_platform: 'Zoom',
+    meeting_url: '',
+    meeting_id: '',
+    meeting_password: ''
   });
   const [submitted, setSubmitted] = useState(false);
   const { idToken } = useAuth();
@@ -58,6 +63,8 @@ export default function CreateTutorAvailability() {
     // Ensure tutor_profile_id is set
     // Convert start_time and end_time to ISO 8601 format
     const toISO = (val) => val ? new Date(val).toISOString() : '';
+    const url = `${window.location.origin}/session?sessionName=${encodeURIComponent(form.meeting_id)}&userName=${encodeURIComponent(form.meeting_password)}&isHost=true`;
+
     const payload = {
       ...form,
       tutor_profile_id: form.tutor_profile_id || selectedProfileId,
@@ -66,7 +73,12 @@ export default function CreateTutorAvailability() {
       price_override: form.price_override === '' ? undefined : Number(form.price_override),
       is_available: true,
       session_type: '1on1',
-      max_participants: 1
+      max_participants: 1,
+      is_recurring: form.is_recurring,
+      meeting_platform: form.meeting_platform,
+      meeting_url: url,
+      meeting_id: form.meeting_id,
+      meeting_password: form.meeting_password
     };
     console.log('Submitting availability:', payload);
     try {
@@ -165,6 +177,39 @@ export default function CreateTutorAvailability() {
                 onChange={handleChange}
                 min={0}
                 placeholder="e.g. 55"
+                className="form-control form-control-lg"
+              />
+            </div>
+            {/* <div className="col-md-6">
+              <label className="fw-semibold mb-2">Meeting URL</label>
+              <input
+                type="text"
+                name="meeting_url"
+                value={form.meeting_url}
+                onChange={handleChange}
+                placeholder="https://zoom.us/j/1234567890"
+                className="form-control form-control-lg"
+              />
+            </div> */}
+            <div className="col-md-6">
+              <label className="fw-semibold mb-2">Meeting ID</label>
+              <input
+                type="text"
+                name="meeting_id"
+                value={form.meeting_id}
+                onChange={handleChange}
+                placeholder="123-456-7890"
+                className="form-control form-control-lg"
+              />
+            </div>
+            <div className="col-md-6">
+              <label className="fw-semibold mb-2">Meeting Password</label>
+              <input
+                type="text"
+                name="meeting_password"
+                value={form.meeting_password}
+                onChange={handleChange}
+                placeholder="CONNECT123"
                 className="form-control form-control-lg"
               />
             </div>

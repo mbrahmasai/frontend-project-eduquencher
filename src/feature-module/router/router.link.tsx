@@ -120,6 +120,7 @@ import SessionDetails from "../Main/Explore/Groupsessions/SessionDetails";
 
 import { Elements } from '@stripe/react-stripe-js';
 import { loadStripe } from '@stripe/stripe-js';
+import VideoPlayer from "../Main/Zoom/VideoPlayer";
 
 const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY!);
 
@@ -810,6 +811,14 @@ export const privateRoutes = [
     element: <SessionConfirmation />,
     route: Route,
   },
+
+
+  // Zoom
+  {
+    path: routes.videoplayer,
+    element: <VideoPlayer />,
+    route: Route,
+  }
 
 ];
 

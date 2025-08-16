@@ -171,5 +171,8 @@ export const all_routes = {
     // payment
     createPayment: "/payment",
     paymentSuccess: "/payment/success",
-    paymentFailure: "/payment/failure"
+    paymentFailure: "/payment/failure",
+
+    // zoom
+    videoplayer: "/session",
 };

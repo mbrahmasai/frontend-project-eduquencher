@@ -53,9 +53,15 @@ const VideoPlayer: React.FC = () => {
 
     async function startSession() {
       try {
-        const res = await fetch(
-          `http://localhost:4000/generate_jwt?sessionName=${encodeURIComponent(sessionName)}&role=${role}`
-        );
+        // Use new backend API for Zoom token
+        const res = await fetch("http://localhost:4000/api/zoom-token", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            sessionName: sessionName,
+            userIdentity: name
+          })
+        });
         const data = await res.json();
         const token = data.token;
 
@@ -63,7 +69,7 @@ const VideoPlayer: React.FC = () => {
 
         const config = {
           videoSDKJWT: token,
-          sessionName,
+          sessionName: sessionName,
           userName: name,
           sessionPasscode: passcode,
           features: [
