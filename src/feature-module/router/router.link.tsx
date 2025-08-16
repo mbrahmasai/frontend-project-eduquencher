@@ -111,7 +111,6 @@ import EventDetails from "../Main/Calendar/EventDetails";
 import MSCourseDetails from "../Main/CourseDetails";
 import CreateTutorAvailability from "../Main/Tutor/CreateTutorAvailability";
 import CreateTutorProfile from "../Main/Tutor/createtutorprofile";
-import StripeCheckoutForm from "../Payments/StripeCheckoutForm";
 import StaticBlogDetail from "../blog/blog-details/StaticBlogDetail";
 import StaticBlogDetail2 from "../blog/blog-details/StaticBlogDetail2";
 import GroupSession from "../Main/Explore/Groupsessions/GroupSession";
@@ -121,6 +120,9 @@ import SessionDetails from "../Main/Explore/Groupsessions/SessionDetails";
 import { Elements } from '@stripe/react-stripe-js';
 import { loadStripe } from '@stripe/stripe-js';
 import VideoPlayer from "../Main/Zoom/VideoPlayer";
+import StripeCheckoutForm from "../Payments/StripeCheckoutForm";
+import StripePaymentPage from "../Payments/StripePaymentPage";
+import PaymentSuccessPage from "../Payments/PaymentSuccessPage";
 
 const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY!);
 
@@ -812,6 +814,22 @@ export const privateRoutes = [
     route: Route,
   },
 
+  // checkout
+  {
+    path: routes.stripeCheckoutForm,
+    element: <StripeCheckoutForm clientSecret="" onPaymentSuccess={() => {}} />,
+    route: Route,
+  },
+  {
+    path: routes.stripeCheckout,
+    element: <StripePaymentPage  />,
+    route: Route,
+  },
+  {
+  path: routes.paymentSuccess,
+  element: <PaymentSuccessPage />,
+  route: Route,
+},
 
   // Zoom
   {

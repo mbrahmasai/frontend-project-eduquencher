@@ -176,8 +176,13 @@ export interface ApiEndpoints {
     groupSessionCost: string;
     groupSessionPaymentIntent: string;
     groupSessionConfirmPayment: string;
+    oneononeSession: string;
+    oneononeSessionCost: string;
+    oneononeSessionPaymentIntent: string;
+    oneononeConfirmBooking: string;
   };
 }
+
 
 // Get current environment configuration
 const getCurrentEnvironment = () => {
@@ -358,8 +363,8 @@ export const API_ENDPOINTS: ApiEndpoints = {
   },
 
   subscribe:{
-    subscribePlan: '/user/subscribe', // POST
-    verifySubscription: '/user/subscribe/verify', // GET
+    subscribePlan: '/user/subscribe-recurring', // POST
+    verifySubscription: '/user/subscription-details', // GET
   },
 
   contactus: {
@@ -394,6 +399,11 @@ export const API_ENDPOINTS: ApiEndpoints = {
     groupSessionCost: "/user/booking/learner/booking/group-session/calculate-cost",
     groupSessionPaymentIntent: "/user/booking/learner/booking/group-session/create-payment-intent",
     groupSessionConfirmPayment: "/user/booking/learner/booking/group-session/confirm-payment",
+
+    oneononeSession: "/user/booking/learner/booking/one-on-one-session",
+    oneononeSessionCost: "/user/booking/learner/booking/calculate-cost",
+    oneononeSessionPaymentIntent: "/user/booking/learner/booking/create-payment-intent",
+    oneononeConfirmBooking: "/user/booking/learner/booking/confirm-payment",
   }
 
 };

@@ -23,8 +23,11 @@ const InstructorDetails = () => {
   const [year, setYear] = useState(new Date().getFullYear());
   const [selectedSlotIdx, setSelectedSlotIdx] = useState<number | null>(null);
   const [bookError, setBookError] = useState<string>("");
-
-
+  const [costDetails, setCostDetails] = useState<any>(null);
+  const [coupon, setCoupon] = useState("");
+  const [creditsToUse, setCreditsToUse] = useState(0);
+  const [costLoading, setCostLoading] = useState(false);
+  const [costError, setCostError] = useState("");
 
   const tutorId = id || location.state?.tutor_id || location.state?.user_id;
 
@@ -45,12 +48,9 @@ const InstructorDetails = () => {
     fetchTutor();
   }, [tutorId, idToken]);
 
-
-
   useEffect(() => {
     const fetchAvailability = async () => {
       if (!tutorId || !idToken) return;
-      // Fetch for selected month
       const firstDayOfMonth = new Date(year, month, 1);
       const lastDayOfMonth = new Date(year, month + 1, 0);
       const start_date = firstDayOfMonth.toISOString().split('T')[0];
@@ -67,6 +67,45 @@ const InstructorDetails = () => {
     };
     fetchAvailability();
   }, [tutorId, idToken, month, year]);
+
+  const fetchCostBreakdown = async (slotIdx: number, couponCode = coupon, credits = creditsToUse) => {
+    if (!availability || !Array.isArray(availability.availability) || slotIdx == null || !idToken) return;
+    const slot = availability.availability[slotIdx];
+    setCostLoading(true);
+    setCostError("");
+    try {
+      console.log("Calculating cost for slot:", slot);
+      const res = await apiService.calculateLearnerBookingCost({
+        availabilitySlotId: slot.id || slot.availability_slot_id,
+        tutorProfileId: tutor?.profile?.id || tutor?.profile?.tutor_profile_id,
+        startTime: slot.start_time,
+        endTime: slot.end_time,
+        subject: "Mathematics", // or use selected subject
+        notes: "Need help with calculus", // or use user input
+        selectedDuration: slot.duration || 60,
+        useCredits: credits > 0,
+        creditsToUse: credits,
+        discountCode: couponCode,
+      }, idToken);
+      console.log("Cost Breakdown Response:", res);
+      if (res?.success && res.data) {
+        setCostDetails(res.data);
+        console.log("Cost Details:", res.data);
+      } else {
+        setCostError("Failed to calculate cost");
+      }
+    } catch (err) {
+      setCostError("Failed to calculate cost");
+    } finally {
+      setCostLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (selectedSlotIdx !== null) {
+      fetchCostBreakdown(selectedSlotIdx);
+    }
+  }, [selectedSlotIdx]);
 
   const instructorDetailsSlider = {
     infinite: true,
@@ -85,11 +124,50 @@ const InstructorDetails = () => {
     ],
   };
 
+  const handleBookSlot = async () => {
+    if (selectedSlotIdx === null) {
+      setBookError('Please select a slot first.');
+      return;
+    }
+    setBookError("");
+    const selectedSlot = availability.availability[selectedSlotIdx];
+    try {
+      // 1. Call backend to create PaymentIntent for this booking
+      const res = await apiService.createOneOnOneSessionPaymentIntent({
+        availabilitySlotId: selectedSlot.id || selectedSlot.availability_slot_id,
+        tutorProfileId: tutor?.profile?.id || tutor?.profile?.tutor_profile_id,
+        startTime: selectedSlot.start_time,
+        endTime: selectedSlot.end_time,
+        subject: "Mathematics", // or use selected subject
+        notes: "Need help with calculus", // or use user input
+        amount: costDetails?.cost_breakdown?.total_amount || selectedSlot.price_override || tutor?.profile?.hourly_rate,
+        selectedDuration: selectedSlot.duration || 60,
+      }, idToken || '');
+      console.log("Payment Intent Response:", res);
+      if (res?.success && res.data?.client_secret) {
+        // 2. Redirect to StripePaymentPage with clientSecret
+        navigate(all_routes.stripeCheckout, {
+          state: {
+            clientSecret: res.data.client_secret,
+            costDetails: costDetails,
+            totalAmount: res.data.total_amount,
+            currency: res.data.currency,
+            paymentIntentId: res.data.payment_intent_id,
+            metadata: res.data.metadata
+          }
+        });
+      } else {
+        setBookError('Could not initiate payment.');
+      }
+    } catch (err) {
+      setBookError('Could not initiate payment.');
+    }
+  };
+
   return (
     <>
-      <Breadcrumb title="Instructor Details" />
+      {/* <Breadcrumb title="Instructor Details" /> */}
 
-      {/* Instructor */}
       <div className="instructor-detail-content">
         <div className="container">
           <div className="row">
@@ -98,11 +176,6 @@ const InstructorDetails = () => {
                 <div className="card-body instructor-details">
                   <div className="instructor-img">
                     <Link to="#">
-                      {/* <ImageWithBasePath
-                          src={tutor?.profile?.photo_url !== null ? tutor?.profile?.photo_url : "./assets/img/course/course-watch-01.jpg"}
-                          // alt={"./assets/img/course/course-watch-01.jpg"}
-                          className="img-fluid"
-                        /> */}
                       <img
                         src={tutor?.profile?.photo_url || "./assets/img/course/course-watch-01.jpg"}
                         alt="Instructor"
@@ -154,7 +227,6 @@ const InstructorDetails = () => {
                           {tutor?.profile?.total_hours_taught}hr
                         </span>
                       </div>
-                      {/* Socials can be added here if available in API */}
                     </div>
                   </div>
                 </div>
@@ -526,7 +598,7 @@ const InstructorDetails = () => {
                             >
                               <span style={{ fontSize: '1rem', color: '#222', fontWeight: 700, marginBottom: 2 }}>{dateLabel} | {startTime} - {endTime}</span>
                               <span style={{ fontSize: '0.95rem', color: '#555', fontWeight: 600, marginTop: 4 }}>
-                                Price: {slot.price_override ? `$${slot.price_override}` : '50'}
+                                Price: {slot.price_override ? `${slot.price_override}` : `${tutor?.profile?.hourly_rate}`}
                               </span>
                             </button>
                           </div>
@@ -539,54 +611,63 @@ const InstructorDetails = () => {
 
                 </div>
               </div>
-               <div className="card">
+              <div className="card mb-3" style={{maxWidth: 400, margin: '0 auto', boxShadow: '0 2px 12px #0001'}}>
                 <div className="card-body">
-                  <h5 className="mb-3">Cost Breakdown</h5>
-                  {/* Discount Coupon Box */}
-                  <div className="card mb-3" style={{maxWidth: 400, margin: '0 auto', boxShadow: '0 2px 12px #0001'}}>
-                    <div className="card-body">
-                      <div className="mb-2 fw-bold" style={{fontSize: '1.1rem'}}>Have a discount coupon?</div>
-                      <div className="input-group mb-2">
-                        <input type="text" className="form-control" placeholder="Enter coupon code" style={{maxWidth: 180}} />
-                        <button className="btn btn-outline-secondary" type="button">Apply</button>
-                      </div>
-                    </div>
+                  <div className="mb-2 fw-bold" style={{fontSize: '1.1rem'}}>Have a discount coupon?</div>
+                  <div className="input-group mb-2">
+                    <input type="text" className="form-control" placeholder="Enter coupon code" style={{maxWidth: 180}} value={coupon} onChange={e => setCoupon(e.target.value)} />
+                    <button className="btn btn-outline-secondary" type="button" disabled={costLoading || selectedSlotIdx === null} onClick={() => { if (selectedSlotIdx !== null) fetchCostBreakdown(selectedSlotIdx, coupon, creditsToUse); }}>Apply</button>
                   </div>
-                  {/* Cost Breakdown Box */}
-                  <div className="card mb-3" style={{maxWidth: 400, margin: '0 auto', boxShadow: '0 2px 12px #0001'}}>
-                    <div className="card-body p-3">
-                      <div className="fw-bold mb-2" style={{fontSize: '1.08rem'}}>Cost Breakdown</div>
+                  <div className="input-group mb-2">
+                    <input type="number" className="form-control" placeholder="Credits to use" style={{maxWidth: 120}} min={0} value={creditsToUse} onChange={e => setCreditsToUse(Number(e.target.value))} />
+                    <button className="btn btn-outline-secondary" type="button" disabled={costLoading || selectedSlotIdx === null} onClick={() => { if (selectedSlotIdx !== null) fetchCostBreakdown(selectedSlotIdx, coupon, creditsToUse); }}>Apply Credits</button>
+                  </div>
+                  {costError && <div className="text-danger mb-2">{costError}</div>}
+                </div>
+              </div>
+              <div className="card mb-3" style={{maxWidth: 400, margin: '0 auto', boxShadow: '0 2px 12px #0001'}}>
+                <div className="card-body p-3">
+                  <div className="fw-bold mb-2" style={{fontSize: '1.08rem'}}>Cost Breakdown</div>
+                  {costLoading ? (
+                    <div>Loading...</div>
+                  ) : costDetails ? (
+                    <>
                       <div className="d-flex justify-content-between mb-1">
                         <span>Base Price</span>
-                        <span>{selectedSlotIdx !== null ? (availability.availability[selectedSlotIdx].price_override ? `$${availability.availability[selectedSlotIdx].price_override}` : '$50') : '--'}</span>
+                        <span>${costDetails.cost_breakdown.session_fee}</span>
                       </div>
                       <div className="d-flex justify-content-between mb-1">
                         <span>Discount</span>
-                        <span>- $0</span>
+                        <span>- ${costDetails.cost_breakdown.discount_amount}</span>
+                      </div>
+                      <div className="d-flex justify-content-between mb-1">
+                        <span>Total Tax amount</span>
+                        <span>${costDetails.cost_breakdown.tax_amount}</span>
+                      </div>
+                      <div className="d-flex justify-content-between mb-1">
+                        <span>Platform Fee</span>
+                        <span>${costDetails.cost_breakdown.platform_fee}</span>
                       </div>
                       <hr className="my-2" />
                       <div className="d-flex justify-content-between fw-bold">
                         <span>Total</span>
-                        <span>{selectedSlotIdx !== null ? (availability.availability[selectedSlotIdx].price_override ? `$${availability.availability[selectedSlotIdx].price_override}` : '$50') : '--'}</span>
+                        <span>${costDetails.cost_breakdown.total_amount}</span>
                       </div>
-                    </div>
-                  </div>
-                  {/* Book Slot Button */}
+                    </>
+                  ) : (
+                    <div>Select a slot to see cost breakdown.</div>
+                  )}
+                </div>
+              </div>
+              <div className="card">
+                <div className="card-body">
+                  <h5 className="mb-3">Cost Breakdown</h5>
                   <div className="d-flex flex-column align-items-center mb-3">
                     {bookError && <div style={{ color: '#b02a37', marginBottom: 8, fontWeight: 500 }}>{bookError}</div>}
                     <button
                       className="btn btn-primary"
                       style={{minWidth: 180, fontWeight: 600, fontSize: '1.08rem'}}
-                      onClick={() => {
-                        if (selectedSlotIdx === null) {
-                          setBookError('Please select a slot first.');
-                          return;
-                        }
-                        setBookError("");
-                        const selectedSlot = availability.availability[selectedSlotIdx];
-                      
-                        navigate('/checkout', { state: { slot: selectedSlot, tutor: tutor?.profile } });
-                      }}
+                      onClick={handleBookSlot}
                     >
                       Book Slot
                     </button>

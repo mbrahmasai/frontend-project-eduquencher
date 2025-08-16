@@ -1,9 +1,9 @@
 import React, { useState } from "react";
-import { CardElement, useStripe, useElements } from "@stripe/react-stripe-js";
+import { PaymentElement, useStripe, useElements } from "@stripe/react-stripe-js";
 
 interface StripeCheckoutFormProps {
   clientSecret: string;
-  onPaymentSuccess: () => void;
+  onPaymentSuccess: (paymentIntent?: any) => void;
 }
 
 const StripeCheckoutForm: React.FC<StripeCheckoutFormProps> = ({
@@ -28,27 +28,24 @@ const StripeCheckoutForm: React.FC<StripeCheckoutFormProps> = ({
       return;
     }
 
-    // You should create a PaymentIntent on your backend and get its clientSecret
-    // For demo, we'll use a placeholder
-
-    const cardElement = elements.getElement(CardElement);
-    if (!cardElement) {
-      setError("Card element not found.");
+    if (!clientSecret || !clientSecret.startsWith('pi_') || !clientSecret.includes('_secret_')) {
+      setError("Invalid Stripe client secret. Please try again or contact support.");
       setLoading(false);
       return;
     }
 
-    const { error: stripeError, paymentIntent } = await stripe.confirmCardPayment(clientSecret, {
-      payment_method: {
-        card: cardElement,
-      },
+    // Use PaymentElement to support all payment methods
+    const { error: stripeError, paymentIntent } = await stripe.confirmPayment({
+      elements,
+      confirmParams: {},
+      redirect: "if_required",
     });
 
     if (stripeError) {
       setError(stripeError.message || "Payment failed.");
     } else if (paymentIntent && paymentIntent.status === "succeeded") {
       setSuccess("Payment successful!");
-      onPaymentSuccess();
+      onPaymentSuccess(paymentIntent);
     } else {
       setError("Payment could not be completed.");
     }
@@ -57,9 +54,9 @@ const StripeCheckoutForm: React.FC<StripeCheckoutFormProps> = ({
 
   return (
     <form onSubmit={handleSubmit} className="card p-4 shadow-sm">
-      <label className="form-label mb-2">Card Details</label>
+      <label className="form-label mb-2">Payment Details</label>
       <div className="mb-3 border rounded p-2 bg-light">
-        <CardElement options={{ hidePostalCode: true }} />
+        <PaymentElement options={{ fields: { } }} />
       </div>
       <button className="btn btn-primary w-100" type="submit" disabled={!stripe || loading}>
         {loading ? "Processing..." : "Pay"}

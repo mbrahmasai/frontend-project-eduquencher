@@ -173,6 +173,11 @@ export const all_routes = {
     paymentSuccess: "/payment/success",
     paymentFailure: "/payment/failure",
 
+    // checkout
+    checkout: "/checkout",
+    stripeCheckout: "/checkout/stripe",
+    stripeCheckoutForm: "/checkout/stripe-form",
+
     // zoom
     videoplayer: "/session",
 };

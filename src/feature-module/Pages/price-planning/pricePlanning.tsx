@@ -4,11 +4,13 @@ import ImageWithBasePath from "../../../core/common/imageWithBasePath";
 import { Link, useNavigate } from "react-router-dom";
 import { all_routes } from "../../router/all_routes";
 import { apiService } from "../../../services/api/api.service";
+import { useAuth } from "../../../context/AuthContext";
 
 
 const PricePlanning = () => {
   const route = all_routes;
   const navigate = useNavigate();
+  const { idToken } = useAuth(); // Assuming useAuth is imported from context
   const [plans, setPlans] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -33,6 +35,35 @@ const PricePlanning = () => {
     };
     fetchPlans();
   }, []);
+
+  const handleSubscribe = async (planId: string, paymentMethodId: string) => {
+    setLoading(true);
+    setError(null);
+    try {
+      const token = idToken || '';
+      if (!token) {
+        navigate(route.login);
+        return;
+      }
+
+      const body = {
+        planId,
+        paymentMethodId,
+      };
+      const response = await apiService.subscribePlan(body, token);
+      // Handle response (success, error, redirect, etc.)
+      if (response.success) {
+        // Redirect or show success message
+        navigate(route.stripeCheckout, { state: { planId, paymentMethodId } });
+      } else {
+        setError(response.message || 'Subscription failed');
+      }
+    } catch (err: any) {
+      setError(err.message || 'Subscription failed');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <>
@@ -106,7 +137,8 @@ const PricePlanning = () => {
                     ) : (
                       <button
                         className="btn btn-start-free w-100 mt-auto"
-                        onClick={() => navigate(route.courseCheckout, { state: { plan } })}
+                        onClick={() => handleSubscribe(plan.id, "pm_card_visa")} // Replace with actual payment method ID logic
+                        disabled={loading}
                       >
                         Buy Now
                       </button>
@@ -123,4 +155,3 @@ const PricePlanning = () => {
 };
 
 export default PricePlanning;
-// export default PricePlanning;

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { use, useEffect, useState } from 'react';
 import { Button, Form, InputGroup } from 'react-bootstrap';
 import { useAuth } from '../../context/AuthContext';
 
@@ -8,11 +8,17 @@ const AccessTokenCopy: React.FC = () => {
   // const [accessToken, setAccessToken] = useState('');
   const [copied, setCopied] = useState(false);
   const {user, idToken} = useAuth();
+  const [token, settoken] = useState<string | null>(null);
 
   // Simulate fetching the access token (replace with your actual logic)
   const handleGetToken = () => {
     // Example: Replace with real token fetch logic
     // setAccessToken('eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...');
+    if (!idToken) {
+      alert("No access token available. Please log in.");
+      return;
+    }
+    settoken(idToken);
     setCopied(false);
   };
 
@@ -20,6 +26,11 @@ const AccessTokenCopy: React.FC = () => {
     navigator.clipboard.writeText(idToken || '');
     setCopied(true);
   };
+
+  useEffect(() => {
+    handleGetToken();
+  }, [idToken]);
+
 
 
   return (
@@ -32,7 +43,7 @@ const AccessTokenCopy: React.FC = () => {
         <InputGroup className="mb-3">
           <Form.Control
             type="text"
-            value={idToken || ''}
+            value={token || ''}
             readOnly
           />
           <Button variant="outline-secondary" onClick={handleCopy}>

@@ -555,6 +555,10 @@ class ApiService {
     }, token);
   }
 
+
+
+
+
   // =============================
   // Contact Us APIs
   // =============================
@@ -619,6 +623,8 @@ class ApiService {
       method: 'PUT',
     }, token);
   }
+
+
 
   // =============================
   // Calendar APIs
@@ -790,6 +796,110 @@ class ApiService {
     );
   }
 
+
+  // =============================
+  // one on one Session Booking APIs
+  // =============================
+
+  async calculateLearnerBookingCost(
+    params: {
+      availabilitySlotId: string;
+      tutorProfileId: string;
+      startTime: string;
+      endTime: string;
+      subject: string;
+      notes?: string;
+      selectedDuration: number;
+      useCredits: boolean;
+      creditsToUse: number;
+      discountCode?: string;
+    },
+    token: string
+  ) {
+    const endpoint = API_ENDPOINTS.sessions.oneononeSessionCost;
+    const body = {
+      availability_slot_id: params.availabilitySlotId,
+      tutor_profile_id: params.tutorProfileId,
+      start_time: params.startTime,
+      end_time: params.endTime,
+      subject: params.subject,
+      notes: params.notes,
+      selected_duration: params.selectedDuration,
+      use_credits: params.useCredits,
+      credits_to_use: params.creditsToUse,
+      discount_code: params.discountCode,
+    };
+    return this.request(
+      endpoint,
+      {
+        method: 'POST',
+        body: JSON.stringify(body),
+      },
+      token
+    );
+  }
+
+
+async createOneOnOneSessionPaymentIntent(
+  params: {
+    availabilitySlotId: string;
+    tutorProfileId: string;
+    startTime: string;
+    endTime: string;
+    subject: string;
+    notes?: string;
+    amount: number;
+    selectedDuration: number;
+  },
+  token: string
+) {
+  const body = {
+    availability_slot_id: params.availabilitySlotId,
+    tutor_profile_id: params.tutorProfileId,
+    start_time: params.startTime,
+    end_time: params.endTime,
+    subject: params.subject,
+    notes: params.notes,
+    amount: params.amount,
+    selected_duration: params.selectedDuration,
+  };
+  return this.request(
+    API_ENDPOINTS.sessions.oneononeSessionPaymentIntent,
+    {
+      method: 'POST',
+      body: JSON.stringify(body),
+    },
+    token
+  );
+}
+
+async bookOneOnOneSession(
+  params: {
+    stripePaymentIntentId: string;
+    availabilitySlotId: string;
+    paymentMethodId: string;
+    sessionTopic: string;
+    selectedDuration: number;
+  },
+  token: string
+) {
+  const body = {
+    stripe_payment_intent_id: params.stripePaymentIntentId,
+    availability_slot_id: params.availabilitySlotId,
+    payment_method_id: params.paymentMethodId,
+    session_topic: params.sessionTopic,
+    selected_duration: params.selectedDuration,
+  };
+  return this.request(
+    API_ENDPOINTS.sessions.oneononeConfirmBooking,
+    {
+      method: 'POST',
+      body: JSON.stringify(body),
+    },
+    token
+  );
+}
+
   // =============================
   // Tutor APIs
   // =============================
@@ -814,6 +924,8 @@ class ApiService {
     const url = API_ENDPOINTS.tutor.getReviewsById.replace(":id", id);
     return this.request(url, {}, token);
   }
+
+
 
 }
 

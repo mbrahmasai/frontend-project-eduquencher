@@ -142,7 +142,7 @@ const SessionDetails = () => {
 const handleEnrollNow = async () => {
   try {
     setLoadingEnroll(true);
-    console.log("Enrolling in session:", stripeKey);
+    // console.log("Enrolling in session:", stripeKey);
     const response = await apiService.createGroupSessionPaymentIntent(
       session!.sessionId,
       false,
@@ -158,6 +158,16 @@ const handleEnrollNow = async () => {
             setClientSecret(client_secret);
             setPaymentIntentId(payment_intent_id);
             setShowPayment(true);
+            navigate(all_routes.stripeCheckout, {
+              state: {
+                session,
+                clientSecret,
+                totalAmount: data.amount,
+                currency: data.currency,
+                paymentIntentId,
+                metadata: data.metadata
+              }
+            });
         } else {
             navigate(route.sessionConfirmation, {
             state: { bookingStatus: "success", course: session },
@@ -171,6 +181,7 @@ const handleEnrollNow = async () => {
     setLoadingEnroll(false);
   }
 };
+
 
 const onPaymentSuccess = async () => {
   try {
@@ -1209,8 +1220,8 @@ const onPaymentSuccess = async () => {
                         </div>
                         <div className="modal-body">
                         <StripePaymentPage
-                            clientSecret={clientSecret ?? ""}
-                            onPaymentSuccess={onPaymentSuccess}
+                            // clientSecret={clientSecret ?? ""}
+                            // onPaymentSuccess={onPaymentSuccess}
                         />
                         </div>
                     </div>
