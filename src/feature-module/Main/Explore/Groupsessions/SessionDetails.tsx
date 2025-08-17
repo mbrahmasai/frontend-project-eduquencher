@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useNavigate } from "react-router-dom";
 import Breadcrumb from '../../../../core/common/Breadcrumb/breadcrumb'
 import ImageWithBasePath from '../../../../core/common/imageWithBasePath'
@@ -54,10 +54,6 @@ export interface Session {
   tutorReviews: TutorReviews;
 }
 
-interface PaymentBreakdownProps {
-  breakdown: string[];
-}
-
 const SessionDetails = () => {
     const { idToken } = useAuth();
     const [showModal, setShowModal] = useState(false);
@@ -69,6 +65,7 @@ const SessionDetails = () => {
     const [coupon, setCoupon] = useState("");
     const [couponApplied, setCouponApplied] = useState(false);
     const [loadingCoupon, setLoadingCoupon] = useState(false);
+    const [loadingCost, setLoadingCost] = useState(false);
     const [showPayment, setShowPayment] = useState(false);
     const [clientSecret, setClientSecret] = useState<string | null>(null);
     const [paymentIntentId, setPaymentIntentId] = useState<string | null>(null);
@@ -100,6 +97,7 @@ const SessionDetails = () => {
 
   const fetchGroupSessionCost = async (sessionId: string, coupon: string | null, token: string) => {
     try {
+        setLoadingCost(true);
         const res = await apiService.calculateGroupSessionCost(
         sessionId,
         1,       // participants
@@ -115,7 +113,11 @@ const SessionDetails = () => {
         return { success: false };
     } catch (err) {
         console.error("Failed to fetch group session cost", err);
+        setError("Failed to fetch session cost. Please try again later.");
         return { success: false };
+    }
+    finally {
+      setLoadingCost(false);
     }
   };
 
@@ -142,7 +144,7 @@ const SessionDetails = () => {
 const handleEnrollNow = async () => {
   try {
     setLoadingEnroll(true);
-    // console.log("Enrolling in session:", stripeKey);
+    console.log("Enrolling in session:", stripeKey);
     const response = await apiService.createGroupSessionPaymentIntent(
       session!.sessionId,
       false,
@@ -159,14 +161,13 @@ const handleEnrollNow = async () => {
             setPaymentIntentId(payment_intent_id);
             setShowPayment(true);
             navigate(all_routes.stripeCheckout, {
-              state: {
-                session,
-                clientSecret,
-                totalAmount: data.amount,
-                currency: data.currency,
-                paymentIntentId,
-                metadata: data.metadata
-              }
+                state: {
+                    clientSecret: client_secret,
+                    // costDetails: costDetails,
+                    totalAmount: data.total_amount,
+                    currency: data.currency,
+                    paymentIntentId: data.payment_intent_id,
+                }
             });
         } else {
             navigate(route.sessionConfirmation, {
@@ -181,6 +182,7 @@ const handleEnrollNow = async () => {
     setLoadingEnroll(false);
   }
 };
+
 
 
 const onPaymentSuccess = async () => {
@@ -223,70 +225,6 @@ const onPaymentSuccess = async () => {
     });
   }
 };
-
-  const PaymentBreakdown: React.FC<PaymentBreakdownProps> = ({ breakdown }) => {
-    const [show, setShow] = useState(false);
-    const [position, setPosition] = useState<"left" | "right">("left");
-    const iconRef = useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-        if (show && iconRef.current) {
-        const iconRect = iconRef.current.getBoundingClientRect();
-        const popupWidth = 260; // estimated width of the card
-        const spaceRight = window.innerWidth - iconRect.right;
-        const spaceLeft = iconRect.left;
-
-        if (spaceRight < popupWidth && spaceLeft >= popupWidth) {
-            setPosition("right");
-        } else {
-            setPosition("left");
-        }
-        }
-    }, [show]);
-
-    return (
-        <div
-        className="position-relative d-inline-block"
-        ref={iconRef}
-        style={{ verticalAlign: "middle" }}
-        >
-        <i
-            className="ti ti-info-circle ms-2 text-muted fs-20"
-            style={{ cursor: "pointer" }}
-            onClick={() => setShow(!show)}
-        />
-        {show && (
-            <div
-            className="card shadow-lg p-3 position-absolute"
-            style={{
-                top: "30px",
-                left: position === "left" ? "0" : "auto",
-                right: position === "right" ? "0" : "auto",
-                minWidth: "250px",
-                zIndex: 9999,
-                fontSize: "14px",
-                whiteSpace: "normal"
-            }}
-            >
-            <h6 className="mb-2">Payment Breakdown</h6>
-            <ul className="mb-0">
-                {breakdown?.map((line, idx) => (
-                <li key={idx}>{line}</li>
-                ))}
-            </ul>
-            <div className="text-end mt-2">
-                <button
-                className="btn btn-sm btn-outline-secondary"
-                onClick={() => setShow(false)}
-                >
-                Close
-                </button>
-            </div>
-            </div>
-        )}
-        </div>
-    );
-    };
 
     const handleOpenModal = () => setShowModal(true);
     const handleCloseModal = () => setShowModal(false);
@@ -1034,60 +972,64 @@ const onPaymentSuccess = async () => {
                                 <div className="course-sidebar-sec mt-0">
                                     <div className="card mb-4">
                                         <div className="card-body">
-                                            <div className="d-flex justify-content-between align-items-center mb-4">
-                                                <div className="d-flex align-items-center">
-                                                    <h2 className="text-success fs-30 mb-0">
-                                                    {sessionCost?.cost_breakdown?.currency || 'USD'}{" "}
-                                                    {sessionCost?.cost_breakdown?.total_amount?.toFixed(2) || 'FREE'}
-                                                    </h2>
-                                                    {sessionCost?.payment_summary?.breakdown_text?.length > 0 && (
-                                                        <PaymentBreakdown breakdown={sessionCost.payment_summary.breakdown_text} />
-                                                    )}
+                                            <h5 className="mb-3">Cost Breakdown</h5>
+                                            {/* Discount Coupon Box */}
+                                            <div className="card mb-3" style={{maxWidth: 400, margin: '0 auto', boxShadow: '0 2px 12px #0001'}}>
+                                            <div className="card-body">
+                                                <div className="mb-2 fw-bold" style={{fontSize: '1.1rem'}}>Have a discount coupon?</div>
+                                                <div className="input-group mb-2">
+                                                <input type="text" className="form-control" placeholder="Enter coupon code" style={{maxWidth: 180}} value={coupon} disabled={loadingCoupon || couponApplied} onChange={(e) => setCoupon(e.target.value)} />
+                                                <button className="btn btn-outline-secondary" type="button" onClick={handleApplyCoupon}>Apply</button>
                                                 </div>
                                             </div>
-                                            
-                                            {/* Coupon Section */}
-                                            <div className="mb-3">
-                                                <div className="discount-input-group">
-                                                    <input
-                                                        type="text"
-                                                        placeholder="Enter Coupon"
-                                                        value={coupon}
-                                                        onChange={(e) => setCoupon(e.target.value)}
-                                                        disabled={loadingCoupon ||couponApplied}
-                                                    />
-                                                    <button
-                                                        onClick={handleApplyCoupon}
-                                                        disabled={!coupon || couponApplied || loadingCoupon}
-                                                    >
-                                                        {loadingCoupon ? "Applying..." : "Apply"}
-                                                    </button>
-                                                    </div>
-                                                {error && <div className="text-danger mt-1">{error}</div>}
-                                                {couponApplied && (
-                                                    <div className="text-success mt-1">
-                                                    Coupon applied successfully!
-                                                    </div>
+                                            </div>
+                                            {/* Cost Breakdown Box */}
+                                            <div className="card mb-3" style={{maxWidth: 400, margin: '0 auto', boxShadow: '0 2px 12px #0001'}}>
+                                            <div className="cost-breakdown mt-4">
+                                                <div className="fw-bold mb-2 text-center" style={{fontSize: '1.08rem'}}>Cost Breakdown</div>
+                                                
+                                                {loadingCost && <p className="text-center">Loading cost details...</p>}
+                                                
+                                                {!loadingCost && sessionCost && sessionCost.cost_breakdown && (
+                                                <ul className="list-group">
+                                                    <li className="list-group-item d-flex justify-content-between">
+                                                    <span>Session Fee</span>
+                                                    <span>${sessionCost.cost_breakdown.session_fee}</span>
+                                                    </li>
+                                                    <li className="list-group-item d-flex justify-content-between">
+                                                    <span>Platform Fee</span>
+                                                    <span>${sessionCost.cost_breakdown.platform_fee}</span>
+                                                    </li>
+                                                    <li className="list-group-item d-flex justify-content-between">
+                                                    <span>Tax</span>
+                                                    <span>${sessionCost.cost_breakdown.tax_amount}</span>
+                                                    </li>
+                                                    {sessionCost.cost_breakdown.discount_amount > 0 && (
+                                                    <li className="list-group-item d-flex justify-content-between text-success">
+                                                        <span>Discount ({sessionCost.cost_breakdown.discount_description})</span>
+                                                        <span>- ${sessionCost.cost_breakdown.discount_amount}</span>
+                                                    </li>
+                                                    )}
+                                                    <li className="list-group-item d-flex justify-content-between fw-bold">
+                                                    <span>Total</span>
+                                                    <span>${sessionCost.cost_breakdown.total_amount}</span>
+                                                    </li>
+                                                </ul>
                                                 )}
                                             </div>
-
-                                            <div className="d-flex justify-content-between gap-3 wishlist-btns">
-                                            <Link className="btn d-flex btn-wish" to={route.studentWishlist}>
-                                                <i className="isax isax-heart me-1 fs-18" />
-                                                Add to Wishlist
-                                            </Link>
-                                            <Link className="btn d-flex btn-wish" to="#">
-                                                <i className="ti ti-share me-1 fs-18" />
-                                                Share
-                                            </Link>
                                             </div>
+                                            {/* Book Slot Button */}
+                                            <div className="d-flex flex-column align-items-center mb-2">
+                                            {error && <div style={{ color: '#b02a37', marginBottom: 8, fontWeight: 500 }}>{error}</div>}
                                             <button
-                                                className="btn btn-primary w-100 mt-3 btn-enroll"
-                                                onClick={handleEnrollNow}
+                                                className="btn btn-primary"
+                                                style={{minWidth: 180, fontWeight: 600, fontSize: '1.08rem'}}
                                                 disabled={!sessionCost?.booking_info?.can_book || loadingEnroll}
+                                                onClick={() => handleEnrollNow()}
                                             >
                                                 {loadingEnroll ? "Processing..." : "Enroll Now"}
                                             </button>
+                                            </div>
                                         </div>
                                     </div>
                                     <div className="card mb-4">

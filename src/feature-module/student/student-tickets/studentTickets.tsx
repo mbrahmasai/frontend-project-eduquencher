@@ -127,17 +127,17 @@ const StudentTickets = () => {
   }
   return (
     <>
-      <Breadcrumb title="Messages" />
+      {/* <Breadcrumb title="Messages" /> */}
       <div className="content">
         <div className="container">
           {/* profile box */}
-          <ProfileCard />
+          {/* <ProfileCard /> */}
           {/* profile box */}
           <div className="row">
             {/* sidebar */}
-            <StudentSidebar />
+            {/* <StudentSidebar /> */}
             {/* sidebar */}
-            <div className="col-lg-9">
+            <div className="col-lg-12">
               <div className="tickets">
                 <div className="d-flex align-items-center justify-content-between flex-wrap page-title">
                   <h5>Support Tickets</h5>

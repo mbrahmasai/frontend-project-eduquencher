@@ -123,6 +123,8 @@ import VideoPlayer from "../Main/Zoom/VideoPlayer";
 import StripeCheckoutForm from "../Payments/StripeCheckoutForm";
 import StripePaymentPage from "../Payments/StripePaymentPage";
 import PaymentSuccessPage from "../Payments/PaymentSuccessPage";
+import CreateGroupSession from "../Main/Explore/Groupsessions/CreateGroupSession";
+import MyTutorProfiles from "../Main/Tutor/Mytutorprofiles";
 
 const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY!);
 
@@ -794,6 +796,13 @@ export const privateRoutes = [
     route: Route,
   },
 
+
+  // Group sessions
+  {
+    path: routes.CreateGroupSession,
+    element: <CreateGroupSession />,
+    route: Route,
+  },
   {
     path: routes.groupSession,
     element: <GroupSession />,
@@ -835,6 +844,13 @@ export const privateRoutes = [
   {
     path: routes.videoplayer,
     element: <VideoPlayer />,
+    route: Route,
+  },
+
+  // my data
+  {
+    path: routes.getallmytutorprofiles,
+    element: <MyTutorProfiles />,
     route: Route,
   }
 

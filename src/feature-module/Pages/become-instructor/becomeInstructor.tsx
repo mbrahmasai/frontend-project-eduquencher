@@ -19,7 +19,7 @@ const BecomeInstructor = () => {
 
   return (
     <>
-      <Breadcrumb title="Become an Instructor" />
+      <Breadcrumb title="Become an Tutor" />
 
       <>
         {/* share your knowledge */}

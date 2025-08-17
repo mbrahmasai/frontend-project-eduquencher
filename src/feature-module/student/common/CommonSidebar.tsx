@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 // import { all_routes } from '../../router/all_routes';
@@ -125,12 +124,20 @@ const SidebarMenuItem: React.FC<SidebarMenuItemProps> = ({ menu, index, openMenu
   const hasChildren = Array.isArray(menu.children) && menu.children.length > 0;
   const menuIdx = parentIdx ? `${parentIdx}-${index}` : `${index}`;
   const isOpen = openMenu === menuIdx;
-  const handleMenuClick = (e: React.MouseEvent) => {
-    if (hasChildren) {
-      e.preventDefault();
-      setOpenMenu(isOpen ? null : menuIdx);
+  const { activeRole } = useAuth();
+
+  // Access role logic for menu and children
+  const isMenuVisible = () => {
+    if (!menu.enabled) return false;
+    if (!menu.is_always_visible) return false;
+    if (menu.is_role_restricted && Array.isArray(menu.access_roles) && menu.access_roles.length > 0) {
+      if (!activeRole || !menu.access_roles.includes(activeRole.toLowerCase())) return false;
     }
+    return true;
   };
+
+  if (!isMenuVisible()) return null;
+
   // Icon mapping: use a default icon if not found
   const renderIcon = (icon: string | null) => {
     const iconMap: Record<string, string> = {
@@ -147,6 +154,14 @@ const SidebarMenuItem: React.FC<SidebarMenuItemProps> = ({ menu, index, openMenu
     // fallback: try to use the icon string directly, or show a default
     return <i className={`${icon} me-2`} />;
   };
+
+  const handleMenuClick = (e: React.MouseEvent) => {
+    if (hasChildren) {
+      e.preventDefault();
+      setOpenMenu(isOpen ? null : menuIdx);
+    }
+  };
+
   return (
     <li>
       {menu.route ? (
@@ -179,17 +194,27 @@ const SidebarMenuItem: React.FC<SidebarMenuItemProps> = ({ menu, index, openMenu
       {/* Render children recursively if present and open */}
       {hasChildren && isOpen && (
         <ul className="sidebar-submenu ps-4">
-          {menu.children.map((child: any, childIdx: number) => (
-            <SidebarMenuItem
-              key={child.id || childIdx}
-              menu={child}
-              index={childIdx}
-              openMenu={openMenu}
-              setOpenMenu={setOpenMenu}
-              location={location}
-              parentIdx={menuIdx}
-            />
-          ))}
+          {menu.children
+            .filter((child: any) => {
+              // Child access role logic
+              if (!child.enabled) return false;
+              if (!child.is_always_visible) return false;
+              if (child.is_role_restricted && Array.isArray(child.access_roles) && child.access_roles.length > 0) {
+                if (!activeRole || !child.access_roles.includes(activeRole.toLowerCase())) return false;
+              }
+              return true;
+            })
+            .map((child: any, childIdx: number) => (
+              <SidebarMenuItem
+                key={child.id || childIdx}
+                menu={child}
+                index={childIdx}
+                openMenu={openMenu}
+                setOpenMenu={setOpenMenu}
+                location={location}
+                parentIdx={menuIdx}
+              />
+            ))}
         </ul>
       )}
     </li>

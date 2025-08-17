@@ -59,8 +59,17 @@ const Register: React.FC = () => {
     }
     setIsSubmitting(true);
     try {
-      await registerWithEmail(email, password);
-      navigate(route.login);
+      const { token, user } = await registerWithEmail(email, password);
+      // navigate(route.login);
+          const rolesArray = user?.data?.roles ?? [];
+    const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
+    console.log("User roles:", roleNames);
+
+    if (roleNames.includes('learner')) {
+      navigate(route.studentDashboard)
+    } else {
+      navigate(route.about_us);
+    }
     } catch (err: any) {
       setError(err?.message || "Registration failed. Please try again.");
     } finally {
@@ -80,6 +89,42 @@ const Register: React.FC = () => {
       navigate(route.studentDashboard);
     } catch (error: any) {
       setError(error?.message || "Facebook registration failed.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const googleAuthHandler = async () => {
+    try {
+      setIsSubmitting(true);
+      const { token, user } = await loginWithGoogle();
+      const rolesArray = user?.data?.roles ?? [];
+      const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
+      if (roleNames.includes('learner')) {
+        navigate(route.studentDashboard);
+      } else {
+        navigate(route.about_us);
+      }
+    } catch (error: any) {
+      setError(error?.message || "Google registration failed.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const microsoftAuthHandler = async () => {
+    try {
+      setIsSubmitting(true);
+      const { token, user } = await loginWithMicrosoft();
+      const rolesArray = user?.data?.roles ?? [];
+      const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
+      if (roleNames.includes('learner')) {
+        navigate(route.studentDashboard);
+      } else {
+        navigate(route.about_us);
+      }
+    } catch (error: any) {
+      setError(error?.message || "Microsoft registration failed.");
     } finally {
       setIsSubmitting(false);
     }
@@ -451,14 +496,32 @@ const Register: React.FC = () => {
                       Or
                     </div>
                     <div className="d-flex align-items-center justify-content-center mb-3">
-                      <Link to="#" className="btn btn-light me-2">
+                      <button
+                        type="button"
+                        className="btn btn-light me-2"
+                        onClick={googleAuthHandler}
+                        // disabled={isSubmitting}
+                      >
                         <ImageWithBasePath
                           src="assets/img/icons/google.svg"
                           alt="img"
                           className="me-2"
                         />
                         Google
-                      </Link>
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-light me-2"
+                        onClick={microsoftAuthHandler}
+                        // disabled={isSubmitting}
+                      >
+                        <ImageWithBasePath
+                          src="assets/img/icons/microsoft.svg"
+                          alt="img"
+                          className="me-2"
+                        />
+                        Microsoft
+                      </button>
                       <button
                         type="button"
                         className="btn btn-light"

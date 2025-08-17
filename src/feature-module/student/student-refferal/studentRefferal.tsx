@@ -70,7 +70,7 @@ const StudentRefferal = () => {
 
   return (
     <>
-      <Breadcrumb title="Referrals" />
+      
 
       <div className="content">
         <div className="container">
@@ -130,7 +130,7 @@ const StudentRefferal = () => {
           {/* profile box */}
           <div className="row">
             {/* sidebar */}
-            <StudentSidebar />
+            {/* <StudentSidebar /> */}
             {/* sidebar */}
             <div className="col-lg-9">
               <div className="page-title d-flex align-items-center justify-content-between">

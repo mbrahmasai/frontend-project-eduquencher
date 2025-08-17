@@ -1,4 +1,5 @@
 
+import { create } from 'domain';
 import { environment } from '../environments/environment.dev';
 
 export interface ApiConfig {
@@ -93,6 +94,7 @@ export interface ApiEndpoints {
     getAllMyTutorProfiles: string;
     createProfile: string;
     updateProfile: string;
+    deletemyprofile: string; // DELETE
 
     // TUTOR AVAILABILITY MANAGEMENT
     getAvailability: string;
@@ -172,6 +174,7 @@ export interface ApiEndpoints {
     getStats: string; // GET
   };
   sessions: {
+    createGroupSession: string; // POST
     groupSessions: string;
     groupSessionCost: string;
     groupSessionPaymentIntent: string;
@@ -303,6 +306,8 @@ export const API_ENDPOINTS: ApiEndpoints = {
     getAllMyTutorProfiles: '/user/booking/tutor/profiles', // GET
     createProfile: '/user/booking/tutor/profile', // POST
     updateProfile: '/user/booking/tutor/profile', // PUT
+    deletemyprofile: '/user/booking/tutor/profile/:id', // DELETE
+
 
     // TUTOR AVAILABILITY MANAGEMENT
     getAvailability: '/user/booking/tutor/availability', // GET (query params)
@@ -363,7 +368,7 @@ export const API_ENDPOINTS: ApiEndpoints = {
   },
 
   subscribe:{
-    subscribePlan: '/user/subscribe-recurring', // POST
+    subscribePlan: '/user/recurring/subscribe-recurring', // POST
     verifySubscription: '/user/subscription-details', // GET
   },
 
@@ -395,6 +400,7 @@ export const API_ENDPOINTS: ApiEndpoints = {
   },
 
   sessions: {
+    createGroupSession: '/user/booking/sessions/group', // POST
     groupSessions: "/user/explore/tutors/group-sessions",
     groupSessionCost: "/user/booking/learner/booking/group-session/calculate-cost",
     groupSessionPaymentIntent: "/user/booking/learner/booking/group-session/create-payment-intent",
@@ -404,7 +410,8 @@ export const API_ENDPOINTS: ApiEndpoints = {
     oneononeSessionCost: "/user/booking/learner/booking/calculate-cost",
     oneononeSessionPaymentIntent: "/user/booking/learner/booking/create-payment-intent",
     oneononeConfirmBooking: "/user/booking/learner/booking/confirm-payment",
-  }
+  },
+
 
 };
 

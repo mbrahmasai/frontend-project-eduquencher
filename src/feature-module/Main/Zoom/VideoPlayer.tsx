@@ -54,7 +54,7 @@ const VideoPlayer: React.FC = () => {
     async function startSession() {
       try {
         // Use new backend API for Zoom token
-        const res = await fetch("http://localhost:4000/api/zoom-token", {
+        const res = await fetch("http://44.211.182.40:4000/api/zoom-token", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({

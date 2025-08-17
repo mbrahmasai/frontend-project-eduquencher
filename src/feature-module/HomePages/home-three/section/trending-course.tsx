@@ -84,9 +84,9 @@ const Trendingcourse = () => {
     return (
         <>
             {/* Trending Course */}
-            <div className="section trend-course">
+            <div className="section trend-course mt-5">
                 <div className="home-three-sec-bg">
-                    <ImageWithBasePath
+                    {/* <ImageWithBasePath
                         src="assets/img/bg/bg-3.png"
                         alt="img"
                         className="img-fluid sec-bg-01"
@@ -95,11 +95,11 @@ const Trendingcourse = () => {
                         src="assets/img/bg/bg-4.png"
                         alt="img"
                         className="img-fluid sec-bg-02"
-                    />
+                    /> */}
                 </div>
                 <div className="container">
                     <div
-                        className="d-flex align-items-center justify-content-between flex-wrap gap-3 aos"
+                        className="d-flex align-items-center justify-content-between flex-wrap gap-3 aos "
                         data-aos="fade-up"
                     >
                         <div className="section-header">
@@ -732,7 +732,7 @@ const Trendingcourse = () => {
                         </div>
                     </Slider>
                     {/* Feature Instructors */}
-                    <div className="feature-instructors">
+                    <div className="feature-instructors mt-5">
                         <div className="section-header text-center aos" data-aos="fade-up">
                             <h2>Featured Instructor</h2>
                             <p className="mb-0">

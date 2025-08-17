@@ -7,7 +7,7 @@ const Masterskill = () => {
             {/* Master Skill */}
             <div className="section master-skill">
                 <div className="container">
-                    <div className="row align-items-end">
+                    <div className="row align-items-end mt-5">
                         <div className="col-lg-6 col-md-12">
                             <div className="section-header aos" data-aos="fade-up">
                                 <span className="fw-medium text-secondary fs-18 fw-bold mb-2 d-inline-block">
@@ -76,11 +76,11 @@ const Masterskill = () => {
                         </div>
                         <div className="col-lg-6 col-md-12">
                             <div className="career-img aos" data-aos="fade-up">
-                                <ImageWithBasePath
+                                {/* <ImageWithBasePath
                                     src="assets/img/bg/bg-2.png"
                                     alt="Img"
                                     className="img-fluid master-bg"
-                                />
+                                /> */}
                                 <ImageWithBasePath
                                     src="assets/img/feature/feature-16.png"
                                     alt="Img"

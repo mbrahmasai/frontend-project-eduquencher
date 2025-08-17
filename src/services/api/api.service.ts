@@ -305,6 +305,12 @@ class ApiService {
       body: JSON.stringify(profileData),
     }, token);
   }
+  async deleteTutorProfile(profileId: string, token: string) {
+    const endpoint = buildEndpoint(API_ENDPOINTS.tutor.deletemyprofile, { id: profileId });
+    return this.request(endpoint, {
+      method: 'DELETE',
+    }, token);
+  }
 
   // =============================
   // Tutor Availability Management APIs
@@ -551,7 +557,7 @@ class ApiService {
   async subscribePlan(body: any, token: string) {
     return this.request(API_ENDPOINTS.subscribe.subscribePlan, {
       method: 'POST',
-      body: JSON.stringify({ body }),
+      body: JSON.stringify(body),
     }, token);
   }
 
@@ -688,6 +694,20 @@ class ApiService {
   // =============================
   // Session APIs
   // =============================
+  async createGroupSession(
+    sessionData: any, // Accept any shape for payload
+    token: string
+  ) {
+    const endpoint = API_ENDPOINTS.sessions.createGroupSession;
+    return this.request(
+      endpoint,
+      {
+        method: "POST",
+        body: JSON.stringify(sessionData),
+      },
+      token
+    );
+  }
 
   async getGroupSessions(
     params: {

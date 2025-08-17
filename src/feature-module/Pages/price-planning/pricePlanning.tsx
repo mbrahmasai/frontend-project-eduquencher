@@ -5,7 +5,63 @@ import { Link, useNavigate } from "react-router-dom";
 import { all_routes } from "../../router/all_routes";
 import { apiService } from "../../../services/api/api.service";
 import { useAuth } from "../../../context/AuthContext";
+import { Elements, useStripe, useElements, CardElement } from '@stripe/react-stripe-js';
+import { loadStripe } from '@stripe/stripe-js';
 
+const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY || '');
+
+function PaymentMethodModal({ open, onClose, onPaymentMethodCreated }: { open: boolean, onClose: () => void, onPaymentMethodCreated: (paymentMethodId: string) => void }) {
+  const stripe = useStripe();
+  const elements = useElements();
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    setError(null);
+    if (!stripe || !elements) {
+      setError('Stripe not loaded');
+      setLoading(false);
+      return;
+    }
+    const cardElement = elements.getElement(CardElement);
+    const result = await stripe.createPaymentMethod({
+      type: 'card',
+      card: cardElement!,
+    });
+    if (result.error) {
+      setError(result.error.message || 'Failed to create payment method');
+    } else if (result.paymentMethod) {
+      onPaymentMethodCreated(result.paymentMethod.id);
+      onClose();
+    }
+    setLoading(false);
+  };
+
+  if (!open) return null;
+  return (
+    <div className="modal show" style={{ display: 'block', background: 'rgba(0,0,0,0.5)' }}>
+      <div className="modal-dialog modal-dialog-centered">
+        <div className="modal-content">
+          <div className="modal-header">
+            <h5 className="modal-title">Enter Card Details</h5>
+            <button type="button" className="btn-close" onClick={onClose}></button>
+          </div>
+          <form onSubmit={handleSubmit}>
+            <div className="modal-body">
+              <CardElement options={{ hidePostalCode: true }} />
+              {error && <div className="text-danger mt-2">{error}</div>}
+            </div>
+            <div className="modal-footer">
+              <button type="submit" className="btn btn-primary" disabled={loading}>Submit</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 const PricePlanning = () => {
   const route = all_routes;
@@ -14,6 +70,8 @@ const PricePlanning = () => {
   const [plans, setPlans] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
+  const [selectedPlanId, setSelectedPlanId] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchPlans = async () => {
@@ -52,9 +110,11 @@ const PricePlanning = () => {
       };
       const response = await apiService.subscribePlan(body, token);
       // Handle response (success, error, redirect, etc.)
+      console.log("Subscription response:", response);
       if (response.success) {
         // Redirect or show success message
-        navigate(route.stripeCheckout, { state: { planId, paymentMethodId } });
+        // navigate(route.stripeCheckout, { state: { planId, clientSecret: response.clientSecret } });
+        navigate(route.paymentSuccess, { state: { planId, clientSecret: response.clientSecret } });
       } else {
         setError(response.message || 'Subscription failed');
       }
@@ -65,9 +125,32 @@ const PricePlanning = () => {
     }
   };
 
+  const handleBuyNowClick = (planId: string) => {
+    const token = idToken || '';
+      if (!token) {
+        navigate(route.login);
+        return;
+      }
+    setSelectedPlanId(planId);
+    setShowPaymentModal(true);
+  };
+
+  const handlePaymentMethodCreated = (paymentMethodId: string) => {
+    if (selectedPlanId) {
+      handleSubscribe(selectedPlanId, paymentMethodId);
+    }
+  };
+
   return (
     <>
       {/* <Breadcrumb title="Pricing Plan" /> */}
+      <Elements stripe={stripePromise}>
+        <PaymentMethodModal
+          open={showPaymentModal}
+          onClose={() => setShowPaymentModal(false)}
+          onPaymentMethodCreated={handlePaymentMethodCreated}
+        />
+      </Elements>
       <section className="pricing-plan-sec">
         <div className="container">
           <div className="row">
@@ -76,16 +159,6 @@ const PricePlanning = () => {
                 <p className="fw-medium text-secondary mb-2">We keep it simple</p>
                 <h2 className="main-title mb-2">Choose The Right Plan</h2>
                 <p>Improve the way your work, discover a brand new tool and drop the hassle once and for all.</p>
-                {/* <div className="text-end">
-                  <ImageWithBasePath src="./assets/img/icons/save-10.svg" alt="img" />
-                </div>
-                <div className="enable-item d-flex align-items-center justify-content-center text-gray-9">
-                  <label className="mb-0 me-2">Monthly</label>
-                  <div className="form-check form-switch check-on m-0">
-                    <input className="form-check-input" type="checkbox" id="flexSwitchCheckChecked" />
-                  </div>
-                  <label className="mb-0 ms-2">Annualy</label>
-                </div> */}
               </div>
             </div>
           </div>
@@ -121,14 +194,6 @@ const PricePlanning = () => {
                           No extra features
                         </p>
                       )}
-                      {/* <div className="mb-2">
-                        {plan.has_offer && plan.offer_price !== "0.00" ? (
-                          <span className="badge bg-success me-2">Offer: {plan.currency}{plan.offer_price}</span>
-                        ) : null}
-                        {plan.price ? (
-                          <span className="badge bg-secondary">Original: {plan.currency}{plan.price}</span>
-                        ) : null}
-                      </div> */}
                     </div>
                     {plan.subscription_type === 'default' ? (
                       <Link to={route.courseCheckout} className="btn btn-start-free w-100 mt-auto">
@@ -137,7 +202,7 @@ const PricePlanning = () => {
                     ) : (
                       <button
                         className="btn btn-start-free w-100 mt-auto"
-                        onClick={() => handleSubscribe(plan.id, "pm_card_visa")} // Replace with actual payment method ID logic
+                        onClick={() => handleBuyNowClick(plan.id)}
                         disabled={loading}
                       >
                         Buy Now

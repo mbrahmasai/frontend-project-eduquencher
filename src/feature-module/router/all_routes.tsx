@@ -3,6 +3,7 @@ import BlogCreateForm from "../blog/blog-create/BlogCreateForm";
 import { message } from "antd";
 import explore from "../Main/Explore";
 import CreateTutorProfile from "../Main/Tutor/createtutorprofile";
+import CreateGroupSession from "../Main/Explore/Groupsessions/CreateGroupSession";
 
 export const all_routes = {
 
@@ -38,6 +39,7 @@ export const all_routes = {
     addNewCourse:"/course/add-course",
 
     //Session Modules
+    CreateGroupSession: "/tutor/create-groupsession",
   groupSession: "/session/group-session",
   sessionDetails: "/session/details",
   sessionConfirmation: "/session/confirmation",
@@ -180,4 +182,7 @@ export const all_routes = {
 
     // zoom
     videoplayer: "/session",
+
+    // my tutor data
+    getallmytutorprofiles: '/my/tutor/profiles',
 };

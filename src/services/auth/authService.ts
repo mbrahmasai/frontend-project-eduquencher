@@ -58,12 +58,7 @@ export async function registerWithEmail(email: string, password: string) {
     console.log('User registered:', userCredential.user);
 
     // Call your backend API to fetch user info (or create user profile if needed)
-    const userData = await apiService.request('/profile', {
-      method: 'GET',
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
+    const userData = await apiService.getProfile(token);
 
     console.log('User data from backend:', userData);
     return { token, user: userData };
