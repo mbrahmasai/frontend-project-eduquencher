@@ -66,14 +66,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           setApiUser(userData);
 
           // Set roles and default activeRole based on priority
-          const rolesArr = userData?.data?.roles?.map((r: any) => r.name) || [];
+          const rolesArr = userData?.data?.subscription_plans?.map((r: any) => (r.name || '').toLowerCase()) || [];
           setRoles(rolesArr);
           // Priority: learner > tutor > professional > user
           let defaultRole = '';
           if (rolesArr.includes('learner')) defaultRole = 'learner';
           else if (rolesArr.includes('tutor')) defaultRole = 'tutor';
           else if (rolesArr.includes('professional')) defaultRole = 'professional';
-          else if (rolesArr.includes('User')) defaultRole = 'User';
+          else if (rolesArr.includes('user')) defaultRole = 'user';
           setActiveRole(defaultRole);
         } catch (err) {
           setApiUser(null);

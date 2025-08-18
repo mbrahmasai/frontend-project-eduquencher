@@ -21,13 +21,14 @@ const Feature = () => {
   const [showQuestionnaire, setShowQuestionnaire] = useState(false);
   const [questionnaireUqId, setQuestionnaireUqId] = useState<string | null>(null);
   const [templateId, setTemplateId] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
 
   console.log("User in Feature:", apiUser, "Active Role:", activeRole);
 
   // Use activeRole directly for UI logic
 
   const fetchUserData = async () => {
-    if (!user || !activeRole || activeRole === 'User') {
+    if (!user || !activeRole || activeRole === 'user') {
       setShowSidebar(false);
       setShowProfileCard(false);
       setShowQuestionnaire(false);
@@ -105,7 +106,12 @@ const Feature = () => {
       // Assuming you have a function to fetch user data
 
   useEffect(() => {
-    fetchUserData();
+    const loadUserData = async () => {
+      setLoading(true);
+      await fetchUserData();
+      setLoading(false);
+    };
+    loadUserData();
     // eslint-disable-next-line
   }, [user, activeRole]);
 
@@ -115,44 +121,38 @@ const Feature = () => {
   };
 
   return (
-    <>
-      <div className="main-wrapper">
-        {user ? (
-          <>
-            <DashboardHeader  />
-          </>
+    <div className="main-wrapper">
+      {user ? <DashboardHeader /> : <Header />}
+      <div className="container">
+        {loading ? (
+          <div className="text-center py-5">
+            <span className="spinner-border" role="status" aria-hidden="true"></span>
+            <span className="ms-2">Loading...</span>
+          </div>
         ) : (
-          <Header />
-        )}
-        <div className="container">
-          {/* Show questionnaire if required, otherwise show profile/sidebar */}
-          {showQuestionnaire ? (
+          showQuestionnaire ? (
             typeof questionnaireUqId === "string"
               ? <QuestionnaireForm uqId={questionnaireUqId} templateId={templateId ?? undefined} onComplete={handleQuestionnaireComplete} />
               : null
           ) : (
             <>
-            <Breadcrumb
-              items={[
-                {
-                  title: `${activeRole} Dashboard`,
-                },
-              ]}
-            />
-              {/* {showProfileCard ? <ProfileCard  /> : null} */}
+              <Breadcrumb
+                items={[{ title: `${activeRole} Dashboard` }]}
+              />
+              {/* {showProfileCard ? <ProfileCard /> : null} */}
               <div className="row">
-                {showSidebar ? <CommonSidebar  /> : null}
+                {showSidebar ? <CommonSidebar /> : null}
                 <div className={showSidebar ? "col-lg-9" : "col-12"}>
                   <Outlet />
                 </div>
               </div>
             </>
-          )}
-        </div>
-        <Footer />
-        <BackToTop />
+          )
+        )}
       </div>
-    </>
+      <Footer />
+      <BackToTop />
+    </div>
   );
 };
 

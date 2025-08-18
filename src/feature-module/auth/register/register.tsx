@@ -59,17 +59,8 @@ const Register: React.FC = () => {
     }
     setIsSubmitting(true);
     try {
-      const { token, user } = await registerWithEmail(email, password);
-      // navigate(route.login);
-          const rolesArray = user?.data?.roles ?? [];
-    const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
-    console.log("User roles:", roleNames);
-
-    if (roleNames.includes('learner')) {
-      navigate(route.studentDashboard)
-    } else {
-      navigate(route.about_us);
-    }
+      await registerWithEmail(email, password);
+      navigate(route.login);
     } catch (err: any) {
       setError(err?.message || "Registration failed. Please try again.");
     } finally {
@@ -85,8 +76,13 @@ const Register: React.FC = () => {
     try {
       setIsSubmitting(true);
       const { token, user } = await loginWithFacebook();
-      // You can add role-based navigation if needed, or just go to dashboard
-      navigate(route.studentDashboard);
+      const rolesArray = user?.data?.subscription_plans ?? [];
+      const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
+      if (roleNames.includes('learner')) {
+        navigate(route.studentDashboard);
+      } else {
+        navigate(route.about_us);
+      }
     } catch (error: any) {
       setError(error?.message || "Facebook registration failed.");
     } finally {
@@ -98,7 +94,7 @@ const Register: React.FC = () => {
     try {
       setIsSubmitting(true);
       const { token, user } = await loginWithGoogle();
-      const rolesArray = user?.data?.roles ?? [];
+      const rolesArray = user?.data?.subscription_plans ?? [];
       const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
       if (roleNames.includes('learner')) {
         navigate(route.studentDashboard);
@@ -116,7 +112,7 @@ const Register: React.FC = () => {
     try {
       setIsSubmitting(true);
       const { token, user } = await loginWithMicrosoft();
-      const rolesArray = user?.data?.roles ?? [];
+      const rolesArray = user?.data?.subscription_plans ?? [];
       const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
       if (roleNames.includes('learner')) {
         navigate(route.studentDashboard);
@@ -259,78 +255,29 @@ const Register: React.FC = () => {
         <div className="login-content">
           <div className="row">
             {/* Login Banner */}
-            <div className="col-md-6 login-bg d-none d-lg-flex">
-              <Slider {...loginSLider} className="login-carousel">
-                <div>
+            <div className="col-md-6 d-none d-lg-flex">
+              <div className="login-carousel">
                   <div className="login-carousel-section mb-3">
-                    <div className="login-banner">
-                      <ImageWithBasePath
-                        src="assets/img/auth/auth-1.svg"
-                        className="img-fluid"
+                    <div className="login-banner position-relative" style={{ width: '50vw', maxWidth: '50vw', height: '100vh', margin: 0, overflow: 'hidden' }}>
+                      <img
+                        src="assets/img/auth/auth-1.png"
                         alt="Logo"
+                        className="border-rounded login-banner-image"
+                        style={{ width: '70%', maxWidth: '100vw', objectFit: 'contain', zIndex: 1 }}
                       />
-                    </div>
-                    <div className="mentor-course text-center">
-                      <h3 className="mb-2">
-                        Welcome to <br />
-                        Dreams<span className="text-secondary">LMS</span>{" "}
-                        Courses.
-                      </h3>
-                      <p>
-                        Platform designed to help organizations, educators, and
-                        learners manage, deliver, and track learning and
-                        training activities.
-                      </p>
+                      <div className="login-banner-text position-absolute text-center" style={{ top: '10%', left: 0, width: '100%', height: '100%', zIndex: 2, color: '#fff', padding: '16px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                        <div style={{ maxWidth: '70%', margin: '0 auto' }}>
+                          <h3 className="mb-2 text-light">
+                            Empower your journey - Learn <br /> or Teach with Ease 
+                          </h3>
+                          <p className="text-light">
+                            Platform designed to help organizations, educators, and learners manage, deliver, and track learning and training activities.
+                          </p>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
-                <div>
-                  <div className="login-carousel-section mb-3">
-                    <div className="login-banner">
-                      <ImageWithBasePath
-                        src="assets/img/auth/auth-1.svg"
-                        className="img-fluid"
-                        alt="Logo"
-                      />
-                    </div>
-                    <div className="mentor-course text-center">
-                      <h3 className="mb-2">
-                        Welcome to <br />
-                        Dreams<span className="text-secondary">LMS</span>{" "}
-                        Courses.
-                      </h3>
-                      <p>
-                        Platform designed to help organizations, educators, and
-                        learners manage, deliver, and track learning and
-                        training activities.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div>
-                  <div className="login-carousel-section mb-3">
-                    <div className="login-banner">
-                      <ImageWithBasePath
-                        src="assets/img/auth/auth-1.svg"
-                        className="img-fluid"
-                        alt="Logo"
-                      />
-                    </div>
-                    <div className="mentor-course text-center">
-                      <h3 className="mb-2">
-                        Welcome to <br />
-                        Dreams<span className="text-secondary">LMS</span>{" "}
-                        Courses.
-                      </h3>
-                      <p>
-                        Platform designed to help organizations, educators, and
-                        learners manage, deliver, and track learning and
-                        training activities.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </Slider>
             </div>
             {/* /Login Banner */}
             <div className="col-md-6 login-wrap-bg">
@@ -340,11 +287,11 @@ const Register: React.FC = () => {
                   <div className="w-100">
                     <div className="d-flex align-items-center justify-content-between login-header">
                       <ImageWithBasePath
-                        src="assets/img/logo.svg"
+                        src="assets/img/logo.png"
                         className="img-fluid"
                         alt="Logo"
                       />
-                      <Link to={route.homeone} className="link-1">
+                      <Link to={route.homethree} className="link-1">
                         Back to Home
                       </Link>
                     </div>

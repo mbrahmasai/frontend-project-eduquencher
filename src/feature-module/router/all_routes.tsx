@@ -185,4 +185,7 @@ export const all_routes = {
 
     // my tutor data
     getallmytutorprofiles: '/my/tutor/profiles',
+
+    // my learner data
+    getmylearnerbookings: '/my/learner/bookings',
 };

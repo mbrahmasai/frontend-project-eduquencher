@@ -13,7 +13,7 @@ type GoogleUser = {
     email: string;
     name: string;
     picture: string;
-    roles: { name: string }[];
+    subscription_plans: { name: string }[];
   };
 };
 
@@ -57,8 +57,8 @@ const Login = () => {
     setIsSubmitting(true);
     try {
       const { token, user } = await loginWithEmail(email, password) as { token: string, user: GoogleUser };
-      const rolesArray = user?.data?.roles ?? [];
-      const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
+      const rolesArray = user?.data?.subscription_plans ?? [];
+      const roleNames = rolesArray.map((r: any) => (r.name || '').toLowerCase());
 
       console.log("User roles:", roleNames);
       if (roleNames.includes('learner')) {
@@ -82,15 +82,17 @@ const Login = () => {
     const { token, user } = await loginWithGoogle() as { token: string, user: GoogleUser };
     // console.log("Google Sign-In Success", user);
 
-    const rolesArray = user?.data?.roles ?? [];
-    const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
+    const rolesArray = user?.data?.subscription_plans ?? [];
+    const roleNames = rolesArray.map((r: any) => (r.name || '').toLowerCase());
     console.log("User roles:", roleNames);
 
-    if (roleNames.includes('learner')) {
-      navigate(route.studentDashboard)
-    } else {
-      navigate(route.about_us);
-    }
+      if (roleNames.includes('learner')) {
+        navigate(route.studentDashboard);
+      } else if (roleNames.includes('tutor')) {
+        navigate(route.studentDashboard);
+      } else {
+        navigate(route.about_us);
+      }
   } catch (error: any) {
     // Alert.name = "Google Sign-In Error";
     // Alert.message = error.message || "An error occurred during Google sign-in.";
@@ -104,9 +106,11 @@ const Login = () => {
       setIsSubmitting(true);
       if (!loginWithFacebook) return;
       const { token, user } = await loginWithFacebook();
-      const rolesArray = user?.data?.roles ?? [];
-      const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
+      const rolesArray = user?.data?.subscription_plans ?? [];
+      const roleNames = rolesArray.map((r: any) => (r.name || '').toLowerCase());
       if (roleNames.includes('learner')) {
+        navigate(route.studentDashboard);
+      } else if (roleNames.includes('tutor')) {
         navigate(route.studentDashboard);
       } else {
         navigate(route.about_us);
@@ -123,11 +127,13 @@ const Login = () => {
     try {
       setIsSubmitting(true);
       const { token, user } = await loginWithMicrosoft() as { token: string, user: GoogleUser };
-      const rolesArray = user?.data?.roles ?? [];
-      const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
+      const rolesArray = user?.data?.subscription_plans ?? [];
+      const roleNames = rolesArray.map((r: any) => (r.name || '').toLowerCase());
       console.log("User roles:", roleNames);
       if (roleNames.includes('learner')) {
-        navigate(route.studentDashboard)
+        navigate(route.studentDashboard);
+      } else if (roleNames.includes('tutor')) {
+        navigate(route.studentDashboard);
       } else {
         navigate(route.about_us);
       }

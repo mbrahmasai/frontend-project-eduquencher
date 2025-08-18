@@ -372,11 +372,11 @@ const DashboardHeader = () => {
                     </Link>
                   </li>
                   {/* Role Switcher: show if user has multiple roles */}
-                  {Array.isArray(apiUser?.data.roles) && apiUser?.data.roles.length > 1 && (
+                  {Array.isArray(apiUser?.data.subscription_plans) && apiUser?.data.subscription_plans.length > 1 && (
                     <>
                       <li><hr /></li>
                       <li className="dropdown-header">Switch Dashboard</li>
-                      {apiUser.data.roles.map((roleObj: any) => {
+                      {apiUser.data.subscription_plans.map((roleObj: any) => {
                         const roleName = roleObj?.name || '';
                         return (
                           <li key={roleObj.id || roleName}>

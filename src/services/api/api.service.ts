@@ -449,8 +449,19 @@ class ApiService {
     return this.request(endpoint, {}, token);
   }
 
-  async getLearnerBookings(token: string) {
+  async getLearnerBookings(token: string, filters?: {
+    status?: string;
+    session_type?: string;
+    scheduled_at?: string;
+  }) {
     let endpoint = API_ENDPOINTS.learner.learnerBooking;
+    if (filters) {
+      const query = new URLSearchParams();
+      if (filters.status) query.append('status', filters.status);
+      if (filters.session_type) query.append('session_type', filters.session_type);
+      if (filters.scheduled_at) query.append('scheduled_at', filters.scheduled_at);
+      endpoint += `?${query.toString()}`;
+    }
     return this.request(endpoint, {}, token);
   }
 

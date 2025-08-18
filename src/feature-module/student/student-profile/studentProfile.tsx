@@ -4,15 +4,16 @@ import ImageWithBasePath from "../../../core/common/imageWithBasePath";
 import { Link } from "react-router-dom";
 import { all_routes } from "../../router/all_routes";
 import StudentSidebar from "../common/CommonSidebar";
+import { useAuth } from "../../../context/AuthContext";
 
 const StudentProfile = () => {
+  const { idToken, apiUser } = useAuth();
 
-    const route = all_routes;
+  const route = all_routes;
 
   return (
     <>
       {/* <Breadcrumb title="My Profile" /> */}
-
       <div className="content">
         <div className="container">
           {/* profile box */}
@@ -35,7 +36,7 @@ const StudentProfile = () => {
                   </span>
                   <div>
                     <h5 className="mb-1 text-white d-inline-flex align-items-center">
-                      Ronald Richard
+                      {apiUser?.firstName || ''} {apiUser?.lastName || ''}
                       <Link
                         to={route.instructorProfile}
                         className="link-light fs-16 ms-2"
@@ -43,7 +44,7 @@ const StudentProfile = () => {
                         <i className="isax isax-edit-2" />
                       </Link>
                     </h5>
-                    <p className="text-light">Student</p>
+                    <p className="text-light">{apiUser?.role || 'Student'}</p>
                   </div>
                 </div>
               </div>
@@ -86,67 +87,61 @@ const StudentProfile = () => {
                     <div className="col-md-4">
                       <div className="mb-3">
                         <h6>First Name</h6>
-                        <span>Ronald</span>
+                        <span>{apiUser?.firstName || ''}</span>
                       </div>
                     </div>
                     <div className="col-md-4">
                       <div className="mb-3">
                         <h6>Last Name</h6>
-                        <span>Richard</span>
+                        <span>{apiUser?.lastName || ''}</span>
                       </div>
                     </div>
                     <div className="col-md-4">
                       <div className="mb-3">
                         <h6>Registration Date</h6>
-                        <span>16 Jan 2024, 11:15 AM</span>
+                        <span>{apiUser?.createdAt ? new Date(apiUser.createdAt).toLocaleString() : ''}</span>
                       </div>
                     </div>
                     <div className="col-md-4">
                       <div className="mb-3">
                         <h6>User Name</h6>
-                        <span>studentdemo</span>
+                        <span>{apiUser?.username || ''}</span>
                       </div>
                     </div>
                     <div className="col-md-4">
                       <div className="mb-3">
                         <h6>Phone Number</h6>
-                        <span>90154-91036</span>
+                        <span>{apiUser?.phone || ''}</span>
                       </div>
                     </div>
                     <div className="col-md-4">
                       <div className="mb-3">
                         <h6>Email</h6>
-                        <span>studentdemo@example.com</span>
+                        <span>{apiUser?.email || ''}</span>
                       </div>
                     </div>
                     <div className="col-md-4">
                       <div className="mb-3">
                         <h6>Gender</h6>
-                        <span>Male</span>
+                        <span>{apiUser?.gender || ''}</span>
                       </div>
                     </div>
                     <div className="col-md-4">
                       <div className="mb-3">
                         <h6>DOB</h6>
-                        <span>16 Jan 2020</span>
+                        <span>{apiUser?.dob ? new Date(apiUser.dob).toLocaleDateString() : ''}</span>
                       </div>
                     </div>
                     <div className="col-md-4">
                       <div className="mb-3">
                         <h6>Age</h6>
-                        <span>24</span>
+                        <span>{apiUser?.age || ''}</span>
                       </div>
                     </div>
                     <div className="col-md-12">
                       <div>
                         <h6>Bio</h6>
-                        <span>
-                          Hello! I'm Ronald Richard. I'm passionate about
-                          developing innovative software solutions, analyzing
-                          classic literature. I aspire to become a software
-                          developer, work as an editor. In my free time, I enjoy
-                          coding, reading, hiking etc.
-                        </span>
+                        <span>{apiUser?.bio || ''}</span>
                       </div>
                     </div>
                   </div>

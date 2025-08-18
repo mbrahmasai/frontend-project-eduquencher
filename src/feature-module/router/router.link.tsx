@@ -125,6 +125,7 @@ import StripePaymentPage from "../Payments/StripePaymentPage";
 import PaymentSuccessPage from "../Payments/PaymentSuccessPage";
 import CreateGroupSession from "../Main/Explore/Groupsessions/CreateGroupSession";
 import MyTutorProfiles from "../Main/Tutor/Mytutorprofiles";
+import MyLearnerBookings from "../Main/Learner/MyLearnerBookings";
 
 const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY!);
 
@@ -852,7 +853,13 @@ export const privateRoutes = [
     path: routes.getallmytutorprofiles,
     element: <MyTutorProfiles />,
     route: Route,
-  }
+  },
+
+  {
+    path: routes.getmylearnerbookings,
+    element: <MyLearnerBookings />,
+    route: Route,
+  },
 
 ];
 
