@@ -207,7 +207,7 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onCompl
       <div className="content w-full">
         <div className="container w-full">
           <div className="row">
-            <div className="col-lg-10 mx-auto">
+            <div className="col-lg-12 mx-auto">
               <div className="add-course-item">
                 <div className="wizard">
                   {/* Navigation Steps */}

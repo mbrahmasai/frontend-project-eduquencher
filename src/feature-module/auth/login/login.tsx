@@ -61,9 +61,7 @@ const Login = () => {
       const roleNames = rolesArray.map((r: any) => (r.name || '').toLowerCase());
 
       console.log("User roles:", roleNames);
-      if (roleNames.includes('learner')) {
-        navigate(route.studentDashboard);
-      } else if (roleNames.includes('tutor')) {
+      if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
         navigate(route.studentDashboard);
       } else {
         navigate(route.about_us);
@@ -86,9 +84,7 @@ const Login = () => {
     const roleNames = rolesArray.map((r: any) => (r.name || '').toLowerCase());
     console.log("User roles:", roleNames);
 
-      if (roleNames.includes('learner')) {
-        navigate(route.studentDashboard);
-      } else if (roleNames.includes('tutor')) {
+      if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
         navigate(route.studentDashboard);
       } else {
         navigate(route.about_us);
@@ -108,9 +104,7 @@ const Login = () => {
       const { token, user } = await loginWithFacebook();
       const rolesArray = user?.data?.subscription_plans ?? [];
       const roleNames = rolesArray.map((r: any) => (r.name || '').toLowerCase());
-      if (roleNames.includes('learner')) {
-        navigate(route.studentDashboard);
-      } else if (roleNames.includes('tutor')) {
+      if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
         navigate(route.studentDashboard);
       } else {
         navigate(route.about_us);
@@ -130,9 +124,7 @@ const Login = () => {
       const rolesArray = user?.data?.subscription_plans ?? [];
       const roleNames = rolesArray.map((r: any) => (r.name || '').toLowerCase());
       console.log("User roles:", roleNames);
-      if (roleNames.includes('learner')) {
-        navigate(route.studentDashboard);
-      } else if (roleNames.includes('tutor')) {
+      if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
         navigate(route.studentDashboard);
       } else {
         navigate(route.about_us);
@@ -279,7 +271,7 @@ const Login = () => {
                     <div className="d-flex align-items-center justify-content-center mb-3">
                       <button
                         type="button"
-                        className="btn btn-light me-2"
+                        className="btn btn-light me-2 d-flex align-items-center justify-content-center"
                         onClick={googleAuthHandler}
                         // disabled={isSubmitting}
                       >
@@ -292,20 +284,21 @@ const Login = () => {
                       </button>
                       <button
                         type="button"
-                        className="btn btn-light me-2"
+                        className="btn btn-light me-2 d-flex align-items-center justify-content-center"
                         onClick={microsoftAuthHandler}
                         // disabled={isSubmitting}
                       >
-                        <ImageWithBasePath
+                        <Image
                           src="assets/img/icons/microsoft.svg"
                           alt="img"
                           className="me-2"
+                          style={{ width: "32px", height: "32px" }}
                         />
-                        Microsoft
+                        <span className="d-flex align-items-center">Microsoft</span>
                       </button>
                       <button
                         type="button"
-                        className="btn btn-light"
+                        className="btn btn-light me-2 d-flex align-items-center justify-content-center"
                         onClick={facebookAuthHandler}
                         // disabled={isSubmitting}
                       >

@@ -10,7 +10,7 @@ import { loadStripe } from '@stripe/stripe-js';
 
 const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY || '');
 
-function PaymentMethodModal({ open, onClose, onPaymentMethodCreated }: { open: boolean, onClose: () => void, onPaymentMethodCreated: (paymentMethodId: string) => void }) {
+function PaymentMethodModal({ open, onClose, onPaymentMethodCreated, plan }: { open: boolean, onClose: () => void, onPaymentMethodCreated: (paymentMethodId: string) => void, plan?: any }) {
   const stripe = useStripe();
   const elements = useElements();
   const [loading, setLoading] = useState(false);
@@ -41,20 +41,54 @@ function PaymentMethodModal({ open, onClose, onPaymentMethodCreated }: { open: b
 
   if (!open) return null;
   return (
-    <div className="modal show" style={{ display: 'block', background: 'rgba(0,0,0,0.5)' }}>
+    <div className="modal show" style={{ display: 'block', background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(2px)' }}>
       <div className="modal-dialog modal-dialog-centered">
-        <div className="modal-content">
-          <div className="modal-header">
-            <h5 className="modal-title">Enter Card Details</h5>
-            <button type="button" className="btn-close" onClick={onClose}></button>
+        <div className="modal-content border-0 shadow-lg rounded-4">
+          <div className="modal-header bg-primary text-white rounded-top-4 border-0">
+            <h5 className="modal-title fw-bold text-white">Enter Card Details</h5>
+            <button type="button" className="btn-close btn-close-white" onClick={onClose}></button>
           </div>
           <form onSubmit={handleSubmit}>
-            <div className="modal-body">
-              <CardElement options={{ hidePostalCode: true }} />
-              {error && <div className="text-danger mt-2">{error}</div>}
+            <div className="modal-body p-4">
+              {/* Plan Info */}
+              {plan && (
+                <div className="mb-4 p-3 border-0 rounded-3 bg-light shadow-sm">
+                  <h6 className="mb-2 fw-semibold text-primary">{plan.name}</h6>
+                  <div className="mb-2">
+                    <span className="fs-2 fw-bold text-dark" style={{ letterSpacing: '1px' }}>
+                      {plan.price ? `${plan.currency}${plan.price}` : 'Price not available'}
+                    </span>
+                    {plan.billing_interval && (
+                      <span className="ms-2 text-muted fs-3">/ {plan.billing_interval}</span>
+                    )}
+                  </div>
+                  {Array.isArray(plan.plan_features) && plan.plan_features.length > 0 ? (
+                    <ul className="mb-2 ps-3">
+                      {plan.plan_features.map((feature: any, idx: number) => (
+                        <li key={feature.id || idx} className="text-secondary mb-1">
+                          <i className="fa fa-check-circle me-2" />{feature.name}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <div className="text-muted">No extra features</div>
+                  )}
+                  <div className="bg-warning bg-opacity-25 border border-warning rounded-3 p-3 mt-3">
+                    <h6 className="fw-bold text-black mb-2">NOTE:</h6>
+                    <div className="mb-2 text-dark">Cancel anytime by visiting the settings page in your account.</div>
+                    <div className="mb-2 text-danger">No refunds or credits for partial subscription periods unless required by law.</div>
+                    <div className="mb-2 text-dark">By clicking “Start subscription” you agree to our Terms and authorize Monthly recurring charges of $2.99/month (plus applicable taxes) starting today.</div>
+                    <div className="mb-2 text-dark">Cancel prior to the start of any future billing periods to avoid future charges.</div>
+                  </div>
+                </div>
+              )}
+              <div className="mb-3 p-3 bg-white rounded-3 border shadow-sm">
+                <CardElement options={{ hidePostalCode: true }} />
+              </div>
+              {error && <div className="text-danger mt-2 text-center">{error}</div>}
             </div>
-            <div className="modal-footer">
-              <button type="submit" className="btn btn-primary" disabled={loading}>Submit</button>
+            <div className="modal-footer border-0 pb-4 pt-0 d-flex justify-content-end">
+              <button type="submit" className="btn btn-primary px-4 py-2 fw-semibold shadow-sm" disabled={loading}>Submit</button>
             </div>
           </form>
         </div>
@@ -72,6 +106,7 @@ const PricePlanning = () => {
   const [error, setError] = useState<string | null>(null);
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [selectedPlanId, setSelectedPlanId] = useState<string | null>(null);
+  const [selectedPlan, setSelectedPlan] = useState<any | null>(null);
 
   useEffect(() => {
     const fetchPlans = async () => {
@@ -114,7 +149,7 @@ const PricePlanning = () => {
       if (response.success) {
         // Redirect or show success message
         // navigate(route.stripeCheckout, { state: { planId, clientSecret: response.clientSecret } });
-        navigate(route.paymentSuccess, { state: { planId, clientSecret: response.clientSecret } });
+        navigate(route.paymentSuccess, { state: { planId, clientSecret: response.clientSecret, subscriptionresponse: response, paymentType: 'subscription' } });
       } else {
         setError(response.message || 'Subscription failed');
       }
@@ -131,6 +166,8 @@ const PricePlanning = () => {
         navigate(route.login);
         return;
       }
+    const plan = plans.find((p) => p.id === planId);
+    setSelectedPlan(plan);
     setSelectedPlanId(planId);
     setShowPaymentModal(true);
   };
@@ -149,6 +186,7 @@ const PricePlanning = () => {
           open={showPaymentModal}
           onClose={() => setShowPaymentModal(false)}
           onPaymentMethodCreated={handlePaymentMethodCreated}
+          plan={selectedPlan}
         />
       </Elements>
       <section className="pricing-plan-sec">

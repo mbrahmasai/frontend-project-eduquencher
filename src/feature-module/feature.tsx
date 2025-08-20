@@ -23,6 +23,8 @@ const Feature = () => {
   const [templateId, setTemplateId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
+  const isSessionRoute = location.pathname === '/session';
+
   console.log("User in Feature:", apiUser, "Active Role:", activeRole);
 
   // Use activeRole directly for UI logic
@@ -122,7 +124,7 @@ const Feature = () => {
 
   return (
     <div className="main-wrapper">
-      {user ? <DashboardHeader /> : <Header />}
+      {!isSessionRoute && (user ? <DashboardHeader /> : <Header />)}
       <div className="container">
         {loading ? (
           <div className="text-center py-5">
@@ -136,13 +138,14 @@ const Feature = () => {
               : null
           ) : (
             <>
+            {activeRole && !isSessionRoute ?
               <Breadcrumb
                 items={[{ title: `${activeRole} Dashboard` }]}
-              />
+              />: ''}
               {/* {showProfileCard ? <ProfileCard /> : null} */}
               <div className="row">
-                {showSidebar ? <CommonSidebar /> : null}
-                <div className={showSidebar ? "col-lg-9" : "col-12"}>
+                {showSidebar && !isSessionRoute ? <CommonSidebar /> : null}
+                <div className={showSidebar && !isSessionRoute ? "col-lg-9" : "col-lg-12"}>
                   <Outlet />
                 </div>
               </div>
@@ -150,8 +153,8 @@ const Feature = () => {
           )
         )}
       </div>
-      <Footer />
-      <BackToTop />
+      {!isSessionRoute && <Footer />}
+      {!isSessionRoute && <BackToTop />}
     </div>
   );
 };

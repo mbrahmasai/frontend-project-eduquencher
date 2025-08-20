@@ -1,10 +1,22 @@
 import React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import SubscriptionDetails from "./paymentdetails/SubscriptionDetails";
+import OneOnOneDetails from "./paymentdetails/OneOnOneDetails";
+import GroupDetails from "./paymentdetails/GroupDetails";
 
 const PaymentSuccessPage: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const { payment_intent_id, total_amount, currency, bookingDetails } = location.state || {};
+  const {
+    payment_intent_id,
+    total_amount,
+    currency,
+    bookingDetails,
+    paymentType,
+    subscriptionresponse,
+    costDetails,
+    session
+  } = location.state || {};
 
   return (
     <div className="container py-5 text-center">
@@ -12,21 +24,23 @@ const PaymentSuccessPage: React.FC = () => {
       <div className="mb-3">
         <strong>Amount Paid:</strong> {total_amount} {currency}
       </div>
+      {/* Optionally show payment ID if not sensitive */}
       {payment_intent_id && (
         <div className="mb-3">
           <strong>Payment ID:</strong> {payment_intent_id}
         </div>
       )}
-      {/* Optionally show booking details */}
-      {bookingDetails && (
-        <div className="mb-3">
-          <strong>Booking Details:</strong>
-          <pre className="bg-light p-2 rounded">{JSON.stringify(bookingDetails, null, 2)}</pre>
-        </div>
+      {/* Conditional rendering based on payment type using components */}
+      {paymentType === "subscription" && (
+        <SubscriptionDetails subscriptionresponse={subscriptionresponse} />
       )}
-      <button className="btn btn-primary mt-4" onClick={() => navigate("/")}>
-        Go to Home
-      </button>
+      {paymentType === "1on1" && (
+        <OneOnOneDetails costDetails={costDetails} bookingDetails={bookingDetails} />
+      )}
+      {paymentType === "group" && (
+        <GroupDetails session={session} />
+      )}
+      <button className="btn btn-primary mt-4" onClick={() => navigate("/")}>Go to Home</button>
     </div>
   );
 };

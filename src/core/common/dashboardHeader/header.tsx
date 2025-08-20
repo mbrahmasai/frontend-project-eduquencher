@@ -8,6 +8,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { logout } from "../../../services/auth/authService";
 import { useAuth } from "../../../context/AuthContext";
 import { Image } from "react-bootstrap";
+import Explore from "../../../feature-module/Main/megamenu/exploreheader";
 const DashboardHeader = () => {
   const [scrolled, setScrolled] = useState(false);
   const [isMegaMenu, setIsMegaMenu] = useState(false);
@@ -106,7 +107,7 @@ const DashboardHeader = () => {
             >
               <i className="isax isax-moon" />
             </Link>
-          </div>
+      </div>
       
     )
   }
@@ -129,10 +130,11 @@ const DashboardHeader = () => {
           <div className="navbar-logo">
             <Link className="logo-white header-logo" to={all_routes.homeone}>
             {location.pathname === '/index'  ?
-                <ImageWithBasePath src="assets/img/logo-white.svg" className="logo" alt="Logo" /> :
+                <ImageWithBasePath src="assets/img/logo-white.svg" className="logo" alt="Logo" width={200}/> :
                 <ImageWithBasePath src="assets/img/logo.png" className="logo" alt="Logo" />
               }
             </Link>
+            
             <Link className="logo-dark header-logo" to={all_routes.homeone}>
               <ImageWithBasePath
                 src="assets/img/logo-white.svg"
@@ -160,9 +162,12 @@ const DashboardHeader = () => {
             {header.map((mainMenus: any, mainIndex: number) => (
               <React.Fragment key={mainIndex}>
                 {mainMenus.separateRoute ? (
+                  <>
                   <li key={mainIndex}>
                     <Link to={mainMenus.route}>{mainMenus.tittle}</Link>
                   </li>
+
+                  </>
                 ) : (
                   <li
                     className={`has-submenu ${mainMenus?.menu?.some((item:any) => item?.route?.includes(location.pathname)) || basePath === mainMenus.base || basePath === mainMenus.base2 ? "active" : ""}`}
@@ -229,8 +234,8 @@ const DashboardHeader = () => {
            
           </ul>
         </div>
-
-          <div className="header-btn d-flex align-items-center">
+            <Explore />
+          {/* <div className="header-btn d-flex align-items-center">
             <DarkButton/>
             <div className="dropdown flag-dropdown me-3">
               <Link
@@ -307,8 +312,7 @@ const DashboardHeader = () => {
                 </li>
               </ul>
             </div>
-            {/* Sign In and Register buttons removed for dashboard header */}
-          </div>
+          </div> */}
 
          
          <div className="dropdown profile-dropdown">
@@ -341,7 +345,7 @@ const DashboardHeader = () => {
                 </div>
                 <ul className="profile-body">
                   {/* ...existing profile links... */}
-                  <li>
+                  {/* <li>
                     <Link className="dropdown-item d-inline-flex align-items-center rounded fw-medium" to={all_routes.studentProfile}>
                       <i className="isax isax-security-user me-2" /> My Profile
                     </Link>
@@ -370,7 +374,7 @@ const DashboardHeader = () => {
                     <Link className="dropdown-item d-inline-flex align-items-center rounded fw-medium" to={all_routes.studentSettings}>
                       <i className="isax isax-setting-2 me-2" /> Settings
                     </Link>
-                  </li>
+                  </li> */}
                   {/* Role Switcher: show if user has multiple roles */}
                   {Array.isArray(apiUser?.data.subscription_plans) && apiUser?.data.subscription_plans.length > 1 && (
                     <>
@@ -395,13 +399,13 @@ const DashboardHeader = () => {
                   )}
                 </ul>
                 <div className="profile-footer">
-                  <Link
+                  {/* <Link
                     className="dropdown-item d-inline-flex align-items-center rounded fw-medium"
                     to={all_routes.login}
                   >
                     <i className="isax isax-arrow-2 me-2" />
                     Log in as Student
-                  </Link>
+                  </Link> */}
                   {/* <Link
                     to={all_routes.homeone}
                     className="btn btn-secondary d-inline-flex align-items-center justify-content-center w-100"

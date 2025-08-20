@@ -6,6 +6,7 @@ import Slider from "react-slick";
 import { all_routes } from "../../router/all_routes";
 import { useAuth } from '../../../context/AuthContext';
 import { registerWithEmail, loginWithFacebook, loginWithGoogle, loginWithMicrosoft } from "../../../services/auth/authService";
+import { Image } from "react-bootstrap";
 
 const hasNumber = (value: string): boolean => {
   return /[0-9]/.test(value);
@@ -59,8 +60,14 @@ const Register: React.FC = () => {
     }
     setIsSubmitting(true);
     try {
-      await registerWithEmail(email, password);
-      navigate(route.login);
+      const { token, user } = await registerWithEmail(email, password);
+      const rolesArray = user?.data?.subscription_plans ?? [];
+      const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
+      if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
+        navigate(route.studentDashboard);
+      } else {
+        navigate(route.about_us);
+      }
     } catch (err: any) {
       setError(err?.message || "Registration failed. Please try again.");
     } finally {
@@ -78,7 +85,7 @@ const Register: React.FC = () => {
       const { token, user } = await loginWithFacebook();
       const rolesArray = user?.data?.subscription_plans ?? [];
       const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
-      if (roleNames.includes('learner')) {
+      if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
         navigate(route.studentDashboard);
       } else {
         navigate(route.about_us);
@@ -96,7 +103,7 @@ const Register: React.FC = () => {
       const { token, user } = await loginWithGoogle();
       const rolesArray = user?.data?.subscription_plans ?? [];
       const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
-      if (roleNames.includes('learner')) {
+      if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
         navigate(route.studentDashboard);
       } else {
         navigate(route.about_us);
@@ -114,7 +121,7 @@ const Register: React.FC = () => {
       const { token, user } = await loginWithMicrosoft();
       const rolesArray = user?.data?.subscription_plans ?? [];
       const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
-      if (roleNames.includes('learner')) {
+      if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
         navigate(route.studentDashboard);
       } else {
         navigate(route.about_us);
@@ -445,7 +452,7 @@ const Register: React.FC = () => {
                     <div className="d-flex align-items-center justify-content-center mb-3">
                       <button
                         type="button"
-                        className="btn btn-light me-2"
+                        className="btn btn-light me-2 d-flex align-items-center justify-content-center"
                         onClick={googleAuthHandler}
                         // disabled={isSubmitting}
                       >
@@ -458,20 +465,21 @@ const Register: React.FC = () => {
                       </button>
                       <button
                         type="button"
-                        className="btn btn-light me-2"
+                        className="btn btn-light me-2 d-flex align-items-center justify-content-center"
                         onClick={microsoftAuthHandler}
                         // disabled={isSubmitting}
                       >
-                        <ImageWithBasePath
+                        <Image
                           src="assets/img/icons/microsoft.svg"
                           alt="img"
                           className="me-2"
+                          style={{ width: "32px", height: "32px" }}
                         />
                         Microsoft
                       </button>
                       <button
                         type="button"
-                        className="btn btn-light"
+                        className="btn btn-light me-2 d-flex align-items-center justify-content-center"
                         onClick={facebookAuthHandler}
                         // disabled={isSubmitting}
                       >

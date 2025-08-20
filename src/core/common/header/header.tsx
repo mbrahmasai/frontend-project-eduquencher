@@ -8,6 +8,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { logout } from "../../../services/auth/authService";
 import { useAuth } from "../../../context/AuthContext";
 import { Image } from "react-bootstrap";
+import Explore from "../../../feature-module/Main/megamenu/exploreheader";
 
 const Header = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -157,6 +158,7 @@ const Header = () => {
               <i className="fas fa-times" />
             </Link>
           </div>
+          
           <ul className={`main-nav ${isMegaMenu ? 'active' : ''}`}>
             {header.map((mainMenus: any, mainIndex: number) => (
               <React.Fragment key={mainIndex}>
@@ -229,7 +231,10 @@ const Header = () => {
             ))}
            
           </ul>
+          
         </div>
+          <Explore />
+
         {   
           location.pathname.includes('instructor') ?
           <div className="header-btn d-flex align-items-center">
@@ -545,15 +550,16 @@ const Header = () => {
           </div>
           </>
           }
-          <DarkButton/>
-          <div className="icon-btn me-3">
+          {/* <DarkButton/> */}
+          {/* <div className="icon-btn me-3">
             <Link to={all_routes.cart} className="position-relative">
               <i className="isax isax-shopping-cart5" />
               <span className="count-icon bg-success p-1 rounded-pill text-white fs-10 fw-bold">
                 1
               </span>
             </Link>
-          </div>
+          </div> */}
+          {/* <Explore /> */}
           <Link
             to={all_routes.login}
             className="btn btn-light d-inline-flex align-items-center me-2"

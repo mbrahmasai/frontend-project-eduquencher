@@ -531,7 +531,11 @@ class ApiService {
   }
 
   async getLandingCategories(token: string) {
-    return this.request(API_ENDPOINTS.landing.getCategories, {}, token);
+    return this.request(API_ENDPOINTS.landing.getCategories);
+  }
+
+  async getProfiles() {
+    return this.request(API_ENDPOINTS.tutors.getProfiles);
   }
 
   // async getmyTutorsProfiles(token: string, params?: Record<string, any>) {
@@ -956,7 +960,90 @@ async bookOneOnOneSession(
     return this.request(url, {}, token);
   }
 
+    async getTutorSessions(
+    params: {
+      session_type?: string;
+      page?: number;
+      limit?: number;
+    },
+    token: string
+  ) {
+    const query = new URLSearchParams();
 
+    if (params.session_type) query.append("session_type", params.session_type);
+    if (params.page !== undefined) query.append("page", String(params.page));
+    if (params.limit !== undefined) query.append("limit", String(params.limit));
+
+    const endpoint = `${
+      API_ENDPOINTS.tutor.getSessions
+    }?${query.toString()}`;
+    return this.request(endpoint, {}, token);
+  }
+
+
+
+  // =============================
+  // AWS S3 APIs
+  // =============================
+  async generatePresignedUrl(body: {
+    fileName: string;
+    fileType: string;
+    uploadType: string;
+    isPublic: boolean;
+    generateThumbnail: boolean;
+    metadata?: Record<string, any>;
+  }, token: string) {
+    return this.request(API_ENDPOINTS.s3.generatePresignedUrl, {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }, token);
+  }
+
+  async confirmUpload(body: { fileKey: string; fileSize: number }, token: string) {
+    return this.request(API_ENDPOINTS.s3.confirmUpload, {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }, token);
+  }
+
+  async processUpload(formData: FormData, token: string) {
+    return this.request(API_ENDPOINTS.s3.processUpload, {
+      method: 'POST',
+      body: formData,
+    }, token);
+  }
+
+  async listMyFiles(params: {
+    limit?: number;
+    offset?: number;
+    uploadType?: string;
+    status?: string;
+  }, token: string) {
+    let endpoint = API_ENDPOINTS.s3.myFiles;
+    if (params) {
+      const query = new URLSearchParams();
+      if (params.limit !== undefined) query.append('limit', String(params.limit));
+      if (params.offset !== undefined) query.append('offset', String(params.offset));
+      if (params.uploadType) query.append('uploadType', params.uploadType);
+      if (params.status) query.append('status', params.status);
+      endpoint += `?${query.toString()}`;
+    }
+    return this.request(endpoint, {}, token);
+  }
+
+  async generateDownloadUrl(body: { fileKey: string; expiresIn: number }, token: string) {
+    return this.request(API_ENDPOINTS.s3.downloadUrl, {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }, token);
+  }
+
+  async deleteFile(fileKey: string, token: string) {
+    const endpoint = API_ENDPOINTS.s3.deleteFile.replace(':fileKey', fileKey);
+    return this.request(endpoint, {
+      method: 'DELETE',
+    }, token);
+  }
 
 }
 

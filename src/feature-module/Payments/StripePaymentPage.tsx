@@ -6,6 +6,9 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { all_routes } from "../router/all_routes";
 import apiService from "../../services/api/api.service";
 import { useAuth } from "../../context/AuthContext";
+import SubscriptionDetails from "./paymentdetails/SubscriptionDetails";
+import OneOnOneDetails from "./paymentdetails/OneOnOneDetails";
+import GroupDetails from "./paymentdetails/GroupDetails";
 
 const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY!);
 
@@ -21,9 +24,11 @@ const StripePaymentPage: React.FC = () => {
     paymentIntentId,
     metadata,
     bookingDetails,
+    paymentType,
     // add other payment info as needed
     onPaymentSuccess,
     session,
+    subscriptionresponse
   } = location.state || {};
 
   if (!clientSecret) {
@@ -41,7 +46,7 @@ const StripePaymentPage: React.FC = () => {
     }
     // Optionally redirect or show confirmation
     if (costDetails?.slot_details) {
-      console.log("Booking cost details:", costDetails.slot_details.id);
+      console.log("Booking cost details:", costDetails);
       const res = await apiService.bookOneOnOneSession({
         stripePaymentIntentId: paymentIntentId,
         availabilitySlotId: costDetails.slot_details.id,
@@ -99,9 +104,9 @@ const StripePaymentPage: React.FC = () => {
   };
 
   return (
-    <div className="container py-5">
-      <h2 className="mb-4">Stripe Payment</h2>
-      <div className="mb-3">
+    <div className="container py-5 ">
+      <h2 className="mb-4 text-center bg-primary text-white py-5">Payment</h2>
+      {/* <div className="mb-3">
         <strong>Amount:</strong> {totalAmount} {currency}
       </div>
       <div className="mb-3">
@@ -110,11 +115,17 @@ const StripePaymentPage: React.FC = () => {
       <div className="mb-3">
         <strong>Metadata:</strong>
         <pre className="bg-light p-2 rounded">{JSON.stringify(metadata, null, 2)}</pre>
-      </div>
-      <div className="mb-3">
-        <strong>Cost Details:</strong>
-        <pre className="bg-light p-2 rounded">{JSON.stringify(costDetails, null, 2)}</pre>
-      </div>
+      </div> */}
+      {/* Conditional rendering based on payment type using components */}
+      {paymentType === "subscription" && (
+        <SubscriptionDetails subscriptionresponse={subscriptionresponse} />
+      )}
+      {paymentType === "1on1" && (
+        <OneOnOneDetails costDetails={costDetails} bookingDetails={bookingDetails} />
+      )}
+      {paymentType === "group" && (
+        <GroupDetails session={session} />
+      )}
       {/* Optionally display more booking/payment details here */}
       <Elements stripe={stripePromise} options={{ clientSecret }}>
         <StripeCheckoutForm

@@ -29,6 +29,8 @@ const VideoPlayer: React.FC = () => {
     const userNameFromUrl = searchParams.get("userName");
     const isHostFromUrl = searchParams.get("isHost") === "true";
 
+    console.log("Session start:", sessionStarted);
+
     const {
       sessionName: sessionNameFromState,
       userName: userNameFromState,
@@ -54,59 +56,73 @@ const VideoPlayer: React.FC = () => {
     async function startSession() {
       try {
         // Use new backend API for Zoom token
-        const res = await fetch("http://44.211.182.40:4000/api/zoom-token", {
+        const res = await fetch("http://localhost:4000/api/zoom-token", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             sessionName: sessionName,
-            userIdentity: name
+            userIdentity: name,
+            role: role // 1 for host, 0 for participant
           })
         });
         const data = await res.json();
         const token = data.token;
+        console.log("Zoom token:", token);
+        if (!token) {
+          window.alert("No Zoom token received from backend.");
+          return;
+        }
 
         const sessionContainer = document.getElementById("sessionContainer");
-
+        if (!sessionContainer) {
+          // Wait for next tick if container not found
+          setTimeout(startSession, 100);
+          return;
+        }
         const config = {
           videoSDKJWT: token,
-          sessionName: sessionName,
+          sessionName,
           userName: name,
           sessionPasscode: passcode,
           features: [
-            "video",
-            "audio",
-            "chat",
-            "share",
-            "preview",
-            "users",
-            "settings",
-            "viewMode",
-            "leave",
-            "header",
-            "footer",
+            'video',
+            'audio',
+            'chat',
+            'share',
+            'preview',
+            'users',
+            'settings',
+            'viewMode',
+            'leave',
+            'header',
+            'footer',
           ],
         };
 
-        uitoolkit.joinSession(sessionContainer, config);
+        uitoolkit.joinSession(sessionContainer, config as any);
 
         uitoolkit.onSessionJoined(() => {
+          console.log("Zoom session joined");
           setSessionStarted(true);
         });
 
-        uitoolkit.onSessionDestroyed(() => {
-          uitoolkit.destroy();
-          setSessionStarted(false);
-          navigate("/");
-        });
+        // uitoolkit.onSessionDestroyed(() => {
+        //   console.log("Zoom session destroyed");
+        //   uitoolkit.destroy();
+        //   setSessionStarted(false);
+        //   // Comment out redirect for debugging
+        //   navigate("/");
+        // });
       } catch (err) {
-        console.error(err);
+        console.error("Zoom session error:", err);
         window.alert("Failed to join session. See console for details.");
-        navigate("/");
+        // Comment out redirect for debugging
+        // navigate("/");
       }
     }
 
     startSession();
-  }, [location, navigate]);
+  }, []);
 
   // Recording functions
   const startRecording = async () => {
@@ -204,29 +220,31 @@ const VideoPlayer: React.FC = () => {
   };
 
   return (
-    <>
-      {/* Controls only shown after session joined */}
-      {sessionStarted && (
-        <div className="position-fixed top-0 end-0 p-4" style={{ zIndex: 999 }}>
-          <div className="d-flex flex-column gap-2 align-items-end">
+    <div >
+
+      {/* Zoom session container */}
+      <div
+        id="sessionContainer"
+        style={{ width: '100%', height: '90vh', overflowY: 'auto', overflowX: 'auto' }}
+      >
+        {/* Session control buttons: only visible when sessionStarted */}
+        {sessionStarted && (
+          <div className="d-flex flex-row gap-2 align-items-center p-3 w-10 justify-content-end" style={{ position: "absolute", bottom: 0, right: 0, zIndex: 10, background: "#fff", border: "2px solid #007bff", borderRadius: 8 }}>
             {!isRecording ? (
-              <button className="btn btn-success mb-2" onClick={startRecording}>
+              <button className="btn btn-success mb-2 shadow-sm" onClick={startRecording}>
                 <i className="isax isax-record-circle me-2" /> Start Recording
               </button>
             ) : (
-              <button className="btn btn-danger mb-2" onClick={stopRecording}>
+              <button className="btn btn-danger mb-2 shadow-sm" onClick={stopRecording}>
                 <i className="isax isax-stop me-2" /> Stop & Save
               </button>
             )}
-            <button className="btn btn-primary mb-2" onClick={() => setShowWhiteboard(true)}>
+            <button className="btn btn-primary mb-2 shadow-sm" onClick={() => setShowWhiteboard(true)}>
               <i className="isax isax-edit-2 me-2" /> Whiteboard
             </button>
           </div>
-        </div>
-      )}
-
-      {/* Zoom session container */}
-      <div id="sessionContainer" style={{ width: "100%", height: "100vh" }}></div>
+        )}
+      </div>
 
       {/* Whiteboard Modal Overlay */}
       {showWhiteboard && (
@@ -239,7 +257,7 @@ const VideoPlayer: React.FC = () => {
             style={{ width: "70vw", height: "70vh", display: "flex", flexDirection: "column", userSelect: "none" }}
           >
             <div className="d-flex justify-content-between align-items-center mb-2">
-              <h3 className="mb-0">Whiteboard</h3>
+              <h3 className="mb-0 fw-bold text-primary">Whiteboard</h3>
               <div className="d-flex align-items-center gap-2">
                 <input
                   type="color"
@@ -250,22 +268,22 @@ const VideoPlayer: React.FC = () => {
                   style={{ cursor: isEraserOn ? "not-allowed" : "pointer", width: 40, height: 30, border: "none" }}
                 />
                 <button
-                  className={`btn ${isEraserOn ? "btn-danger" : "btn-primary"} btn-sm`}
+                  className={`btn ${isEraserOn ? "btn-danger" : "btn-primary"} btn-sm shadow-sm`}
                   onClick={() => setIsEraserOn(!isEraserOn)}
                 >
                   {isEraserOn ? "Pen" : "Eraser"}
                 </button>
-                <button className="btn btn-primary btn-sm" onClick={clearWhiteboard}>
+                <button className="btn btn-primary btn-sm shadow-sm" onClick={clearWhiteboard}>
                   Clear
                 </button>
-                <button className="btn btn-danger btn-sm" onClick={() => setShowWhiteboard(false)}>
+                <button className="btn btn-danger btn-sm shadow-sm" onClick={() => setShowWhiteboard(false)}>
                   Close
                 </button>
               </div>
             </div>
             <canvas
               ref={canvasRef}
-              style={{ flex: 1, border: "1px solid #ccc", borderRadius: 5, cursor: "crosshair" }}
+              style={{ flex: 1, border: "1px solid #ccc", borderRadius: 5, cursor: "crosshair", background: "#f8f9fa" }}
               onMouseDown={startDrawing}
               onMouseMove={draw}
               onMouseUp={stopDrawing}
@@ -274,7 +292,7 @@ const VideoPlayer: React.FC = () => {
           </div>
         </div>
       )}
-    </>
+    </div>
   );
 };
 

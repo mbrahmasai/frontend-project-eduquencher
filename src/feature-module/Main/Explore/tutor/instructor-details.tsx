@@ -143,6 +143,8 @@ const InstructorDetails = () => {
         amount: costDetails?.cost_breakdown?.total_amount || selectedSlot.price_override || tutor?.profile?.hourly_rate,
         selectedDuration: selectedSlot.duration || 60,
       }, idToken || '');
+
+      
       console.log("Payment Intent Response:", res);
       if (res?.success && res.data?.client_secret) {
         // 2. Redirect to StripePaymentPage with clientSecret
@@ -153,7 +155,8 @@ const InstructorDetails = () => {
             totalAmount: res.data.total_amount,
             currency: res.data.currency,
             paymentIntentId: res.data.payment_intent_id,
-            metadata: res.data.metadata
+            metadata: res.data.metadata,
+            paymentType: '1on1'
           }
         });
       } else {

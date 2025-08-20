@@ -187,7 +187,7 @@ const MyLearnerBookings: React.FC = () => {
                         <span>{session.currency} {session.total_amount}</span>
                       </div>
                       {session.zoom_join_url && (
-                        <a href={session.zoom_join_url} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm mt-2">Join Session</a>
+                        <a href={session.zoom_join_url}  rel="noopener noreferrer" className="btn btn-primary btn-sm mt-2">Join Session</a>
                       )}
                     </div>
                   </div>

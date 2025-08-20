@@ -126,6 +126,7 @@ import PaymentSuccessPage from "../Payments/PaymentSuccessPage";
 import CreateGroupSession from "../Main/Explore/Groupsessions/CreateGroupSession";
 import MyTutorProfiles from "../Main/Tutor/Mytutorprofiles";
 import MyLearnerBookings from "../Main/Learner/MyLearnerBookings";
+import Careers from "../Main/careers/careers";
 
 const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY!);
 
@@ -267,7 +268,18 @@ export const publicRoutes = [
       onPaymentSuccess={() => {}}
     />,
     route: Route,
-  }
+  },
+  {
+    path: routes.careers,
+    element: <Careers />,
+    route: Route,
+  },
+
+    {
+    path: routes.videoplayer,
+    element: <VideoPlayer />,
+    route: Route,
+  },
 ];
 
 export const privateRoutes = [
@@ -858,6 +870,12 @@ export const privateRoutes = [
   {
     path: routes.getmylearnerbookings,
     element: <MyLearnerBookings />,
+    route: Route,
+  },
+
+    {
+    path: routes.careers,
+    element: <Careers />,
     route: Route,
   },
 

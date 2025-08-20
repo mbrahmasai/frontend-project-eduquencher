@@ -73,7 +73,7 @@ export const all_routes = {
     instructorChat:'/instructor/instructor-withdraw',
     instructorReferral:'/instructor/instructor-withdraw',
     instructorQA:'/instructor/instructor-quiz-questions',
-    instructorsettings:'/instructor/instructor-settings',
+    instructorsettings:'/settings',
 
 
 
@@ -93,7 +93,7 @@ export const all_routes = {
     studentQuizQuestion:'/student/student-quiz-questions',
     studentReferral:'/student/student-referral',
     studentTickets:'/student/student-tickets',
-    studentSettings:'/settings',
+    studentSettings:'/student/settings',
     studentChangePassword:'/student/student-change-password',
     studentSocialProfile:'/student/student-social-profile',
     studentLinkedAccounts:'/student/student-linked-accounts',
@@ -157,6 +157,9 @@ export const all_routes = {
     talentlms: "/talentlms",
     calendar: "/calendar",
     eventDetails: "/event/:id",
+
+    // careers
+    careers: "/careers",
 
     // Group sessions
     // groupSession: "/session/group-session",

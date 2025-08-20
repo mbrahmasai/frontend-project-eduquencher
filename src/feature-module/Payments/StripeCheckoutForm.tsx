@@ -52,11 +52,19 @@ const StripeCheckoutForm: React.FC<StripeCheckoutFormProps> = ({
     setLoading(false);
   };
 
+
+  const options = {
+    layout: {
+      type: 'tabs' as const,
+      defaultCollapsed: false,
+    }
+  };
+
   return (
     <form onSubmit={handleSubmit} className="card p-4 shadow-sm">
       <label className="form-label mb-2">Payment Details</label>
       <div className="mb-3 border rounded p-2 bg-light">
-        <PaymentElement options={{ fields: { } }} />
+        <PaymentElement options={options} />
       </div>
       <button className="btn btn-primary w-100" type="submit" disabled={!stripe || loading}>
         {loading ? "Processing..." : "Pay"}

@@ -1,4 +1,3 @@
-
 import { create } from 'domain';
 import { environment } from '../environments/environment.dev';
 
@@ -107,6 +106,7 @@ export interface ApiEndpoints {
     filterOptions: string;
     getProfileById: string;
     getReviewsById: string;
+    getSessions: string;
   };
   learner: {
     // LEARNER TUTOR DISCOVERY
@@ -184,8 +184,15 @@ export interface ApiEndpoints {
     oneononeSessionPaymentIntent: string;
     oneononeConfirmBooking: string;
   };
+  s3: {
+    generatePresignedUrl: string;
+    confirmUpload: string;
+    processUpload: string;
+    myFiles: string;
+    downloadUrl: string;
+    deleteFile: string;
+  };
 }
-
 
 // Get current environment configuration
 const getCurrentEnvironment = () => {
@@ -320,6 +327,7 @@ export const API_ENDPOINTS: ApiEndpoints = {
     filterOptions: "/tutors/filters",
     getProfileById: "/user/booking/learner/tutors/:id",
     getReviewsById: "/user/booking/learner/tutors/:id/reviews",
+    getSessions: "/user/booking/sessions/group",
   },
 
   learner: {
@@ -412,6 +420,14 @@ export const API_ENDPOINTS: ApiEndpoints = {
     oneononeConfirmBooking: "/user/booking/learner/booking/confirm-payment",
   },
 
+  s3: {
+    generatePresignedUrl: '/api/upload/presigned-url',
+    confirmUpload: '/api/upload/confirm-upload',
+    processUpload: '/api/upload/process-upload',
+    myFiles: '/api/upload/my-files',
+    downloadUrl: '/api/upload/download-url',
+    deleteFile: '/api/upload/delete/:fileKey',
+  },
 
 };
 

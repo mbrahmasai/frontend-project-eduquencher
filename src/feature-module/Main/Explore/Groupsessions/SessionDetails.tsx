@@ -66,7 +66,6 @@ const SessionDetails = () => {
     const [couponApplied, setCouponApplied] = useState(false);
     const [loadingCoupon, setLoadingCoupon] = useState(false);
     const [loadingCost, setLoadingCost] = useState(false);
-    const [showPayment, setShowPayment] = useState(false);
     const [clientSecret, setClientSecret] = useState<string | null>(null);
     const [paymentIntentId, setPaymentIntentId] = useState<string | null>(null);
     const [loadingEnroll, setLoadingEnroll] = useState(false);
@@ -159,14 +158,14 @@ const handleEnrollNow = async () => {
         if (payment_required) {
             setClientSecret(client_secret);
             setPaymentIntentId(payment_intent_id);
-            setShowPayment(true);
             navigate(all_routes.stripeCheckout, {
                 state: {
                     clientSecret: client_secret,
                     // costDetails: costDetails,
-                    totalAmount: data.total_amount,
+                    totalAmount: sessionCost.cost_breakdown.total_amount,
                     currency: data.currency,
                     paymentIntentId: data.payment_intent_id,
+                    session: session
                 }
             });
         } else {
@@ -978,7 +977,7 @@ const onPaymentSuccess = async () => {
                                             <div className="card-body">
                                                 <div className="mb-2 fw-bold" style={{fontSize: '1.1rem'}}>Have a discount coupon?</div>
                                                 <div className="input-group mb-2">
-                                                <input type="text" className="form-control" placeholder="Enter coupon code" style={{maxWidth: 180}} value={coupon} disabled={loadingCoupon || couponApplied} onChange={(e) => setCoupon(e.target.value)} />
+                                                <input type="text" className="form-control" placeholder="Enter coupon code" style={{maxWidth: 180}} value={coupon} disabled={loadingCoupon} onChange={(e) => setCoupon(e.target.value)} />
                                                 <button className="btn btn-outline-secondary" type="button" onClick={handleApplyCoupon}>Apply</button>
                                                 </div>
                                             </div>
@@ -1149,27 +1148,6 @@ const onPaymentSuccess = async () => {
                 </section>
                 {/* /session detail */}
             </>
-            {showPayment && (
-                <div
-                    className="modal fade show"
-                    style={{ display: "block", backgroundColor: "rgba(0,0,0,0.5)" }}
-                >
-                    <div className="modal-dialog modal-dialog-centered">
-                    <div className="modal-content">
-                        <div className="modal-header">
-                        <h5 className="modal-title">Complete Your Payment</h5>
-                        <button type="button" className="btn-close" onClick={() => setShowPayment(false)}></button>
-                        </div>
-                        <div className="modal-body">
-                        <StripePaymentPage
-                            // clientSecret={clientSecret ?? ""}
-                            // onPaymentSuccess={onPaymentSuccess}
-                        />
-                        </div>
-                    </div>
-                    </div>
-                </div>
-            )}
         </>
     )
 }

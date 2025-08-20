@@ -4,7 +4,7 @@ import Breadcrumb from "../../../core/common/Breadcrumb/breadcrumb";
 const TermsCondition = () => {
   return (
     <>
-      <Breadcrumb title="Terms and Conditions" />
+      <Breadcrumb title="Terms of Use" />
       <div className="content">
         <div className="container">
           <div className="row">
@@ -504,6 +504,39 @@ const TermsCondition = () => {
                   https://www.ftc.gov/legal-library/browse/statutes/fair-credit-reporting-act
                 </a>{" "}
                 for details.
+              </p>
+
+              <h4>Subscription Terms</h4>
+              <p className="mb-3">
+                This section outlines additional terms that apply to your use of EduQuencher’s subscription-based collections as a learner (“Subscription Plans”). By subscribing, you agree to the terms in this section.
+                <strong>Note</strong>: Use of EduQuencher for institutional or enterprise purposes may be governed by a separate agreement between EduQuencher and the subscribing organization.
+               </p>
+               <p className="mb-3"><strong>Subscription Plans.</strong>
+                When you subscribe to a Subscription Plan, you receive a limited, non-exclusive, non-transferable license to access and view the content included in that plan via EduQuencher’s platform.
+                Your Subscription Plan may include access to interactive environments, such as workspaces or live sessions (“Interactive Sessions”), which may be provided by third-party partners. These sessions are subject to their own terms and usage limits, and you are responsible for complying with any third-party terms.
+                The scope, features, and pricing of your Subscription Plan are determined by the specific plan you purchase or renew. Subscriptions are non-transferable and may not be shared.
+                EduQuencher reserves the right to revoke access to any content within a Subscription Plan for legal or policy reasons at any time and at its sole discretion, such as if we lose the rights to offer certain content.</p>
+
+                <p className="mb-3"><strong>Account Management.</strong>
+                You may cancel your subscription by going to your profile section and cancel subscription button. If you cancel your subscription to a Subscription Plan, your access to that Subscription Plan will automatically end on the last day of your billing period. Subscriptions are not pro-rated basis. On cancellation, you will not be entitled to receive a refund or credit of any fees already paid for your subscription, unless otherwise required by applicable law. For clarity, cancellation of a subscription does not terminate your EduQuencher account.</p>
+                <p className="mb-3"><strong>Free Trials & Renewals.</strong>
+                Your subscription may begin with a free trial, the duration of which will be specified during sign-up. EduQuencher determines eligibility for free trials at its sole discretion and may limit access or duration. We reserve the right to terminate a free trial if we determine ineligibility.
+                At the end of the free trial, the subscription fee for the next billing cycle will be charged automatically unless you cancel before the trial ends. Subscriptions renew automatically based on your selected plan (e.g., monthly or annually).</p>
+
+                <p className="mb-3"><strong>Payments and Billing.</strong>
+                Subscription fees are listed at the time of purchase. Taxes may be added as required by law. Payments are non-refundable, and no credits are issued for partially used periods unless required by law. Refund eligibility may vary by location
+                To subscribe, you must provide a valid payment method. By subscribing, you authorize EduQuencher and its payment providers to process payments using your billing information. Subscriptions renew automatically, and fees are charged to your payment method at the start of each term.
+                If your payment method is updated by our payment provider, you authorize us to continue charging the applicable fees. If payment fails or a chargeback is granted, we may suspend or terminate your subscription.
+                EduQuencher reserves the right to modify Subscription Plans or adjust pricing at its sole discretion. Any changes will take effect after notifying you, unless otherwise required by law.</p>
+              
+
+              <h4>Using EduQuencher at Your Own Risk</h4>
+              <p>EduQuencher is a platform that enables educators to create and publish learning content, and allows learners to engage with instructors for educational purposes. As with any open platform where users can share content and interact, there may be risks involved, and you use EduQuencher at your own discretion.
+                EduQuencher does not review or edit content for legal compliance and is not in a position to verify the legality or accuracy of the content shared by instructors. We do not exercise editorial control over the content available on the platform and therefore cannot guarantee its reliability, validity, accuracy, or truthfulness. If you choose to access content, you do so at your own risk and are responsible for evaluating the information provided.
+                You may encounter content that you find offensive, inappropriate, or objectionable. EduQuencher is not responsible for filtering such content and assumes no liability for your access to or enrollment in any course or session, to the extent permitted by law. This includes content related to health, wellness, or physical activities. You acknowledge the inherent risks associated with such content—including potential illness, injury, or other adverse outcomes—and accept full responsibility for your choices before, during, and after engaging with it.
+                When interacting directly with instructors or other learners, please exercise caution regarding the personal information you share. While EduQuencher restricts the types of information instructors may request, we do not control how users handle the information they obtain. For your safety, we recommend not sharing personal contact details such as your email address or phone number.
+                EduQuencher does not employ instructors and is not responsible for any interactions between instructors and learners. We are not liable for any disputes, claims, injuries, losses, or damages that may arise from such interactions.
+                Additionally, our platform may contain links to third-party websites that we do not own or control. EduQuencher is not responsible for the content, privacy practices, or any other aspect of these external sites. We encourage you to review their terms and privacy policies before engaging with them.
               </p>
 
               <h4 className="fw-semibold mt-4 mb-2">
