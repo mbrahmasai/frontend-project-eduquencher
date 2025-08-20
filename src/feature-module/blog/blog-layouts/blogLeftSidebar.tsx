@@ -6,7 +6,6 @@ import { all_routes } from '../../router/all_routes'
 import { blogService } from '../../../services/api/blog.service'
 import apiService from '../../../services/api/api.service'
 import { useAuth } from '../../../context/AuthContext'
-import { i } from 'msw/lib/core/HttpResponse-DWu36LsY'
 import ProfileCard from '../../student/common/profileCard'
 
 const BlogLeftSidebar = () => {

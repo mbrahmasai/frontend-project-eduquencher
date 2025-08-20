@@ -1,8 +1,12 @@
-// Mock user management handlers
-import { http, HttpResponse } from 'msw';
+// Mock user management handlers (MSW DISABLED)
+// import { http, HttpResponse } from 'msw';
 import { delay } from '../data/common/delay.utils';
 import { mockUsers } from '../data/auth/users.mock';
 
+// MSW handlers are disabled - keeping for reference only
+export const userHandlers: any[] = [];
+
+/*
 export const userHandlers = [
   // Get user profile
   http.get('/profile', async () => {
@@ -33,5 +37,6 @@ export const userHandlers = [
     });
   }),
 ];
+*/
 
 export {}; // Ensure this is treated as a module

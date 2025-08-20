@@ -1,8 +1,12 @@
-// Mock authentication handlers
-import { http, HttpResponse } from 'msw';
+// Mock authentication handlers (MSW DISABLED)
+// import { http, HttpResponse } from 'msw';
 import { delay } from '../data/common/delay.utils';
 import { mockUsers } from '../data/auth/users.mock';
 
+// MSW handlers are disabled - keeping for reference only
+export const authHandlers: any[] = [];
+
+/*
 export const authHandlers = [
   // Login handler
   http.post('/api/v1/auth/login', async ({ request }) => {
@@ -78,13 +82,6 @@ export const authHandlers = [
   }),
 
   // Logout handler
-  http.post('/api/v1/auth/logout', async () => {
-    await delay(500);
-    return HttpResponse.json({
-      success: true,
-      message: 'Logout successful'
-    });
-  }),
-];
+*/
 
 export {}; // Ensure this is treated as a module

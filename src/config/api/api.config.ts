@@ -184,6 +184,14 @@ export interface ApiEndpoints {
     oneononeSessionPaymentIntent: string;
     oneononeConfirmBooking: string;
   };
+  professional: {
+    services: string;
+    myServices: string;
+    servicePayment: string;
+    yoodliCalculateCost: string;
+    yoodliCreatePaymentIntent: string;
+    yoodliConfirmPayment: string;
+  };
 }
 
 
@@ -410,6 +418,14 @@ export const API_ENDPOINTS: ApiEndpoints = {
     oneononeSessionCost: "/user/booking/learner/booking/calculate-cost",
     oneononeSessionPaymentIntent: "/user/booking/learner/booking/create-payment-intent",
     oneononeConfirmBooking: "/user/booking/learner/booking/confirm-payment",
+  },
+  professional: {
+    services: '/user/professional/professional/services', // GET
+    myServices: '/user/professional/professional/my-services', // GET
+    servicePayment: '/user/professional/professional/service-payment', // POST
+    yoodliCalculateCost: '/user/professional/professional/yoodli/calculate-cost', // POST
+    yoodliCreatePaymentIntent: '/user/professional/professional/yoodli/create-payment-intent', // POST
+    yoodliConfirmPayment: '/user/professional/professional/yoodli/confirm-payment', // POST
   },
 
 

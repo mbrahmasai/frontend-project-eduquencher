@@ -188,4 +188,8 @@ export const all_routes = {
 
     // my learner data
     getmylearnerbookings: '/my/learner/bookings',
+
+    // professional
+    professionalDashboard: "/professional/dashboard",
+    yoodliPaymentPage: "/professional/yoodli-ai/payment",
 };

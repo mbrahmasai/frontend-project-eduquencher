@@ -17,30 +17,8 @@ import "../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js";
 import { initializeApi } from './config/api/api.config';
 import { AuthProvider } from './context/AuthContext';
 
-// MSW Setup
-async function enableMocking() {
-  // Check if we should enable mocking (only in development)
-  const isDevelopment = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-  
-  if (!isDevelopment) {
-    return;
-  }
-
-  const { worker } = await import('./services/msw/browser');
-  
-  // Start the worker
-  return worker.start({
-    onUnhandledRequest: 'warn',
-    serviceWorker: {
-      url: '/mockServiceWorker.js'
-    }
-  });
-}
-
 // Initialize the application
 async function initializeApp() {
-  // Enable MSW if in development mode
-  await enableMocking();
   
   // Initialize API configuration
   initializeApi();

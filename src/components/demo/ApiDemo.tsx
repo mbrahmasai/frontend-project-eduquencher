@@ -154,26 +154,6 @@ const ApiDemo: React.FC = () => {
     }
   };
 
-  const testServiceWorker = () => {
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.getRegistrations().then(registrations => {
-        const mswRegistration = registrations.find(reg => 
-          reg.active?.scriptURL.includes('mockServiceWorker')
-        );
-        
-        if (mswRegistration) {
-          setError(null);
-          console.log('✅ MSW Service Worker is registered and active');
-          alert('✅ MSW Service Worker is registered and active');
-        } else {
-          setError('❌ MSW Service Worker not found');
-          console.log('❌ MSW Service Worker not found');
-        }
-      });
-    } else {
-      setError('❌ Service Worker not supported');
-    }
-  };
 
   const clearResults = () => {
     setLoginResult(null);
@@ -247,12 +227,6 @@ const ApiDemo: React.FC = () => {
                 <div className="mb-3">
                   <h5 className="text-primary">🔐 Authentication Tests</h5>
                   <div className="d-flex flex-wrap gap-2 mb-2">
-                    <button 
-                      onClick={testServiceWorker} 
-                      className="btn btn-info btn-sm"
-                    >
-                      🔍 Check MSW Status
-                    </button>
                     
                     <button 
                       onClick={testMockApi} 

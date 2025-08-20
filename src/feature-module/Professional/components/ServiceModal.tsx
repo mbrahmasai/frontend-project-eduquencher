@@ -1,0 +1,193 @@
+import React from 'react';
+import { ProfessionalService } from '../types/professional.types';
+
+interface ServiceModalProps {
+  service: ProfessionalService;
+  show: boolean;
+  onClose: () => void;
+  onAction: (service: ProfessionalService) => void;
+}
+
+const ServiceModal: React.FC<ServiceModalProps> = ({ service, show, onClose, onAction }) => {
+  if (!show) return null;
+
+  const getActionButton = () => {
+    if (service.billing_type === 'included' && service.active) {
+      return (
+        <button 
+          type="button" 
+          className="btn btn-primary"
+          onClick={() => onAction(service)}
+        >
+          <i className="fas fa-external-link-alt me-2"></i>
+          Access Service
+        </button>
+      );
+    } else if (service.billing_type === 'one_time' && !service.active) {
+      return (
+        <button 
+          type="button" 
+          className="btn btn-success"
+          onClick={() => onAction(service)}
+        >
+          <i className="fas fa-credit-card me-2"></i>
+          Pay ${service.price} to Access
+        </button>
+      );
+    } else {
+      return (
+        <button 
+          type="button" 
+          className="btn btn-secondary"
+          disabled
+        >
+          <i className="fas fa-lock me-2"></i>
+          Service Unavailable
+        </button>
+      );
+    }
+  };
+
+  const getServiceStatus = () => {
+    if (service.billing_type === 'included' && service.active) {
+      return (
+        <div className="alert alert-success" role="alert">
+          <i className="fas fa-check-circle me-2"></i>
+          <strong>Included with Professional:</strong> This service is included in your subscription at no additional cost.
+        </div>
+      );
+    } else if (service.billing_type === 'one_time' && !service.active) {
+      return (
+        <div className="alert alert-warning" role="alert">
+          <i className="fas fa-credit-card me-2"></i>
+          <strong>One-time Payment Required:</strong> This service requires a ${service.price} {service.currency} payment to activate.
+        </div>
+      );
+    } else {
+      return (
+        <div className="alert alert-info" role="alert">
+          <i className="fas fa-info-circle me-2"></i>
+          <strong>Service Information:</strong> Contact support for access details.
+        </div>
+      );
+    }
+  };
+
+  return (
+    <>
+      {/* Modal Backdrop */}
+      <div 
+        className="modal-backdrop fade show" 
+        onClick={onClose}
+        style={{ zIndex: 1040 }}
+      ></div>
+      
+      {/* Modal */}
+      <div 
+        className="modal fade show d-block" 
+        tabIndex={-1} 
+        style={{ zIndex: 1050 }}
+        role="dialog"
+        aria-labelledby="serviceModalTitle"
+        aria-hidden="false"
+      >
+        <div className="modal-dialog modal-lg modal-dialog-centered">
+          <div className="modal-content">
+            {/* Modal Header */}
+            <div className="modal-header bg-primary text-white">
+              <div className="d-flex align-items-center">
+                <span className="me-3" style={{ fontSize: '2rem' }}>{service.icon}</span>
+                <div>
+                  <h4 className="modal-title mb-0" id="serviceModalTitle">
+                    {service.title}
+                  </h4>
+                  <small className="opacity-75">{service.category}</small>
+                </div>
+              </div>
+              <button 
+                type="button" 
+                className="btn-close btn-close-white" 
+                onClick={onClose}
+                aria-label="Close"
+              ></button>
+            </div>
+            
+            {/* Modal Body */}
+            <div className="modal-body">
+              <div className="row">
+                <div className="col-12">
+                  <p className="lead text-muted mb-4">
+                    {service.description}
+                  </p>
+                  
+                  {/* Service Status */}
+                  {getServiceStatus()}
+                  
+                  <h5 className="mb-3">
+                    <i className="fas fa-star text-warning me-2"></i>
+                    Key Features & Benefits
+                  </h5>
+                  
+                  <div className="row">
+                    {service.features.map((feature, index) => (
+                      <div key={index} className="col-md-6 mb-3">
+                        <div className="d-flex align-items-start">
+                          <i className="fas fa-check-circle text-success me-2 mt-1"></i>
+                          <span>{feature}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  
+                  {/* Additional Info */}
+                  <div className="mt-4 p-3 bg-light rounded">
+                    <div className="row text-center">
+                      <div className="col-4">
+                        <i className="fas fa-users text-primary fa-2x mb-2"></i>
+                        <div>
+                          <strong>Professional</strong>
+                          <br />
+                          <small className="text-muted">Access Level</small>
+                        </div>
+                      </div>
+                      <div className="col-4">
+                        <i className="fas fa-clock text-success fa-2x mb-2"></i>
+                        <div>
+                          <strong>24/7</strong>
+                          <br />
+                          <small className="text-muted">Availability</small>
+                        </div>
+                      </div>
+                      <div className="col-4">
+                        <i className="fas fa-headset text-info fa-2x mb-2"></i>
+                        <div>
+                          <strong>Priority</strong>
+                          <br />
+                          <small className="text-muted">Support</small>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            {/* Modal Footer */}
+            <div className="modal-footer">
+              <button 
+                type="button" 
+                className="btn btn-secondary" 
+                onClick={onClose}
+              >
+                Close
+              </button>
+              {getActionButton()}
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default ServiceModal;
