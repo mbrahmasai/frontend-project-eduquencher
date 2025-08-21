@@ -126,6 +126,8 @@ import PaymentSuccessPage from "../Payments/PaymentSuccessPage";
 import CreateGroupSession from "../Main/Explore/Groupsessions/CreateGroupSession";
 import MyTutorProfiles from "../Main/Tutor/Mytutorprofiles";
 import MyLearnerBookings from "../Main/Learner/MyLearnerBookings";
+import ProfessionalDashboard from "../Professional/professionalDashboard";
+import YoodliPaymentPage from "../Professional/YoodliPaymentPage";
 import Careers from "../Main/careers/careers";
 
 const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY!);
@@ -870,6 +872,18 @@ export const privateRoutes = [
   {
     path: routes.getmylearnerbookings,
     element: <MyLearnerBookings />,
+    route: Route,
+  },
+
+  // Professional
+  {
+    path: routes.professionalDashboard,
+    element: <ProfessionalDashboard />,
+    route: Route,
+  },
+  {
+    path: routes.yoodliPaymentPage,
+    element: <YoodliPaymentPage />,
     route: Route,
   },
 

@@ -184,6 +184,16 @@ export interface ApiEndpoints {
     oneononeSessionPaymentIntent: string;
     oneononeConfirmBooking: string;
   };
+  professional: {
+    services: string;
+    myServices: string;
+    servicePayment: string;
+    yoodliCalculateCost: string;
+    yoodliCreatePaymentIntent: string;
+    yoodliConfirmPayment: string;
+  };
+}
+
   s3: {
     generatePresignedUrl: string;
     confirmUpload: string;
@@ -420,14 +430,6 @@ export const API_ENDPOINTS: ApiEndpoints = {
     oneononeConfirmBooking: "/user/booking/learner/booking/confirm-payment",
   },
 
-  s3: {
-    generatePresignedUrl: '/api/upload/presigned-url',
-    confirmUpload: '/api/upload/confirm-upload',
-    processUpload: '/api/upload/process-upload',
-    myFiles: '/api/upload/my-files',
-    downloadUrl: '/api/upload/download-url',
-    deleteFile: '/api/upload/delete/:fileKey',
-  },
 
 };
 

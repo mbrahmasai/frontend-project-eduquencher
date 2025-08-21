@@ -960,6 +960,61 @@ async bookOneOnOneSession(
     return this.request(url, {}, token);
   }
 
+  // =============================
+  // Professional Services APIs
+  // =============================
+  async getProfessionalServices(token: string) {
+    return this.request(API_ENDPOINTS.professional.services, {}, token);
+  }
+
+  async getMyProfessionalServices(token: string) {
+    return this.request(API_ENDPOINTS.professional.myServices, {}, token);
+  }
+
+  async createServicePayment(serviceData: {
+    service_type: string;
+    amount: number;
+    currency?: string;
+  }, token: string) {
+    return this.request(API_ENDPOINTS.professional.servicePayment, {
+      method: 'POST',
+      body: JSON.stringify(serviceData),
+    }, token);
+  }
+
+  // =============================
+  // Yoodli AI Payment APIs
+  // =============================
+  async calculateYoodliCost(paymentData: {
+    subscription_type: string;
+    payment_method: string;
+  }, token: string) {
+    return this.request(API_ENDPOINTS.professional.yoodliCalculateCost, {
+      method: 'POST',
+      body: JSON.stringify(paymentData),
+    }, token);
+  }
+
+  async createYoodliPaymentIntent(paymentData: {
+    subscription_type: string;
+    payment_method: string;
+  }, token: string) {
+    return this.request(API_ENDPOINTS.professional.yoodliCreatePaymentIntent, {
+      method: 'POST',
+      body: JSON.stringify(paymentData),
+    }, token);
+  }
+
+  async confirmYoodliPayment(paymentData: {
+    stripe_payment_intent_id: string;
+  }, token: string) {
+    return this.request(API_ENDPOINTS.professional.yoodliConfirmPayment, {
+      method: 'POST',
+      body: JSON.stringify(paymentData),
+    }, token);
+  }
+
+
     async getTutorSessions(
     params: {
       session_type?: string;
