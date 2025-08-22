@@ -175,6 +175,7 @@ export interface ApiEndpoints {
   };
   sessions: {
     createGroupSession: string; // POST
+    publishGroupSession: string; // PUT
     groupSessions: string;
     groupSessionCost: string;
     groupSessionPaymentIntent: string;
@@ -460,6 +461,7 @@ export const API_ENDPOINTS: ApiEndpoints = {
 
   sessions: {
     createGroupSession: '/user/booking/sessions/group', // POST
+    publishGroupSession: '/user/booking/sessions/:group_session_id/publish', // PUT
     groupSessions: "/user/explore/tutors/group-sessions",
     groupSessionCost: "/user/booking/learner/booking/group-session/calculate-cost",
     groupSessionPaymentIntent: "/user/booking/learner/booking/group-session/create-payment-intent",

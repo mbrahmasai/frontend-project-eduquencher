@@ -54,13 +54,21 @@ const MyTutorSessions: React.FC = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
+    interface TutorSessionsParams {
+      tutor_id?: string;
+      session_type?: string;
+      page?: number;
+      limit?: number;
+    }
+    
     const fetchSessions = async () => {
       setLoading(true);
       setError('');
       try {
         const token = idToken || '';
+        console.log('Fetching tutor sessions...', { user: apiUser?.data?.id , activeRole});
         const response = await apiService.getTutorSessions(
-          { session_type: sessionType, page: meta.page, limit: meta.limit },
+          { tutor_id: activeRole === 'Tutor' ? apiUser?.data?.id : undefined, session_type: sessionType, page: meta.page, limit: meta.limit } as TutorSessionsParams,
           token
         );
 

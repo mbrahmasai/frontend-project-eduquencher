@@ -1080,6 +1080,7 @@ async bookOneOnOneSession(
 
     async getTutorSessions(
     params: {
+      tutor_id?: string;
       session_type?: string;
       page?: number;
       limit?: number;
@@ -1088,6 +1089,7 @@ async bookOneOnOneSession(
   ) {
     const query = new URLSearchParams();
 
+    if (params.tutor_id) query.append("tutor_id", params.tutor_id);
     if (params.session_type) query.append("session_type", params.session_type);
     if (params.page !== undefined) query.append("page", String(params.page));
     if (params.limit !== undefined) query.append("limit", String(params.limit));
