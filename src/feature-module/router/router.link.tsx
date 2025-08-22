@@ -133,6 +133,8 @@ import CreateTicket from "../Main/createticket";
 import Transactions from "../Main/transactions/transactions";
 import MyTutorSessions from "../Main/Tutor/MyTutorSessions";
 import TutorBookings from "../Main/Tutor/TutorBookings";
+import JobCreateForm from "../Main/jobs/JobCreateForm";
+import TutorAvailability from "../Main/Tutor/TutorAvailability";
 
 const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY!);
 
@@ -763,7 +765,7 @@ export const privateRoutes = [
   },
   {
     path: routes.requestTutor,
-    element: <ContactUs />,
+    element: <JobCreateForm />,
     route: Route,
   },
   // {
@@ -886,6 +888,11 @@ export const privateRoutes = [
   {
     path: routes.getmytutorsessions,
     element: <MyTutorSessions />,
+    route: Route,
+  },
+  {
+    path: routes.getmytutoravailability,
+    element: <TutorAvailability />,
     route: Route,
   },
 

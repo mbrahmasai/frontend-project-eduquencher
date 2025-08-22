@@ -1,39 +1,47 @@
-
 import React, { useState } from 'react';
 import { useAuth } from '../../../context/AuthContext';
 import apiService from '../../../services/api/api.service';
-import { Button, Dropdown, Menu } from 'antd';
 
-function Explore() {
+function Exploreheader() {
     const { idToken } = useAuth();
-    const [categories, setCategories] = useState<any[]>([]);
     const [showDropdown, setShowDropdown] = useState(false);
-    const [showCategories, setShowCategories] = useState(false);
+    const [hoveredMain, setHoveredMain] = useState<string | null>(null);
+    const [hoveredAcademicSubject, setHoveredAcademicSubject] = useState<string | null>(null);
+    const [hoveredAcademicType, setHoveredAcademicType] = useState<string | null>(null);
+    const [hoveredProfessional, setHoveredProfessional] = useState<string | null>(null);
     const [showCourses, setShowCourses] = useState(false);
     const [loading, setLoading] = useState(false);
     const [courses, setCourses] = useState<any[]>([]);
-    const [showTutors, setShowTutors] = useState(false);
-    const [tutors, setTutors] = useState<any[]>([]);
+    const [categories, setCategories] = useState<any[]>([]);
+    const [loadingCategories, setLoadingCategories] = useState(false);
+    const [showCategories, setShowCategories] = useState(false);
 
-    const handleTutorsHover = async () => {
+    // Academic API data
+    const [academicData, setAcademicData] = useState<null | {
+        subjects: string[];
+        class_levels: string[];
+        academic_types: string[];
+        subject_class_mapping: Record<string, string[]>;
+        subject_type_class_mapping: Record<string, Record<string, string[]>>;
+    }>(null);
+    const [loadingAcademic, setLoadingAcademic] = useState(false);
 
-        setShowTutors(true);
-        if (tutors.length === 0 && !loading) {
-            setLoading(true);
+    // Fetch academic data on hover
+    const handleAcademicHover = async () => {
+        setHoveredMain('academic');
+        if (!academicData && !loadingAcademic) {
+            setLoadingAcademic(true);
             try {
-                const res = await apiService.getProfiles();
-                setTutors(res.data || res);
+                const res = await apiService.getAcademicResources();
+                setAcademicData(res.data);
             } catch {
-                setTutors([]);
-                console.log("Error fetching tutors", setTutors);
+                setAcademicData(null);
             } finally {
-                setLoading(false);
+                setLoadingAcademic(false);
             }
         }
     };
-    const handleTutorsLeave = () => {
-        setShowTutors(false);
-    };
+
     const handleCoursesHover = async () => {
         setShowCourses(true);
         if (courses.length === 0 && !loading) {
@@ -48,160 +56,24 @@ function Explore() {
             }
         }
     };
-    const handleCoursesLeave = () => {
-        setShowCourses(false);
-    };
+    const handleCoursesLeave = () => setShowCourses(false);
 
     const handleCategoriesHover = async () => {
         setShowCategories(true);
-        if (categories.length === 0 && !loading) {
-            setLoading(true);
+        if (categories.length === 0 && !loadingCategories) {
+            setLoadingCategories(true);
             try {
                 const res = await apiService.getLandingCategories(idToken || "");
                 setCategories(res.data || res);
             } catch {
                 setCategories([]);
             } finally {
-                setLoading(false);
+                setLoadingCategories(false);
             }
         }
     };
-    const handleCategoriesLeave = () => {
-        setShowCategories(false);
-    };
+    const handleCategoriesLeave = () => setShowCategories(false);
 
-
-    const staticDropdown = (
-        <div
-            onMouseEnter={() => setShowDropdown(true)}
-            onMouseLeave={() => setShowDropdown(false)}
-            style={{ position: 'absolute', top: '110%', left: 0, background: '#fff', boxShadow: '0 2px 8px rgba(0,0,0,0.12)', borderRadius: 8, minWidth: 200, zIndex: 10, padding: 0 }}
-        >
-            <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-                <li
-                    style={{ padding: '12px 24px', cursor: 'pointer', position: 'relative' }}
-                    onMouseEnter={handleCoursesHover}
-                    onMouseLeave={handleCoursesLeave}
-                >
-                    Courses
-                    {showCourses && (
-                        <div
-                            style={{
-                                position: 'absolute',
-                                top: '0',
-                                left: '100%',
-                                marginLeft: 8,
-                                background: '#fff',
-                                boxShadow: '0 2px 8px rgba(0,0,0,0.12)',
-                                borderRadius: 8,
-                                minWidth: 320,
-                                zIndex: 20,
-                                padding: 0
-                            }}
-                        >
-                            {loading ? (
-                                <div style={{ padding: 12 }}>Loading...</div>
-                            ) : courses.length > 0 ? (
-                                <ul style={{ listStyle: 'none', margin: 0, padding: 12 }}>
-                                    {courses.map((course: any) => (
-                                        <li key={course.id} style={{ padding: '8px 0', borderBottom: '1px solid #eee' }}>
-                                            <div style={{ fontWeight: 600 }}>{course.title}</div>
-
-                                        </li>
-                                    ))}
-                                </ul>
-                            ) : (
-                                <div style={{ padding: 12 }}>No courses found.</div>
-                            )}
-                        </div>
-                    )}
-                </li>
-                <li
-                    style={{ padding: '12px 24px', cursor: 'pointer', position: 'relative' }}
-                    onMouseEnter={handleCategoriesHover}
-                    onMouseLeave={handleCategoriesLeave}
-                >
-                    Categories
-                    {showCategories && (
-                        <div
-                            style={{
-                                position: 'absolute',
-                                top: '0',
-                                left: '100%',
-                                marginLeft: 8,
-                                background: '#fff',
-                                boxShadow: '0 2px 8px rgba(0,0,0,0.12)',
-                                borderRadius: 8,
-                                minWidth: 200,
-                                zIndex: 20,
-                                padding: 0
-                            }}
-                        >
-                            {loading ? (
-                                <div style={{ padding: 12 }}>Loading...</div>
-                            ) : (
-                                <ul style={{ listStyle: 'none', margin: 0, padding: 12 }}>
-                                    {categories.map((cat: any) => (
-                                        <li key={cat.id || cat._id} style={{ padding: '6px 0', borderBottom: '1px solid #eee' }}>
-                                            {cat.name || cat.title || cat.categoryName}
-                                        </li>
-                                    ))}
-                                </ul>
-                            )}
-                        </div>
-                    )}
-                </li>
-                <li
-                    style={{ padding: '12px 24px', cursor: 'pointer', position: 'relative' }}
-                    onMouseEnter={handleTutorsHover}
-                    onMouseLeave={handleTutorsLeave}
-                >
-                    Tutors
-                    {showTutors && (
-                        <div
-                            style={{
-                                position: 'absolute',
-                                top: '0',
-                                left: '100%',
-                                marginLeft: 8,
-                                background: '#fff',
-                                boxShadow: '0 2px 8px rgba(0,0,0,0.12)',
-                                borderRadius: 8,
-                                minWidth: 260,
-                                zIndex: 20,
-                                padding: 0
-                            }}
-                        >
-                            {loading ? (
-                                <div style={{ padding: 12 }}>Loading...</div>
-                            ) : tutors.length > 0 ? (
-                                <ul style={{ listStyle: 'none', margin: 0, padding: 12 }}>
-                                    {tutors.map((tutor: any) => (
-                                        <li key={tutor.id} style={{ padding: '8px 0', borderBottom: '1px solid #eee', display: 'flex', alignItems: 'center', gap: 10 }}>
-                                            {tutor.photo_url ? (
-                                                <img src={tutor.photo_url} alt={tutor.display_name || tutor.id} style={{ width: 32, height: 32, borderRadius: '50%', objectFit: 'cover' }} />
-                                            ) : (
-                                                <div style={{ width: 32, height: 32, borderRadius: '50%', background: '#eee', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, color: '#888' }}>
-                                                    <span>{(tutor.display_name || tutor.id || '').toString().charAt(0).toUpperCase()}</span>
-                                                </div>
-                                            )}
-                                            <div>
-                                                <div style={{ fontWeight: 600 }}>{tutor.display_name || tutor.id}</div>
-                                                <div style={{ fontSize: 13, color: '#666' }}>{tutor.role}</div>
-                                            </div>
-                                        </li>
-                                    ))}
-                                </ul>
-                            ) : (
-                                <div style={{ padding: 12 }}>No tutors found.</div>
-                            )}
-                        </div>
-                    )}
-                </li>
-                <li style={{ padding: '12px 24px', cursor: 'pointer' }}>Profile</li>
-            </ul>
-        </div>
-    );
     return (
         <div style={{ position: 'relative', display: 'inline-block' }}>
             <div style={{ position: 'relative', display: 'inline-block' }}>
@@ -213,11 +85,258 @@ function Explore() {
                     Explore Categories
                     <span style={{ marginLeft: 8 }}>▼</span>
                 </button>
-                {showDropdown && staticDropdown}
+                {showDropdown && (
+                    <div
+                        onMouseEnter={() => setShowDropdown(true)}
+                        onMouseLeave={() => {
+                            setShowDropdown(false);
+                            setHoveredMain(null);
+                            setHoveredAcademicSubject(null);
+                            setHoveredAcademicType(null);
+                            setHoveredProfessional(null);
+                        }}
+                        style={{
+                            position: 'absolute',
+                            top: '110%',
+                            left: 0,
+                            background: '#fff',
+                            boxShadow: '0 2px 8px rgba(0,0,0,0.12)',
+                            borderRadius: 8,
+                            minWidth: 220,
+                            zIndex: 10,
+                            padding: 0,
+                            display: 'flex'
+                        }}
+                    >
+                        <ul style={{ listStyle: 'none', margin: 0, padding: 0, minWidth: 180 }}>
+                            {/* Academic */}
+                            <li
+                                style={{ padding: '12px 24px', cursor: 'pointer', position: 'relative', background: hoveredMain === 'academic' ? '#f5f5f5' : undefined }}
+                                onMouseEnter={handleAcademicHover}
+                            >
+                                Academic
+                                {hoveredMain === 'academic' && (
+                                    <div
+                                        style={{
+                                            position: 'absolute',
+                                            top: 0,
+                                            left: '100%',
+                                            marginLeft: 8,
+                                            background: '#fff',
+                                            boxShadow: '0 2px 8px rgba(0,0,0,0.12)',
+                                            borderRadius: 8,
+                                            minWidth: 200,
+                                            zIndex: 20,
+                                            padding: 0
+                                        }}
+                                    >
+                                        {loadingAcademic ? (
+                                            <div style={{ padding: 12 }}>Loading...</div>
+                                        ) : academicData ? (
+                                            <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+                                                {academicData.subjects.map(subject => (
+                                                    <li
+                                                        key={subject}
+                                                        style={{
+                                                            padding: '12px 24px',
+                                                            cursor: 'pointer',
+                                                            background: hoveredAcademicSubject === subject ? '#f5f5f5' : undefined,
+                                                            position: 'relative'
+                                                        }}
+                                                        onMouseEnter={() => {
+                                                            setHoveredAcademicSubject(subject);
+                                                            setHoveredAcademicType(null);
+                                                        }}
+                                                        onMouseLeave={() => setHoveredAcademicSubject(null)}
+                                                    >
+                                                        {subject}
+                                                  
+                                                        {hoveredAcademicSubject === subject && academicData.subject_type_class_mapping[subject] && (
+                                                            <div
+                                                                style={{
+                                                                    position: 'absolute',
+                                                                    top: 0,
+                                                                    left: '100%',
+                                                                    marginLeft: 8,
+                                                                    background: '#fff',
+                                                                    boxShadow: '0 2px 8px rgba(0,0,0,0.12)',
+                                                                    borderRadius: 8,
+                                                                    minWidth: 160,
+                                                                    zIndex: 30,
+                                                                    padding: 0
+                                                                }}
+                                                            >
+                                                                <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+                                                                    {Object.keys(academicData.subject_type_class_mapping[subject]).map(type => (
+                                                                        <li
+                                                                            key={type}
+                                                                            style={{
+                                                                                padding: '12px 24px',
+                                                                                cursor: 'pointer',
+                                                                                background: hoveredAcademicType === type ? '#f5f5f5' : undefined,
+                                                                                position: 'relative'
+                                                                            }}
+                                                                            onMouseEnter={() => setHoveredAcademicType(type)}
+                                                                            onMouseLeave={() => setHoveredAcademicType(null)}
+                                                                        >
+                                                                            {type.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
+                                        
+                                                                            {hoveredAcademicType === type && (
+                                                                                <div
+                                                                                    style={{
+                                                                                        position: 'absolute',
+                                                                                        top: 0,
+                                                                                        left: '100%',
+                                                                                        marginLeft: 8,
+                                                                                        background: '#fff',
+                                                                                        boxShadow: '0 2px 8px rgba(0,0,0,0.12)',
+                                                                                        borderRadius: 8,
+                                                                                        minWidth: 140,
+                                                                                        zIndex: 40,
+                                                                                        padding: 0
+                                                                                    }}
+                                                                                >
+                                                                                    <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+                                                                                        {academicData.subject_type_class_mapping[subject][type].map(level => (
+                                                                                            <li key={level} style={{ padding: '12px 24px', cursor: 'pointer' }}>
+                                                                                                {level}
+                                                                                            </li>
+                                                                                        ))}
+                                                                                    </ul>
+                                                                                </div>
+                                                                            )}
+                                                                        </li>
+                                                                    ))}
+                                                                </ul>
+                                                            </div>
+                                                        )}
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        ) : (
+                                            <div style={{ padding: 12 }}>No subjects found.</div>
+                                        )}
+                                    </div>
+                                )}
+                            </li>
+                            {/* Professional */}
+                            <li
+                                style={{ padding: '12px 24px', cursor: 'pointer', position: 'relative', background: hoveredMain === 'professional' ? '#f5f5f5' : undefined }}
+                                onMouseEnter={() => { setHoveredMain('professional'); }}
+                            >
+                                Professional
+                                {hoveredMain === 'professional' && (
+                                    <div
+                                        style={{
+                                            position: 'absolute',
+                                            top: 0,
+                                            left: '100%',
+                                            marginLeft: 8,
+                                            background: '#fff',
+                                            boxShadow: '0 2px 8px rgba(0,0,0,0.12)',
+                                            borderRadius: 8,
+                                            minWidth: 180,
+                                            zIndex: 20,
+                                            padding: 0
+                                        }}
+                                    >
+                                        <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+                                            {/* Courses */}
+                                            <li
+                                                style={{
+                                                    padding: '12px 24px',
+                                                    cursor: 'pointer',
+                                                    background: hoveredProfessional === 'courses' ? '#f5f5f5' : undefined,
+                                                    position: 'relative'
+                                                }}
+                                                onMouseEnter={handleCoursesHover}
+                                                onMouseLeave={handleCoursesLeave}
+                                            >
+                                                Courses
+                                                {showCourses && (
+                                                    <div
+                                                        style={{
+                                                            position: 'absolute',
+                                                            top: 0,
+                                                            left: '100%',
+                                                            marginLeft: 8,
+                                                            background: '#fff',
+                                                            boxShadow: '0 2px 8px rgba(0,0,0,0.12)',
+                                                            borderRadius: 8,
+                                                            minWidth: 320,
+                                                            zIndex: 30,
+                                                            padding: 0
+                                                        }}
+                                                    >
+                                                        {loading ? (
+                                                            <div style={{ padding: 12 }}>Loading...</div>
+                                                        ) : courses.length > 0 ? (
+                                                            <ul style={{ listStyle: 'none', margin: 0, padding: 12 }}>
+                                                                {courses.map((course: any) => (
+                                                                    <li key={course.id} style={{ padding: '8px 0', borderBottom: '1px solid #eee' }}>
+                                                                        <div style={{ fontWeight: 600 }}>{course.title}</div>
+                                                                    </li>
+                                                                ))}
+                                                            </ul>
+                                                        ) : (
+                                                            <div style={{ padding: 12 }}>No courses found.</div>
+                                                        )}
+                                                    </div>
+                                                )}
+                                            </li>
+                                            {/* Categories */}
+                                            <li
+                                                style={{
+                                                    padding: '12px 24px',
+                                                    cursor: 'pointer',
+                                                    background: hoveredProfessional === 'categories' ? '#f5f5f5' : undefined,
+                                                    position: 'relative'
+                                                }}
+                                                onMouseEnter={handleCategoriesHover}
+                                                onMouseLeave={handleCategoriesLeave}
+                                            >
+                                                Categories
+                                                {showCategories && (
+                                                    <div
+                                                        style={{
+                                                            position: 'absolute',
+                                                            top: 0,
+                                                            left: '100%',
+                                                            marginLeft: 8,
+                                                            background: '#fff',
+                                                            boxShadow: '0 2px 8px rgba(0,0,0,0.12)',
+                                                            borderRadius: 8,
+                                                            minWidth: 320,
+                                                            zIndex: 30,
+                                                            padding: 0
+                                                        }}
+                                                    >
+                                                        {loadingCategories ? (
+                                                            <div style={{ padding: 12 }}>Loading...</div>
+                                                        ) : categories.length > 0 ? (
+                                                            <ul style={{ listStyle: 'none', margin: 0, padding: 12 }}>
+                                                                {categories.map((cat: any) => (
+                                                                    <li key={cat.id || cat.value} style={{ padding: '8px 0', borderBottom: '1px solid #eee' }}>
+                                                                        <div style={{ fontWeight: 600 }}>{cat.title || cat.label}</div>
+                                                                    </li>
+                                                                ))}
+                                                            </ul>
+                                                        ) : (
+                                                            <div style={{ padding: 12 }}>No categories found.</div>
+                                                        )}
+                                                    </div>
+                                                )}
+                                            </li>
+                                        </ul>
+                                    </div>
+                                )}
+                            </li>
+                        </ul>
+                    </div>
+                )}
             </div>
-
         </div>
     );
 }
 
-export default Explore;
+export default Exploreheader;

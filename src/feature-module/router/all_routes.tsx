@@ -190,6 +190,7 @@ export const all_routes = {
     getallmytutorprofiles: '/my/tutor/profiles',
     getmytutorbookings: '/tutor/bookings',
     getmytutorsessions: '/my/tutor/sessions',
+    getmytutoravailability: '/my/tutor/availability',
 
     // my learner data
     getmylearnerbookings: '/my/learner/bookings',
@@ -203,6 +204,8 @@ export const all_routes = {
 
     // Transactions
     transactions: '/transactions',
+
+
 
     
 };

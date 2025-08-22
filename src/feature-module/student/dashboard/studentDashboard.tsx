@@ -7,6 +7,7 @@ import { Link } from 'react-router-dom'
 import ImageWithBasePath from '../../../core/common/imageWithBasePath'
 import { all_routes } from '../../router/all_routes'
 import PaymentHistory from '../../Payments/Paymenthistory'
+import FeatureTutor from '../../Main/FeatureTutor'
 
 const StudentDashboard = () => {
   const [selectedItems, setSelectedItems] = useState(Array(4).fill(false));
@@ -97,13 +98,20 @@ const StudentDashboard = () => {
                 <h4 className="mb-3 w-100">Quick Actions</h4>
                 <div className="col-md-3 d-flex">
                   <div className="card text-white h-100 w-100" style={{ background: "#43A593" }}>
+                    <Link to={all_routes.groupSession}>
                     <div className="card-body">
-                      <h6 className="mb-2 fw-bold text-white">Live Session</h6>
+                      <h6 className="mb-2 fw-bold text-white">Group Session</h6>
                       <p className="mb-1 text-white">Advanced React Patterns</p>
                       <p className="mb-1 text-white">Today 3:00 PM</p>
                       <p className="mb-3 text-white">By Sarah Chen</p>
-                      <h4>Coming Soon</h4>
+                      <Link
+                        to={all_routes.groupSession}
+                        className="btn btn-dark btn-sm rounded-pill"
+                      >
+                        Join
+                      </Link>
                     </div>
+                    </Link>
                   </div>
                 </div>
                 <div className="col-md-3 d-flex">
@@ -157,7 +165,7 @@ const StudentDashboard = () => {
                 </div>
               </div>
 
-
+              <FeatureTutor />
 
               <PaymentHistory />
 

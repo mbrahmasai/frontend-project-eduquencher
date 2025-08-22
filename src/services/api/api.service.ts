@@ -2,6 +2,67 @@ import { getApiConfig, API_ENDPOINTS, buildEndpoint } from '../../config/api/api
 import { useAuth } from '../../context/AuthContext';
 
 class ApiService {
+  // =============================
+  // Tutor Job Postings APIs
+  // =============================
+  async getJobCategories() {
+    return this.request(API_ENDPOINTS.jobPostings.getCategories);
+  }
+
+  async browseJobPostings(params?: Record<string, any>) {
+    let endpoint = API_ENDPOINTS.jobPostings.browse;
+    if (params) {
+      const query = new URLSearchParams(params).toString();
+      endpoint += `?${query}`;
+    }
+    return this.request(endpoint);
+  }
+
+  async getJobPostingBySlug(job_slug: string) {
+    const endpoint = buildEndpoint(API_ENDPOINTS.jobPostings.getBySlug, { job_slug });
+    return this.request(endpoint);
+  }
+
+  async createJobPosting(data: any, token: string) {
+    return this.request(API_ENDPOINTS.jobPostings.create, {
+      method: 'POST',
+      body: JSON.stringify(data),
+    }, token);
+  }
+
+  async updateJobPosting(job_posting_id: string, data: any, token: string) {
+    const endpoint = buildEndpoint(API_ENDPOINTS.jobPostings.update, { job_posting_id });
+    return this.request(endpoint, {
+      method: 'PUT',
+      body: JSON.stringify(data),
+    }, token);
+  }
+
+  async getMyJobPostings(token: string, params?: Record<string, any>) {
+    let endpoint = API_ENDPOINTS.jobPostings.myPostings;
+    if (params) {
+      const query = new URLSearchParams(params).toString();
+      endpoint += `?${query}`;
+    }
+    return this.request(endpoint, {}, token);
+  }
+
+  async toggleFavoriteJobPosting(job_posting_id: string, token: string) {
+    const endpoint = buildEndpoint(API_ENDPOINTS.jobPostings.toggleFavorite, { job_posting_id });
+    return this.request(endpoint, {
+      method: 'POST',
+      body: JSON.stringify({}),
+    }, token);
+  }
+
+  async getFavoriteJobPostings(token: string, params?: Record<string, any>) {
+    let endpoint = API_ENDPOINTS.jobPostings.favorites;
+    if (params) {
+      const query = new URLSearchParams(params).toString();
+      endpoint += `?${query}`;
+    }
+    return this.request(endpoint, {}, token);
+  }
 
   private config: any;
   private baseUrl: string = '';
@@ -1193,6 +1254,11 @@ async bookOneOnOneSession(
       token
     );
   }
+
+  // explore academics
+  async getAcademicResources(p0?: string) {
+    return this.request(API_ENDPOINTS.academics.academics);
+  } 
 
 }
 

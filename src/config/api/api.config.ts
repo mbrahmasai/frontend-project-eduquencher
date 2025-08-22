@@ -217,7 +217,19 @@ export interface ApiEndpoints {
     payment: {
     history: string;
   };
-
+  academics: {
+    academics: string;
+  };
+    jobPostings: {
+      getCategories: string;
+      browse: string;
+      getBySlug: string;
+      create: string;
+      update: string;
+      myPostings: string;
+      toggleFavorite: string;
+      favorites: string;
+    };
 };
 
 
@@ -272,6 +284,16 @@ export const API_ENDPOINTS: ApiEndpoints = {
     changePassword: '/user/change-password',
     uploadAvatar: '/user/avatar',
   },
+    jobPostings: {
+      getCategories: '/jobs/categories',
+      browse: '/jobs/browse',
+      getBySlug: '/jobs/job/:job_slug',
+      create: '/jobs/create',
+      update: '/jobs/update/:job_posting_id',
+      myPostings: '/jobs/my-postings',
+      toggleFavorite: '/jobs/favorite/:job_posting_id',
+      favorites: '/jobs/favorites',
+    },
   courses: {
     list: '/user/explore/courses',
     detail: '/user/courses/:id',
@@ -484,6 +506,11 @@ export const API_ENDPOINTS: ApiEndpoints = {
 
   payment: {
     history: '/user/booking/learner/payments/history', 
+  },
+
+
+  academics: {
+    academics:'/user/explore/academics',
   },
 };
 
