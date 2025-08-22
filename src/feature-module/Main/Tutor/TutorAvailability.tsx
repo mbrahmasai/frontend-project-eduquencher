@@ -33,6 +33,7 @@ interface TutorAvailability {
   is_booked: boolean;
   tutor_profile: TutorProfile;
   meeting_url?: string; // Added property to fix the error
+  meeting_id?: string; // Added property to fix the error
 }
 
 interface Meta {
@@ -167,7 +168,7 @@ const TutorAvailability: React.FC = () => {
                                             <Button
                                               onClick={() => {
                                                 const params = new URLSearchParams({
-                                                  sessionName: slot.meeting_url || '',
+                                                  sessionName: slot.meeting_id || '',
                                                   userName: apiUser?.data.display_name || '',
                                                   isHost: (activeRole === 'Tutor' || activeRole === 'instructor') ? '1' : '0',
                                                   bookingId: slot.id,

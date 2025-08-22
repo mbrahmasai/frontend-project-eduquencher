@@ -67,6 +67,13 @@ const VideoPlayer: React.FC = () => {
     const isHost = typeof isHostFromState === "boolean" ? isHostFromState : isHostFromUrl;
     const sessionPasscode = sessionPasscodeFromState || "";
 
+    console.log("Session details:", {
+      sessionName,
+      userName,
+      isHost,
+      sessionPasscode
+    });
+
     if (!sessionName) {
       window.alert("Session name is required.");
       navigate("/");
@@ -135,8 +142,10 @@ const VideoPlayer: React.FC = () => {
           uitoolkit.destroy();
           setSessionStarted(false);
           // Only show review for learners (not host/tutor)
-          if (!isHost) {
+          if (isHost === false) {
             setShowReview(true);
+          } else {
+            navigate(all_routes.getmylearnerbookings);
           }
         });
       } catch (err) {
