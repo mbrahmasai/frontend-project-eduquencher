@@ -380,21 +380,23 @@ const DashboardHeader = () => {
                     <>
                       <li><hr /></li>
                       <li className="dropdown-header">Switch Dashboard</li>
-                      {apiUser.data.subscription_plans.map((roleObj: any) => {
-                        const roleName = roleObj?.name || '';
-                        return (
-                          <li key={roleObj.id || roleName}>
-                            <button
-                              className={`dropdown-item d-inline-flex align-items-center rounded fw-medium${activeRole === roleName ? ' active' : ''}`}
-                              style={{ width: '100%', textAlign: 'left' }}
-                              onClick={() => setActiveRole(roleName)}
-                            >
-                              <i className="isax isax-refresh me-2" />
-                              Switch to {roleName.charAt(0).toUpperCase() + roleName.slice(1)} Dashboard
-                            </button>
-                          </li>
-                        );
-                      })}
+                      {apiUser.data.subscription_plans
+                        .filter((roleObj: any) => roleObj?.name?.toLowerCase() !== 'user')
+                        .map((roleObj: any) => {
+                          const roleName = roleObj?.name || '';
+                          return (
+                            <li key={roleObj.id || roleName}>
+                              <button
+                                className={`dropdown-item d-inline-flex align-items-center rounded fw-medium${activeRole === roleName ? ' active' : ''}`}
+                                style={{ width: '100%', textAlign: 'left' }}
+                                onClick={() => setActiveRole(roleName)}
+                              >
+                                <i className="isax isax-refresh me-2" />
+                                Switch to {roleName.charAt(0).toUpperCase() + roleName.slice(1)} Dashboard
+                              </button>
+                            </li>
+                          );
+                        })}
                     </>
                   )}
                 </ul>

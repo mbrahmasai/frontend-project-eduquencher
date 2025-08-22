@@ -82,7 +82,7 @@ import StudentWishlist from "../student/student-wishlist/studentWishlist";
 import StudentReviews from "../student/student-reviews/studentReviews";
 import StudentQuiz from "../student/student-quiz/studentQuiz";
 import StudentOrder from "../student/student-order-history/studentOrder";
-import StudentRefferal from "../student/student-refferal/studentRefferal";
+import StudentRefferal from "../Main/refferals/studentRefferal";
 import StudentMessage from "../student/student-message/studentMessage";
 import StudentsDetails from "../Instructor/student-details/studentsDetails";
 import InstructorQuizQuestions from "../Instructor/instructor-quiz-question/instructorQuizQuestions";
@@ -135,6 +135,8 @@ import MyTutorSessions from "../Main/Tutor/MyTutorSessions";
 import TutorBookings from "../Main/Tutor/TutorBookings";
 import JobCreateForm from "../Main/jobs/JobCreateForm";
 import TutorAvailability from "../Main/Tutor/TutorAvailability";
+import TutorDashboard from "../Main/Tutor/dashboard/tutordashboard";
+import CreateForum from "../forum/createforum";
 
 const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY!);
 
@@ -924,6 +926,19 @@ export const privateRoutes = [
     element: <Transactions />,
     route: Route,
   },
+
+  // Tutor
+  {
+    path: routes.tutordashboard,
+    element: <TutorDashboard />,
+    route: Route,
+  },
+
+  {
+    path: routes.createForum,
+    element: <CreateForum />,
+    route: Route,
+  }
 
 ];
 

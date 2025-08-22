@@ -488,15 +488,15 @@ export const API_ENDPOINTS: ApiEndpoints = {
   },
 
   referrals: {
-    info: '/referral/info',
-    apply: '/referral/apply',
-    generateUrl: '/referral/generate-url',
-    creditsHistory: '/referral/credits/history',
-    creditsExpiring: '/referral/credits/expiring',
-    creditsSpend: '/referral/credits/spend',
-    leaderboard: '/referral/leaderboard',
-    trackClick: '/referral/track-click',
-    checkCode: '/referral/check-code/:referral_code',
+    info: '/user/referral/info',
+    apply: '/user/referral/apply',
+    generateUrl: '/user/referral/generate-url',
+    creditsHistory: '/user/referral/credits/history',
+    creditsExpiring: '/user/referral/credits/expiring',
+    creditsSpend: '/user/referral/credits/spend',
+    leaderboard: '/user/referral/leaderboard',
+    trackClick: '/user/referral/track-click',
+    checkCode: '/user/referral/check-code/:referral_code',
   },
 
 

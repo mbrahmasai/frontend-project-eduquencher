@@ -121,7 +121,7 @@ export default function CreateGroupSession() {
 
     console.log('Submitting group session:', payload);
     try {
-      await apiService.createGroupSession(payload ?? '', idToken ?? '');
+      await apiService.createGroupSession(payload, idToken ?? '');
       setSubmitted(true);
     } catch {
       alert('Failed to create group session.');

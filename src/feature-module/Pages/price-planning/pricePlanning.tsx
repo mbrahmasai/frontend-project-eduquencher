@@ -98,6 +98,27 @@ function PaymentMethodModal({ open, onClose, onPaymentMethodCreated, plan }: { o
 }
 
 const PricePlanning = () => {
+  // Modal for buy error
+  const BuyErrorModal = ({ open, message, onClose }: { open: boolean; message: string; onClose: () => void }) => (
+    <div className={`modal fade${open ? ' show d-block' : ''}`} tabIndex={-1} style={{ background: open ? 'rgba(0,0,0,0.3)' : 'none' }}>
+      <div className="modal-dialog modal-dialog-centered">
+        <div className="modal-content">
+          <div className="modal-body text-center">
+            <span className="avatar avatar-lg rounded-circle mb-2 bg-danger-transparent">
+              <i className="isax isax-close-circle text-danger fs-24" />
+            </span>
+            <div>
+              <h4 className="mb-2 text-danger">Alert</h4>
+              <p className="mb-3">{message}</p>
+              <button className="btn btn-secondary rounded-pill" onClick={onClose}>
+                OK
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
   const route = all_routes;
   const navigate = useNavigate();
   const { idToken } = useAuth(); // Assuming useAuth is imported from context
@@ -160,12 +181,23 @@ const PricePlanning = () => {
     }
   };
 
+  const [buyError, setBuyError] = useState<string | null>(null);
+  const { apiUser } = useAuth(); // Already imported
+
   const handleBuyNowClick = (planId: string) => {
+    setBuyError(null);
     const token = idToken || '';
-      if (!token) {
-        navigate(route.login);
-        return;
-      }
+    if (!token) {
+      navigate(route.login);
+      return;
+    }
+    // Check if user already has this plan active or trialing
+    const userPlans = Array.isArray(apiUser?.data?.subscription_plans) ? apiUser.data.subscription_plans : [];
+    const found = userPlans.find((p: any) => p.plan_id === planId && (p.status === 'active' || p.status === 'trialing'));
+    if (found) {
+      setBuyError('You already have this plan active or in trial.');
+      return;
+    }
     const plan = plans.find((p) => p.id === planId);
     setSelectedPlan(plan);
     setSelectedPlanId(planId);
@@ -208,47 +240,61 @@ const PricePlanning = () => {
             ) : plans.length === 0 ? (
               <div className="col-12 text-center py-5">No plans available.</div>
             ) : (
-              plans.map((plan: any, idx: number) => (
-                <div className="col-xl-3 col-md-6 px-2 d-flex" key={plan.id || idx}>
-                  <div className="pricing-item flex-fill d-flex flex-column h-100">
-                    <h5 className="mb-2">{plan.name}</h5>
-                    <h1 className="mb-2">
-                      <sup className="fs-24 me-1">{plan.currency}</sup>{plan.price}
-                    </h1>
-                    <p>
-                      {plan.subscription_type === 'default' ? 'Free access to basic features.' : `Billed ${plan.billing_interval}, ${plan.trial_period_days} days free trial.`}
-                    </p>
-                    <div className="border-top pt-3 mt-3 flex-grow-1">
-                      {Array.isArray(plan.plan_features) && plan.plan_features.length > 0 ? (
-                        plan.plan_features.map((feature: any, fidx: number) => (
-                          <p className="d-flex align-items-center mb-3" key={feature.id || fidx}>
-                            <i className="fa-solid fa-circle fs-5 me-2" />
-                            {feature.name}
-                          </p>
-                        ))
-                      ) : (
-                        <p className="d-flex align-items-center mb-3 text-muted">
-                          <i className="fa-solid fa-circle fs-5 me-2" />
-                          No extra features
+              <>
+                <BuyErrorModal open={!!buyError} message={buyError || ''} onClose={() => setBuyError(null)} />
+                {plans.map((plan: any, idx: number) => {
+                  const isContactSales = Number(plan.price) === 0;
+                  return (
+                    <div className="col-xl-3 col-md-6 px-2 d-flex" key={plan.id || idx}>
+                      <div className="pricing-item flex-fill d-flex flex-column h-100">
+                        <h5 className="mb-2">{plan.name}</h5>
+                        <h1 className="mb-2">
+                          {isContactSales ? (
+                            <span className="text-primary" style={{ fontWeight: 600, fontSize: '2rem' }}>Contact Sales</span>
+                          ) : (
+                            <>
+                              <sup className="fs-24 me-1">{plan.currency}</sup>{plan.price}
+                            </>
+                          )}
+                        </h1>
+                        <p>
+                          {plan.subscription_type === 'default' ? 'Free access to basic features.' : `Billed ${plan.billing_interval}, ${plan.trial_period_days} days free trial.`}
                         </p>
-                      )}
+                        <div className="border-top pt-3 mt-3 flex-grow-1">
+                          {Array.isArray(plan.plan_features) && plan.plan_features.length > 0 ? (
+                            plan.plan_features.map((feature: any, fidx: number) => (
+                              <p className="d-flex align-items-center mb-3" key={feature.id || fidx}>
+                                <i className="fa-solid fa-circle fs-5 me-2" />
+                                {feature.name}
+                              </p>
+                            ))
+                          ) : (
+                            <p className="d-flex align-items-center mb-3 text-muted">
+                              <i className="fa-solid fa-circle fs-5 me-2" />
+                              No extra features
+                            </p>
+                          )}
+                        </div>
+                        {plan.subscription_type === 'default' ? (
+                          <Link to={route.courseCheckout} className="btn btn-start-free w-100 mt-auto">
+                            Start For Free
+                          </Link>
+                        ) : (
+                          !isContactSales && (
+                            <button
+                              className="btn btn-start-free w-100 mt-auto"
+                              onClick={() => handleBuyNowClick(plan.id)}
+                              disabled={loading}
+                            >
+                              Buy Now
+                            </button>
+                          )
+                        )}
+                      </div>
                     </div>
-                    {plan.subscription_type === 'default' ? (
-                      <Link to={route.courseCheckout} className="btn btn-start-free w-100 mt-auto">
-                        Start For Free
-                      </Link>
-                    ) : (
-                      <button
-                        className="btn btn-start-free w-100 mt-auto"
-                        onClick={() => handleBuyNowClick(plan.id)}
-                        disabled={loading}
-                      >
-                        Buy Now
-                      </button>
-                    )}
-                  </div>
-                </div>
-              ))
+                  );
+                })}
+              </>
             )}
           </div>
         </div>

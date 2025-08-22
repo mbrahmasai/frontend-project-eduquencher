@@ -142,6 +142,7 @@ export const all_routes = {
     blogCreateForm: "/blog/blog-create-form",
 
 
+    createForum:'/create-forum',
     forumLeftSidebar: "/forum",
     forumDetails: "/forum/forum-details",
 
@@ -204,6 +205,9 @@ export const all_routes = {
 
     // Transactions
     transactions: '/transactions',
+
+
+    tutordashboard: '/tutor/dashboard',
 
 
 

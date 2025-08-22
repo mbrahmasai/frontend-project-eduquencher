@@ -19,8 +19,17 @@ const InstructorProfileSettings = () => {
     return modalElement ? modalElement : document.body; // Fallback to document.body if modalElement is null
   };
 
+  // Split display_name into first and last name
+  const displayName = apiUser?.data?.display_name || '';
+  const [firstName, lastName] = React.useMemo(() => {
+    if (!displayName) return ['', ''];
+    const idx = displayName.indexOf(' ');
+    if (idx === -1) return [displayName, ''];
+    return [displayName.slice(0, idx), displayName.slice(idx + 1)];
+  }, [displayName]);
+
   const [formState, setFormState] = React.useState({
-    displayName: apiUser?.data?.display_name || '',
+    displayName: displayName,
     phoneNumber: apiUser?.data?.phone_number || '',
   });
   const [modalOpen, setModalOpen] = React.useState(false);
@@ -69,10 +78,12 @@ const InstructorProfileSettings = () => {
       formData.append('file', file);
       formData.append('uploadType', 'profile-pictures');
       formData.append('isPublic', 'true');
-      formData.append('generateThumbnail', 'false');
+      formData.append('generateThumbnail', 'true');
       formData.append('metadata', JSON.stringify({ description: 'Instructor profile photo' }));
       // 2. Direct upload to backend
       const uploadRes = await apiService.processUpload(formData, idToken);
+
+      console.log('upload response:', uploadRes);
       // 3. Get the public photo URL from response (assume uploadRes.fileUrl or similar)
       const newPhotoUrl = uploadRes.fileUrl || uploadRes.url || uploadRes.photoUrl || '';
       if (newPhotoUrl) {
@@ -140,14 +151,14 @@ const InstructorProfileSettings = () => {
                           className="avatar flex-shrink-0 avatar-xxxl avatar-rounded border me-3"
                         >
                           <ImageWithBasePath
-                            src={photoUrl}
+                            src={apiUser?.data?.photo_url}
                             alt="Img"
                             className="img-fluid"
                           />
                         </Link>
                         <div className="profile-upload-head">
                           <h6>
-                            <Link to={route.studentProfile}>Your Avatar</Link>
+                            <Link to={route.studentProfile}>{apiUser?.data.display_name}</Link>
                           </h6>
                           <p className="fs-14 mb-0">
                             PNG or JPG no bigger than 800px width and height
@@ -190,7 +201,7 @@ const InstructorProfileSettings = () => {
                             <input
                               type="text"
                               className="form-control"
-                              defaultValue={apiUser?.data?.first_name}
+                              value={firstName}
                               disabled
                             />
                           </div>
@@ -203,7 +214,7 @@ const InstructorProfileSettings = () => {
                             <input
                               type="text"
                               className="form-control"
-                              defaultValue={apiUser?.data?.last_name}
+                              value={lastName}
                               disabled
                             />
                           </div>
@@ -446,12 +457,10 @@ const InstructorProfileSettings = () => {
                       platform.
                     </p>
                     <Link
-                      to="#"
+                      to={all_routes.support}
                       className="btn btn-secondary"
-                      data-bs-toggle="modal"
-                      data-bs-target="#delete_account"
                     >
-                      Delete Account
+                      contact us
                     </Link>
                   </div>
                 </div>

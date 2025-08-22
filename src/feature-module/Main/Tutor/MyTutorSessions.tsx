@@ -3,7 +3,8 @@ import { format as dateFnsFormat } from 'date-fns';
 import ImageWithBasePath from '../../../core/common/imageWithBasePath';
 import { apiService } from '../../../services/api/api.service';
 import { useAuth } from '../../../context/AuthContext';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { Button } from 'react-bootstrap';
 
 interface TutorSession {
   id: string;
@@ -20,6 +21,8 @@ interface TutorSession {
   class_level: string;
   cover_image_url?: string;
   status: string;
+  meeting_id?: string;
+  meeting_url?: string;
 }
 
 interface Meta {
@@ -47,7 +50,8 @@ const MyTutorSessions: React.FC = () => {
     totalPages: 0,
   });
 
-  const { idToken } = useAuth();
+  const { idToken, apiUser, activeRole } = useAuth();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchSessions = async () => {
@@ -62,6 +66,7 @@ const MyTutorSessions: React.FC = () => {
 
         // expecting API returns { data, meta }
         setSessions((response.data || []) as TutorSession[]);
+        console.log('Tutor sessions response:', response);
 
         if (response.meta) {
           setMeta(response.meta);
@@ -185,6 +190,23 @@ const MyTutorSessions: React.FC = () => {
                           <div className="mt-2 fw-medium">
                             {session.currency} {session.price_per_participant}
                           </div>
+                          {session.meeting_url && (
+                                                      <Button
+                                                        onClick={() => {
+                                                          const params = new URLSearchParams({
+                                                            sessionName: session.meeting_id || '',
+                                                            userName: apiUser?.data.display_name || '',
+                                                            isHost: (activeRole === 'Tutor' || activeRole === 'Instructor') ? '1' : '0',
+                                                            bookingId: session.id,
+                                                            // tutorId: session.tutor_id,
+                                                          });
+                                                          navigate(`/session?${params.toString()}`);
+                                                        }}
+                                                        className="btn btn-primary btn-sm mt-2"
+                                                      >
+                                                        Join Session
+                                                      </Button>
+                                                    )}
                         </div>
                       </div>
                     </div>
@@ -257,6 +279,7 @@ const MyTutorSessions: React.FC = () => {
                         </Link>
                         </li>
                     </ul>
+                    
                     </div>
                 </div>
                 {/* /pagination */}

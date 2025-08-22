@@ -142,10 +142,10 @@ const StudentDashboard = () => {
                         <span className="badge rounded-pill bg-danger">Business</span>
                       </div>
                       <Link
-                        to={all_routes.requestTutor}
+                        to={all_routes.instructorGrid}
                           className="btn btn-dark btn-sm rounded-pill"
                       >
-                        Request
+                        book a tutor
                       </Link>
                     </div>
                   </div>

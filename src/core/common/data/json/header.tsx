@@ -91,7 +91,7 @@ export const header = [
     // No menu property for direct navigation
   },
   {
-    tittle: "careers",
+    tittle: "Careers",
     base: "api",
     showAsTab: false,
     separateRoute: true,

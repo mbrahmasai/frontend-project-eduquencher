@@ -85,10 +85,19 @@ const ForumLeftSidebar = () => {
         <div className="container">
           <div className="row">
             {/* Forum Sidebar */}
-            
             {/* /Blog Sidebar */}
             <div className="col-lg-12">
               <div className="row">
+                {/* Create Forum Button Row */}
+                <div className="d-flex justify-content-end align-items-center mb-2">
+                  <Link
+                    to={all_routes.createForum || '#'}
+                    className="btn btn-primary rounded-pill"
+                    style={{ minWidth: 140 }}
+                  >
+                    <i className="isax isax-add me-1" /> Create Forum
+                  </Link>
+                </div>
                 {/* Search, Sort, and Categories in a row */}
                 <div className="d-flex align-items-start mb-4" style={{ gap: '1rem' }}>
                   {/* Search */}

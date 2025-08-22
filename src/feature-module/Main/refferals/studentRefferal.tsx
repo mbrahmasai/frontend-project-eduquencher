@@ -3,7 +3,7 @@ import Breadcrumb from "../../../core/common/Breadcrumb/breadcrumb";
 // import { Link } from "react-router-dom";
 import { all_routes } from "../../router/all_routes";
 // import ImageWithBasePath from "../../../core/common/imageWithBasePath";
-import StudentSidebar from "../common/CommonSidebar";
+import StudentSidebar from "../../student/common/CommonSidebar";
 import Table from "../../../core/common/dataTable/index";
 import { StudentRefferalData } from "../../../core/common/data/json/studentRefferalData";
 
@@ -13,6 +13,7 @@ import { Link } from "react-router-dom";
 import ImageWithBasePath from "../../../core/common/imageWithBasePath";
 import { useAuth } from '../../../context/AuthContext';
 import { apiService } from '../../../services/api/api.service';
+import ReferralInfoCard from "./components/referralinfo";
 
 const StudentReferral: React.FC = () => {
   const { idToken } = useAuth();
@@ -28,6 +29,7 @@ const StudentReferral: React.FC = () => {
   const [shortUrl, setShortUrl] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   useEffect(() => {
     if (!idToken) return;
@@ -50,7 +52,10 @@ const StudentReferral: React.FC = () => {
   }, [idToken]);
 
   const handleApplyReferral = async () => {
-    if (!referralCode) return;
+    if (!referralCode || referralCode.trim().length < 6) {
+      setError('Referral code must be at least 6 characters long.');
+      return;
+    }
     setLoading(true);
     setError(null);
     try {
@@ -70,7 +75,8 @@ const StudentReferral: React.FC = () => {
       const res = await apiService.generateReferralUrl('short_url', window.location.origin, idToken || '');
       setShortUrl(res?.short_url || '');
     } catch (err) {
-      setError('Failed to generate referral URL');
+      setError(`Failed to generate referral URL: ${err}`);
+      // setErrorMessage(`Failed to generate referral URL${err ? ': ' + err.toString() : ''}`);
     } finally {
       setLoading(false);
     }
@@ -90,7 +96,10 @@ const StudentReferral: React.FC = () => {
   };
 
   const handleTrackClick = async () => {
-    if (!referralCode) return;
+    if (!referralCode || referralCode.trim().length < 6) {
+      setError('Referral code must be at least 6 characters long.');
+      return;
+    }
     setLoading(true);
     setError(null);
     try {
@@ -104,7 +113,10 @@ const StudentReferral: React.FC = () => {
   };
 
   const handleCheckCode = async () => {
-    if (!referralCode) return;
+    if (!referralCode || referralCode.trim().length < 6) {
+      setError('Referral code must be at least 6 characters long.');
+      return;
+    }
     setLoading(true);
     setError(null);
     try {
@@ -149,7 +161,9 @@ const StudentReferral: React.FC = () => {
       <div className="row">
         <div className="col-md-6">
           <h4>Referral Info</h4>
-          <pre className="bg-light p-2 rounded small">{JSON.stringify(referralInfo, null, 2)}</pre>
+          {referralInfo && referralInfo.data && (
+            <ReferralInfoCard info={referralInfo.data} />
+          )}
         </div>
         <div className="col-md-6">
           <h4>Leaderboard</h4>
@@ -184,9 +198,13 @@ const StudentReferral: React.FC = () => {
           </ul>
         </div>
       </div>
+      {/* {errorMessage && (
+        <div className="alert alert-danger" style={{ maxWidth: 400, margin: '1rem auto' }}>
+          {errorMessage}
+        </div>
+      )} */}
     </div>
   );
 };
 
 export default StudentReferral;
-             

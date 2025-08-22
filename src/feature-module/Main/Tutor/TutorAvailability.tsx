@@ -9,9 +9,10 @@ import {
   FaDollarSign,
   FaVideo,
 } from "react-icons/fa";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../../context/AuthContext";
 import apiService from "../../../services/api/api.service";
+import { Button } from "react-bootstrap";
 
 interface TutorProfile {
   id: string;
@@ -22,6 +23,7 @@ interface TutorProfile {
 
 interface TutorAvailability {
   id: string;
+  tutor_id: string; // Added property to fix the error
   start_time: string;
   end_time: string;
   subject: string;
@@ -30,6 +32,7 @@ interface TutorAvailability {
   meeting_platform: string;
   is_booked: boolean;
   tutor_profile: TutorProfile;
+  meeting_url?: string; // Added property to fix the error
 }
 
 interface Meta {
@@ -40,7 +43,8 @@ interface Meta {
 }
 
 const TutorAvailability: React.FC = () => {
-  const { idToken } = useAuth();
+  const { idToken, apiUser, activeRole } = useAuth();
+  const navigate = useNavigate();
   const [slots, setSlots] = useState<TutorAvailability[]>([]);
   const [loading, setLoading] = useState(true);
   const [meta, setMeta] = useState<Meta>({
@@ -66,6 +70,7 @@ const TutorAvailability: React.FC = () => {
       );
       if (response.success) {
         setSlots(response.data);
+        console.log("Fetched slots:", response.data);
         if (response.meta) {
           setMeta({
             page: response.meta.page,
@@ -158,6 +163,23 @@ const TutorAvailability: React.FC = () => {
                         {slot.is_booked ? "Booked" : "Book Slot"}
                     </button>
                 </div>
+                {slot.meeting_url && (
+                                            <Button
+                                              onClick={() => {
+                                                const params = new URLSearchParams({
+                                                  sessionName: slot.meeting_url || '',
+                                                  userName: apiUser?.data.display_name || '',
+                                                  isHost: (activeRole === 'Tutor' || activeRole === 'instructor') ? '1' : '0',
+                                                  bookingId: slot.id,
+                                                  tutorId: slot.tutor_id,
+                                                });
+                                                navigate(`/session?${params.toString()}`);
+                                              }}
+                                              className="btn btn-primary btn-sm mt-2"
+                                            >
+                                              Join Session
+                                            </Button>
+                                          )}
             </div>
             </li>
           ))}

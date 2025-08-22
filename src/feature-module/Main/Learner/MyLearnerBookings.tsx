@@ -196,7 +196,7 @@ const MyLearnerBookings: React.FC = () => {
                                 const params = new URLSearchParams({
                                   sessionName: session.zoom_meeting_id || '',
                                   userName: apiUser?.data.display_name || '',
-                                  isHost: (activeRole === 'tutor' || activeRole === 'instructor') ? '1' : '0',
+                                  isHost: (activeRole === 'Tutor' || activeRole === 'instructor') ? '1' : '0',
                                   bookingId: session.id,
                                   tutorId: session.tutor_id,
                                 });
