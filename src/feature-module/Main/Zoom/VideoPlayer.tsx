@@ -53,7 +53,8 @@ const VideoPlayer: React.FC = () => {
   useEffect(() => {
     const sessionNameFromUrl = searchParams.get("sessionName");
     const userNameFromUrl = searchParams.get("userName");
-    const isHostFromUrl = searchParams.get("isHost") === "true";
+    const isHostFromUrl = searchParams.get("isHost");
+    console.log('is host from url',isHostFromUrl)
 
     const {
       sessionName: sessionNameFromState,
@@ -62,9 +63,11 @@ const VideoPlayer: React.FC = () => {
       isHost: isHostFromState,
     } = (location.state as any) || {};
 
+    console.log('location states zoom',location.state)
+
     const sessionName = sessionNameFromState || sessionNameFromUrl;
     const userName = userNameFromState || userNameFromUrl;
-    const isHost = typeof isHostFromState === "boolean" ? isHostFromState : isHostFromUrl;
+    const isHost = isHostFromState !== undefined ? Number(isHostFromState) : Number(isHostFromUrl);
     const sessionPasscode = sessionPasscodeFromState || "";
 
     console.log("Session details:", {
@@ -80,7 +83,7 @@ const VideoPlayer: React.FC = () => {
       return;
     }
 
-    const role = isHost ? 1 : 0;
+    const role = isHost === 1 ? 1 : 0;
     const name = userName || `User_${Math.floor(Math.random() * 1000)}`;
     const passcode = sessionPasscode;
 
@@ -142,7 +145,7 @@ const VideoPlayer: React.FC = () => {
           uitoolkit.destroy();
           setSessionStarted(false);
           // Only show review for learners (not host/tutor)
-          if (isHost === false) {
+          if (isHost === 0) {
             setShowReview(true);
           } else {
             navigate(all_routes.getmylearnerbookings);
