@@ -17,6 +17,7 @@ const InstructorDetails = () => {
   const navigate = useNavigate();
   const [tutor, setTutor] = useState<any>(null);
   const [availability, setAvailability] = useState<any>(null);
+  const [filteredAvailability, setFilteredAvailability] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [month, setMonth] = useState(new Date().getMonth());
@@ -56,7 +57,6 @@ const InstructorDetails = () => {
       const start_date = firstDayOfMonth.toISOString().split('T')[0];
       const end_date = lastDayOfMonth.toISOString().split('T')[0];
       const params = {
-        is_booked: false,
         start_date,
         end_date,
         view: 'calendar',
@@ -65,14 +65,17 @@ const InstructorDetails = () => {
         const res = await apiService.getTutorAvailabilityCalendar(tutorId, params, idToken);
         console.log('availability',res)
         setAvailability(res.data || res);
+        // Filter slots where is_booked === false
+        const slots = (res.data?.availability || res.availability || []).filter((slot: any) => slot.is_booked === false);
+        setFilteredAvailability(slots);
       } catch (err) { }
     };
     fetchAvailability();
   }, [tutorId, idToken, month, year]);
 
   const fetchCostBreakdown = async (slotIdx: number, couponCode = coupon, credits = creditsToUse) => {
-    if (!availability || !Array.isArray(availability.availability) || slotIdx == null || !idToken) return;
-    const slot = availability.availability[slotIdx];
+    if (!filteredAvailability || !Array.isArray(filteredAvailability) || slotIdx == null || !idToken) return;
+    const slot = filteredAvailability[slotIdx];
     setCostLoading(true);
     setCostError("");
     try {

@@ -15,7 +15,7 @@ import { Breadcrumb } from "antd";
 const Feature = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const { user, apiUser, activeRole, idToken } = useAuth();
+  const { user, apiUser, activeRole, setActiveRole, idToken } = useAuth();
   const [showSidebar, setShowSidebar] = useState(false);
   const [showProfileCard, setShowProfileCard] = useState(false);
   const [showQuestionnaire, setShowQuestionnaire] = useState(false);
@@ -116,6 +116,23 @@ const Feature = () => {
       // Assuming you have a function to fetch user data
 
   useEffect(() => {
+    // On mount, check localStorage for activeRole and set it if found
+    if (user && apiUser?.data?.subscription_plans?.length > 1) {
+      const storedRole = localStorage.getItem('activeRole');
+      if (storedRole) {
+        setActiveRole(storedRole);
+      } else {
+        // Default to 'learner' if present, otherwise first available role
+        const learnerRole = apiUser.data.subscription_plans.find((r: any) => r.name?.toLowerCase() === 'learner');
+        if (learnerRole) {
+          setActiveRole(learnerRole.name);
+          localStorage.setItem('activeRole', learnerRole.name);
+        } else {
+          setActiveRole(apiUser.data.subscription_plans[0].name);
+          localStorage.setItem('activeRole', apiUser.data.subscription_plans[0].name);
+        }
+      }
+    }
     const loadUserData = async () => {
       setLoading(true);
       await fetchUserData();
@@ -123,7 +140,7 @@ const Feature = () => {
     };
     loadUserData();
     // eslint-disable-next-line
-  }, [user, activeRole]);
+  }, [user, apiUser, activeRole, setActiveRole]);
 
   // Callback to recheck progress after questionnaire completion
   const handleQuestionnaireComplete = () => {

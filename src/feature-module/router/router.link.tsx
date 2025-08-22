@@ -137,6 +137,7 @@ import JobCreateForm from "../Main/jobs/JobCreateForm";
 import TutorAvailability from "../Main/Tutor/TutorAvailability";
 import TutorDashboard from "../Main/Tutor/dashboard/tutordashboard";
 import CreateForum from "../forum/createforum";
+import SuggestedTutors from "../Main/suggestedtutors";
 
 const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY!);
 
@@ -937,6 +938,12 @@ export const privateRoutes = [
   {
     path: routes.createForum,
     element: <CreateForum />,
+    route: Route,
+  },
+
+  {
+    path: routes.suggestedtutors,
+    element: <SuggestedTutors />,
     route: Route,
   }
 

@@ -2,8 +2,6 @@ import React, { useEffect, useState } from "react";
 import Breadcrumb from "../../../../core/common/Breadcrumb/breadcrumb";
 import { Link } from "react-router-dom";
 import ImageWithBasePath from "../../../../core/common/imageWithBasePath";
-import { Slider } from "antd";
-import type { SliderSingleProps } from "antd";
 import { all_routes } from "../../../router/all_routes";
 import apiService from "../../../../services/api/api.service";
 import { useAuth } from "../../../../context/AuthContext";
@@ -63,9 +61,9 @@ const GroupSession = () => {
   };
 
   const [sessions, setSessions] = useState<Session[]>([]);
-  const [meta, setMeta] = useState({ page: 1, total: 0, limit: 5 });
+  const [meta, setMeta] = useState({ page: 1, total: 0, limit: 10 });
   const [subjects, setSubjects] = useState<{ value: string; label: string }[]>([]);
-  const [classLevels, setClassLevels] = useState<{ value: string; label: string }[]>([]);
+  const [difficultyLevels, setDifficultyLevels] = useState<{ value: string; label: string }[]>([]);
 
   const [selectedSessionTypes, setSelectedSessionTypes] = useState<string[]>(
     []
@@ -75,106 +73,75 @@ const GroupSession = () => {
   const [sortOption, setSortOption] = useState("Newly Published");
   const [searchTerm, setSearchTerm] = useState("");
   const [filteredSessions, setFilteredSessions] = useState<Session[]>([]);
+  const [loading, setLoading] = useState(false);
 
   const { idToken } = useAuth();
 
   useEffect(() => {
     if (idToken) {
       fetchFilters(idToken);
-      fetchSessions(meta.page, idToken);
+      setLoading(true);
+      fetchSessions(meta.page, idToken)
+      .finally(() => setLoading(false));
     }
-  }, [meta.page, idToken]);
+  }, [idToken]);
 
   useEffect(() => {
-    let filtered = [...sessions];
-
-    // Subject filter
-    if (selectedSubjects.length > 0 && selectedSubjects[0] !== "") {
-      filtered = filtered.filter((course) =>
-        selectedSubjects.includes(course.subject)
-      );
-    }
-
-    // Level filter
-    if (selectedLevels.length > 0 && selectedLevels[0] !== "") {
-      filtered = filtered.filter((course) =>
-        selectedLevels.includes(course.difficulty_level)
-      );
-    }
-
-    // Search filter
-    if (searchTerm.trim() !== "") {
-      const lowerSearch = searchTerm.toLowerCase();
-      filtered = filtered.filter((course) =>
-        course.title.toLowerCase().includes(lowerSearch)
-      );
-    }
-
-    // Sorting
-    switch (sortOption) {
-      case "Newly Published":
-        filtered.sort((a, b) => {
-          const dateA = new Date(a.scheduled_at).getTime();
-          const dateB = new Date(b.scheduled_at).getTime();
-          return dateB - dateA;
-        });
-        break;
-
-      case "Trending Courses":
-        filtered.sort(
-          (a, b) => (b.max_participants ?? 0) - (a.max_participants ?? 0)
-        );
-        break;
-
-      case "Top Rated":
-        filtered.sort(
-          (a, b) => (b.tutorReviews?.average_rating ?? 0) - (a.tutorReviews?.average_rating ?? 0)
-        );
-        break;
-
-      case "Free Courses":
-        filtered.sort(
-          (a, b) =>
-            (parseFloat(a.price_per_participant) || Infinity) -
-            (parseFloat(b.price_per_participant) || Infinity)
-        );
-        break;
-    }
-
-    setFilteredSessions(filtered);
-  }, [sessions, sortOption, searchTerm, selectedSubjects, selectedLevels]);
+    setLoading(true);
+      fetchSessions(meta.page, idToken!)
+      .finally(() => setLoading(false));
+  }, [meta.page, selectedSubjects, selectedLevels]);
 
   useEffect(() => {
-    if (sessions.length > 0) {
-      // Unique Subjects
-      const uniqueSubjects = Array.from(
-        new Set(sessions.map((s) => s.subject))
-      ).map((subject) => ({
-        value: subject,
-        label: subject,
-      }));
-      setSubjects(uniqueSubjects);
+  let filtered = [...sessions];
 
-      // Unique Levels
-      const uniqueLevels = Array.from(
-        new Set(sessions.map((s) => s.difficulty_level))
-      )
-        .filter(level => !!level) // Remove empty/null
-        .map((level) => ({
-          value: level,
-          label: level.charAt(0).toUpperCase() + level.slice(1), // Capitalize
-        }));
-      setClassLevels(uniqueLevels);
-    }
-  }, [sessions]);
+  // Search filter
+  if (searchTerm.trim() !== "") {
+    const lowerSearch = searchTerm.toLowerCase();
+    filtered = filtered.filter((course) =>
+      course.title.toLowerCase().includes(lowerSearch)
+    );
+  }
+
+  // Sorting
+  switch (sortOption) {
+    case "Newly Published":
+      filtered.sort((a, b) => {
+        const dateA = new Date(a.scheduled_at).getTime();
+        const dateB = new Date(b.scheduled_at).getTime();
+        return dateB - dateA;
+      });
+      break;
+
+    case "Trending Courses":
+      filtered.sort(
+        (a, b) => (b.max_participants ?? 0) - (a.max_participants ?? 0)
+      );
+      break;
+
+    case "Top Rated":
+      filtered.sort((a, b) => (b.tutorReviews?.average_rating ?? 0) - (a.tutorReviews?.average_rating ?? 0));
+      break;
+
+    case "Free Courses":
+      filtered.sort(
+        (a, b) =>
+          (parseFloat(a.price_per_participant) || Infinity) -
+          (parseFloat(b.price_per_participant) || Infinity)
+      );
+      break;
+  }
+
+  setFilteredSessions(filtered);
+}, [sessions, sortOption, searchTerm]);
+
 
   const fetchFilters = async (token: string) => {
     try {
       const res = await apiService.getTutorFilterOptions(token);
       if (res.success && res.filters) {
-        console.log("Subjects from API:", res.filters.subjects); // <-- Add this
         setSubjects(res.filters.subjects || []);
-        setClassLevels(res.filters.classLevels || []);
+        setDifficultyLevels(res.filters.difficultyLevels || []);
       }
     } catch (err) {
       console.error("Failed to fetch filters", err);
@@ -182,39 +149,45 @@ const GroupSession = () => {
   };
 
   const fetchSessions = async (page: number, token: string) => {
-    try {
-      const res = await apiService.getGroupSessions(
-        { page, limit: meta.limit },
-        token
+  try {
+    const res = await apiService.getGroupSessions(
+      {
+        session_type: "group",
+        subject: selectedSubjects.length > 0 ? selectedSubjects.join(",") : undefined,
+        difficulty_level: selectedLevels.length > 0 ? selectedLevels.join(",") : undefined,
+        page,
+        limit: meta.limit,
+      },
+      token
+    );
+    if (res?.data) {
+      console.log("Fetched sessions:", res.data);
+      const enrichedSessions: Session[] = await Promise.all(
+        res.data.map(async (session: Session) => {
+          const tutorId = session.tutor.id;
+
+          const reviewsResult = await apiService.getTutorReviewsById(tutorId, token);
+
+          const tutorReviews =
+            reviewsResult?.data?.overall_stats ?? [];
+
+          return {
+            ...session,
+            tutorReviews,
+          };
+        })
       );
-      if (res?.data) {
-        console.log("Fetched sessions:", res.data);
-        const enrichedSessions: Session[] = await Promise.all(
-          res.data.map(async (session: Session) => {
-            const tutorId = session.tutor.id;
 
-            const reviewsResult = await apiService.getTutorReviewsById(tutorId, token);
-
-            const tutorReviews =
-              reviewsResult?.data?.overall_stats ?? [];
-
-            return {
-              ...session,
-              tutorReviews,
-            };
-          })
-        );
-
-        setSessions(enrichedSessions);
-        setMeta((prev) => ({
-          ...prev,
-          total: res.meta.total,
-        }));
-      }
-    } catch (err) {
-      console.error("Failed to fetch sessions", err);
+      setSessions(enrichedSessions);
+      setMeta((prev) => ({
+        ...prev,
+        total: res.meta.total,
+      }));
     }
-  };
+  } catch (err) {
+    console.error("Failed to fetch sessions", err);
+  }
+};
 
 
 
@@ -260,214 +233,266 @@ const GroupSession = () => {
 
   return (
     <>
-      <Breadcrumb title="Group Session" />
+      {/* <Breadcrumb title="Group Session" /> */}
       <>
         {/* Group Session */}
         <section className="course-content course-list-content">
           <div className="container">
-            {/* Sessions List */}
-            <div className="row">
-              <div className="col-12">
-                <div className="row mb-4">
-                  <div className="col-12">
-                    <div className="d-flex flex-wrap align-items-center justify-content-between gap-3">
-                      <div className="d-flex flex-wrap align-items-center gap-2">
-                        {/* Subject Dropdown as select */}
-                        <div style={{ minWidth: 180 }}>
-                          <select
-                            className="form-select"
-                            value={selectedSubjects[0] || ""}
-                            onChange={e => setSelectedSubjects(e.target.value ? [e.target.value] : [])}
-                          >
-                            <option value="">Select Subject</option>
-                            {subjects.map(subject => (
-                              <option key={subject.value} value={subject.value}>
-                                {subject.label}
-                              </option>
-                            ))}
-                          </select>
-                        </div>
+            <div className="row d-flex flex-column align-items-baseline">
+              <div className="col-12 mb-3">
+                <div className="filter-clear border rounded shadow-sm p-3 bg-white"
+                  style={{ borderRadius: "5px" }}>
+                  <div className="clear-filter mb-3 d-flex align-items-center justify-content-between">
+                    <h5>
+                      <i className="feather-filter me-2" />
+                      Filters
+                    </h5>
+                    <button
+                      type="button"
+                      className="clear-text btn btn-link p-0"
+                      onClick={clearFilters}
+                    >
+                      Clear
+                    </button>
+                  </div>
 
-                        {/* Level Dropdown as select */}
-                        <div style={{ minWidth: 180 }}>
-                          <select
-                            className="form-select"
-                            value={selectedLevels[0] || ""}
-                            onChange={e => setSelectedLevels(e.target.value ? [e.target.value] : [])}
-                          >
-                            <option value="">Select Level</option>
-                            {classLevels.map(level => (
-                              <option key={level.value} value={level.value}>
-                                {level.label}
-                              </option>
-                            ))}
-                          </select>
-                        </div>
-
-                        {/* Sort Dropdown */}
-                        <select
-                          className="form-select"
-                          style={{ width: 180, minWidth: 120 }}
-                          value={sortOption}
-                          onChange={e => setSortOption(e.target.value)}
-                        >
-                          <option>Newly Published</option>
-                          <option>Trending Courses</option>
-                          <option>Top Rated</option>
-                          <option>Free Courses</option>
-                        </select>
-
-                        {/* Search */}
-                        <div className="input-group" style={{ maxWidth: 250 }}>
-                          <span className="input-group-text bg-white border-end-0">
-                            <i className="isax isax-search-normal-1" />
-                          </span>
-                          <input
-                            type="text"
-                            className="form-control border-start-0"
-                            placeholder="Search"
-                            value={searchTerm}
-                            onChange={(e) => setSearchTerm(e.target.value)}
-                          />
-                        </div>
-                      </div>
-
-                      {/* Right Side - Clear Filters */}
+                  {/* Horizontal Filters */}
+                  <div className="d-flex flex-wrap gap-4">
+                    {/* Subject */}
+                    <div className="filter-group">
                       <button
+                        className="btn btn-outline-secondary dropdown-toggle"
                         type="button"
-                        className="btn btn-link text-danger text-nowrap p-0"
-                        onClick={clearFilters}
+                        data-bs-toggle="collapse"
+                        data-bs-target="#subjectCollapse"
+                        aria-expanded="true"
                       >
-                        Clear Filters
+                        Subject
                       </button>
+                      <div id="subjectCollapse" className="collapse show mt-2">
+                        {subjects.map((subject) => (
+                          <label key={subject.value} className="custom_check me-3">
+                            <input
+                              type="checkbox"
+                              checked={selectedSubjects.includes(subject.value)}
+                              onChange={() =>
+                                toggleFilter(subject.value, selectedSubjects, setSelectedSubjects)
+                              }
+                            />
+                            <span className="checkmark" />
+                            {subject.label}
+                          </label>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Level */}
+                    <div className="filter-group">
+                      <button
+                        className="btn btn-outline-secondary dropdown-toggle"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#levelCollapse"
+                        aria-expanded="true"
+                      >
+                        Level
+                      </button>
+                      <div id="levelCollapse" className="collapse show mt-2">
+                        {difficultyLevels.map((level) => (
+                          <label key={level.value} className="custom_check me-3">
+                            <input
+                              type="checkbox"
+                              checked={selectedLevels.includes(level.value)}
+                              onChange={() =>
+                                toggleFilter(level.value, selectedLevels, setSelectedLevels)
+                              }
+                            />
+                            <span className="checkmark" />
+                            {level.label}
+                          </label>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 </div>
-
-
-                {/* ----------------------------------------------------------------------- */}
-
-                {/* Sessions grid (your existing code for session cards and pagination) */}
-                <div className="row">
-                  {filteredSessions.map((session: any, index) => (
-                    <div className="col-xl-6 col-md-6 mb-4">
-                      <div className="h-100 d-flex flex-column course-item-two course-item mx-0">
-                        <div className="course-img">
-                          <Link
-                            to={{
-                              pathname: all_routes.sessionDetails,
-                            }}
-                            state={{ session: session as Session }}
-                          >
-                            <ImageWithBasePath
-                              src="assets/img/course/course-01.jpg"
-                              alt="img"
-                              className="img-fluid"
-                            />
-                          </Link>
-                          <div className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-3">
-                            <div className="badge text-bg-danger">
-                              15% off
-                            </div>
-                            <Link to="#" className="fav-icon ms-auto">
-                              <i className="isax isax-heart" />
-                            </Link>
-                          </div>
-                        </div>
-                        <div
-                          className="d-flex flex-column course-content"
-                          style={{
-                            display: "flex",
-                            flexDirection: "column",
-                            flexGrow: 1,
-                          }}
-                        >
-                          <div className="d-flex justify-content-between mb-2">
-                            <div className="d-flex align-items-center">
-                              <Link
-                                to={all_routes.instructorDetails}
-                                className="avatar avatar-sm"
+              </div>
+              <div className="col-12">
+                {/* Filter */}
+                <div className="showing-list mb-4">
+                  <div className="row align-items-center">
+                    <div className="col-lg-4">
+                      <div className="show-result text-center text-lg-start">
+                        <h6 className="fw-medium">
+                          Showing {start}-{end} of {total} results
+                        </h6>
+                      </div>
+                    </div>
+                    <div className="col-lg-8">
+                      <div className="show-filter add-course-info">
+                        <form action="#">
+                          <div className="d-sm-flex justify-content-center justify-content-lg-end mb-1 mb-lg-0">
+                            <div className="mb-3">
+                              <select
+                                className="form-select"
+                                value={sortOption}
+                                onChange={(e) => setSortOption(e.target.value)}
                               >
-                                <img
-                                  src={session.tutorProfile?.photo_url || ""}
-                                  alt="img"
-                                  className="img-fluid avatar avatar-sm rounded-circle"
-                                />
+                                <option>Newly Published</option>
+                                <option>Trending Courses</option>
+                                <option>Top Rated</option>
+                                <option>Free Courses</option>
+                              </select>
+                            </div>
+                            <div className="search-group mb-3">
+                              <i className="isax isax-search-normal-1" />
+                              <input
+                                type="text"
+                                className="form-control"
+                                placeholder="Search"
+                                value={searchTerm}
+                                onChange={(e) => setSearchTerm(e.target.value)}
+                              />
+                            </div>
+                          </div>
+                        </form>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                {/* /Filter */}
+                {
+                  loading ? (
+                  <div className="d-flex justify-content-center py-5">
+                    <div className="spinner-border text-primary" role="status">
+                      <span className="visually-hidden">Loading...</span>
+                    </div>
+                  </div>
+                ) : 
+                (
+                  <div className="row">
+                    {filteredSessions.map((session: any, index) => (
+                      <div className="col-xl-4 col-md-4 mb-4">
+                        <div className="h-100 d-flex flex-column course-item-two course-item mx-0">
+                          <div className="course-img">
+                            <Link 
+                            to={{
+                                pathname: all_routes.sessionDetails,
+                              }}
+                              state={{ session: session as Session }}
+                            >
+                              <ImageWithBasePath
+                                src="assets/img/course/course-01.jpg"
+                                alt="img"
+                                className="img-fluid"
+                              />
+                            </Link>
+                            {/* <div className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-3">
+                              <div className="badge text-bg-danger">
+                                15% off
+                              </div>
+                              <Link to="#" className="fav-icon ms-auto">
+                                <i className="isax isax-heart" />
                               </Link>
-                              <div className="d-flex flex-column ms-2">
-                                <div className="ms-2">
-                                  <Link
-                                    to={all_routes.instructorDetails}
-                                    className="link-default fs-14"
-                                  >
-                                    {session.tutorProfile?.display_name || session.tutorProfile?.email || "Instructor"}
-                                  </Link>
-                                </div>
-                                <div className="badge badge-light rounded-pill bg-light d-inline-flex align-items-center fs-13 fw-medium mb-0">
-                                  {session.subject}
+                            </div> */}
+                          </div>
+                          <div
+                            className="d-flex flex-column course-content"
+                            style={{
+                              display: "flex",
+                              flexDirection: "column",
+                              flexGrow: 1,
+                            }}
+                          >
+                            <div className="d-flex justify-content-between mb-2">
+                              <div className="d-flex align-items-center">
+                                <Link
+                                  to={all_routes.instructorDetails}
+                                  className="avatar avatar-sm"
+                                >
+                                  <img
+                                    src={session.tutorProfile?.photo_url || ""}
+                                    alt="img"
+                                    className="img-fluid avatar avatar-sm rounded-circle"
+                                  />
+                                </Link>
+                                <div className="d-flex flex-column ms-2"> 
+                                  <div className="ms-2">
+                                    <Link
+                                      to={all_routes.instructorDetails}
+                                      className="link-default fs-14"
+                                    >
+                                      {session.tutorProfile?.display_name || session.tutorProfile?.email || "Instructor"}
+                                    </Link>
+                                  </div>
+                                  <div className="badge badge-light rounded-pill bg-light d-inline-flex align-items-center fs-13 fw-medium mb-0">
+                                    {session.subject}
+                                  </div>
                                 </div>
                               </div>
                             </div>
-                          </div>
-                          <h6 className="title mb-2">
-                            <Link
+                            <h6 className="title mb-2">
+                              <Link 
                               to={{
                                 pathname: all_routes.sessionDetails,
                               }}
                               state={{ session: session as Session }}
                             >
                               {session.title || "Course Title"}
-                            </Link>
-                          </h6>
-                          <div className="wrap-text d-flex align-items-center mb-2"
-                            style={{ whiteSpace: "normal", wordBreak: "break-word", overflowWrap: "anywhere" }}>
-                            <span className="d-flex align-items-center">
-                              <i className="fa-solid fa-star text-warning me-2" />
-                              {session.tutorReviews?.average_rating || 0} ({session.tutorReviews?.total_reviews || 0}{" "}
-                              Reviews)
+                              </Link>
+                            </h6>
+                            <div className="wrap-text d-flex align-items-center mb-2"
+                              style={{ whiteSpace: "normal", wordBreak: "break-word", overflowWrap: "anywhere" }}> 
+                              <span className="d-flex align-items-center">
+                                <i className="fa-solid fa-star text-warning me-2" />
+                                {session.tutorReviews?.average_rating || 0} ({session.tutorReviews?.total_reviews || 0}{" "}
+                                Reviews)
+                              </span>
+                              <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#FF4667", margin: "0 8px", display: "inline-block" }} />
+                              <span className="wrap-text d-flex align-items-center">
+                                {session.difficulty_level}
+                              </span>
+                            </div>
+                            <span
+                              className="wrap-text mb-0 d-block"
+                              style={{ whiteSpace: "normal", wordBreak: "break-word", overflowWrap: "anywhere" }}
+                            >
+                              {formatScheduleTimeLocal(session.scheduled_at, session.duration_minutes)}
                             </span>
-                            <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#FF4667", margin: "0 8px", display: "inline-block" }} />
-                            <span className="wrap-text d-flex align-items-center">
-                              {session.difficulty_level}
-                            </span>
-                          </div>
-                          <span
-                            className="wrap-text mb-0 d-block"
-                            style={{ whiteSpace: "normal", wordBreak: "break-word", overflowWrap: "anywhere" }}
-                          >
-                            {formatScheduleTimeLocal(session.scheduled_at, session.duration_minutes)}
-                          </span>
 
-                          <div className="d-flex align-items-center justify-content-between mt-auto">
-                            <h5 className="text-secondary mb-0 flex-shrink-0">
-                              ${session.price_per_participant}
-                            </h5>
-                            <Link
-                              to={{
+                            <div className="d-flex align-items-center justify-content-between mt-auto">
+                              <h5 className="text-secondary mb-0 flex-shrink-0">
+                                ${session.price_per_participant}
+                              </h5>
+                              <Link
+                                to={{
                                 pathname: all_routes.sessionDetails,
                               }}
                               state={{ session: session as Session }}
-                              className="btn btn-dark btn-sm d-inline-flex align-items-center"
-                            >
-                              Book Seat
-                              <i className="isax isax-arrow-right-3 ms-1" />
-                            </Link>
+                                className="btn btn-dark btn-sm d-inline-flex align-items-center"
+                              >
+                                Book Seat
+                                <i className="isax isax-arrow-right-3 ms-1" />
+                              </Link>
+                            </div>
                           </div>
                         </div>
                       </div>
-                    </div>
-                  ))}
-                </div>
+                    ))}
+                  </div>
+                )}
                 {/* /pagination */}
                 <div className="row align-items-center">
                   <div className="col-md-2">
-                    <p className="pagination-text">Page 1 of 2</p>
+                    <p className="pagination-text">
+                      Page {meta.page} of {Math.ceil(meta.total / meta.limit)}
+                    </p>
                   </div>
                   <div className="col-md-10">
                     <ul className="pagination lms-page justify-content-center justify-content-md-end mt-2 mt-md-0">
                       <li
-                        className={`page-item prev ${meta.page === 1 ? "disabled" : ""
-                          }`}
+                        className={`page-item prev ${
+                          meta.page === 1 ? "disabled" : ""
+                        }`}
                       >
                         <Link
                           className="page-link"
@@ -486,8 +511,9 @@ const GroupSession = () => {
                       {Array.from({ length: totalPages }).map((_, i) => (
                         <li
                           key={i + 1}
-                          className={`page-item ${meta.page === i + 1 ? "active" : ""
-                            }`}
+                          className={`page-item ${
+                            meta.page === i + 1 ? "active" : ""
+                          }`}
                         >
                           <Link
                             className="page-link"
@@ -502,8 +528,9 @@ const GroupSession = () => {
                       ))}
 
                       <li
-                        className={`page-item next ${meta.page === totalPages ? "disabled" : ""
-                          }`}
+                        className={`page-item next ${
+                          meta.page === totalPages ? "disabled" : ""
+                        }`}
                       >
                         <Link
                           className="page-link"

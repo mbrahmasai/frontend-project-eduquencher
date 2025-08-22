@@ -209,6 +209,8 @@ export const all_routes = {
 
     tutordashboard: '/tutor/dashboard',
 
+    suggestedtutors: '/suggested-tutors',
+
 
 
     

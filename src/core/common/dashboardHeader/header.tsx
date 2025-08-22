@@ -127,21 +127,23 @@ const DashboardHeader = () => {
               <i className="isax isax-menu"></i>
             </span>
           </Link>
-          <div className="navbar-logo">
-            <Link className="logo-white header-logo" to={all_routes.homeone}>
+          <div className="navbar-logo d-flex align-items-center">
+            <Link className="logo-white header-logo" to={all_routes.homethree}>
             {location.pathname === '/index'  ?
                 <ImageWithBasePath src="assets/img/logo-white.svg" className="logo" alt="Logo" width={200}/> :
                 <ImageWithBasePath src="assets/img/logo.png" className="logo" alt="Logo" />
               }
             </Link>
             
-            <Link className="logo-dark header-logo" to={all_routes.homeone}>
+            <Link className="logo-dark header-logo" to={all_routes.homethree}>
               <ImageWithBasePath
                 src="assets/img/logo-white.svg"
                 className="logo"
                 alt="Logo"
               />
             </Link>
+            <Explore />
+            
           </div>
         </div>
         <div className={`main-menu-wrapper ${isMegaMenu ? 'active' : ''}`}>
@@ -234,7 +236,7 @@ const DashboardHeader = () => {
            
           </ul>
         </div>
-            <Explore />
+            {/* <Explore /> */}
           {/* <div className="header-btn d-flex align-items-center">
             <DarkButton/>
             <div className="dropdown flag-dropdown me-3">
@@ -389,7 +391,10 @@ const DashboardHeader = () => {
                               <button
                                 className={`dropdown-item d-inline-flex align-items-center rounded fw-medium${activeRole === roleName ? ' active' : ''}`}
                                 style={{ width: '100%', textAlign: 'left' }}
-                                onClick={() => setActiveRole(roleName)}
+                                onClick={() => {
+                                  setActiveRole(roleName);
+                                  localStorage.setItem('activeRole', roleName);
+                                }}
                               >
                                 <i className="isax isax-refresh me-2" />
                                 Switch to {roleName.charAt(0).toUpperCase() + roleName.slice(1)} Dashboard

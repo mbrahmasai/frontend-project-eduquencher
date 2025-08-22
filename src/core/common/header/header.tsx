@@ -128,25 +128,27 @@ const Header = () => {
               <i className="isax isax-menu"></i>
             </span>
           </Link>
-          <div className="navbar-logo">
-            <Link className="logo-white header-logo" to={all_routes.homeone}>
-            {location.pathname === '/index'  ?
+          <div className="navbar-logo d-flex align-items-center">
+            <Link className="logo-white header-logo" to={all_routes.homethree}>
+              {location.pathname === '/index'  ?
                 <ImageWithBasePath src="assets/img/logo-white.svg" className="logo" alt="Logo" /> :
                 <ImageWithBasePath src="assets/img/logo.png" className="logo" alt="Logo" />
               }
             </Link>
-            <Link className="logo-dark header-logo" to={all_routes.homeone}>
+            <Link className="logo-dark header-logo" to={all_routes.homethree}>
               <ImageWithBasePath
                 src="assets/img/logo-white.svg"
                 className="logo"
                 alt="Logo"
               />
             </Link>
+            <Explore />
           </div>
+
         </div>
         <div className={`main-menu-wrapper ${isMegaMenu ? 'active' : ''}`}>
           <div className="menu-header">
-            <Link to={all_routes.homeone} className="menu-logo">
+            <Link to={all_routes.homethree} className="menu-logo">
               <ImageWithBasePath src="assets/img/logo.svg" className="img-fluid" alt="Logo" />
             </Link>
             <Link
@@ -158,6 +160,9 @@ const Header = () => {
               <i className="fas fa-times" />
             </Link>
           </div>
+
+          {/* <Explore /> */}
+
           
           <ul className={`main-nav ${isMegaMenu ? 'active' : ''}`}>
             {header.map((mainMenus: any, mainIndex: number) => (
@@ -233,7 +238,6 @@ const Header = () => {
           </ul>
           
         </div>
-          <Explore />
 
         {   
           location.pathname.includes('instructor') ?

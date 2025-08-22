@@ -80,6 +80,13 @@ const InstructorProfileSettings = () => {
       formData.append('isPublic', 'true');
       formData.append('generateThumbnail', 'true');
       formData.append('metadata', JSON.stringify({ description: 'Instructor profile photo' }));
+
+      // Log FormData body before API call
+      console.log('FormData body before upload:',formData);
+      // Array.from(formData.entries()).forEach(pair => {
+      //   console.log(pair[0], pair[1]);
+      // });
+
       // 2. Direct upload to backend
       const uploadRes = await apiService.processUpload(formData, idToken);
 
