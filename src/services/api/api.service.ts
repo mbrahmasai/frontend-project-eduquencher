@@ -316,6 +316,7 @@ class ApiService {
   // Tutor Availability Management APIs
   // =============================
   async getTutorAvailability(params: {
+    is_booked?: boolean;
     start_date?: string;
     end_date?: string;
     subject?: string;
@@ -325,6 +326,7 @@ class ApiService {
     let endpoint = API_ENDPOINTS.tutor.getAvailability;
     if (params) {
       const query = new URLSearchParams();
+      if (params.is_booked !== undefined) query.append('is_booked', String(params.is_booked));
       if (params.start_date) query.append('start_date', params.start_date);
       if (params.end_date) query.append('end_date', params.end_date);
       if (params.subject) query.append('subject', params.subject);
@@ -1098,6 +1100,98 @@ async bookOneOnOneSession(
     return this.request(endpoint, {
       method: 'DELETE',
     }, token);
+  }
+
+
+  // =============================
+  // Referral APIs
+  // =============================
+  async getReferralInfo(token: string) {
+    return this.request(API_ENDPOINTS.referrals.info, {}, token);
+  }
+
+  async applyReferralCode(referralCode: string, token: string) {
+    return this.request(
+      API_ENDPOINTS.referrals.apply,
+      {
+        method: 'POST',
+        body: JSON.stringify({ referral_code: referralCode }),
+      },
+      token
+    );
+  }
+
+  async generateReferralUrl(urlType: string, baseUrl: string, token: string) {
+    return this.request(
+      API_ENDPOINTS.referrals.generateUrl,
+      {
+        method: 'POST',
+        body: JSON.stringify({ url_type: urlType, base_url: baseUrl }),
+      },
+      token
+    );
+  }
+
+  async getReferralCreditsHistory(limit: number, offset: number, token: string) {
+    const endpoint = `${API_ENDPOINTS.referrals.creditsHistory}?limit=${limit}&offset=${offset}`;
+    return this.request(endpoint, {}, token);
+  }
+
+  async getReferralExpiringCredits(daysAhead: number, token: string) {
+    const endpoint = `${API_ENDPOINTS.referrals.creditsExpiring}?days_ahead=${daysAhead}`;
+    return this.request(endpoint, {}, token);
+  }
+
+  async spendReferralCredits(amount: number, purpose: string, sourceId: string, description: string, token: string) {
+    return this.request(
+      API_ENDPOINTS.referrals.creditsSpend,
+      {
+        method: 'POST',
+        body: JSON.stringify({ amount, purpose, source_id: sourceId, description }),
+      },
+      token
+    );
+  }
+
+  async getReferralLeaderboard(limit: number, token: string) {
+    const endpoint = `${API_ENDPOINTS.referrals.leaderboard}?limit=${limit}`;
+    return this.request(endpoint, {}, token);
+  }
+
+  async trackReferralClick(referralCode: string, token: string) {
+    return this.request(
+      API_ENDPOINTS.referrals.trackClick,
+      {
+        method: 'POST',
+        body: JSON.stringify({ referral_code: referralCode }),
+      },
+      token
+    );
+  }
+
+  async checkReferralCode(referralCode: string, token: string) {
+    const endpoint = API_ENDPOINTS.referrals.checkCode.replace(':referral_code', referralCode);
+    return this.request(endpoint, {}, token);
+  }
+
+
+
+
+  // session reviews
+  async createSessionReview(body: any, token: string) {
+    return this.request(API_ENDPOINTS.reviews.createReview, {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }, token);
+  }
+
+
+  async getPaymentHistory(token: string, page = 1, limit = 20) {
+    return this.request(
+      API_ENDPOINTS.payment.history + `?page=${page}&limit=${limit}`,
+      {},
+      token
+    );
   }
 
 }

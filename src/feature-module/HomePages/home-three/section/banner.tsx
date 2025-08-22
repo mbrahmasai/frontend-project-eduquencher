@@ -46,13 +46,17 @@ const Banner = () => {
                                     </p>
                                     <div className="d-flex gap-3 my-5">
                                             <Link
-                                                to="/dummy-category"
+                                                to={{
+                                                    pathname: all_routes.register,
+                                                }}
                                                 className="btn btn-secondary btn-xl"
                                             >
                                                Sign Up for Free
                                             </Link>
                                             <Link
-                                                to="/dummy-category"
+                                                to={{
+                                                    pathname: all_routes.pricingPlan,
+                                                }}
                                                 className="btn btn-primary btn-xl"
                                             >
                                                 Start Learning Now

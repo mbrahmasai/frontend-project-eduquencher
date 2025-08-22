@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Breadcrumb from "../../../core/common/Breadcrumb/breadcrumb";
 import ImageWithBasePath from "../../../core/common/imageWithBasePath";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, Routes, useNavigate } from "react-router-dom";
 import { all_routes } from "../../router/all_routes";
 import { apiService } from "../../../services/api/api.service";
 import { useAuth } from "../../../context/AuthContext";
@@ -56,7 +56,7 @@ function PaymentMethodModal({ open, onClose, onPaymentMethodCreated, plan }: { o
                   <h6 className="mb-2 fw-semibold text-primary">{plan.name}</h6>
                   <div className="mb-2">
                     <span className="fs-2 fw-bold text-dark" style={{ letterSpacing: '1px' }}>
-                      {plan.price ? `${plan.currency}${plan.price}` : 'Price not available'}
+                      {plan.price || plan.price > 0 ? `${plan.currency}${plan.price}` : 'Price not available'}
                     </span>
                     {plan.billing_interval && (
                       <span className="ms-2 text-muted fs-3">/ {plan.billing_interval}</span>
@@ -77,7 +77,7 @@ function PaymentMethodModal({ open, onClose, onPaymentMethodCreated, plan }: { o
                     <h6 className="fw-bold text-black mb-2">NOTE:</h6>
                     <div className="mb-2 text-dark">Cancel anytime by visiting the settings page in your account.</div>
                     <div className="mb-2 text-danger">No refunds or credits for partial subscription periods unless required by law.</div>
-                    <div className="mb-2 text-dark">By clicking “Start subscription” you agree to our Terms and authorize Monthly recurring charges of $2.99/month (plus applicable taxes) starting today.</div>
+                    <div className="mb-2 text-dark">By clicking “Start subscription” you agree to our <Link to={all_routes.termsConditions} className="text-secondary fw-bold">Terms</Link> and authorize Monthly recurring charges of {plan.price}/month (plus applicable taxes) starting today.</div>
                     <div className="mb-2 text-dark">Cancel prior to the start of any future billing periods to avoid future charges.</div>
                   </div>
                 </div>

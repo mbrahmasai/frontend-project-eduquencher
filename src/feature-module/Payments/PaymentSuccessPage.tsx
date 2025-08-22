@@ -1,8 +1,8 @@
 import React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import SubscriptionDetails from "./paymentdetails/SubscriptionDetails";
-import OneOnOneDetails from "./paymentdetails/OneOnOneDetails";
-import GroupDetails from "./paymentdetails/GroupDetails";
+import SubscriptionDetails from "./components/paymentdetails/SubscriptionDetails";
+import OneOnOneDetails from "./components/paymentdetails/OneOnOneDetails";
+import GroupDetails from "./components/paymentdetails/GroupDetails";
 
 const PaymentSuccessPage: React.FC = () => {
   const location = useLocation();
@@ -35,7 +35,7 @@ const PaymentSuccessPage: React.FC = () => {
         <SubscriptionDetails subscriptionresponse={subscriptionresponse} />
       )}
       {paymentType === "1on1" && (
-        <OneOnOneDetails costDetails={costDetails} bookingDetails={bookingDetails} />
+        <OneOnOneDetails costDetails={costDetails} bookingDetails={costDetails} />
       )}
       {paymentType === "group" && (
         <GroupDetails session={session} />

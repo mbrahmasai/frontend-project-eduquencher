@@ -80,11 +80,12 @@ const staticBlogDetail2 = () => (
 
             <h3 className="text-xl font-semibold">Here’s What You Get as an Early Adopter:</h3>
             <ul className="list-disc list-inside space-y-1">
-                <li>Access to the Career Studio and other tools before the public launch</li>
-                <li>Premium features are unlocked at no cost during the early period</li>
-                <li>Earn a $10 referral bonus for every new user you bring</li>
-                <li>Recognition as a founding user in our growing learning community</li>
-                <li>Have a say in shaping what comes next on EduQuencher</li>
+            <p>If you’re one of the first 100 households to join on Launch Day, you’ll get:</p>
+                <li>3 months for free subscription for all learners and tutors.</li>
+                <li>A $10 credit per friend/learner you refer.</li>
+                <li>Gift cards for Providing feedback/testimonials.</li>
+                <li>And if you’re a tutor — 90% of the earnings for your first few classes.</li>
+                <li>So don’t wait — early adopter spots are limited. Go to EduQuencher.com right now and grab your 3 months free starting today.</li>
             </ul>
 
             <p>Help build a smarter learning platform and get rewarded while doing it.</p>

@@ -63,11 +63,12 @@ const StaticBlogDetail = () => (
 
                 <h3 className="text-xl font-semibold">Why You Should Join the Early Access Program:</h3>
                 <ul className="list-disc list-inside space-y-1">
-                    <li>Get exclusive early access to features</li>
-                    <li>Use premium features for free during early access</li>
-                    <li>Influence new updates with your feedback</li>
-                    <li>Earn $10 per referral, with bonuses for 2+</li>
-                    <li>Be recognized as a founding member</li>
+                <p>If you’re one of the first 100 households to join on Launch Day, you’ll get:</p>   
+                    <li>3 months for free subscription for all learners and tutors.</li>
+                    <li>A $10 credit per friend/learner you refer.</li>
+                    <li>Gift cards for Providing feedback/testimonials.</li>
+                    <li>And if you’re a tutor — 90% of the earnings for your first few classes.</li>
+                    <li>So don’t wait — early adopter spots are limited. Go to EduQuencher.com right now and grab your 3 months free starting today.</li>
                 </ul>
 
             </section>

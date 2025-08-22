@@ -49,15 +49,15 @@ const Master = () => {
                                             Whether you're new to online education or looking for something more flexible, EduQuencher delivers value, quality, and convenience.
                                         </p>
                                         <div className="d-flex gap-3">
-                                            <Link
+                                            {/* <Link
                                                 to={all_routes.courseList}
                                                 className="btn btn-secondary btn-xl"
                                             >
                                                 Explore Skill-Based Courses
-                                            </Link>
+                                            </Link> */}
                                             <Link
                                                 to={all_routes.pricingPlan}
-                                                className="btn btn-primary btn-xl"
+                                                className="btn btn-secondary btn-xl"
                                             >
                                                 View Subscription Plans
                                             </Link>
@@ -93,17 +93,19 @@ const Master = () => {
                                         </p>
                                         <div className="d-flex gap-3">
                                             <Link
-                                                to="/dummy-category"
+                                                to={{
+                                                    pathname: all_routes.pricingPlan,
+                                                }}
                                                 className="btn btn-secondary btn-xl"
                                             >
                                                 Start Learning Now
                                             </Link>
-                                            <Link
+                                            {/* <Link
                                                 to="/dummy-category"
                                                 className="btn btn-primary btn-xl"
                                             >
                                                 Browse Courses
-                                            </Link>
+                                            </Link> */}
                                         </div>
                                     </div>
                                     <div className="col-lg-6 d-flex align-items-center justify-content-center">
@@ -134,7 +136,9 @@ const Master = () => {
                                 </p>
                                 <div>
                                     <Link
-                                        to="/dummy-category"
+                                        to={{
+                                            pathname: all_routes.about_us,
+                                        }}
                                         className="btn btn-secondary btn-xl m-3"
                                     >
                                         Learn More About Us
@@ -188,17 +192,20 @@ const Master = () => {
                                         </ul>
                                         <div className="d-flex gap-3">
                                             <Link
-                                                to="/dummy-category"
+                                                to={{
+                                                    pathname: all_routes.pricingPlan,
+                                                }}
                                                 className="btn btn-secondary btn-xl"
+                                                title="Subscribe to Tutor Subscription"
                                             >
                                                 Become a Tutor
                                             </Link>
-                                            <Link
+                                            {/* <Link
                                                 to="/dummy-category"
                                                 className="btn btn-primary btn-xl"
                                             >
                                                 List Your Course
-                                            </Link>
+                                            </Link> */}
                                         </div>
                                     </div>
                                     {/* /Master skills Content */}
@@ -262,15 +269,17 @@ const Master = () => {
                                             stay focused on results.
                                         </p>
                                         <div className="d-flex gap-3">
-                                            <Link
+                                            {/* <Link
                                                 to="/dummy-category"
                                                 className="btn btn-secondary btn-xl"
                                             >
                                                 Find a Tutor Online
-                                            </Link>
+                                            </Link> */}
                                             <Link
-                                                to="/dummy-category"
-                                                className="btn btn-primary btn-xl"
+                                                to={{
+                                                    pathname: all_routes.instructorGrid,
+                                                }}
+                                                className="btn btn-secondary btn-xl"
                                             >
                                                 Browse Tutors
                                             </Link>
@@ -323,7 +332,7 @@ const Master = () => {
                                                 Gain verified credentials
                                             </li>
                                         </ul>
-                                        <div className="d-flex gap-3">
+                                        {/* <div className="d-flex gap-3">
                                             <Link
                                                 to="/dummy-category"
                                                 className="btn btn-secondary btn-xl"
@@ -336,7 +345,7 @@ const Master = () => {
                                             >
                                                 Get Certified
                                             </Link>
-                                        </div>
+                                        </div> */}
                                     </div>
                                     {/* /Master skills Content */}
                                     {/* Master skills Image */}
@@ -412,15 +421,17 @@ const Master = () => {
                                             from start to finish.
                                         </p>
                                         <div className="d-flex gap-3">
-                                            <Link
+                                            {/* <Link
                                                 to="/dummy-category"
                                                 className="btn btn-secondary btn-xl"
                                             >
                                                 Browse Courses
-                                            </Link>
+                                            </Link> */}
                                             <Link
-                                                to="/dummy-category"
-                                                className="btn btn-primary btn-xl"
+                                                to={{
+                                                    pathname: all_routes.register,
+                                                }}
+                                                className="btn btn-secondary btn-xl"
                                             >
                                                 Join Our Community
                                             </Link>
@@ -475,15 +486,17 @@ const Master = () => {
                                             outcomes.
                                         </p>
                                         <div className="d-flex gap-3">
-                                            <Link
+                                            {/* <Link
                                                 to="/dummy-category"
                                                 className="btn btn-secondary btn-xl"
                                             >
                                                 Join Our Community
-                                            </Link>
+                                            </Link> */}
                                             <Link
-                                                to="/dummy-category"
-                                                className="btn btn-primary btn-xl"
+                                                to={{
+                                                    pathname: all_routes.blogDetailsRightSidebar,
+                                                }}
+                                                className="btn btn-secondary btn-xl"
                                             >
                                                 See What’s New
                                             </Link>
@@ -561,16 +574,20 @@ const Master = () => {
                                         </p>
                                         <div className="d-flex gap-3">
                                             <Link
-                                                to="/dummy-category"
+                                                to={{
+                                                    pathname: all_routes.pricingPlan,
+                                                }}
                                                 className="btn btn-secondary btn-xl"
                                             >
                                                 View Family Plans
                                             </Link>
                                             <Link
-                                                to="/dummy-category"
+                                                to={{
+                                                    pathname: all_routes.pricingPlan,
+                                                }}
                                                 className="btn btn-primary btn-xl"
                                             >
-                                                Start Free
+                                                Start Free Trial
                                             </Link>
                                         </div>
                                     </div>
@@ -704,7 +721,7 @@ const Master = () => {
 
                                         <div className="d-flex justify-content-start">
                                             <Link
-                                                to="/dummy-category"
+                                                to={`${all_routes.about_us}#our-values`}
                                                 className="btn btn-secondary btn-xl"
                                             >
                                                 Learn More About Our Values
@@ -805,7 +822,7 @@ const Master = () => {
                                             users spend more time learning and less time managing
                                             logistics.
                                         </p>
-                                        <div className="d-flex gap-3">
+                                        {/* <div className="d-flex gap-3">
                                             <Link
                                                 to="/dummy-category"
                                                 className="btn btn-secondary btn-xl"
@@ -830,7 +847,7 @@ const Master = () => {
                                             >
                                                 Get Certified
                                             </Link>
-                                        </div>
+                                        </div> */}
                                     </div>
                                 </div>
                             </div>
@@ -1428,29 +1445,33 @@ const Master = () => {
                                         </div>
                                         <div className="d-flex gap-3">
                                             <Link
-                                                to="/dummy-category"
+                                                to={{
+                                                    pathname: all_routes.pricingPlan,
+                                                }}
                                                 className="btn btn-secondary btn-xl"
                                             >
                                                 Start Learning Now
                                             </Link>
-                                            <Link
+                                            {/* <Link
                                                 to="/dummy-category"
                                                 className="btn btn-primary btn-xl"
                                             >
                                                 Become a Tutor
-                                            </Link>{" "}
+                                            </Link>{" "} */}
                                             <Link
-                                                to="/dummy-category"
-                                                className="btn btn-secondary btn-xl"
+                                                to={{
+                                                    pathname: all_routes.instructorGrid,
+                                                }}
+                                                className="btn btn-primary btn-xl"
                                             >
                                                 Find a Tutor Online
                                             </Link>
-                                            <Link
+                                            {/* <Link
                                                 to="/dummy-category"
                                                 className="btn btn-primary btn-xl"
                                             >
                                                 Explore Courses
-                                            </Link>
+                                            </Link> */}
                                         </div>
                                     </div>
                                 </div>

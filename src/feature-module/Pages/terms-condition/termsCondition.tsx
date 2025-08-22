@@ -1203,7 +1203,7 @@ const TermsCondition = () => {
                 apply when you use the EduQuencher Site or third-party products
                 or services.
               </p>
-              <hr className="my-5" />
+              {/* <hr className="my-5" />
               <h2 className="fw-bold mb-3">Tutor Terms and Agreement</h2>
               <p className="mb-3">
                 This legally binding agreement ("Agreement") is made between you
@@ -1435,8 +1435,8 @@ const TermsCondition = () => {
                 you and EduQuencher regarding your use of the platform. It
                 supersedes all prior agreements or understandings, whether
                 written or oral.
-              </p>
-              <div className="alert alert-info fw-bold my-4">
+              </p> */}
+              {/* <div className="alert alert-info fw-bold my-4">
                 <div className="mb-2 d-flex align-items-start">
                   <input
                     type="checkbox"
@@ -1507,11 +1507,11 @@ const TermsCondition = () => {
                     />
                   </div>
                 </div>
-              </div>
+              </div> */}
             </div>
 
             {/* Tutor Payment Policy Section */}
-            <div className="col-xl-8 mx-auto">
+            {/* <div className="col-xl-8 mx-auto">
               <hr className="my-5" />
               <h2 className="fw-bold mb-3">EduQuencher Tutor Payment Policy</h2>
               <h3 className="mb-3">
@@ -1596,7 +1596,7 @@ const TermsCondition = () => {
                 </li>
               </ul>
 
-            </div>
+            </div> */}
           </div>
         </div>
       </div>

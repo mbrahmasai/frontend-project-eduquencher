@@ -129,6 +129,10 @@ import MyLearnerBookings from "../Main/Learner/MyLearnerBookings";
 import ProfessionalDashboard from "../Professional/professionalDashboard";
 import YoodliPaymentPage from "../Professional/YoodliPaymentPage";
 import Careers from "../Main/careers/careers";
+import CreateTicket from "../Main/createticket";
+import Transactions from "../Main/transactions/transactions";
+import MyTutorSessions from "../Main/Tutor/MyTutorSessions";
+import TutorBookings from "../Main/Tutor/TutorBookings";
 
 const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY!);
 
@@ -874,6 +878,16 @@ export const privateRoutes = [
     element: <MyLearnerBookings />,
     route: Route,
   },
+  {
+    path: routes.getmytutorbookings,
+    element: <TutorBookings />,
+    route: Route,
+  },
+  {
+    path: routes.getmytutorsessions,
+    element: <MyTutorSessions />,
+    route: Route,
+  },
 
   // Professional
   {
@@ -890,6 +904,17 @@ export const privateRoutes = [
     {
     path: routes.careers,
     element: <Careers />,
+    route: Route,
+  },
+  {
+    path: routes.support,
+    element: <CreateTicket />,
+    route: Route,
+  },
+  // Transactions
+  {
+    path: routes.transactions,
+    element: <Transactions />,
     route: Route,
   },
 

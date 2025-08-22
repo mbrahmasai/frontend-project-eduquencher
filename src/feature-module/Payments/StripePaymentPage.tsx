@@ -6,9 +6,9 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { all_routes } from "../router/all_routes";
 import apiService from "../../services/api/api.service";
 import { useAuth } from "../../context/AuthContext";
-import SubscriptionDetails from "./paymentdetails/SubscriptionDetails";
-import OneOnOneDetails from "./paymentdetails/OneOnOneDetails";
-import GroupDetails from "./paymentdetails/GroupDetails";
+import SubscriptionDetails from "./components/paymentdetails/SubscriptionDetails";
+import OneOnOneDetails from "./components/paymentdetails/OneOnOneDetails";
+import GroupDetails from "./components/paymentdetails/GroupDetails";
 
 const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY!);
 
@@ -59,6 +59,8 @@ const StripePaymentPage: React.FC = () => {
         console.error("Booking error:", res.error);
       }
       console.log("Booking Response:", res);
+      navigate(all_routes.paymentSuccess, { state: { paymentIntentId, totalAmount, currency, costDetails, paymentType: '1on1' } });
+
     } else {
 
         try {
@@ -73,13 +75,15 @@ const StripePaymentPage: React.FC = () => {
           );
       
           if (response.success) {
-            navigate(all_routes.sessionConfirmation, {
-              state: {
-                bookingStatus: "success",
-                bookingReference: response.data.booking.booking_reference,
-                course: session
-              }
-            });
+    navigate(all_routes.paymentSuccess, { state: { paymentIntentId, totalAmount, currency, bookingDetails } });
+
+            // navigate(all_routes.sessionConfirmation, {
+            //   state: {
+            //     bookingStatus: "success",
+            //     bookingReference: response.data.booking.booking_reference,
+            //     course: session
+            //   }
+            // });
           } else {
             navigate(all_routes.sessionConfirmation, {
               state: {
@@ -100,7 +104,6 @@ const StripePaymentPage: React.FC = () => {
           });
         }
       };
-    navigate(all_routes.paymentSuccess, { state: { paymentIntentId, totalAmount, currency, bookingDetails } });
   };
 
   return (

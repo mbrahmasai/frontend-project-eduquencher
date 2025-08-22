@@ -23,8 +23,11 @@ type Question = {
     | "radio"
     | "drop-down"
     | "file"
-    | "calendar";
+    | "calendar"
+    | "image";
   options?: QuestionOption[];
+  value?: string; // Add this line to support image questions
+  label?: string; // Add this line to fix the error
 };
 
 interface QuestionnaireProps {
@@ -175,7 +178,6 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onCompl
       .map((q: Question, qIdx: number): Answer => {
         const key: string | number = q.id ?? qIdx;
         let answer: any = allAnswers[sectionIdx]?.[key];
-        // For multi-select, join array to string
         if (Array.isArray(answer)) answer = answer.join(", ");
         return {
           questionId: q.id as string | number,
@@ -199,6 +201,193 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onCompl
 
   const handlePrev = () => {
     setCurrentStep(currentStep - 1);
+  };
+
+  // Render question based on type
+  const renderQuestion = (question: Question) => {
+    const sectionIdx = currentStep - 1;
+    const key = question.id ?? 0;
+    const error = requiredErrors[sectionIdx]?.[key];
+
+    switch (question.type) {
+      case "text":
+        return (
+          <>
+            <input
+              type="text"
+              className="form-control"
+              placeholder={question.text || "Enter text"}
+              title={question.text}
+              value={allAnswers[sectionIdx]?.[key] || ""}
+              onChange={e => handleInputChange(sectionIdx, key, e.target.value)}
+            />
+            {error && <div className="text-danger small mt-1">This field is required.</div>}
+          </>
+        );
+      case "calendar":
+        return (
+          <>
+            <input
+              type="datetime-local"
+              className="form-control"
+              placeholder={question.text || "Select date"}
+              title={question.text}
+              value={allAnswers[sectionIdx]?.[key] || ""}
+              onChange={e => handleInputChange(sectionIdx, key, e.target.value)}
+            />
+            {error && <div className="text-danger small mt-1">This field is required.</div>}
+          </>
+        );
+      case "number":
+        return (
+          <>
+            <input
+              type="number"
+              className="form-control"
+              placeholder={question.text || "Enter number"}
+              title={question.text}
+              value={allAnswers[sectionIdx]?.[key] || ""}
+              onChange={e => handleInputChange(sectionIdx, key, e.target.value)}
+            />
+            {error && <div className="text-danger small mt-1">This field is required.</div>}
+          </>
+        );
+      case "textarea":
+        return (
+          <div className="col-12 mb-3">
+            <div className="input-block">
+              <textarea
+                className="form-control"
+                placeholder={question.text || "Enter your answer"}
+                title={question.text}
+                rows={5}
+                value={allAnswers[sectionIdx]?.[key] || ""}
+                onChange={e => handleInputChange(sectionIdx, key, e.target.value)}
+              />
+              {error && <div className="text-danger small mt-1">This field is required.</div>}
+            </div>
+          </div>
+        );
+      case "multi-select":
+        return (
+          <>
+            <div className="d-flex flex-wrap gap-2">
+              {(question.options || []).map((opt: QuestionOption, optIdx: number) => {
+                const checked = (allAnswers[sectionIdx]?.[key] || []).includes(opt.value);
+                return (
+                  <div key={optIdx} className="form-check form-check-inline">
+                    <input
+                      className="form-check-input"
+                      type="checkbox"
+                      id={`multi-checkbox-${sectionIdx}-${optIdx}`}
+                      value={opt.value}
+                      name={`multi-checkbox-${sectionIdx}-${optIdx}`}
+                      checked={checked}
+                      onChange={e => {
+                        const prev = allAnswers[sectionIdx]?.[key] || [];
+                        let newArr;
+                        if (e.target.checked) {
+                          newArr = [...prev, opt.value];
+                        } else {
+                          newArr = prev.filter((v: any) => v !== opt.value);
+                        }
+                        handleInputChange(sectionIdx, key, newArr);
+                      }}
+                    />
+                    <label className="form-check-label" htmlFor={`multi-checkbox-${sectionIdx}-${optIdx}`}>{opt.label}</label>
+                  </div>
+                );
+              })}
+            </div>
+            {error && <div className="text-danger small mt-1">This field is required.</div>}
+          </>
+        );
+      case "radio":
+        return (
+          <>
+            <div>
+              {(question.options || []).map((opt: QuestionOption, optIdx: number) => (
+                <div key={optIdx} className="form-check">
+                  <input
+                    className="form-check-input"
+                    type="radio"
+                    name={`radio-${sectionIdx}-${optIdx}`}
+                    value={opt.value}
+                    id={`radio-${sectionIdx}-${optIdx}`}
+                    checked={allAnswers[sectionIdx]?.[key] === opt.value}
+                    onChange={e => handleInputChange(sectionIdx, key, opt.value)}
+                  />
+                  <label className="form-check-label" htmlFor={`radio-${sectionIdx}-${optIdx}`}>{opt.label}</label>
+                </div>
+              ))}
+            </div>
+            {error && <div className="text-danger small mt-1">This field is required.</div>}
+          </>
+        );
+      case "drop-down":
+        return (
+          <div className="position-relative">
+            <select
+              className="form-control pe-5"
+              id={`dropdown-${sectionIdx}-${key}`}
+              aria-label={question.text}
+              value={allAnswers[sectionIdx]?.[key] || ""}
+              onChange={e => handleInputChange(sectionIdx, key, e.target.value)}
+              style={{ appearance: 'none', WebkitAppearance: 'none', MozAppearance: 'none' }}
+            >
+              <option value="">Select</option>
+              {(question.options || []).map((opt: QuestionOption, optIdx: number) => (
+                <option key={optIdx} value={opt.value}>{opt.label}</option>
+              ))}
+            </select>
+            {/* Dropdown arrow icon (Unicode) */}
+            <span style={{ position: 'absolute', right: 16, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', fontSize: '1.25rem', color: '#6c757d' }}>
+              ▼
+            </span>
+            {error && <div className="text-danger small mt-1">This field is required.</div>}
+          </div>
+        );
+      case "file":
+        return (
+          <div className="input-block">
+            <label className="form-label" htmlFor={`file-${sectionIdx}-${key}`}>
+              {question.text}
+              {question.is_required && (
+                <span className="text-danger ms-1">*</span>
+              )}
+            </label>
+            <div className="d-flex align-items-center gap-2">
+              <input
+                type="file"
+                className="form-control"
+                id={`file-${sectionIdx}-${key}`}
+                title={question.text}
+                style={{ maxWidth: "70%" }}
+                onChange={e => handleInputChange(sectionIdx, key, e.target.files?.[0] || null)}
+              />
+              <label htmlFor={`file-${sectionIdx}-${key}`} className="btn btn-outline-secondary mb-0" style={{ cursor: "pointer" }}>
+                Upload
+              </label>
+            </div>
+            <small className="text-muted">Accepted formats: PDF, DOC, JPG, PNG, etc.</small>
+            {error && <div className="text-danger small mt-1">This field is required.</div>}
+          </div>
+        );
+      case "image":
+        // Use image URL from first option's value if available
+        const imageUrl = question.options && question.options.length > 0 ? question.options[0].value : '';
+        return (
+          <div className="mb-3">
+            {imageUrl ? (
+              <img src={imageUrl} alt={question.text || 'Question Image'} className="img-fluid rounded shadow" style={{ maxWidth: '100%', height: 'auto' }} />
+            ) : (
+              <span className="text-muted">No image available</span>
+            )}
+          </div>
+        );
+      default:
+        return null;
+    }
   };
 
   return (
@@ -255,11 +444,10 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onCompl
                         <div className="row">
                           {(sections[currentStep - 1]?.questions || []).map(
                             (q: Question, qIdx: number) => {
-                              const sectionIdx = currentStep - 1;
-                              const key = q.id ?? qIdx;
-                              const error = requiredErrors[sectionIdx]?.[key];
+                              // If section title is 'Agree Terms', use full width column
+                              const isAgreeTerms = (sections[currentStep - 1]?.section?.title || '').toLowerCase().includes('agree terms');
                               return (
-                                <div key={qIdx} className="col-md-6 mb-3">
+                                <div key={qIdx} className={isAgreeTerms ? 'col-12 mb-3' : 'col-md-6 mb-3'}>
                                   <div className="input-block">
                                     {/* Render label only once for all types except file */}
                                     {q.type !== "file" && (
@@ -270,156 +458,7 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onCompl
                                         )}
                                       </label>
                                     )}
-                                    {q.type === "text" && (
-                                      <>
-                                        <input
-                                          type="text"
-                                          className="form-control"
-                                          placeholder={q.text || "Enter text"}
-                                          title={q.text}
-                                          value={allAnswers[sectionIdx]?.[key] || ""}
-                                          onChange={e => handleInputChange(sectionIdx, key, e.target.value)}
-                                        />
-                                        {error && <div className="text-danger small mt-1">This field is required.</div>}
-                                      </>
-                                    )}
-                                    {q.type === "calendar" && (
-                                      <>
-                                        <input
-                                          type="datetime-local"
-                                          className="form-control"
-                                          placeholder={q.text || "Select date"}
-                                          title={q.text}
-                                          value={allAnswers[sectionIdx]?.[key] || ""}
-                                          onChange={e => handleInputChange(sectionIdx, key, e.target.value)}
-                                        />
-                                        {error && <div className="text-danger small mt-1">This field is required.</div>}
-                                      </>
-                                    )}
-                                    {q.type === "number" && (
-                                      <>
-                                        <input
-                                          type="number"
-                                          className="form-control"
-                                          placeholder={q.text || "Enter number"}
-                                          title={q.text}
-                                          value={allAnswers[sectionIdx]?.[key] || ""}
-                                          onChange={e => handleInputChange(sectionIdx, key, e.target.value)}
-                                        />
-                                        {error && <div className="text-danger small mt-1">This field is required.</div>}
-                                      </>
-                                    )}
-                                    {q.type === "textarea" && (
-                                      <div className="col-12 mb-3">
-                                        <div className="input-block">
-                                          <textarea
-                                            className="form-control"
-                                            placeholder={q.text || "Enter your answer"}
-                                            title={q.text}
-                                            rows={5}
-                                            value={allAnswers[sectionIdx]?.[key] || ""}
-                                            onChange={e => handleInputChange(sectionIdx, key, e.target.value)}
-                                          />
-                                          {error && <div className="text-danger small mt-1">This field is required.</div>}
-                                        </div>
-                                      </div>
-                                    )}
-                                    {q.type === "multi-select" && (
-                                      <>
-                                        <div className="d-flex flex-wrap gap-2">
-                                          {(q.options || []).map((opt: QuestionOption, optIdx: number) => {
-                                            const checked = (allAnswers[sectionIdx]?.[key] || []).includes(opt.value);
-                                            return (
-                                              <div key={optIdx} className="form-check form-check-inline">
-                                                <input
-                                                  className="form-check-input"
-                                                  type="checkbox"
-                                                  id={`multi-checkbox-${sectionIdx}-${qIdx}-${optIdx}`}
-                                                  value={opt.value}
-                                                  name={`multi-checkbox-${sectionIdx}-${qIdx}`}
-                                                  checked={checked}
-                                                  onChange={e => {
-                                                    const prev = allAnswers[sectionIdx]?.[key] || [];
-                                                    let newArr;
-                                                    if (e.target.checked) {
-                                                      newArr = [...prev, opt.value];
-                                                    } else {
-                                                      newArr = prev.filter((v: any) => v !== opt.value);
-                                                    }
-                                                    handleInputChange(sectionIdx, key, newArr);
-                                                  }}
-                                                />
-                                                <label className="form-check-label" htmlFor={`multi-checkbox-${sectionIdx}-${qIdx}-${optIdx}`}>{opt.label}</label>
-                                              </div>
-                                            );
-                                          })}
-                                        </div>
-                                        {error && <div className="text-danger small mt-1">This field is required.</div>}
-                                      </>
-                                    )}
-                                    {q.type === "radio" && (
-                                      <>
-                                        <div>
-                                          {(q.options || []).map((opt: QuestionOption, optIdx: number) => (
-                                            <div key={optIdx} className="form-check">
-                                              <input
-                                                className="form-check-input"
-                                                type="radio"
-                                                name={`radio-${sectionIdx}-${qIdx}`}
-                                                value={opt.value}
-                                                id={`radio-${sectionIdx}-${qIdx}-${optIdx}`}
-                                                checked={allAnswers[sectionIdx]?.[key] === opt.value}
-                                                onChange={e => handleInputChange(sectionIdx, key, opt.value)}
-                                              />
-                                              <label className="form-check-label" htmlFor={`radio-${sectionIdx}-${qIdx}-${optIdx}`}>{opt.label}</label>
-                                            </div>
-                                          ))}
-                                        </div>
-                                        {error && <div className="text-danger small mt-1">This field is required.</div>}
-                                      </>
-                                    )}
-                                    {q.type === "drop-down" && (
-                                      <>
-                                        <select
-                                          className="form-control"
-                                          id={`dropdown-${sectionIdx}-${qIdx}`}
-                                          aria-label={q.text}
-                                          value={allAnswers[sectionIdx]?.[key] || ""}
-                                          onChange={e => handleInputChange(sectionIdx, key, e.target.value)}
-                                        >
-                                          <option value="">Select</option>
-                                          {(q.options || []).map((opt: QuestionOption, optIdx: number) => (
-                                            <option key={optIdx} value={opt.value}>{opt.label}</option>
-                                          ))}
-                                        </select>
-                                        {error && <div className="text-danger small mt-1">This field is required.</div>}
-                                      </>
-                                    )}
-                                    {q.type === "file" && (
-                                      <div className="input-block">
-                                        <label className="form-label" htmlFor={`file-${sectionIdx}-${qIdx}`}>
-                                          {q.text}
-                                          {q.is_required && (
-                                            <span className="text-danger ms-1">*</span>
-                                          )}
-                                        </label>
-                                        <div className="d-flex align-items-center gap-2">
-                                          <input
-                                            type="file"
-                                            className="form-control"
-                                            id={`file-${sectionIdx}-${qIdx}`}
-                                            title={q.text}
-                                            style={{ maxWidth: "70%" }}
-                                            onChange={e => handleInputChange(sectionIdx, key, e.target.files?.[0] || null)}
-                                          />
-                                          <label htmlFor={`file-${sectionIdx}-${qIdx}`} className="btn btn-outline-secondary mb-0" style={{ cursor: "pointer" }}>
-                                            Upload
-                                          </label>
-                                        </div>
-                                        <small className="text-muted">Accepted formats: PDF, DOC, JPG, PNG, etc.</small>
-                                        {error && <div className="text-danger small mt-1">This field is required.</div>}
-                                      </div>
-                                    )}
+                                    {renderQuestion(q)}
                                   </div>
                                 </div>
                               );

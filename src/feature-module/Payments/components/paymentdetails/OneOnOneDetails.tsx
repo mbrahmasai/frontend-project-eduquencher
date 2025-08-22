@@ -82,14 +82,14 @@ const OneOnOneDetails: React.FC<OneOnOneDetailsProps> = ({ costDetails, bookingD
           </div>
         </div>
         {/* Booking Details if available */}
-        {bookingDetails && (
+        {/* {bookingDetails && (
           <div className="card mb-3">
             <div className="card-body">
               <strong>Booking Details:</strong>
               <pre className="bg-light p-2 rounded">{JSON.stringify(bookingDetails, null, 2)}</pre>
             </div>
           </div>
-        )}
+        )} */}
         {/* Policies */}
         <div className="card">
           <div className="card-body">

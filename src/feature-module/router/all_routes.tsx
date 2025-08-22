@@ -147,7 +147,7 @@ export const all_routes = {
 
     // Main app pages
     message : "/messages",
-    dashboard: "/dashboard",
+  
     explore : "/explore",
     requestTutor: "/request-tutor",
     dashboardSettings: "/dashboard/settings",
@@ -188,6 +188,8 @@ export const all_routes = {
 
     // my tutor data
     getallmytutorprofiles: '/my/tutor/profiles',
+    getmytutorbookings: '/tutor/bookings',
+    getmytutorsessions: '/my/tutor/sessions',
 
     // my learner data
     getmylearnerbookings: '/my/learner/bookings',
@@ -195,4 +197,12 @@ export const all_routes = {
     // professional
     professionalDashboard: "/professional/dashboard",
     yoodliPaymentPage: "/professional/yoodli-ai/payment",
+
+    // support
+    support: "/support",
+
+    // Transactions
+    transactions: '/transactions',
+
+    
 };

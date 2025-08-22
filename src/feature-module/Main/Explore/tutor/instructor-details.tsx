@@ -56,12 +56,14 @@ const InstructorDetails = () => {
       const start_date = firstDayOfMonth.toISOString().split('T')[0];
       const end_date = lastDayOfMonth.toISOString().split('T')[0];
       const params = {
+        is_booked: false,
         start_date,
         end_date,
         view: 'calendar',
       };
       try {
         const res = await apiService.getTutorAvailabilityCalendar(tutorId, params, idToken);
+        console.log('availability',res)
         setAvailability(res.data || res);
       } catch (err) { }
     };

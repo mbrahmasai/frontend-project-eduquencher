@@ -192,9 +192,7 @@ export interface ApiEndpoints {
     yoodliCreatePaymentIntent: string;
     yoodliConfirmPayment: string;
   };
-}
-
-  s3: {
+    s3: {
     generatePresignedUrl: string;
     confirmUpload: string;
     processUpload: string;
@@ -202,7 +200,26 @@ export interface ApiEndpoints {
     downloadUrl: string;
     deleteFile: string;
   };
-}
+  referrals: {
+    info: string;
+    apply: string;
+    generateUrl: string;
+    creditsHistory: string;
+    creditsExpiring: string;
+    creditsSpend: string;
+    leaderboard: string;
+    trackClick: string;
+    checkCode: string;
+  };
+  reviews:{
+    createReview: '/user/booking/reviews', // POST
+  };
+    payment: {
+    history: string;
+  };
+
+};
+
 
 // Get current environment configuration
 const getCurrentEnvironment = () => {
@@ -326,13 +343,14 @@ export const API_ENDPOINTS: ApiEndpoints = {
     deletemyprofile: '/user/booking/tutor/profile/:id', // DELETE
 
 
+
     // TUTOR AVAILABILITY MANAGEMENT
     getAvailability: '/user/booking/tutor/availability', // GET (query params)
     createAvailability: '/user/booking/tutor/availability', // POST
 
+
     // TUTOR BOOKING MANAGEMENT
     getBookings: '/user/booking/tutor/bookings', // GET
-
     details: "/booking/tutor/profile",
     filterOptions: "/tutors/filters",
     getProfileById: "/user/booking/learner/tutors/:id",
@@ -343,6 +361,7 @@ export const API_ENDPOINTS: ApiEndpoints = {
   learner: {
     // LEARNER TUTOR DISCOVERY
     browseTutors: '/user/booking/learner/tutors', // GET (query params)
+
 
     // DETAILED TUTOR INFORMATION
     basicTutorProfile: '/user/booking/learner/tutors/:tutor_id', // GET
@@ -380,12 +399,12 @@ export const API_ENDPOINTS: ApiEndpoints = {
     getProfiles: '/user/explore/tutors/profiles', // GET
   },
 
-  navigation:{
-    sidenavigation:'/user/navigation?navType=side',
-    topnavigation:'/user/navigation?navType=top'
+  navigation: {
+    sidenavigation: '/user/navigation?navType=side',
+    topnavigation: '/user/navigation?navType=top'
   },
 
-  subscribe:{
+  subscribe: {
     subscribePlan: '/user/recurring/subscribe-recurring', // POST
     verifySubscription: '/user/subscription-details', // GET
   },
@@ -429,8 +448,43 @@ export const API_ENDPOINTS: ApiEndpoints = {
     oneononeSessionPaymentIntent: "/user/booking/learner/booking/create-payment-intent",
     oneononeConfirmBooking: "/user/booking/learner/booking/confirm-payment",
   },
+  professional: {
+    services: '/user/professional/professional/services', // GET
+    myServices: '/user/professional/professional/my-services', // GET
+    servicePayment: '/user/professional/professional/service-payment', // POST
+    yoodliCalculateCost: '/user/professional/professional/yoodli/calculate-cost', // POST
+    yoodliCreatePaymentIntent: '/user/professional/professional/yoodli/create-payment-intent', // POST
+    yoodliConfirmPayment: '/user/professional/professional/yoodli/confirm-payment', // POST
+  },
+  s3: {
+    generatePresignedUrl: '/api/upload/presigned-url',
+    confirmUpload: '/api/upload/confirm-upload',
+    processUpload: '/api/upload/process-upload',
+    myFiles: '/api/upload/my-files',
+    downloadUrl: '/api/upload/download-url',
+    deleteFile: '/api/upload/delete/:fileKey',
+  },
+
+  referrals: {
+    info: '/referral/info',
+    apply: '/referral/apply',
+    generateUrl: '/referral/generate-url',
+    creditsHistory: '/referral/credits/history',
+    creditsExpiring: '/referral/credits/expiring',
+    creditsSpend: '/referral/credits/spend',
+    leaderboard: '/referral/leaderboard',
+    trackClick: '/referral/track-click',
+    checkCode: '/referral/check-code/:referral_code',
+  },
 
 
+  reviews: {
+    createReview: '/user/booking/reviews', // POST
+  },
+
+  payment: {
+    history: '/user/booking/learner/payments/history', 
+  },
 };
 
 // Utility function to replace path parameters

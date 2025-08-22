@@ -1,6 +1,7 @@
 import React from "react";
 import ImageWithBasePath from "../../../../core/common/imageWithBasePath";
 import { Link } from "react-router-dom";
+import { all_routes } from "../../../router/all_routes";
 
 const Master = () => {
   return (
@@ -210,51 +211,81 @@ const Master = () => {
               </div>
             </div>
             <hr className="border my-5" />
-            {/* What We Stand For - Content Only Section */}
+            {/* What EduQuencher Offers - Content Section */}
             <div className="skills-item bg-light rounded-4 p-5 mt-5">
               <div className="skills-wrap">
                 <div className="row align-items-center">
                   <div className="col-12" data-aos="fade-up">
-                    <h2>What EduQuencher Offers </h2>
-                    <p>
-                      We offer a complete set of tools for learning and
-                      teaching:
-                    </p>
-                    <ul className="list-unstyled heading-color mb-4">
-                      <li className="d-flex mb-3">
-                        <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
-                        Live and recorded classes
-                      </li>
-                      <li className="d-flex mb-3">
-                        <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
-                        On-demand video lessons
-                      </li>
-                      <li className="d-flex mb-3 aos-init">
-                        <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
-                        One-on-one online tutoring
-                      </li>
-                      <li className="d-flex mb-3 aos-init">
-                        <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
-                        Group projects and discussions
-                      </li>
-                      <li className="d-flex mb-3 aos-init">
-                        <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
-                        Practice quizzes and study tools
-                      </li>
-                      <li className="d-flex mb-3 aos-init">
-                        <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
+                    <h2>What EduQuencher Offers</h2>
+
+                    {/* Academics Section */}
+                    <h4 className="mt-4 mb-2">Academics:</h4>
+
+                    <div className="mb-4">
+                      <h6 className="d-flex align-items-center mb-2">
+                        <i className="isax isax-tick-circle5 text-success fs-2o me-2" />
+                        Marketplace Model for Tutors & Classes
+                      </h6>
+                      <ul className="ms-4">
+                          <li>Users sign up either as learners or educators.</li>
+                          <li>Educators can list courses, live sessions, or tutoring options.</li>
+                          <li>Students browse, enroll, and pay through the platform.</li>
+                        </ul>
+                    </div>
+
+                    <div className="mb-4">
+                      <h6 className="d-flex align-items-center mb-2">
+                        <i className="isax isax-tick-circle5 text-success fs-2o me-2" />
+                        Community-Powered Learning
+                      </h6>
+                      <ul className="ms-4">
+                          <li>Discussion forums or Q&A boards where tutors and learners can collaborate.</li>
+                          <li>Peer-to-peer learning with student-led discussions and projects.</li>
+                          <li>Educators get upvoted based on quality and engagement.</li>
+                        </ul>
+                    </div>
+
+                    {/* Professionals Section */}
+                    <h4 className="mt-4 mb-2">Professionals:</h4>
+                    
+                    <div className="mb-4">
+                      <h6 className="d-flex align-items-center mb-2">
+                        <i className="isax isax-tick-circle5 text-success fs-2o me-2" />
                         Skill-based learning options
-                      </li>
-                      <li className="d-flex mb-3 aos-init">
-                        <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
-                        Certification paths for career growth
-                      </li>
-                    </ul>
-                    <p>
-                      Our hybrid learning platform helps you learn in ways that
-                      match your life. You choose the pace and format. We
-                      provide the tools.
-                    </p>
+                      </h6>
+                    </div>
+
+                    <div className="mb-4">
+                      <h6 className="d-flex align-items-center mb-2">
+                        <i className="isax isax-tick-circle5 text-success fs-2o me-2" />
+                        Job Pathfinder
+                      </h6>
+                      <p className="ms-4">
+                        The Job Pathfinder feature helps users evaluate their progress toward the
+                        skills required for a specific job role.
+                      </p>
+                    </div>
+
+                    <div className="mb-4">
+                      <h6 className="d-flex align-items-center mb-2">
+                        <i className="isax isax-tick-circle5 text-success fs-2o me-2" />
+                        Gamification
+                      </h6>
+                      <p className="ms-4">
+                        Learning paths for prepping the learner for their next role
+                      </p>
+                    </div>
+
+                    <div className="mb-4">
+                      <h6 className="d-flex align-items-center mb-2">
+                        <i className="isax isax-tick-circle5 text-success fs-2o me-2" />
+                        Certification prep
+                      </h6>
+                      <ul className="ms-4">
+                          <li>AI - Powered Interview simulation and public speech coaching</li>
+                          <li>Career building studio (resume writing and interview tips) with personal coach</li>
+                        </ul>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -358,57 +389,59 @@ const Master = () => {
               </div>
             </div>
 
+            <section id="our-values"> 
+              <hr className="border my-5" />
+              {/* What We Stand For - Content Only Section */}
+              <div className="skills-item bg-light rounded-4 p-5 mt-5">
+                <div className="skills-wrap">
+                  <div className="row align-items-center">
+                    <div className="col-12" data-aos="fade-up">
+                      <h2 className="mb-3">Our Values</h2>
+                      <p className="mb-5">
+                        EduQuencher is more than an online learning platform. Every feature, decision, and update is guided by values that support real people and real learning. These principles shape how we serve students, professionals, tutors, and families.
+                      </p>
 
-            <hr className="border my-5" />
-            {/* What We Stand For - Content Only Section */}
-            <div className="skills-item bg-light rounded-4 p-5 mt-5">
-              <div className="skills-wrap">
-                <div className="row align-items-center">
-                  <div className="col-12" data-aos="fade-up">
-                    <h2 className="mb-3">Our Values</h2>
-                    <p className="mb-5">
-                      EduQuencher is more than an online learning platform. Every feature, decision, and update is guided by values that support real people and real learning. These principles shape how we serve students, professionals, tutors, and families.
-                    </p>
-
-                    <div className="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-                      {[
-                        {
-                          title: "Learner First",
-                          desc: "Your goals come first. We build tools to support your growth, not distract from it. Every feature is designed to help you learn with focus and purpose. Whether you're using our e-learning app for academics or our professional courses, we prioritize a learning experience that adapts to your pace and needs.",
-                        },
-                        {
-                          title: "Inclusivity",
-                          desc: "Learning should be easy to reach. We design our education platform for all users, across age, background, and ability. You can use our tools on any device, from any location, without needing special access or software. Everyone belongs here.",
-                        },
-                        {
-                          title: "Built on Trust",
-                          desc: "We believe that trust builds strong learning communities. You deserve clear terms, honest communication, and strong data privacy. Whether you're a tutor listing a course or a student booking a session, you can count on a safe, stable, and respectful platform.",
-                        },
-                        {
-                          title: "Continuous Growth",
-                          desc: "Feedback helps us grow. We listen to your reviews, questions, and ideas and use them to improve. EduQuencher supports your long-term goals by building features that reflect real needs. This mindset shapes our hybrid learning platform and every new course we add.",
-                        },
-                        {
-                          title: "Stronger Together",
-                          desc: "We support shared learning. You can join discussions, vote for helpful tutors, and collaborate with others in live sessions. Our community-powered learning platform helps users connect and support one another through open learning.",
-                        },
-                        {
-                          title: "Empowerment Through Education",
-                          desc: "Learning helps you move forward. Whether you're studying to pass a test, preparing for a job, or teaching others what you know, education gives you control. EduQuencher gives you the tools to turn effort into progress and progress into confidence.",
-                        },
-                      ].map((item, index) => (
-                        <div className="col" key={index}>
-                          <div className="p-4 h-100 bg-white border rounded-4 shadow-sm">
-                            <h5 className="mb-2 text-primary">{item.title}</h5>
-                            <p className="mb-0 text-muted">{item.desc}</p>
+                      <div className="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                        {[
+                          {
+                            title: "Learner First",
+                            desc: "Your goals come first. We build tools to support your growth, not distract from it. Every feature is designed to help you learn with focus and purpose. Whether you're using our e-learning app for academics or our professional courses, we prioritize a learning experience that adapts to your pace and needs.",
+                          },
+                          {
+                            title: "Inclusivity",
+                            desc: "Learning should be easy to reach. We design our education platform for all users, across age, background, and ability. You can use our tools on any device, from any location, without needing special access or software. Everyone belongs here.",
+                          },
+                          {
+                            title: "Built on Trust",
+                            desc: "We believe that trust builds strong learning communities. You deserve clear terms, honest communication, and strong data privacy. Whether you're a tutor listing a course or a student booking a session, you can count on a safe, stable, and respectful platform.",
+                          },
+                          {
+                            title: "Continuous Growth",
+                            desc: "Feedback helps us grow. We listen to your reviews, questions, and ideas and use them to improve. EduQuencher supports your long-term goals by building features that reflect real needs. This mindset shapes our hybrid learning platform and every new course we add.",
+                          },
+                          {
+                            title: "Stronger Together",
+                            desc: "We support shared learning. You can join discussions, vote for helpful tutors, and collaborate with others in live sessions. Our community-powered learning platform helps users connect and support one another through open learning.",
+                          },
+                          {
+                            title: "Empowerment Through Education",
+                            desc: "Learning helps you move forward. Whether you're studying to pass a test, preparing for a job, or teaching others what you know, education gives you control. EduQuencher gives you the tools to turn effort into progress and progress into confidence.",
+                          },
+                        ].map((item, index) => (
+                          <div className="col" key={index}>
+                            <div className="p-4 h-100 bg-white border rounded-4 shadow-sm">
+                              <h5 className="mb-2 text-primary">{item.title}</h5>
+                              <p className="mb-0 text-muted">{item.desc}</p>
+                            </div>
                           </div>
-                        </div>
-                      ))}
+                        ))}
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
+            </section>
+            
 
 
 
@@ -458,18 +491,23 @@ const Master = () => {
 
                     <div className="d-flex gap-3">
                       <Link
-                        to="/pages/pricing-plan"
+                        to={{
+                            pathname: all_routes.pricingPlan,
+                        }}
                         className="btn btn-secondary btn-xl"
                       >
                         Start Learning Now
                       </Link>
                       <Link
-                        to="/become-tutor"
+                        to={{
+                            pathname: all_routes.pricingPlan,
+                        }}
                         className="btn btn-primary btn-xl"
+                        title="Subscribe to Tutor Subscription"
                       >
                         Become a Tutor
                       </Link>
-                      <Link
+                      {/* <Link
                         to="/dummy-category"
                         className="btn btn-secondary btn-xl"
                       >
@@ -480,7 +518,7 @@ const Master = () => {
                         className="btn btn-primary btn-xl"
                       >
                         Explore Certification Paths
-                      </Link>
+                      </Link> */}
                     </div>
                   </div>
                 </div>

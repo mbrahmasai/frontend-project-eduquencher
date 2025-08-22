@@ -3,6 +3,8 @@ import { format as dateFnsFormat } from 'date-fns';
 import ImageWithBasePath from '../../../core/common/imageWithBasePath';
 import { apiService } from '../../../services/api/api.service';
 import { useAuth } from '../../../context/AuthContext';
+import { useNavigate } from 'react-router-dom';
+import { Button } from 'react-bootstrap';
 
 interface Participant {
   name: string;
@@ -54,7 +56,7 @@ const STATUS_OPTIONS = [
 ];
 const FORMAT_OPTIONS = [
   { value: '', label: 'All' },
-  { value: 'one_on_one', label: 'One-on-One' },
+  { value: 'one_to_one', label: 'One-on-One' },
   { value: 'group', label: 'Group' },
 ];
 
@@ -65,7 +67,8 @@ const MyLearnerBookings: React.FC = () => {
   const [status, setStatus] = useState('');
   const [session_type, setSessionType] = useState('');
   const [scheduledAt, setScheduledAt] = useState(''); // single date filter
-  const { idToken } = useAuth();
+  const { idToken, activeRole, apiUser } = useAuth();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchSessions = async () => {
@@ -79,6 +82,7 @@ const MyLearnerBookings: React.FC = () => {
           scheduled_at: scheduledAt,
         });
         setSessions((response.data || []) as Session[]);
+        console.log("Fetched sessions:", response.data);
       } catch (err) {
         setError('Failed to fetch sessions');
       } finally {
@@ -128,7 +132,7 @@ const MyLearnerBookings: React.FC = () => {
                 <label className="me-2 fw-medium">Date:</label>
                 <input type="date" value={scheduledAt} onChange={e => setScheduledAt(e.target.value)} className="form-control" style={{ maxWidth: 150 }} />
               </div>
-              <button type="button" className="clear-text btn btn-link p-0 ms-2" onClick={() => { setStatus(''); setSessionType('one_on_one'); setScheduledAt(''); }}>Clear</button>
+              <button type="button" className="clear-text btn btn-link p-0 ms-2" onClick={() => { setStatus(''); setSessionType(''); setScheduledAt(''); }}>Clear</button>
             </div>
           </div>
         </div>
@@ -186,9 +190,23 @@ const MyLearnerBookings: React.FC = () => {
                         <span className="fw-medium">Amount: </span>
                         <span>{session.currency} {session.total_amount}</span>
                       </div>
-                      {session.zoom_join_url && (
-                        <a href={session.zoom_join_url}  rel="noopener noreferrer" className="btn btn-primary btn-sm mt-2">Join Session</a>
-                      )}
+                          {session.zoom_join_url && (
+                            <Button
+                              onClick={() => {
+                                const params = new URLSearchParams({
+                                  sessionName: session.zoom_meeting_id || '',
+                                  userName: apiUser?.data.display_name || '',
+                                  isHost: (activeRole === 'tutor' || activeRole === 'instructor') ? '1' : '0',
+                                  bookingId: session.id,
+                                  tutorId: session.tutor_id,
+                                });
+                                navigate(`/session?${params.toString()}`);
+                              }}
+                              className="btn btn-primary btn-sm mt-2"
+                            >
+                              Join Session
+                            </Button>
+                          )}
                     </div>
                   </div>
                 </div>

@@ -42,9 +42,9 @@ const InstructorPlanSettings = () => {
                         <h5 className="fs-18">Active Plans</h5>
                         <Link to="#" className="btn download-btn fs-12">Download PDF</Link>
                       </div>
-                      {/* Active Plans from apiUser */}
-                      {apiUser?.data.subscription_plans && apiUser.data.subscription_plans.length > 0 ? (
-                        apiUser.data.subscription_plans.map((plan: any) => (
+                      {/* Filter out 'User' plan and display remaining plans */}
+                      {apiUser?.data.subscription_plans && apiUser.data.subscription_plans.filter((plan: any) => plan.name !== 'User').length > 0 ? (
+                        apiUser.data.subscription_plans.filter((plan: any) => plan.name !== 'User').map((plan: any) => (
                           <div key={plan.id} className="d-flex align-items-center justify-content-between border-bottom mb-3 py-4">
                             <div>
                               <h6 className="mb-1 fw-bold text-primary">{plan.name}</h6>
@@ -57,7 +57,7 @@ const InstructorPlanSettings = () => {
                               </span>
                               <div className="mt-2">
                                 <span className="badge bg-success text-uppercase me-2">{plan.status}</span>
-                                <span className="fw-bold fs-5 text-dark">{plan.currency}{plan.price}</span>
+                                <span className="fw-bold fs-3 text-dark">{plan.currency}{plan.price}</span>
                                 <span className="ms-2 text-muted">/ {plan.billing_interval}</span>
                               </div>
                               {plan.features_text && (

@@ -2,10 +2,15 @@ import React, { useEffect, useState, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import uitoolkit from "@zoom/videosdk-ui-toolkit";
 import "@zoom/videosdk-ui-toolkit/dist/videosdk-ui-toolkit.css";
+import { Modal, Button, Form } from 'react-bootstrap';
+import { apiService } from '../../../services/api/api.service';
+import { useAuth } from '../../../context/AuthContext';
+import { all_routes } from "../../router/all_routes";
 
 const VideoPlayer: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
+  const { idToken } = useAuth();
 
   // Recording state and refs
   const [isRecording, setIsRecording] = useState(false);
@@ -22,14 +27,33 @@ const VideoPlayer: React.FC = () => {
 
   // Session joined state — controls button visibility
   const [sessionStarted, setSessionStarted] = useState(false);
+  // Review modal state
+  const [showReview, setShowReview] = useState(false);
+  // Extract booking_id and tutor_id from URL params
+  const searchParams = new URLSearchParams(location.search);
+  const bookingIdFromUrl = searchParams.get("bookingId") || '';
+  const tutorIdFromUrl = searchParams.get("tutorId") || '';
+  const [reviewForm, setReviewForm] = useState({
+    booking_id: bookingIdFromUrl,
+    tutor_id: tutorIdFromUrl,
+    rating: 5,
+    comment: '',
+    review_text: '',
+    title: '',
+    is_anonymous: false,
+    skills_rating: 5,
+    communication_rating: 5,
+    punctuality_rating: 5,
+    knowledge_rating: 5,
+    preparation_rating: 5,
+  });
+  const [reviewSubmitting, setReviewSubmitting] = useState(false);
+  const [reviewSuccess, setReviewSuccess] = useState(false);
 
   useEffect(() => {
-    const searchParams = new URLSearchParams(location.search);
     const sessionNameFromUrl = searchParams.get("sessionName");
     const userNameFromUrl = searchParams.get("userName");
     const isHostFromUrl = searchParams.get("isHost") === "true";
-
-    console.log("Session start:", sessionStarted);
 
     const {
       sessionName: sessionNameFromState,
@@ -56,7 +80,7 @@ const VideoPlayer: React.FC = () => {
     async function startSession() {
       try {
         // Use new backend API for Zoom token
-        const res = await fetch("http://localhost:4000/api/zoom-token", {
+        const res = await fetch("http://98.81.72.197:4000/api/zoom-token", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -106,23 +130,49 @@ const VideoPlayer: React.FC = () => {
           setSessionStarted(true);
         });
 
-        // uitoolkit.onSessionDestroyed(() => {
-        //   console.log("Zoom session destroyed");
-        //   uitoolkit.destroy();
-        //   setSessionStarted(false);
-        //   // Comment out redirect for debugging
-        //   navigate("/");
-        // });
+        uitoolkit.onSessionDestroyed(() => {
+          console.log("Zoom session destroyed");
+          uitoolkit.destroy();
+          setSessionStarted(false);
+          // Only show review for learners (not host/tutor)
+          if (!isHost) {
+            setShowReview(true);
+          }
+        });
       } catch (err) {
         console.error("Zoom session error:", err);
         window.alert("Failed to join session. See console for details.");
-        // Comment out redirect for debugging
-        // navigate("/");
       }
     }
 
     startSession();
   }, []);
+
+  // Review form handlers
+  const handleReviewChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const target = e.target as HTMLInputElement;
+    const { name, value, type } = target;
+    setReviewForm(prev => ({
+      ...prev,
+      [name]: type === 'checkbox' ? target.checked : value
+    }));
+  };
+
+  const handleReviewSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setReviewSubmitting(true);
+    setReviewSuccess(false);
+    try {
+      await apiService.createSessionReview(reviewForm, idToken || '');
+      setReviewSuccess(true);
+      setShowReview(false);
+      navigate(all_routes.getmylearnerbookings);
+    } catch (err) {
+      window.alert('Failed to submit review.');
+    } finally {
+      setReviewSubmitting(false);
+    }
+  };
 
   // Recording functions
   const startRecording = async () => {
@@ -220,8 +270,7 @@ const VideoPlayer: React.FC = () => {
   };
 
   return (
-    <div >
-
+    <div>
       {/* Zoom session container */}
       <div
         id="sessionContainer"
@@ -292,6 +341,61 @@ const VideoPlayer: React.FC = () => {
           </div>
         </div>
       )}
+
+      {/* Review Modal */}
+      <Modal show={showReview} onHide={() => setShowReview(false)} centered>
+        <Modal.Header closeButton>
+          <Modal.Title>Leave a Review</Modal.Title>
+        </Modal.Header>
+        <Form onSubmit={handleReviewSubmit}>
+          <Modal.Body>
+            <Form.Group className="mb-2">
+              <Form.Label>Title</Form.Label>
+              <Form.Control name="title" value={reviewForm.title} onChange={handleReviewChange} required />
+            </Form.Group>
+            <Form.Group className="mb-2">
+              <Form.Label>Review Text</Form.Label>
+              <Form.Control as="textarea" name="review_text" value={reviewForm.review_text} onChange={handleReviewChange} required />
+            </Form.Group>
+            <Form.Group className="mb-2">
+              <Form.Label>Comment</Form.Label>
+              <Form.Control as="textarea" name="comment" value={reviewForm.comment} onChange={handleReviewChange} />
+            </Form.Group>
+            <Form.Group className="mb-2">
+              <Form.Label>Rating</Form.Label>
+              <Form.Control type="number" name="rating" min={1} max={5} value={reviewForm.rating} onChange={handleReviewChange} required />
+            </Form.Group>
+            <Form.Group className="mb-2">
+              <Form.Check type="checkbox" label="Submit as anonymous" name="is_anonymous" checked={reviewForm.is_anonymous} onChange={handleReviewChange} />
+            </Form.Group>
+            <Form.Group className="mb-2">
+              <Form.Label>Skills Rating</Form.Label>
+              <Form.Control type="number" name="skills_rating" min={1} max={5} value={reviewForm.skills_rating} onChange={handleReviewChange} required />
+            </Form.Group>
+            <Form.Group className="mb-2">
+              <Form.Label>Communication Rating</Form.Label>
+              <Form.Control type="number" name="communication_rating" min={1} max={5} value={reviewForm.communication_rating} onChange={handleReviewChange} required />
+            </Form.Group>
+            <Form.Group className="mb-2">
+              <Form.Label>Punctuality Rating</Form.Label>
+              <Form.Control type="number" name="punctuality_rating" min={1} max={5} value={reviewForm.punctuality_rating} onChange={handleReviewChange} required />
+            </Form.Group>
+            <Form.Group className="mb-2">
+              <Form.Label>Knowledge Rating</Form.Label>
+              <Form.Control type="number" name="knowledge_rating" min={1} max={5} value={reviewForm.knowledge_rating} onChange={handleReviewChange} required />
+            </Form.Group>
+            <Form.Group className="mb-2">
+              <Form.Label>Preparation Rating</Form.Label>
+              <Form.Control type="number" name="preparation_rating" min={1} max={5} value={reviewForm.preparation_rating} onChange={handleReviewChange} required />
+            </Form.Group>
+          </Modal.Body>
+          <Modal.Footer>
+            <Button variant="secondary" onClick={() => setShowReview(false)}>Cancel</Button>
+            <Button variant="primary" type="submit" disabled={reviewSubmitting}>Submit Review</Button>
+          </Modal.Footer>
+        </Form>
+        {reviewSuccess && <div className="alert alert-success m-3">Review submitted successfully!</div>}
+      </Modal>
     </div>
   );
 };

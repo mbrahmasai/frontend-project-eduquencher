@@ -57,9 +57,9 @@ const Testimonials = () => {
                   <i className="isax isax-quote-up5 bg-secondary quote rounded-pill fs-16 p-1" />
                 </div>
                 <h6 className="mb-1">
-                  <Link to={route.instructorDetails}>Brenda Slaton</Link>
+                  <Link to={route.instructorDetails}>Joshua Cesario</Link>
                 </h6>
-                <p className="fs-14 mb-3">Designer</p>
+                <p className="fs-14 mb-3">Math & Science</p>
                 <p className="mb-3 text-truncate line-clamb-2">
                   This mentor helped me understand concepts that I had been
                   struggling with for weeks.
@@ -88,9 +88,9 @@ const Testimonials = () => {
                   <i className="isax isax-quote-up5 bg-secondary quote rounded-pill fs-16 p-1" />
                 </div>
                 <h6 className="mb-1">
-                  <Link to={route.instructorDetails}>Adrian Dennis</Link>
+                  <Link to={route.instructorDetails}>Keache Liburd</Link>
                 </h6>
-                <p className="fs-14 mb-3">Developer</p>
+                <p className="fs-14 mb-3">Chemistry, Math and English language arts</p>
                 <p className="mb-3 text-truncate line-clamb-2">
                   I’ve learned so much from my mentor’s personal experience.
                 </p>
@@ -118,9 +118,9 @@ const Testimonials = () => {
                   <i className="isax isax-quote-up5 bg-secondary quote rounded-pill fs-16 p-1" />
                 </div>
                 <h6 className="mb-1">
-                  <Link to={route.instructorDetails}>Adrian Coztanza</Link>
+                  <Link to={route.instructorDetails}>Samuel Beckett</Link>
                 </h6>
-                <p className="fs-14 mb-3">Architect</p>
+                <p className="fs-14 mb-3">SAT/ACT for biology</p>
                 <p className="mb-3 text-truncate line-clamb-2">
                   The advice was useful, but I wish my mentor had been more
                   available for follow-up discussions.

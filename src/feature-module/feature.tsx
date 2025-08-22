@@ -37,6 +37,14 @@ const Feature = () => {
       setQuestionnaireUqId(null);
       return;
     }
+    // Skip questionnaire for professional role
+    if (activeRole.toLowerCase() === 'professional') {
+      setShowSidebar(true);
+      setShowProfileCard(true);
+      setShowQuestionnaire(false);
+      setQuestionnaireUqId(null);
+      return;
+    }
 
     // Step 1: Get questionnaire template ID for activeRole
     let templateType = activeRole.toLowerCase();

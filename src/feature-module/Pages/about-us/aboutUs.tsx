@@ -1,4 +1,5 @@
-import React from 'react'
+import React, { useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 import Breadcrumb from '../../../core/common/Breadcrumb/breadcrumb'
 import AboutSection from './section/aboutSection'
 import Benefits from './section/benefits'
@@ -9,6 +10,16 @@ import Faq from './section/faq'
 import Master from './section/master'
 
 const AboutUs = () => {
+  const location = useLocation()
+
+  useEffect(() => {
+    if (location.hash) {
+      const element = document.querySelector(location.hash)
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      }
+    }
+  }, [location])
   return (
     <>
          {/* <Breadcrumb title="About Us" /> */}

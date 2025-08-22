@@ -755,7 +755,7 @@ const Trendingcourse = () => {
                                             <i className="isax isax-verify5" />
                                         </span>
                                         <Link to={route.courseList} className="course-count ms-auto">
-                                            20 Courses
+                                            2+ years
                                         </Link>
                                     </div>
                                     <div className="position-absolute end-0 bottom-0 d-flex align-items-start w-100 z-index-2 p-3">
@@ -769,12 +769,11 @@ const Trendingcourse = () => {
                                 </div>
                                 <div className="instructor-content">
                                     <h3 className="title">
-                                        <Link to={route.instructorDetails}>David Lee</Link>
+                                        <Link to={route.instructorDetails}>Joshua Cesario</Link>
                                     </h3>
-                                    <span className="designation">Web Developer</span>
+                                    <span className="designation">Standford graduate with 2+ years teaching experience</span>
                                     <div className="student-count">
-                                        <i className="isax isax-profile-2user5 text-secondary me-2" />
-                                        <span>50 Students</span>
+                                        <span>can teach Math, Science</span>
                                     </div>
                                 </div>
                             </div>
@@ -789,7 +788,7 @@ const Trendingcourse = () => {
                                     </Link>
                                     <div className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-3">
                                         <Link to={route.courseList} className="course-count ms-auto">
-                                            15 Courses
+                                            7 years
                                         </Link>
                                     </div>
                                     <div className="position-absolute end-0 bottom-0 d-flex align-items-start w-100 z-index-2 p-3">
@@ -800,12 +799,11 @@ const Trendingcourse = () => {
                                 </div>
                                 <div className="instructor-content">
                                     <h3 className="title">
-                                        <Link to={route.instructorDetails}>Daziy Millar</Link>
+                                        <Link to={route.instructorDetails}>Keache Liburd</Link>
                                     </h3>
-                                    <span className="designation">PHP Expert</span>
+                                    <span className="designation">Standford graduate with 7 years experience, did Ph.D and working as professor</span>
                                     <div className="student-count">
-                                        <i className="isax isax-profile-2user5 text-warning me-2" />
-                                        <span>60 Students</span>
+                                        <span>can teach Chemistry, Math and English language arts</span>
                                     </div>
                                 </div>
                             </div>
@@ -823,7 +821,7 @@ const Trendingcourse = () => {
                                             <i className="isax isax-verify5" />
                                         </span>
                                         <Link to={route.courseList} className="course-count ms-auto">
-                                            22 Courses
+                                            3+ years
                                         </Link>
                                     </div>
                                     <div className="position-absolute end-0 bottom-0 d-flex align-items-start w-100 z-index-2 p-3">
@@ -834,12 +832,11 @@ const Trendingcourse = () => {
                                 </div>
                                 <div className="instructor-content">
                                     <h3 className="title">
-                                        <Link to={route.instructorDetails}>Patricia Mendoza</Link>
+                                        <Link to={route.instructorDetails}>Samuel Beckett</Link>
                                     </h3>
-                                    <span className="designation">Web Developer</span>
+                                    <span className="designation">Graduated from Stanford with 3+ years of experience</span>
                                     <div className="student-count">
-                                        <i className="isax isax-profile-2user5 text-primary me-2" />
-                                        <span>40 Students</span>
+                                        <span>can teach highschoolers - english, math and science are most interesting , social studies, chemistry, english grammar all ages. SAT/ACT for biology</span>
                                     </div>
                                 </div>
                             </div>
@@ -857,7 +854,7 @@ const Trendingcourse = () => {
                                             <i className="isax isax-verify5" />
                                         </span>
                                         <Link to={route.courseList} className="course-count ms-auto">
-                                            20 Courses
+                                            30 years
                                         </Link>
                                     </div>
                                     <div className="position-absolute end-0 bottom-0 d-flex align-items-start w-100 z-index-2 p-3">
@@ -868,12 +865,11 @@ const Trendingcourse = () => {
                                 </div>
                                 <div className="instructor-content">
                                     <h3 className="title">
-                                        <Link to={route.instructorDetails}>Skyler Whites</Link>
+                                        <Link to={route.instructorDetails}>David Paradzik</Link>
                                     </h3>
-                                    <span className="designation">UI Designer</span>
+                                    <span className="designation">30 years of experience</span>
                                     <div className="student-count">
-                                        <i className="isax isax-profile-2user5 text-danger me-2" />
-                                        <span>50 Students</span>
+                                        <span>can teach Music, SAT/ACT, Math, history, ESL, TOFEL, CSAT, ISEE, higher ed English, history, music, curriculum design for all subjects except higher math</span>
                                     </div>
                                 </div>
                             </div>

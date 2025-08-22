@@ -16,12 +16,12 @@ const HomeThree = () => {
     <>
       <Banner />
       <Master />
-      <Topcategories />
-      <Feature />
-      <Masterskill />
+      {/* <Topcategories /> */}
+      {/* <Feature /> */}
+      {/* <Masterskill /> */}
       <Trendingcourse />
-      <Leadingcompany />
-      <Knowledge />
+      {/* <Leadingcompany /> */}
+      {/* <Knowledge /> */}
       <Testimonial />
       <Becomeinstructor />
       <Latestblog />
