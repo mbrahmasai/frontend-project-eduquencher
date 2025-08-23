@@ -17,7 +17,7 @@ const ALLRoutes: React.FC = () => {
 
   return (
     <Routes>
-      {user ? (
+      {user?.emailVerified ? (
           // Private routes for authenticated users
           <Route element={<Feature />}>
             {privateRoutes.map((route, idx) => (

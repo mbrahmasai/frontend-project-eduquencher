@@ -67,7 +67,10 @@ const Login = () => {
         navigate(route.about_us);
       }
     } catch (err: any) {
+      // Always show error message, never navigate away
       setError(err?.message || "Login failed. Please check your credentials.");
+      // Optionally, scroll to error message for visibility
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } finally {
       setIsSubmitting(false);
     }

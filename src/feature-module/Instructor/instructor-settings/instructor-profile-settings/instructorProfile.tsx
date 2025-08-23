@@ -9,6 +9,7 @@ import { all_routes } from "../../../router/all_routes";
 import { DatePicker } from "antd";
 import { useAuth } from "../../../../context/AuthContext";
 import apiService from "../../../../services/api/api.service";
+import { Image } from "react-bootstrap";
 
 const InstructorProfileSettings = () => {
   const route = all_routes;
@@ -79,23 +80,27 @@ const InstructorProfileSettings = () => {
       formData.append('uploadType', 'profile-pictures');
       formData.append('isPublic', 'true');
       formData.append('generateThumbnail', 'true');
-      formData.append('metadata', JSON.stringify({ description: 'Instructor profile photo' }));
+      // formData.append('metadata', JSON.stringify({ description: 'Instructor profile photo' }));
 
       // Log FormData body before API call
-      console.log('FormData body before upload:',formData);
-      // Array.from(formData.entries()).forEach(pair => {
-      //   console.log(pair[0], pair[1]);
-      // });
+      console.log('FormData body before upload:');
+      Array.from(formData.entries()).forEach(([key, value]) => {
+        if (value instanceof File) {
+          console.log(key, `File: ${value.name}, size: ${value.size}`);
+        } else {
+          console.log(key, value);
+        }
+      });
 
       // 2. Direct upload to backend
-      const uploadRes = await apiService.processUpload(formData, idToken);
+      const uploadRes = await apiService.processUpload(formData, idToken) as unknown as { fileUrl?: string; url?: string; photoUrl?: string };
 
       console.log('upload response:', uploadRes);
       // 3. Get the public photo URL from response (assume uploadRes.fileUrl or similar)
-      const newPhotoUrl = uploadRes.fileUrl || uploadRes.url || uploadRes.photoUrl || '';
+      const newPhotoUrl = uploadRes?.fileUrl || uploadRes?.url || uploadRes?.photoUrl || '';
       if (newPhotoUrl) {
         setPhotoUrl(newPhotoUrl);
-        await apiService.updateProfile({ photoUrl: newPhotoUrl }, idToken);
+        await apiService.updateProfile({ photoURL: newPhotoUrl }, idToken);
         setModalMessage('Profile photo updated successfully!');
         setModalType('success');
         setModalOpen(true);
@@ -153,16 +158,16 @@ const InstructorProfileSettings = () => {
                   <div className="card-body">
                     <div className="profile-upload-group">
                       <div className="d-flex align-items-center">
-                        <Link
-                          to={route.studentProfile}
+                        <div
+                          // to={route.studentProfile}
                           className="avatar flex-shrink-0 avatar-xxxl avatar-rounded border me-3"
                         >
-                          <ImageWithBasePath
+                          <Image
                             src={apiUser?.data?.photo_url}
                             alt="Img"
                             className="img-fluid"
                           />
-                        </Link>
+                        </div>
                         <div className="profile-upload-head">
                           <h6>
                             <Link to={route.studentProfile}>{apiUser?.data.display_name}</Link>

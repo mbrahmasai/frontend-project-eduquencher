@@ -250,7 +250,7 @@ const PricePlanning = () => {
                         <h5 className="mb-2">{plan.name}</h5>
                         <h1 className="mb-2">
                           {isContactSales ? (
-                            <span className="text-primary" style={{ fontWeight: 600, fontSize: '2rem' }}>Contact Sales</span>
+                            <span className="text-primary" style={{ fontWeight: 600, fontSize: '2rem' }}>Call for Price</span>
                           ) : (
                             <>
                               <sup className="fs-24 me-1">{plan.currency}</sup>{plan.price}

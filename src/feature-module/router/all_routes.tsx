@@ -120,7 +120,7 @@ export const all_routes = {
     Error500: "/pages/error-500",
     underconstruction: "/pages/under-construction",
     comingSoon: "/pages/coming-soon",
-    becomeAnInstructor: "/pages/become-an-instructor",
+    becomeAnInstructor: "/Become-an-Instructor",
     instructorList:'/pages/instructor-list',
     instructorGrid:'/explore/tutors',
     instructorDetails:'/pages/instructor-details/:id',

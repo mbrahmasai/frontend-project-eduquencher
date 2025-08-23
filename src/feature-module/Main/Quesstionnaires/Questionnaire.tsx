@@ -56,9 +56,51 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onCompl
       console.error("API error:", error);
     }
   };
+  // After fetching progress, merge saved answers into allAnswers and uploadedFiles
+  const fetchProgressAndAnswers = async () => {
+    if (!idToken || !AnsuqId) return;
+    try {
+      const progress = await apiService.getQuestionnaireProgress(AnsuqId, idToken || "");
+      console.log("Progress fetched:", progress);
+      if (progress?.sections) {
+        const answersBySection: Record<number, Record<string | number, any>> = {};
+        const filesByKey: Record<string, { url: string; name: string; type: string; size: number }> = {};
+        progress.sections.forEach((sectionObj: any, sectionIdx: number) => {
+          const questions = sectionObj.questions || [];
+          questions.forEach((q: any, qIdx: number) => {
+            const key = q.id ?? qIdx;
+            const saved = q.saved_answer;
+            if (saved) {
+              answersBySection[sectionIdx] = answersBySection[sectionIdx] || {};
+              answersBySection[sectionIdx][key] = saved.answer_text;
+              if (q.type === 'file' && saved.answer_text && saved.answer_text !== '{}') {
+                filesByKey[`${sectionIdx}-${key}`] = {
+                  url: saved.answer_text,
+                  name: saved.answer_text.split('/').pop() || 'File',
+                  type: '',
+                  size: 0
+                };
+              }
+            }
+          });
+        });
+        setAllAnswers(answersBySection);
+        setUploadedFiles(filesByKey);
+      }
+    } catch (err) {
+      console.error('Progress fetch error:', err);
+    }
+  };
+
   useEffect(() => {
     fetchSection();
   }, [idToken, activeRole, templateId]);
+
+  useEffect(() => {
+    if (sections.length > 0) {
+      fetchProgressAndAnswers();
+    }
+  }, [sections]);
 
   // Use uqId for saving answers as well
   const AnsuqId = uqId;
@@ -201,6 +243,63 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onCompl
 
   const handlePrev = () => {
     setCurrentStep(currentStep - 1);
+  };
+
+  const allowedTypes = [
+    'image/png',
+    'image/jpeg',
+    'application/pdf',
+    // add more as needed
+  ];
+
+  const [modalOpen, setModalOpen] = React.useState(false);
+  const [modalMessage, setModalMessage] = React.useState('');
+  const [modalType, setModalType] = React.useState('error');
+  const [uploadingFileIdx, setUploadingFileIdx] = React.useState<string | null>(null);
+  const [uploadedFiles, setUploadedFiles] = React.useState<{ [key: string]: { url: string; name: string; type: string; size: number } }>({});
+
+  const handleFileUpload = async (
+    sectionIdx: number,
+    questionId: string | number,
+    file: File
+  ) => {
+    if (!allowedTypes.includes(file.type)) {
+      setModalMessage('This file type is not allowed. Please upload a PNG, JPG, or PDF.');
+      setModalType('error');
+      setModalOpen(true);
+      return;
+    }
+    setUploadingFileIdx(`${sectionIdx}-${questionId}`);
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('uploadType', 'questionnaire-file');
+      formData.append('isPublic', 'true');
+      formData.append('generateThumbnail', 'false');
+      formData.append('metadata', JSON.stringify({ description: 'Questionnaire file upload' }));
+      const uploadRes = await apiService.processUpload(formData, idToken || "");
+      handleInputChange(sectionIdx, questionId, uploadRes.fileUrl || uploadRes.fileKey);
+      setUploadedFiles(prev => ({
+        ...prev,
+        [`${sectionIdx}-${questionId}`]: {
+          url: uploadRes.fileUrl || uploadRes.fileKey,
+          name: file.name,
+          type: file.type,
+          size: file.size
+        }
+      }));
+    } catch (err) {
+      let errorMsg = 'File upload error.';
+      if (typeof err === 'object' && err && 'message' in err && typeof err.message === 'string' && err.message.includes('not allowed')) {
+        errorMsg = 'This file type is not allowed. Please upload a PNG, JPG, or PDF.';
+      }
+      setModalMessage(errorMsg);
+      setModalType('error');
+      setModalOpen(true);
+      console.error('File upload error:', err);
+    } finally {
+      setUploadingFileIdx(null);
+    }
   };
 
   // Render question based on type
@@ -348,6 +447,8 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onCompl
           </div>
         );
       case "file":
+        const fileKey = `${sectionIdx}-${key}`;
+        const uploadedFile = uploadedFiles[fileKey];
         return (
           <div className="input-block">
             <label className="form-label" htmlFor={`file-${sectionIdx}-${key}`}>
@@ -363,14 +464,34 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onCompl
                 id={`file-${sectionIdx}-${key}`}
                 title={question.text}
                 style={{ maxWidth: "70%" }}
-                onChange={e => handleInputChange(sectionIdx, key, e.target.files?.[0] || null)}
+                onChange={async e => {
+                  const file = e.target.files?.[0] || null;
+                  if (file) {
+                    await handleFileUpload(sectionIdx, key, file);
+                  }
+                }}
+                disabled={uploadingFileIdx === fileKey}
               />
-              <label htmlFor={`file-${sectionIdx}-${key}`} className="btn btn-outline-secondary mb-0" style={{ cursor: "pointer" }}>
+              <label htmlFor={`file-${sectionIdx}-${key}`} className="btn btn-outline-secondary mb-0" style={{ cursor: uploadingFileIdx === fileKey ? 'not-allowed' : 'pointer' }}>
                 Upload
               </label>
+              {uploadingFileIdx === fileKey && (
+                <span className="ms-2 spinner-border spinner-border-sm text-primary" role="status" aria-hidden="true"></span>
+              )}
             </div>
             <small className="text-muted">Accepted formats: PDF, DOC, JPG, PNG, etc.</small>
             {error && <div className="text-danger small mt-1">This field is required.</div>}
+            {/* Improved uploaded file UI */}
+            {uploadedFile && (
+              <div className="mt-2 d-flex align-items-center gap-2 p-2 bg-light rounded">
+                <i className="isax isax-document fs-20 text-secondary" />
+                <a href={uploadedFile.url} target="_blank" rel="noopener noreferrer" className="fw-medium text-primary">
+                  {uploadedFile.name}
+                </a>
+                <span className="badge bg-secondary ms-2">{(uploadedFile.size / 1024).toFixed(1)} KB</span>
+                <span className="badge bg-info ms-2">{uploadedFile.type}</span>
+              </div>
+            )}
           </div>
         );
       case "image":
@@ -508,6 +629,26 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onCompl
           </div>
         </div>
       </div>
+      {modalOpen && (
+        <div className="modal fade show d-block" tabIndex={-1} style={{ background: 'rgba(0,0,0,0.3)' }}>
+          <div className="modal-dialog modal-dialog-centered">
+            <div className="modal-content">
+              <div className="modal-body text-center custom-modal-body">
+                <span className={`avatar avatar-lg rounded-circle mb-2 ${modalType === 'success' ? 'bg-success-transparent' : 'bg-danger-transparent'}`}> 
+                  <i className={`isax ${modalType === 'success' ? 'isax-tick-circle text-success' : 'isax-close-circle text-danger'} fs-24`} />
+                </span>
+                <div>
+                  <h4 className="mb-2">{modalType === 'success' ? 'Success' : 'Error'}</h4>
+                  <p className="mb-3">{modalMessage}</p>
+                  <button className="btn btn-secondary rounded-pill" onClick={() => setModalOpen(false)}>
+                    OK
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </form>
   );
 };

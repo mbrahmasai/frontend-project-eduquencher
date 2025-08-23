@@ -58,14 +58,14 @@ export const header = [
     //   },
     // ],
   },
-  {
-    tittle: "Get Access Token",
-    base: "api",
-    showAsTab: false,
-    separateRoute: true,
-    route: all_routes.getAccessToken,
-    // No menu property for direct navigation
-  },
+  // {
+  //   tittle: "Get Access Token",
+  //   base: "api",
+  //   showAsTab: false,
+  //   separateRoute: true,
+  //   route: all_routes.getAccessToken,
+  //   // No menu property for direct navigation
+  // },
     {
     tittle: "About Us",
     base: "api",

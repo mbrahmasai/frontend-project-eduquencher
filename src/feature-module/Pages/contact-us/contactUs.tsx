@@ -119,9 +119,7 @@ const ContactUs = () => {
                   <span className="section-badge">Contact Us</span>
                   <h2>Get in touch with us today</h2>
                   <p>
-                    Get in touch with us to explore how our LMS solution can
-                    enhance your e-learning experience. We're here to help you
-                    build a seamless and engaging learning platform!
+                    Please provide the following information and we’ll put you in touch with the right person.
                   </p>
                 </div>
               </div>

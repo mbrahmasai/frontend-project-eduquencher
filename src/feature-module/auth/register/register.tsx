@@ -39,17 +39,20 @@ const Register: React.FC = () => {
   const [fullName, setFullName] = useState<string>("");
   const [error, setError] = useState<string>("");
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const [verificationSent, setVerificationSent] = useState("");
 
 
 
   const route = all_routes;
   const navigate = useNavigate();
+  const { sendVerificationEmail } = useAuth();
 
 
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
     setError("");
+    setVerificationSent("");
     if (!email || !password || !confirmPassword) {
       setError("Please fill all required fields.");
       return;
@@ -61,19 +64,35 @@ const Register: React.FC = () => {
     setIsSubmitting(true);
     try {
       const { token, user } = await registerWithEmail(email, password);
-      const rolesArray = user?.data?.subscription_plans ?? [];
-      const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
-      if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
-        navigate(route.studentDashboard);
-      } else {
-        navigate(route.about_us);
+      // Automatically send verification email
+      await sendVerificationEmail();
+      setVerificationSent("Verification email sent! Please check your inbox.");
+      // Block navigation until verified
+      if (user && user.emailVerified === false) {
+        setError("Please verify your email to access your account. Check your inbox for a verification link.");
+        setIsSubmitting(false);
+        return;
       }
+      // const rolesArray = user?.data?.subscription_plans ?? [];
+      // const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
+      // if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
+      //   navigate(route.studentDashboard);
+      // } else {
+      //   navigate(route.about_us);
+      // }
     } catch (err: any) {
-      setError(err?.message || "Registration failed. Please try again.");
+      // Firebase and many backends return a specific error code for existing email
+      if (err?.code === 'auth/email-already-in-use' || /email.*exist/i.test(err?.message)) {
+        setError("This email is already registered. Please try to login instead.");
+      } else {
+        setError(err?.message || "Registration failed. Please try again.");
+      }
     } finally {
       setIsSubmitting(false);
     }
   };
+
+  // Removed manual send verification handler, now sent automatically after registration
   const onEyeClick = () => {
     setEye((prev) => !prev);
   };
@@ -436,6 +455,11 @@ const Register: React.FC = () => {
                           {error}
                         </div>
                       )}
+                      {verificationSent && (
+                        <div className="alert alert-success" role="alert">
+                          {verificationSent}
+                        </div>
+                      )}
                       <div className="d-grid">
                         <button
                           className="btn btn-secondary btn-lg"
@@ -445,6 +469,7 @@ const Register: React.FC = () => {
                           {isSubmitting ? "Signing up..." : (<><span>Sign Up</span> <i className="isax isax-arrow-right-3 ms-1" /></>)}
                         </button>
                       </div>
+                      {/* Removed manual send verification button, now sent automatically after registration */}
                     </form>
                     <div className="d-flex align-items-center justify-content-center or fs-14 mb-3">
                       Or

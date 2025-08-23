@@ -11,6 +11,7 @@ import {
   ApiProfessionalService,
   MyServicesResponse 
 } from './types/professional.types';
+import { all_routes } from '../router/all_routes';
 
 const ProfessionalDashboard: React.FC = () => {
   const { user, idToken } = useAuth();
@@ -151,7 +152,7 @@ const ProfessionalDashboard: React.FC = () => {
         'Certifications and badges',
         'Validate expertise and advance careers'
       ],
-      redirectUrl: 'https://learn.microsoft.com',
+      redirectUrl: all_routes.microsoftCourses,
       category: 'Learning Platforms',
       price: 0,
       currency: 'USD',
@@ -204,7 +205,7 @@ const ProfessionalDashboard: React.FC = () => {
       if (service.redirectUrl.startsWith('http')) {
         window.open(service.redirectUrl, '_blank');
       } else {
-        window.location.href = service.redirectUrl;
+        navigate(service.redirectUrl);
       }
     } else if (service.billing_type === 'one_time' && !service.active) {
       // Service requires payment

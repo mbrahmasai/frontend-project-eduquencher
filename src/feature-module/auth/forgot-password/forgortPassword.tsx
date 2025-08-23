@@ -1,26 +1,47 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { all_routes } from "../../router/all_routes";
+import { useAuth } from '../../../context/AuthContext';
 import ImageWithBasePath from "../../../core/common/imageWithBasePath";
 import Slider from "react-slick";
 
 const ForgortPassword = () => {
+  const route = all_routes;
+  const navigate = useNavigate();
+  const { forgotPassword } = useAuth();
+  const [email, setEmail] = useState("");
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-    const route = all_routes;
-    const navigate = useNavigate();
-    const handleSubmit = (event: React.FormEvent) => {
-        event.preventDefault(); 
-        const Path = route.setpassowrd; 
-        navigate(Path);
-      };
-    const loginSLider = {
-        dots: true,
-        infinite: true,
-        slidesToShow: 1,
-        slidesToScroll: 1,
-        adaptiveHeight: true,
-        // autoplay: true, // Uncomment if needed
-      };
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setError("");
+    setSuccess("");
+    if (!email) {
+      setError("Please enter your email.");
+      return;
+    }
+    setIsSubmitting(true);
+    try {
+      await forgotPassword(email);
+      setSuccess("Password reset email sent! Please check your inbox.");
+      // Optionally navigate to set password page
+      // navigate(route.setpassowrd);
+    } catch (err: any) {
+      setError(err?.message || "Failed to send reset email. Try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+  const loginSLider = {
+    dots: true,
+    infinite: true,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    adaptiveHeight: true,
+    // autoplay: true, // Uncomment if needed
+  };
 
   return (
     <>
@@ -84,19 +105,32 @@ const ForgortPassword = () => {
                           <input
                             type="email"
                             className="form-control form-control-lg"
+                            value={email}
+                            onChange={e => setEmail(e.target.value)}
+                            required
                           />
                           <span>
                             <i className="isax isax-sms input-icon text-gray-7 fs-14" />
                           </span>
                         </div>
                       </div>
+                      {error && (
+                        <div className="alert alert-danger" role="alert">
+                          {error}
+                        </div>
+                      )}
+                      {success && (
+                        <div className="alert alert-success" role="alert">
+                          {success}
+                        </div>
+                      )}
                       <div className="d-grid">
                         <button
                           className="btn btn-secondary btn-lg"
                           type="submit"
+                          disabled={isSubmitting}
                         >
-                          Submit
-                          <i className="isax isax-arrow-right-3 ms-1" />
+                          {isSubmitting ? "Submitting..." : (<><span>Submit</span> <i className="isax isax-arrow-right-3 ms-1" /></>)}
                         </button>
                       </div>
                     </form>

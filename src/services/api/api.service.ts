@@ -81,10 +81,14 @@ class ApiService {
 
     const url = `${this.baseUrl}${endpoint}`;
     
-    const defaultHeaders = {
-      'Content-Type': 'application/json',
+    let defaultHeaders: Record<string, string> = {
       ...this.config.headers,
     };
+    // Only set Content-Type to application/json if not sending FormData
+    const isFormData = options.body instanceof FormData;
+    if (!isFormData) {
+      defaultHeaders['Content-Type'] = 'application/json';
+    }
     if (token) {
       defaultHeaders['Authorization'] = `Bearer ${token}`;
     }
@@ -157,6 +161,7 @@ class ApiService {
   }
 
   async updateProfile(profileData: any, token: string) {
+    console.log('Updating profile with data:', profileData);
     return this.request(API_ENDPOINTS.users.updateProfile, {
       method: 'PUT',
       body: JSON.stringify(profileData),
@@ -1126,12 +1131,38 @@ async bookOneOnOneSession(
     }, token);
   }
 
-  async processUpload(formData: FormData, token: string) {
-    return this.request(API_ENDPOINTS.s3.processUpload, {
-      method: 'POST',
-      body: formData,
-    }, token);
+async processUpload(formData: FormData, token: string) {
+  // Debug: log FormData contents
+  Array.from(formData.entries()).forEach(([key, value]) => {
+    if (value instanceof File) {
+      console.log(key, `File: ${value.name}, size: ${value.size}`);
+    } else {
+      console.log(key, value);
+    }
+  });
+
+  // Direct API call, bypassing config/request abstraction
+  const response = await fetch('http://98.81.72.197/api/upload/process-upload', {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${token}`,
+      'x-tenant-id': '00000000-0000-0000-0000-000000000001'
+      // DO NOT set Content-Type for FormData!
+    },
+    body: formData,
+  });
+
+  // Debug: log response status and body
+  console.log('Upload response status:', response.status);
+  const result = await response.json().catch(() => ({}));
+  console.log('Upload response body:', result);
+
+  if (!response.ok) {
+    throw new Error(result?.message || `HTTP error! status: ${response.status}`);
   }
+
+  return result;
+}
 
   async listMyFiles(params: {
     limit?: number;

@@ -116,6 +116,11 @@ const Feature = () => {
       // Assuming you have a function to fetch user data
 
   useEffect(() => {
+    // Block navigation if user is not verified
+    if (user && user.emailVerified === false) {
+      setLoading(false);
+      return;
+    }
     // On mount, check localStorage for activeRole and set it if found
     if (user && apiUser?.data?.subscription_plans?.length > 1) {
       const storedRole = localStorage.getItem('activeRole');
@@ -147,6 +152,8 @@ const Feature = () => {
     fetchUserData();
   };
 
+  // Removed verification warning from feature page. Only show on login screen after failed login.
+
   return (
     <div className="main-wrapper">
       {!isSessionRoute && (user ? <DashboardHeader /> : <Header />)}
@@ -163,7 +170,7 @@ const Feature = () => {
               : null
           ) : (
             <>
-            {activeRole && !isSessionRoute ?
+            {(activeRole && activeRole.toLowerCase() !== 'user' && activeRole.trim() !== '' && !isSessionRoute) ?
               <div className="dashboard-title-highlight mb-4">
                 <h2 style={{ fontWeight: 700, color: '#3b82f6', background: '#f0f6ff', borderRadius: '8px', padding: '12px 24px', display: 'inline-block' }}>
                   {`${activeRole} Dashboard`}

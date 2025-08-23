@@ -3,6 +3,7 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import { onAuthStateChanged, User, getIdToken, signOut } from 'firebase/auth';
 import { auth } from '../config/firebase/firebase'; // Adjust the import path as necessary
 import { loginWithEmail as serviceLoginWithEmail, loginWithGoogle as serviceLoginWithGoogle, loginWithMicrosoft as serviceLoginWithMicrosoft, registerWithEmail as serviceRegisterWithEmail, loginWithFacebook as serviceLoginWithFacebook } from '../services/auth/authService';
+import { forgotPassword as serviceForgotPassword, sendVerificationEmail as serviceSendVerificationEmail } from '../services/auth/authService';
 // import { apiGet } from '../services/api';
 // import { API_ROUTES } from '../constants/api';
 import apiService from '../services/api/api.service';
@@ -18,6 +19,8 @@ interface AuthContextType {
   loginWithMicrosoft: () => Promise<void>;
   loginWithFacebook: () => Promise<void>;
   registerWithEmail: (email: string, password: string) => Promise<void>;
+  forgotPassword: (email: string) => Promise<void>;
+  sendVerificationEmail: () => Promise<void>;
   roles: string[];
   activeRole: string;
   setActiveRole: (role: string) => void;
@@ -39,10 +42,13 @@ const AuthContext = createContext<AuthContextType>({
   loginWithMicrosoft: async () => {},
   loginWithFacebook: async () => {},
   registerWithEmail: async () => {},
+  forgotPassword: async () => {},
+  sendVerificationEmail: async () => {},
 
 });
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+
   const [user, setUser] = useState<User | null>(null);
   const [apiUser, setApiUser] = useState<any>(null); // <-- Add this
   const [idToken, setIdToken] = useState<string | null>(null);
@@ -110,18 +116,68 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   // Add login functions that call authService and update context state
   const loginWithEmail = async (email: string, password: string) => {
-    const { token, user } = await serviceLoginWithEmail(email, password);
-    setIdToken(token);
-    setApiUser(user);
-    console.log('User logged in:', apiUser);
+    try {
+      const { token, user } = await serviceLoginWithEmail(email, password);
+      // Check email verification (Firebase user object)
+      if (user && user.emailVerified === false) {
+        throw { code: 'auth/email-not-verified' };
+      }
+      setIdToken(token);
+      setApiUser(user);
+      console.log('User logged in:', apiUser);
+    } catch (err: any) {
+      console.log('Login error:', err);
+      switch (err?.code) {
+        
+        case 'auth/email-already-in-use':
+          throw new Error('This email is already registered. Please log in instead.');
+        case 'auth/invalid-email':
+          throw new Error('Please enter a valid email address.');
+        case 'auth/weak-password':
+          throw new Error('Password is too weak. Please choose a stronger password.');
+        case 'auth/user-not-found':
+          throw new Error('No account found with this email.');
+        case 'auth/wrong-password':
+          throw new Error('Incorrect password. Please try again.');
+        case 'auth/invalid-credential':
+          throw new Error('Invalid credentials. Please check your email and password.');
+        case 'auth/email-not-verified':
+          throw new Error('Please verify your email before signing in.');
+        default:
+          throw new Error('Something went wrong. Please try again.');
+      }
+    }
   };
 
     // Register with email
   const registerWithEmail = async (email: string, password: string) => {
-    const { token, user } = await serviceRegisterWithEmail(email, password);
-    setIdToken(token);
-    setApiUser(user);
-    console.log('User registered:', user);
+    try {
+      const { token, user } = await serviceRegisterWithEmail(email, password);
+      setIdToken(token);
+      setApiUser(user);
+      console.log('User registered:', user);
+    } catch (err: any) {
+      switch (err?.code) {
+        case 'auth/email-already-in-use':
+          throw new Error('This email is already registered. Please log in instead.');
+        case 'auth/invalid-email':
+          throw new Error('Please enter a valid email address.');
+        case 'auth/weak-password':
+          throw new Error('Password is too weak. Please choose a stronger password.');
+        default:
+          throw new Error('Registration failed. Please try again.');
+      }
+    }
+  };
+
+    // Forgot password
+  const forgotPassword = async (email: string) => {
+    await serviceForgotPassword(email);
+  };
+
+  // Send email verification
+  const sendVerificationEmail = async () => {
+    await serviceSendVerificationEmail();
   };
 
   const loginWithGoogle = async () => {
@@ -170,6 +226,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setRoles,
       loginWithFacebook,
       registerWithEmail,
+      forgotPassword,
+      sendVerificationEmail,
     }}>
       {children}
     </AuthContext.Provider>
