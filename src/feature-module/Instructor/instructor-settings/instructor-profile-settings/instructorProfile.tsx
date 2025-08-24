@@ -271,11 +271,11 @@ const InstructorProfileSettings = () => {
                               rows={4}
                               className="form-control"
                               defaultValue={apiUser?.data?.bio || ""}
-                              disabled
+                              // disabled
                             />
                           </div>
                         </div>
-                        <div className="mt-3 mb-3">
+                        {/* <div className="mt-3 mb-3">
                           <h5 className="mb-1 fs-18">Educational Details</h5>
                           <p>Edit your Educational information</p>
                         </div>
@@ -444,7 +444,7 @@ const InstructorProfileSettings = () => {
                           >
                             <i className="isax isax-add me-1" /> Add New
                           </Link>
-                        </div>
+                        </div> */}
                         <div className="col-md-12">
                           <button
                             className="btn btn-secondary rounded-pill"
@@ -455,6 +455,23 @@ const InstructorProfileSettings = () => {
                         </div>
                       </div>
                     </div>
+                  </div>
+                </div>
+                <div className="card mb-4">
+                  <div className="card-body">
+                    <h5 className="fs-18 mb-3">Cancel Subscription</h5>
+                    <h6 className="mb-1">
+                      Are you sure you want to cancel your subscription?
+                    </h6>
+                    <p className="mb-3">
+                      Refers to the action of cancelling a user's current subscription.
+                    </p>
+                    <Link
+                      to={all_routes.support}
+                      className="btn btn-secondary"
+                    >
+                      contact us
+                    </Link>
                   </div>
                 </div>
                 <div className="card mb-0">

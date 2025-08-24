@@ -7,12 +7,12 @@ const Latestblog = () => {
     const route = all_routes
 
     return (
-        <>
+        <section id="latest-blog">
             {/* Latest Blog */}
             <div className="section latest-blog mt-5">
                 <div className="container">
                     <div className="section-header text-center aos" data-aos="fade-up">
-                        <h2>News and Updates</h2>
+                        <h2>Latest blogs</h2>
                         <p className="mb-0">
                             Dont Miss Stay Updated with the Latest Articles and Insights
                         </p>
@@ -131,7 +131,7 @@ const Latestblog = () => {
                     </div>
                 </div>
             </div>
-        </>
+        </section>
 
     )
 }

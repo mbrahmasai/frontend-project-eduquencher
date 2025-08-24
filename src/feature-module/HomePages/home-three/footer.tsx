@@ -45,17 +45,17 @@ const Footer = () => {
               <div className="row row-gap-4">
                 <div className="col-lg-4 col-md-6">
                   {/* Footer Widget */}
-                  <div className="footer-widget footer-menu" style={{ minWidth: 320, maxWidth: 420 }}>
+                  <div className="footer-widget footer-menu">
                     <h6 className="footer-title">Engagement</h6>
                     <ul>
                       <li>
                         <Link to={all_routes.about_us}>About Us</Link>
                       </li>
                       <li>
-                        <Link to={all_routes.blogDetailsRightSidebar}>Blogs</Link>
+                        <Link to={`${all_routes.homethree}#latest-blog`}>Blogs</Link>
                       </li>
                       <li>
-                        <Link to={all_routes.register}>Careers</Link>
+                        <Link to={all_routes.careers}>Careers</Link>
                       </li>
                       <li>
                         <Link to={all_routes.instructorTickets}>Provide Feedback</Link>
@@ -93,7 +93,7 @@ const Footer = () => {
                   {/* Footer Widget */}
                   <div className="footer-widget footer-menu">
                     <h6 className="footer-title">Course Categories</h6>
-                    <div className="d-flex gap-4 flex-nowrap w-100" style={{ minWidth: 320, maxWidth: 420 }}>
+                    <div className="d-flex gap-4 flex-nowrap w-100">
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <Link to={all_routes.courseDetails} className="fw-semibold">Acadamics</Link>
                         <ul className="mt-4 ps-3 small">

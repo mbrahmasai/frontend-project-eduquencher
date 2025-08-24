@@ -493,9 +493,7 @@ const Master = () => {
                                                 Join Our Community
                                             </Link> */}
                                             <Link
-                                                to={{
-                                                    pathname: all_routes.blogDetailsRightSidebar,
-                                                }}
+                                                to={`${all_routes.homethree}#latest-blog`}
                                                 className="btn btn-secondary btn-xl"
                                             >
                                                 See What’s New

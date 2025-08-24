@@ -734,7 +734,7 @@ const Trendingcourse = () => {
                     {/* Feature Instructors */}
                     <div className="feature-instructors mt-5">
                         <div className="section-header text-center aos" data-aos="fade-up">
-                            <h2>Featured Instructor</h2>
+                            <h2>Featured Tutor</h2>
                             <p className="mb-0">
                                 {" "}
                                 Our team combines cutting-edge design with robust development
