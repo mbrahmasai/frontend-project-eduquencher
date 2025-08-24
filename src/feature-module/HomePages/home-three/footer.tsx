@@ -10,7 +10,7 @@ const Footer = () => {
       <div className="footer-top aos" data-aos="fade-up">
         <div className="container">
           <div className="row justify-content-between row-gap-4">
-            <div className="col-lg-4 col-md-12">
+            <div className="col-lg-3 col-md-12">
               {/* Footer Widget */}
               <div className="footer-widget footer-about">
                 <div className="footer-logo">
@@ -41,9 +41,9 @@ const Footer = () => {
               </div>
               {/* /Footer Widget */}
             </div>
-            <div className="col-lg-8">
+            <div className="col-lg-9">
               <div className="row row-gap-4">
-                <div className="col-lg-4 col-md-6">
+                <div className="col-lg-3 col-md-6">
                   {/* Footer Widget */}
                   <div className="footer-widget footer-menu">
                     <h6 className="footer-title">Engagement</h6>
@@ -67,7 +67,7 @@ const Footer = () => {
                   </div>
                   {/* /Footer Widget */}
                 </div>
-                <div className="col-lg-5 col-md-6">
+                <div className="col-lg-3 col-md-6">
                   {/* Footer Widget */}
                   <div className="footer-widget footer-menu">
                     <h6 className="footer-title">Tutoring & Services</h6>
@@ -89,7 +89,7 @@ const Footer = () => {
                   </div>
                   {/* /Footer Widget */}
                 </div>
-                <div className="col-lg-3 col-md-6">
+                <div className="col-lg-6 col-md-6">
                   {/* Footer Widget */}
                   <div className="footer-widget footer-menu">
                     <h6 className="footer-title">Course Categories</h6>
@@ -132,7 +132,7 @@ const Footer = () => {
             <div className="col-md-4">
               <div className="copyright-text">
                 <p>
-                  Copyright 2025 © <Link to="#">EduQuencher</Link>. All
+                  Copyright 2025 © EduQuencher. All
                   right reserved.
                 </p>
               </div>

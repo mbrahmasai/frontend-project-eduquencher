@@ -1243,6 +1243,8 @@
 			position: absolute;
 		}
 	}
+
+	
 }
 .expert-item {
 	border: 1px solid $border-color;
@@ -1282,6 +1284,9 @@
 			transform: translateZ(0);
 			transition: all 2000ms cubic-bezier(.19,1,.22,1) 0ms;
 		}
+	}
+	.blog-img-custom-height{
+		height: 17rem;
 	}
 	.blog-content {
 		padding: 20px;
@@ -1371,7 +1376,7 @@
 	}
 	
 .footer-bottom {
-	background: $primary;
+	background: $secondary;
 	border-top: 1px solid $primary-800;
 	.copyright-text {
 		p {

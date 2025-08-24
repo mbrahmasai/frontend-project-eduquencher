@@ -9,11 +9,11 @@ const Master = () => {
         <>
             {/* Master Skills */}
             <section className="master-skills-sec pt-5">
-                <div className="container">
+                <div>
                     <div className="row">
 
                         {/* What We Stand For - Content Only Section */}
-                        <div className="skills-item  mt-5">
+                        <div className="skills-item  mt-5 mb-5">
                             <div className="skills-wrap">
                                 <div className="row align-items-center">
                                     <div className="col-lg-6 col-12" data-aos="fade-up">
@@ -73,7 +73,7 @@ const Master = () => {
                         </div>
 
                         {/* What We Stand For - Content Only Section */}
-                        <div className="skills-item  mt-5">
+                        <div className="skills-item  mt-5 mb-5">
                             <div className="skills-wrap">
                                 <div className="row align-items-center">
                                     <div className="col-lg-6 col-12" data-aos="fade-up">
@@ -149,109 +149,94 @@ const Master = () => {
                     </div>
                     {/* Course Info*/}
                     <div className="course-info-two">
-                        <div className="skills-item bg-light rounded-4 p-5">
+                        {/* Section 1: Teach and Earn - Image Right, Content Left */}
+                        <div className="skills-item rounded-4 mt-5 mb-5" style={{ boxShadow: "0px 8px 24px 0px rgba(149, 157, 165, 0.1803921569)", border: "1px solid var(--gray-100)" }}>
                             <div className="skills-wrap">
-                                <div className="row row-gap-4 align-items-center">
-                                    {/* Master skills Content */}
-                                    <div
-                                        className="col-xl-5 col-lg-6 col-md-12 order-lg-0 order-md-0 order-0"
-                                        data-aos="fade-up"
-                                    >
-                                        <span className="fw-medium text-secondary fs-18 fw-bold mb-2 d-inline-block">
-                                            Teach and Earn on Your Terms
-                                        </span>
-                                        <h3>Turn What You Know Into What You Earn</h3>
-                                        <p>
-                                            EduQuencher lets learners become tutors, turning knowledge into income. Through our marketplace for tutors, users can list sessions, offer live classes, or build full certification courses.
-                                            <br />
-                                            <br />
-                                            If you know a subject well and can guide others, you can teach on your own schedule and grow your audience at your pace.
-                                        </p>
-                                        <ul className="list-unstyled heading-color mb-4">
-                                            <li className="d-flex mb-3">
-                                                <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
-                                                Verified profiles to build trust
-                                            </li>
-                                            <li className="d-flex mb-3 aos-init aos-animate">
-                                                <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
-                                                Global visibility with local tools
-
-                                            </li>
-                                            <li className="d-flex mb-3 aos-init aos-animate">
-                                                <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
-                                                Simple pricing and flexible scheduling
-
-                                            </li>
-                                            <li className="d-flex mb-3 aos-init aos-animate">
-                                                <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
-                                                Minimal platform fee so tutors can earn more
-                                            </li><li className="d-flex mb-3 aos-init aos-animate">
-                                                <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
-                                                Learners can request a tutor based on the need
-                                            </li>
-                                        </ul>
-                                        <div className="d-flex gap-3">
-                                            <Link
-                                                to={{
-                                                    pathname: all_routes.pricingPlan,
-                                                }}
-                                                className="btn btn-secondary btn-xl"
-                                                title="Subscribe to Tutor Subscription"
-                                            >
-                                                Become a Tutor
-                                            </Link>
-                                            {/* <Link
-                                                to="/dummy-category"
-                                                className="btn btn-primary btn-xl"
-                                            >
-                                                List Your Course
-                                            </Link> */}
+                                <div className="row align-items-center">
+                                    {/* Content */}
+                                    <div className="col-xl-6 col-lg-6 col-md-12" data-aos="fade-up">
+                                        <div className="p-5">
+                                            <span className="fw-medium text-secondary fs-18 fw-bold mb-2 d-inline-block">
+                                                Teach and Earn on Your Terms
+                                            </span>
+                                            <h3 className="mb-3">Turn What You Know Into What You Earn</h3>
+                                            <p className="mb-4">
+                                                EduQuencher lets learners become tutors, turning knowledge into income. Through our marketplace for tutors, users can list sessions, offer live classes, or build full certification courses.
+                                                <br /><br />
+                                                If you know a subject well and can guide others, you can teach on your own schedule and grow your audience at your pace.
+                                            </p>
+                                            <ul className="list-unstyled heading-color mb-4">
+                                                <li className="d-flex mb-3">
+                                                    <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
+                                                    Verified profiles to build trust
+                                                </li>
+                                                <li className="d-flex mb-3">
+                                                    <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
+                                                    Global visibility with local tools
+                                                </li>
+                                                <li className="d-flex mb-3">
+                                                    <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
+                                                    Simple pricing and flexible scheduling
+                                                </li>
+                                                <li className="d-flex mb-3">
+                                                    <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
+                                                    Minimal platform fee so tutors can earn more
+                                                </li>
+                                                <li className="d-flex mb-3">
+                                                    <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
+                                                    Learners can request a tutor based on the need
+                                                </li>
+                                            </ul>
+                                            <div className="d-flex gap-3">
+                                                <Link
+                                                    to={{ pathname: all_routes.pricingPlan }}
+                                                    className="btn btn-secondary btn-xl"
+                                                    title="Subscribe to Tutor Subscription"
+                                                >
+                                                    Become a Tutor
+                                                </Link>
+                                            </div>
                                         </div>
                                     </div>
-                                    {/* /Master skills Content */}
-                                    {/* Master skills Image */}
-                                    <div
-                                        className="col-xl-7 col-lg-6 col-md-12 order-lg-1 order-md-1 order-1"
-                                        data-aos="fade-up"
-                                    >
-                                        <div className="join-mentor-img">
+                                    {/* Image */}
+                                    <div className="col-xl-6 col-lg-6 col-md-12" data-aos="fade-up">
+                                        <div className="join-mentor-img p-3">
                                             <ImageWithBasePath
                                                 src="assets_new/images/Home/img1.png"
-                                                alt="Img"
+                                                alt="Teach and Earn"
                                                 className="img-fluid rounded-4"
                                             />
                                         </div>
                                     </div>
-                                    {/* /Master skills Image */}
                                 </div>
                             </div>
                         </div>
-                        <hr className="border my-5" />
-                        <div className="skills-item bg-light rounded-4 p-5">
+                      
+                        <div className="skills-item rounded-4 mt-5 mb-5" style={{ boxShadow: "0px 8px 24px 0px rgba(149, 157, 165, 0.1803921569)", border: "1px solid var(--gray-100)" }}>
                             <div className="skills-wrap skill-center">
                                 <div className="row  row-gap-4 align-items-center">
                                     {/* Master skills Content */}
                                     <div
-                                        className="col-xl-7 col-lg-7 col-md-12 order-lg-2 order-md-3 order-3"
+                                        className="col-xl-6 col-lg-6 col-md-12 order-lg-2 order-md-3 order-3"
                                         data-aos="fade-up"
                                     >
-                                        <div className="join-mentor-img">
+                                        <div className="join-mentor-img p-3">
                                             <ImageWithBasePath
                                                 src="assets_new/images/Home/img2.png"
-                                                alt="Img"
+                                                alt="Find a Tutor Online"
                                                 className="img-fluid rounded-4"
                                             />
                                         </div>
                                     </div>
 
                                     {/* /Master skills Content */}
-                                    {/* Master skills Image */}
+                                    {/* Find a Tutor Online Quickly */}
                                     <div
-                                        className="col-xl-5 col-lg-5 col-md-12 order-lg-3 order-md-2 order-2"
+                                        className="col-xl-6 col-lg-6 col-md-12 order-lg-3 order-md-2 order-2"
                                         data-aos="fade-up"
                                     >
                                         <span className="fw-medium text-secondary fs-18 fw-bold mb-2 d-inline-block">
-                                            Find a Tutor Online Quickly
+                                            Tutors from the world’s leading institutions Stanford &amp; Harvard University
                                         </span>
                                         <h3>Find a Tutor Online Quickly</h3>
                                         <p>
@@ -289,184 +274,127 @@ const Master = () => {
                                 </div>
                             </div>
                         </div>
-                        <hr className="border my-5" />
-                        <div className="skills-item bg-light rounded-4 p-5">
+                        {/* Section 3: Certification Courses - Image Right, Content Left */}
+                        <div className="skills-item rounded-4 mt-5 mb-5" style={{ boxShadow: "0px 8px 24px 0px rgba(149, 157, 165, 0.1803921569)", border: "1px solid var(--gray-100)" }}>
                             <div className="skills-wrap">
-                                <div className="row row-gap-4 align-items-center">
-                                    {/* Master skills Content */}
-                                    <div
-                                        className="col-xl-5 col-lg-7 col-md-12 order-lg-4 order-md-4 order-4"
-                                        data-aos="fade-up"
-                                    >
-                                        <span className="fw-medium text-secondary fs-18 fw-bold mb-2 d-inline-block">
-                                            Skill-Based Learning That Pays Off
-                                        </span>
-                                        <h3>Certification Courses for Career Growth</h3>
-                                        <p>
-                                            EduQuencher provides skill-based certification courses to
-                                            help professionals gain practical expertise. Courses are
-                                            created by subject experts and are designed to deliver
-                                            results you can apply in the real world.
-                                            <br />
-                                            <br />
-                                            Each course includes interactive lessons, assignments, and
-                                            a certificate of completion. Categories include business,
-                                            coding, design, finance, and other high-demand fields.{" "}
-                                            <br />
-                                            <br />
-                                            These skill-based learning paths support job seekers,
-                                            career changers, and working professionals who want to
-                                            stay competitive
-                                        </p>
-                                        <ul className="list-unstyled heading-color mb-4">
-                                            <li className="d-flex mb-3">
-                                                <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
-                                                Learn on your own schedule
-                                            </li>
-                                            <li className="d-flex mb-3">
-                                                <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
-                                                Build your resume
-                                            </li>
-                                            <li className="d-flex mb-3 aos-init">
-                                                <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
-                                                Gain verified credentials
-                                            </li>
-                                        </ul>
-                                        {/* <div className="d-flex gap-3">
-                                            <Link
-                                                to="/dummy-category"
-                                                className="btn btn-secondary btn-xl"
-                                            >
-                                                Explore Skill-Based Courses
-                                            </Link>
-                                            <Link
-                                                to="/dummy-category"
-                                                className="btn btn-primary btn-xl"
-                                            >
-                                                Get Certified
-                                            </Link>
-                                        </div> */}
+                                <div className="row align-items-center">
+                                    {/* Content */}
+                                    <div className="col-xl-6 col-lg-6 col-md-12" data-aos="fade-up">
+                                        <div className="p-5">
+                                            <span className="fw-medium text-secondary fs-18 fw-bold mb-2 d-inline-block">
+                                                Skill-Based Learning That Pays Off
+                                            </span>
+                                            <h3 className="mb-3">Certification Courses for Career Growth</h3>
+                                            <p className="mb-4">
+                                                EduQuencher provides skill-based certification courses to help professionals gain practical expertise. Courses are created by subject experts and are designed to deliver results you can apply in the real world.
+                                                <br /><br />
+                                                Each course includes interactive lessons, assignments, and a certificate of completion. Categories include business, coding, design, finance, and other high-demand fields.
+                                                <br /><br />
+                                                These skill-based learning paths support job seekers, career changers, and working professionals who want to stay competitive.
+                                            </p>
+                                            <ul className="list-unstyled heading-color mb-4">
+                                                <li className="d-flex mb-3">
+                                                    <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
+                                                    Learn on your own schedule
+                                                </li>
+                                                <li className="d-flex mb-3">
+                                                    <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
+                                                    Build your resume
+                                                </li>
+                                                <li className="d-flex mb-3">
+                                                    <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
+                                                    Gain verified credentials
+                                                </li>
+                                            </ul>
+                                        </div>
                                     </div>
-                                    {/* /Master skills Content */}
-                                    {/* Master skills Image */}
-                                    <div
-                                        className="col-xl-7 col-lg-5 col-md-12 order-lg-5 order-md-5 order-5"
-                                        data-aos="fade-up"
-                                    >
-                                        <div className="join-mentor-img">
+                                    {/* Image */}
+                                    <div className="col-xl-6 col-lg-6 col-md-12" data-aos="fade-up">
+                                        <div className="join-mentor-img p-3">
                                             <ImageWithBasePath
                                                 src="assets_new/images/Home/img3.png"
-                                                alt="Img"
+                                                alt="Certification Courses"
                                                 className="img-fluid rounded-4"
                                             />
                                         </div>
                                     </div>
-                                    {/* /Master skills Image */}
                                 </div>
                             </div>
                         </div>
-                        <hr className="border my-5" />
-                        <div className="skills-item bg-light rounded-4 p-5">
-                            <div className="skills-wrap skill-center">
-                                <div className="row  row-gap-4 align-items-center">
-                                    {/* Master skills Content */}
-                                    <div
-                                        className="col-xl-7 col-lg-7 col-md-12 order-lg-2 order-md-3 order-3"
-                                        data-aos="fade-up"
-                                    >
-                                        <div className="join-mentor-img">
+                     
+                        {/* Section 4: Flexible Learning - Image Left, Content Right */}
+                        <div className="skills-item rounded-4 mt-5 mb-5" style={{ boxShadow: "0px 8px 24px 0px rgba(149, 157, 165, 0.1803921569)", border: "1px solid var(--gray-100)" }}>
+                            <div className="skills-wrap">
+                                <div className="row align-items-center">
+                                    {/* Image */}
+                                    <div className="col-xl-6 col-lg-6 col-md-12" data-aos="fade-up">
+                                        <div className="join-mentor-img p-3">
                                             <ImageWithBasePath
                                                 src="assets_new/images/Home/img4.png"
-                                                alt="Img"
+                                                alt="Flexible Learning"
                                                 className="img-fluid rounded-4"
                                             />
                                         </div>
                                     </div>
-
-                                    {/* /Master skills Content */}
-                                    {/* Master skills Image */}
-                                    <div
-                                        className="col-xl-5 col-lg-5 col-md-12 order-lg-3 order-md-2 order-2"
-                                        data-aos="fade-up"
-                                    >
-                                        <span className="fw-medium text-secondary fs-18 fw-bold mb-2 d-inline-block">
-                                            Flexible Learning for Every Style
-                                        </span>
-                                        <h3>Hybrid Learning Platform Features</h3>
-                                        <p>
-                                            EduQuencher offers more than traditional online courses.
-                                            Our hybrid learning platform includes features that help
-                                            learners of all types stay engaged and on track.
-                                        </p>
-                                        <ul className="list-unstyled heading-color mb-4">
-                                            <li className="d-flex mb-3">
-                                                <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
-                                                Live interactive classes with real-time support
-                                            </li>
-                                            <li className="d-flex mb-3">
-                                                <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
-                                                On-demand content for flexible access
-                                            </li>
-                                            <li className="d-flex mb-3 aos-init">
-                                                <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
-                                                Gamification tools like badges and leaderboards
-                                            </li>
-                                            <li className="d-flex mb-3 aos-init">
-                                                <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
-                                                Group activities to encourage peer collaboration
-                                            </li>
-                                        </ul>
-                                        <p>
-                                            These tools help students stay accountable and motivated
-                                            from start to finish.
-                                        </p>
-                                        <div className="d-flex gap-3">
-                                            {/* <Link
-                                                to="/dummy-category"
-                                                className="btn btn-secondary btn-xl"
-                                            >
-                                                Browse Courses
-                                            </Link> */}
-                                            <Link
-                                                to={{
-                                                    pathname: all_routes.register,
-                                                }}
-                                                className="btn btn-secondary btn-xl"
-                                            >
-                                                Join Our Community
-                                            </Link>
+                                    {/* Content */}
+                                    <div className="col-xl-6 col-lg-6 col-md-12" data-aos="fade-up">
+                                        <div className="p-5">
+                                            <span className="fw-medium text-secondary fs-18 fw-bold mb-2 d-inline-block">
+                                                Flexible Learning for Every Style
+                                            </span>
+                                            <h3 className="mb-3">Hybrid Learning Platform Features</h3>
+                                            <p className="mb-4">
+                                                EduQuencher offers more than traditional online courses. Our hybrid learning platform includes features that help learners of all types stay engaged and on track.
+                                                <br /><br />
+                                                These tools help students stay accountable and motivated from start to finish.
+                                            </p>
+                                            <ul className="list-unstyled heading-color mb-4">
+                                                <li className="d-flex mb-3">
+                                                    <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
+                                                    Live interactive classes with real-time support
+                                                </li>
+                                                <li className="d-flex mb-3">
+                                                    <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
+                                                    Gamification tools like badges and leaderboards
+                                                </li>
+                                                <li className="d-flex mb-3">
+                                                    <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
+                                                    Group activities to encourage peer collaboration
+                                                </li>
+                                            </ul>
+                                            <div className="d-flex gap-3">
+                                                <Link
+                                                    to={{
+                                                        pathname: all_routes.register,
+                                                    }}
+                                                    className="btn btn-secondary btn-xl"
+                                                >
+                                                    Join Our Community
+                                                </Link>
+                                            </div>
                                         </div>
                                     </div>
-                                    {/* /Master skills Image */}
                                 </div>
                             </div>
                         </div>
-                        <hr className="border my-5" />
-                        <div className="skills-item  bg-light rounded-4 p-5">
-                            <div className="skills-wrap ">
-                                <div className="row row-gap-4 align-items-center  ">
-                                    {/* Master skills Content */}
-                                    <div
-                                        className="col-xl-5 col-lg-7 col-md-12 order-lg-4 order-md-4 order-4"
-                                        data-aos="fade-up"
-                                    >
+                       
+                        <div className="skills-item rounded-4 mt-5 mb-5" style={{ boxShadow: "0px 8px 24px 0px rgba(149, 157, 165, 0.1803921569)", border: "1px solid var(--gray-100)" }}>
+                            <div className="skills-wrap">
+                                <div className="row align-items-center">
+                                    {/* Content */}
+                                    <div className="col-xl-6 col-lg-6 col-md-12" data-aos="fade-up">
+                                        <div className="p-5">
                                         <span className="fw-medium text-secondary fs-18 fw-bold mb-2 d-inline-block">
                                             Community-Powered Learning Platform
                                         </span>
-                                        <h3>Learn With and From Others</h3>
-                                        <p>
-                                            At EduQuencher, learning is not a solo experience. Our
-                                            community-powered learning platform allows users to
-                                            connect, share ideas, and collaborate.
-                                            <br />
-                                            <br />
-                                            Students can join peer-led discussions, educators can
-                                            share best practices, and everyone can contribute to
-                                            building a better learning environment.
-                                            <br />
-                                            <br />
-                                            Key community features include:
-                                        </p>
+                                            <h3 className="mb-3">Learn With and From Others</h3>
+                                            <p className="mb-4">
+                                                At EduQuencher, learning is not a solo experience. Our community-powered learning platform allows users to connect, share ideas, and collaborate.
+                                                <br /><br />
+                                                Students can join peer-led discussions, educators can share best practices, and everyone can contribute to building a better learning environment.
+                                                <br /><br />
+                                                This collaborative setup increases engagement and learning outcomes.
+                                            </p>
                                         <ul className="list-unstyled heading-color mb-4">
                                             <li className="d-flex mb-3">
                                                 <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
@@ -481,10 +409,6 @@ const Master = () => {
                                                 Feedback channels to improve course quality
                                             </li>
                                         </ul>
-                                        <p>
-                                            This collaborative setup increases engagement and learning
-                                            outcomes.
-                                        </p>
                                         <div className="d-flex gap-3">
                                             {/* <Link
                                                 to="/dummy-category"
@@ -499,103 +423,87 @@ const Master = () => {
                                                 See What’s New
                                             </Link>
                                         </div>
+                                        </div>
                                     </div>
-                                    {/* /Master skills Content */}
-                                    {/* Master skills Image */}
-                                    <div
-                                        className="col-xl-7 col-lg-5 col-md-12 order-lg-5 order-md-5 order-5"
-                                        data-aos="fade-up"
-                                    >
-                                        <div className="join-mentor-img">
+                                    {/* Image */}
+                                    <div className="col-xl-6 col-lg-6 col-md-12" data-aos="fade-up">
+                                        <div className="join-mentor-img p-3">
                                             <ImageWithBasePath
                                                 src="assets_new/images/Home/img5.png"
-                                                alt="Img"
+                                                alt="Community Learning"
                                                 className="img-fluid rounded-4"
                                             />
                                         </div>
                                     </div>
-                                    {/* /Master skills Image */}
                                 </div>
                             </div>
                         </div>
-                        <hr className="border my-5" />
-                        <div className="skills-item bg-light rounded-4 p-5">
-                            <div className="skills-wrap skill-center">
-                                <div className="row  row-gap-4 align-items-center">
-                                    {/* Master skills Content */}
-                                    <div
-                                        className="col-xl-7 col-lg-7 col-md-12 order-lg-2 order-md-3 order-3"
-                                        data-aos="fade-up"
-                                    >
-                                        <div className="join-mentor-img">
+                       
+                        {/* Section 6: Family Subscription Plan - Image Left, Content Right */}
+                        <div className="skills-item rounded-4 mt-5 mb-5" style={{ boxShadow: "0px 8px 24px 0px rgba(149, 157, 165, 0.1803921569)", border: "1px solid var(--gray-100)" }}>
+                            <div className="skills-wrap">
+                                <div className="row align-items-center">
+                                    {/* Image */}
+                                    <div className="col-xl-6 col-lg-6 col-md-12" data-aos="fade-up">
+                                        <div className="join-mentor-img p-3">
                                             <ImageWithBasePath
                                                 src="assets_new/images/Home/img6.png"
-                                                alt="Img"
+                                                alt="Family Subscription Plan"
                                                 className="img-fluid rounded-4"
                                             />
                                         </div>
                                     </div>
-
-                                    {/* /Master skills Content */}
-                                    {/* Master skills Image */}
-                                    <div
-                                        className="col-xl-5 col-lg-5 col-md-12 order-lg-3 order-md-2 order-2"
-                                        data-aos="fade-up"
-                                    >
-                                        <span className="fw-medium text-secondary fs-18 fw-bold mb-2 d-inline-block">
-                                            Family Subscription Plan
-                                        </span>
-                                        <h3>One Plan. One Platform. Full Support for the Whole Family.</h3>
-                                        <p>
-                                            Tired of managing separate tools for school help and career learning? EduQuencher offers a flexible family subscription education plan that brings everything together.
-                                        </p>
-                                        <ul className="list-unstyled heading-color mb-4">
-                                            <li className="d-flex mb-3">
-                                                <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
-                                                Children get help with homework, test prep, and core subjects
-
-
-                                            </li>
-                                            <li className="d-flex mb-3">
-                                                <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
-                                                Adults gain access to skill-based certification courses and career tools
-
-                                            </li>
-                                            <li className="d-flex mb-3 aos-init">
-                                                <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
-                                                One account, one affordable monthly plan, zero complexity
-                                            </li>
-
-                                        </ul>
-                                        <p>
-                                            This is the smartest way for families to learn together, grow together, and save time and money.
-                                        </p>
-                                        <div className="d-flex gap-3">
-                                            <Link
-                                                to={{
-                                                    pathname: all_routes.pricingPlan,
-                                                }}
-                                                className="btn btn-secondary btn-xl"
-                                            >
-                                                View Family Plans
-                                            </Link>
-                                            <Link
-                                                to={{
-                                                    pathname: all_routes.pricingPlan,
-                                                }}
-                                                className="btn btn-primary btn-xl"
-                                            >
-                                                Start Free Trial
-                                            </Link>
+                                    {/* Content */}
+                                    <div className="col-xl-6 col-lg-6 col-md-12" data-aos="fade-up">
+                                        <div className="p-5">
+                                            <span className="fw-medium text-secondary fs-18 fw-bold mb-2 d-inline-block">
+                                                Family Subscription Plan
+                                            </span>
+                                            <h3 className="mb-3">One Plan. One Platform. Full Support for the Whole Family.</h3>
+                                            <p className="mb-4">
+                                                Tired of managing separate tools for school help and career learning? EduQuencher offers a flexible family subscription education plan that brings everything together.
+                                                <br /><br />
+                                                This is the smartest way for families to learn together, grow together, and save time and money.
+                                            </p>
+                                            <ul className="list-unstyled heading-color mb-4">
+                                                <li className="d-flex mb-3">
+                                                    <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
+                                                    Children get help with homework, test prep, and core subjects
+                                                </li>
+                                                <li className="d-flex mb-3">
+                                                    <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
+                                                    Adults gain access to skill-based certification courses and career tools
+                                                </li>
+                                                <li className="d-flex mb-3">
+                                                    <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
+                                                    One account, one affordable monthly plan, zero complexity
+                                                </li>
+                                            </ul>
+                                            <div className="d-flex gap-3">
+                                                <Link
+                                                    to={{
+                                                        pathname: all_routes.pricingPlan,
+                                                    }}
+                                                    className="btn btn-secondary btn-xl"
+                                                >
+                                                    View Family Plans
+                                                </Link>
+                                                <Link
+                                                    to={{
+                                                        pathname: all_routes.pricingPlan,
+                                                    }}
+                                                    className="btn btn-primary btn-xl"
+                                                >
+                                                    Start Free Trial
+                                                </Link>
+                                            </div>
                                         </div>
                                     </div>
-                                    {/* /Master skills Image */}
                                 </div>
                             </div>
                         </div>
 
 
-                        <hr className="border my-5" />
                         {/* What We Stand For - Content Only Section */}
                         {/* <div className="skills-item bg-light rounded-4 p-5 mt-5">
                             <div className="skills-wrap">
@@ -664,7 +572,7 @@ const Master = () => {
                                 </div>
                             </div>
                         </div> */}
-                        <div className="skills-item bg-light rounded-4 p-5 mt-5">
+                        <div className="skills-item bg-light rounded-4 p-5 mt-5 mb-5">
                             <div className="skills-wrap">
                                 <div className="row">
                                     <div className="col-12" data-aos="fade-up">
@@ -730,9 +638,9 @@ const Master = () => {
                             </div>
                         </div>
 
-                        <hr className="border my-5" />
+                       
                         {/* What We Stand For - Content Only Section */}
-                        <div className="skills-item bg-light rounded-4 p-5 mt-5">
+                        <div className="skills-item bg-light rounded-4 p-5 mt-5 mb-5">
                             <div className="skills-wrap">
                                 <div className="row align-items-center">
                                     <div className="col-12" data-aos="fade-up">
@@ -774,9 +682,9 @@ const Master = () => {
                         </div>
 
 
-                        <hr className="border my-5" />
+                        
                         {/* What We Stand For - Content Only Section */}
-                        <div className="skills-item bg-light rounded-4 p-5 mt-5">
+                        <div className="skills-item bg-light rounded-4 p-5 mt-5 mb-5">
                             <div className="skills-wrap">
                                 <div className="row align-items-center">
                                     <div className="col-12" data-aos="fade-up">
@@ -851,7 +759,6 @@ const Master = () => {
                             </div>
                         </div>
 
-                        <hr className="border my-5" />
                     </div>
                 </div>
 
@@ -860,14 +767,12 @@ const Master = () => {
 
                 {/* faq */}
                 <div className="faq-section">
-                    <div className="container">
+                    <div>
                         <div className="row justify-content-center">
-                            <div className="col-lg-10 mx-auto">
+                            <div className="col-lg-12 mx-auto">
                                 <div className="faq-content" style={{ fontSize: '1.2rem' }}>
                                     <div className="section-header" data-aos="fade-up">
-                                        <span className="fw-medium text-secondary text-decoration-underline mb-2 d-inline-block">
-                                            Your Questions are Answered
-                                        </span>
+                                      
                                         <h2 className="mb-1">Frequently Asked Questions</h2>
 
                                     </div>
@@ -1396,11 +1301,10 @@ const Master = () => {
 
 
                 {/* faq */}
-                <div className="container">
+                <div>
                     <div className="row">
-                        <hr className="border my-5" />
                         {/* What We Stand For - Content Only Section */}
-                        <div className="skills-item bg-light rounded-4 p-5 mt-5">
+                        <div className="skills-item bg-light rounded-4 p-5 mt-5 mb-5">
                             <div className="skills-wrap">
                                 <div className="row align-items-center">
                                     <div className="col-12" data-aos="fade-up">

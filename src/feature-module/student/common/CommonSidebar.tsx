@@ -193,7 +193,7 @@ const SidebarMenuItem: React.FC<SidebarMenuItemProps> = ({ menu, index, openMenu
       )}
       {/* Render children recursively if present and open */}
       {hasChildren && isOpen && (
-        <ul className="sidebar-submenu ps-4">
+        <ul className="sidebar-submenu pt-2 ps-4 ">
           {menu.children
             .filter((child: any) => {
               // Child access role logic

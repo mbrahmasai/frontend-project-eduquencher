@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 const Careers = () => {
   return (
     <>
-      <Breadcrumb title="Careers" />
+    
 
       <div className="content">
         <div className="container">

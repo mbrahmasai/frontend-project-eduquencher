@@ -97,7 +97,7 @@ const Trendingcourse = () => {
                         className="img-fluid sec-bg-02"
                     /> */}
                 </div>
-                <div className="container">
+                <div>
                     <div
                         className="d-flex align-items-center justify-content-between flex-wrap gap-3 aos "
                         data-aos="fade-up"
