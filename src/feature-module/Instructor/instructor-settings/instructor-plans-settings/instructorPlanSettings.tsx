@@ -3,7 +3,7 @@ import Breadcrumb from "../../../../core/common/Breadcrumb/breadcrumb";
 import ProfileCard from "../../common/profileCard";
 import InstructorSidebar from "../../common/instructorSidebar";
 import InstructorSettingsLink from "../settings-link/instructorSettingsLink";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import ImageWithBasePath from "../../../../core/common/imageWithBasePath";
 import CustomSelect from "../../../../core/common/commonSelect";
 import {
@@ -11,9 +11,11 @@ import {
 } from "../../../../core/common/selectOption/json/selectOption";
 import { DatePicker } from "antd";
 import { useAuth } from "../../../../context/AuthContext";
+import { all_routes } from "../../../router/all_routes";
 
 const InstructorPlanSettings = () => {
   const {apiUser} = useAuth();
+  const navigate = useNavigate();
   const getModalContainer = () => {
     const modalElement = document.getElementById("add_assignment");
     return modalElement ? modalElement : document.body; // Fallback to document.body if modalElement is null
@@ -71,8 +73,8 @@ const InstructorPlanSettings = () => {
                               )}
                             </div>
                             <div className="d-flex flex-column gap-2 align-items-end">
-                              <button className="btn bg-gray-100 rounded-pill me-1 fs-12" type="button">Cancel Subscription</button>
-                              <button className="btn btn-secondary rounded-pill fs-12" data-bs-toggle="modal" data-bs-target="#pricing-plan" type="submit">Update Plan</button>
+                              <button onClick={() => navigate(all_routes.support)} className="btn bg-gray-100 rounded-pill me-1 fs-12" type="button">Cancel Subscription</button>
+                              <button onClick={() => navigate(all_routes.pricingPlan)} className="btn btn-secondary rounded-pill fs-12" data-bs-toggle="modal" data-bs-target="#pricing-plan" type="submit">Update Plan</button>
                             </div>
                           </div>
                         ))
