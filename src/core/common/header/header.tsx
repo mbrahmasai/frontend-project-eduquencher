@@ -8,6 +8,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { logout } from "../../../services/auth/authService";
 import { useAuth } from "../../../context/AuthContext";
 import { Image } from "react-bootstrap";
+import BetaNotice from "../betaNotice/betaNotice";
 import Explore from "../../../feature-module/Main/megamenu/exploreheader";
 
 const Header = () => {
@@ -114,7 +115,8 @@ const Header = () => {
   }
   return (
 <>
- 
+  {/* Beta Notice Ribbon */}
+  <BetaNotice />
   
   {/* /Header Topbar*/}
   {/* Header */}
