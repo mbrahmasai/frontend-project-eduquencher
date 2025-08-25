@@ -296,7 +296,12 @@ export const publicRoutes = [
     path: routes.browsetutor,
     element: <Browsetutor />,
     route: Route,
-  }
+  },
+    {
+  path: routes.paymentSuccess,
+  element: <PaymentSuccessPage />,
+  route: Route,
+},
 ];
 
 export const privateRoutes = [

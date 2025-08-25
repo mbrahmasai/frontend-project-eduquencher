@@ -119,9 +119,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       const { token, user } = await serviceLoginWithEmail(email, password);
       // Check email verification (Firebase user object)
-      if (user && user.emailVerified === false) {
-        throw { code: 'auth/email-not-verified' };
-      }
+      // if (user && user.emailVerified === false) {
+      //   throw { code: 'auth/email-not-verified' };
+      // }
       setIdToken(token);
       setApiUser(user);
       console.log('User logged in:', apiUser);

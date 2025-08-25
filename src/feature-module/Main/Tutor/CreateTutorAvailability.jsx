@@ -5,10 +5,10 @@ import SchoolIcon from '@mui/icons-material/School';
 import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
 import apiService from '../../../services/api/api.service';
 import { useAuth } from '../../../context/AuthContext';
-
-
+import { useNavigate } from 'react-router-dom';
 
 export default function CreateTutorAvailability() {
+  const navigate = useNavigate();
   const [form, setForm] = useState({
     tutor_profile_id: '',
     start_time: '',
@@ -90,144 +90,163 @@ export default function CreateTutorAvailability() {
   };
 
   return (
-    <div className="container py-5 col-lg-12">
-      <div className="card shadow-sm border-0 rounded-4" style={{ background: 'linear-gradient(120deg, #fafdff 80%, #e3f0ff 100%)' }}>
-        <div className="card-body p-5">
-          <h2 className="text-center mb-4 text-primary fw-bold" style={{ letterSpacing: 0.5 }}>Create Tutor Availability</h2>
-          <form onSubmit={handleSubmit} className="row g-4">
-            {/* Tutor Profile Dropdown */}
-            <div className="col-12">
-              <label className="fw-semibold mb-2">Tutor Profile</label>
-              <select
-                value={selectedProfileId}
-                onChange={handleProfileChange}
-                required
-                className="form-select form-select-lg"
-              >
-                <option value="">Select a profile</option>
-                {(Array.isArray(profiles) ? profiles : []).map(profile => (
-                  <option key={profile.id || profile._id} value={profile.id || profile._id}>
-                    {profile.name || profile.title || `Profile ${profile.id || profile._id}`}
-                  </option>
-                ))}
-              </select>
+    <div className="container-fluid">
+      <div className="row align-items-center mb-4">
+        <div className="col-auto">
+          <button
+            className="btn btn-light rounded-pill"
+            style={{ minWidth: 100 }}
+            onClick={() => navigate(-1)}
+          >
+            <i className="isax isax-arrow-left-2 me-1" />
+            Back
+          </button>
+        </div>
+        <div className="col text-end">
+          {/* You can add other top-right buttons here if needed */}
+        </div>
+      </div>
+      <div className="row py-5">
+        <div className="col-lg-12">
+          <div className="card shadow-sm border-0 rounded-4" style={{ background: 'linear-gradient(120deg, #fafdff 80%, #e3f0ff 100%)' }}>
+            <div className="card-body p-5">
+              <h2 className="text-center mb-4 text-primary fw-bold" style={{ letterSpacing: 0.5 }}>Create Tutor Availability</h2>
+              <form onSubmit={handleSubmit} className="row g-4">
+                {/* Tutor Profile Dropdown */}
+                <div className="col-12">
+                  <label className="fw-semibold mb-2">Tutor Profile</label>
+                  <select
+                    value={selectedProfileId}
+                    onChange={handleProfileChange}
+                    required
+                    className="form-select form-select-lg"
+                  >
+                    <option value="">Select a profile</option>
+                    {(Array.isArray(profiles) ? profiles : []).map(profile => (
+                      <option key={profile.id || profile._id} value={profile.id || profile._id}>
+                        {profile.name || profile.title || `Profile ${profile.id || profile._id}`}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div className="col-md-6">
+                  <label className="fw-semibold mb-2">
+                    <AccessTimeIcon className="me-2 text-primary" /> Start Time
+                  </label>
+                  <input
+                    type="datetime-local"
+                    name="start_time"
+                    value={form.start_time}
+                    onChange={handleChange}
+                    required
+                    className="form-control form-control-lg"
+                  />
+                </div>
+                <div className="col-md-6">
+                  <label className="fw-semibold mb-2">
+                    <AccessTimeIcon className="me-2 text-primary" /> End Time
+                  </label>
+                  <input
+                    type="datetime-local"
+                    name="end_time"
+                    value={form.end_time}
+                    onChange={handleChange}
+                    required
+                    className="form-control form-control-lg"
+                  />
+                </div>
+                <div className="col-md-6">
+                  <label className="fw-semibold mb-2">
+                    <SubjectIcon className="me-2 text-primary" /> Subject
+                  </label>
+                  <input
+                    type="text"
+                    name="subject"
+                    value={form.subject}
+                    onChange={handleChange}
+                    placeholder="e.g. Mathematics"
+                    required
+                    className="form-control form-control-lg"
+                  />
+                </div>
+                <div className="col-md-6">
+                  <label className="fw-semibold mb-2">
+                    <SchoolIcon className="me-2 text-primary" /> Class Level
+                  </label>
+                  <input
+                    type="text"
+                    name="class_level"
+                    value={form.class_level}
+                    onChange={handleChange}
+                    placeholder="e.g. High School"
+                    required
+                    className="form-control form-control-lg"
+                  />
+                </div>
+                <div className="col-md-6">
+                  <label className="fw-semibold mb-2">
+                    <AttachMoneyIcon className="me-2 text-primary" /> Price Override ($)
+                  </label>
+                  <input
+                    type="number"
+                    name="price_override"
+                    value={form.price_override}
+                    onChange={handleChange}
+                    min={0}
+                    placeholder="e.g. 55"
+                    className="form-control form-control-lg"
+                  />
+                </div>
+                {/* <div className="col-md-6">
+                  <label className="fw-semibold mb-2">Meeting URL</label>
+                  <input
+                    type="text"
+                    name="meeting_url"
+                    value={form.meeting_url}
+                    onChange={handleChange}
+                    placeholder="https://zoom.us/j/1234567890"
+                    className="form-control form-control-lg"
+                  />
+                </div> */}
+                <div className="col-md-6">
+                  <label className="fw-semibold mb-2">Meeting ID</label>
+                  <input
+                    type="text"
+                    name="meeting_id"
+                    value={form.meeting_id}
+                    onChange={handleChange}
+                    placeholder="123-456-7890"
+                    className="form-control form-control-lg"
+                  />
+                </div>
+                <div className="col-md-6">
+                  <label className="fw-semibold mb-2">Meeting Password</label>
+                  <input
+                    type="text"
+                    name="meeting_password"
+                    value={form.meeting_password}
+                    onChange={handleChange}
+                    placeholder="CONNECT123"
+                    className="form-control form-control-lg"
+                  />
+                </div>
+                <div className="col-12 d-flex justify-content-center mt-3">
+                  <button
+                    type="submit"
+                    className="btn btn-primary btn-lg px-5 py-3 fw-bold shadow-sm"
+                    style={{ borderRadius: 10 }}
+                  >
+                    Create Availability
+                  </button>
+                </div>
+                {submitted && (
+                  <div className="col-12 text-center mt-2">
+                    <span className="text-primary fw-semibold">Availability submitted successfully!</span>
+                  </div>
+                )}
+              </form>
             </div>
-            <div className="col-md-6">
-              <label className="fw-semibold mb-2">
-                <AccessTimeIcon className="me-2 text-primary" /> Start Time
-              </label>
-              <input
-                type="datetime-local"
-                name="start_time"
-                value={form.start_time}
-                onChange={handleChange}
-                required
-                className="form-control form-control-lg"
-              />
-            </div>
-            <div className="col-md-6">
-              <label className="fw-semibold mb-2">
-                <AccessTimeIcon className="me-2 text-primary" /> End Time
-              </label>
-              <input
-                type="datetime-local"
-                name="end_time"
-                value={form.end_time}
-                onChange={handleChange}
-                required
-                className="form-control form-control-lg"
-              />
-            </div>
-            <div className="col-md-6">
-              <label className="fw-semibold mb-2">
-                <SubjectIcon className="me-2 text-primary" /> Subject
-              </label>
-              <input
-                type="text"
-                name="subject"
-                value={form.subject}
-                onChange={handleChange}
-                placeholder="e.g. Mathematics"
-                required
-                className="form-control form-control-lg"
-              />
-            </div>
-            <div className="col-md-6">
-              <label className="fw-semibold mb-2">
-                <SchoolIcon className="me-2 text-primary" /> Class Level
-              </label>
-              <input
-                type="text"
-                name="class_level"
-                value={form.class_level}
-                onChange={handleChange}
-                placeholder="e.g. High School"
-                required
-                className="form-control form-control-lg"
-              />
-            </div>
-            <div className="col-md-6">
-              <label className="fw-semibold mb-2">
-                <AttachMoneyIcon className="me-2 text-primary" /> Price Override ($)
-              </label>
-              <input
-                type="number"
-                name="price_override"
-                value={form.price_override}
-                onChange={handleChange}
-                min={0}
-                placeholder="e.g. 55"
-                className="form-control form-control-lg"
-              />
-            </div>
-            {/* <div className="col-md-6">
-              <label className="fw-semibold mb-2">Meeting URL</label>
-              <input
-                type="text"
-                name="meeting_url"
-                value={form.meeting_url}
-                onChange={handleChange}
-                placeholder="https://zoom.us/j/1234567890"
-                className="form-control form-control-lg"
-              />
-            </div> */}
-            <div className="col-md-6">
-              <label className="fw-semibold mb-2">Meeting ID</label>
-              <input
-                type="text"
-                name="meeting_id"
-                value={form.meeting_id}
-                onChange={handleChange}
-                placeholder="123-456-7890"
-                className="form-control form-control-lg"
-              />
-            </div>
-            <div className="col-md-6">
-              <label className="fw-semibold mb-2">Meeting Password</label>
-              <input
-                type="text"
-                name="meeting_password"
-                value={form.meeting_password}
-                onChange={handleChange}
-                placeholder="CONNECT123"
-                className="form-control form-control-lg"
-              />
-            </div>
-            <div className="col-12 d-flex justify-content-center mt-3">
-              <button
-                type="submit"
-                className="btn btn-primary btn-lg px-5 py-3 fw-bold shadow-sm"
-                style={{ borderRadius: 10 }}
-              >
-                Create Availability
-              </button>
-            </div>
-            {submitted && (
-              <div className="col-12 text-center mt-2">
-                <span className="text-primary fw-semibold">Availability submitted successfully!</span>
-              </div>
-            )}
-          </form>
+          </div>
         </div>
       </div>
     </div>

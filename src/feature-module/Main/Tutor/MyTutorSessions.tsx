@@ -5,6 +5,7 @@ import { apiService } from '../../../services/api/api.service';
 import { useAuth } from '../../../context/AuthContext';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from 'react-bootstrap';
+import { all_routes } from '../../router/all_routes';
 
 interface TutorSession {
   id: string;
@@ -102,7 +103,21 @@ const MyTutorSessions: React.FC = () => {
   return (  
       <div className="container py-2 mb-2">
         {/* Heading */}
-        <h3 className="fw-bold mb-2">Tutor Sessions</h3>
+        <div className="row align-items-center mb-4">
+          <div className="col">
+            <h2 className="fw-bold">My Tutor Sessions</h2>
+          </div>
+          <div className="col-auto">
+            <button
+              className="btn btn-primary rounded-pill"
+              style={{ minWidth: 180 }}
+              onClick={() => navigate(all_routes.CreateGroupSession)}
+            >
+              Create Session
+            </button>
+          </div>
+        </div>
+
         {/* Filters Row */}
         <div className="row mb-4">
           <div className="col-12 d-flex flex-wrap align-items-center gap-3">

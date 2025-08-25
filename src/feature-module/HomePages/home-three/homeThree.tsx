@@ -33,8 +33,8 @@ const HomeThree = () => {
       <Trendingcourse />
       {/* <Leadingcompany /> */}
       {/* <Knowledge /> */}
-      <Testimonial />
-      <Becomeinstructor />
+      {/* <Testimonial /> */}
+      {/* <Becomeinstructor /> */}
       <Latestblog />
       {/* <Footer /> */}
     </>

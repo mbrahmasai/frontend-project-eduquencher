@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import ImageWithBasePath from '../../../../core/common/imageWithBasePath'
 import Slider from 'react-slick';
 import { all_routes } from '../../../router/all_routes';
+import Browsetutor from '../../../Main/components/Browsetutor';
 
 const Trendingcourse = () => {
 
@@ -789,7 +790,11 @@ const Trendingcourse = () => {
                                 Our team combines cutting-edge design with robust development
                             </p>
                         </div>
-                        <Slider {...trendingslider2} data-aos="fade-up">
+                        {/* <Slider {...trendingslider2} data-aos="fade-up"> */}
+                            <Browsetutor />
+                        {/* </Slider> */}
+
+                        {/* <Slider {...trendingslider2} data-aos="fade-up">
                             {tutors.map((tutor, index) => {
                                 const initials = tutor.name
                                 .split(" ")
@@ -797,12 +802,12 @@ const Trendingcourse = () => {
                                 .join("")
                                 .toUpperCase();
 
-                                return (
-                                <div className="border rounded-xl p-3 shadow-sm hover:shadow-md transition">
+                                return ( */}
+                                 {/* <div className="border rounded-xl p-3 shadow-sm hover:shadow-md transition"> */}
                                     {/* Avatar + Name in same row */}
-                                    <div className="d-flex align-items-start">
+                                    {/* <div className="d-flex align-items-start"> */}
                                         {/* Avatar */}
-                                        {tutor.image ? (
+                                        {/* {tutor.image ? (
                                         <img
                                             src={tutor.image}
                                             alt={tutor.name}
@@ -816,10 +821,10 @@ const Trendingcourse = () => {
                                         >
                                             <span className='p-4'>{initials}</span>
                                         </div>
-                                        )}
+                                        )} */}
 
                                         {/* Tutor name */}
-                                        <div>
+                                        {/* <div>
                                             <div>
                                                 <h5 className="mb-0 fw-bold">{tutor.name}</h5>
                                             </div>
@@ -832,17 +837,18 @@ const Trendingcourse = () => {
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
+                                    </div> */}
 
                                     {/* Other details below */}
-                                    <p className="mb-1">{tutor.experience}</p>
+                                    {/* <p className="mb-1">{tutor.experience}</p>
                                     <p className="mb-0">
                                         <strong>Specialties:</strong> {tutor.specialties}
                                     </p>
                                 </div>
                                 );
                             })}
-                        </Slider>
+                        </Slider> */}
+                        
                     </div>
                     {/* /Feature Instructors */}
                 </div>

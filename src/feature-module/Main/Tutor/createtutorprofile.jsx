@@ -1,7 +1,7 @@
-
 import React, { useState } from 'react';
 import apiService from '../../../services/api/api.service';
 import { useAuth } from '../../../context/AuthContext';
+import { useNavigate } from 'react-router-dom';
 
 const initialState = {
   title: '',
@@ -21,6 +21,7 @@ function CreateTutorProfile() {
   const [form, setForm] = useState(initialState);
   const [chipInput, setChipInput] = useState({ specialization: '', education: '', certifications: '', languages: '' });
   const { idToken } = useAuth();
+  const navigate = useNavigate();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -72,8 +73,33 @@ function CreateTutorProfile() {
 
   return (
     <div style={{ width: '100vw', minHeight: '100vh', background: '#fafdff', padding: '40px 0', display: 'flex', justifyContent: 'flex-start', alignItems: 'flex-start' }}>
+
+
       <div style={{ width: '100%', maxWidth: 900, marginLeft: 60, background: '#fff', borderRadius: 18, boxShadow: '0 6px 32px rgba(52,152,219,0.10)', padding: 40, border: '1.5px solid #e3eaf7', display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
+      {/* Back Button */}
+      <button
+        onClick={() => navigate(-1)}
+        style={{
+          // position: 'absolute',
+          top: 32,
+          left: 32,
+          background: '#fff',
+          border: '1.5px solid #1976d2',
+          color: '#1976d2',
+          borderRadius: 8,
+          padding: '8px 18px',
+          fontWeight: 600,
+          fontSize: 18,
+          cursor: 'pointer',
+          boxShadow: '0 2px 8px #e3eaf7',
+          zIndex: 10,
+          marginBottom: 32,
+        }}
+      >
+        ← Back
+      </button>
         <h2 style={{ textAlign: 'center', marginBottom: 32, color: '#1976d2', fontWeight: 700, fontSize: 32 }}>Create Tutor Profile</h2>
+
         <form onSubmit={handleSubmit} style={{ width: '100%' }}>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32, width: '100%' }}>
             <div style={{ display: 'flex', flexDirection: 'column' }}>

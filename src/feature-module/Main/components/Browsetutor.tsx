@@ -1,8 +1,13 @@
 import React, { useEffect, useState } from 'react'
 import apiService from '../../../services/api/api.service'
+import { useAuth } from '../../../context/AuthContext';
+import { useNavigate } from 'react-router-dom';
+import { all_routes } from '../../router/all_routes';
 
 function Browsetutor() {
+    const { user } = useAuth();
     const [tutors, setTutors] = useState<any[]>([]);
+    const navigate = useNavigate();
     useEffect(() => {
         const fetchTutors = async () => {
             try {
@@ -15,9 +20,21 @@ function Browsetutor() {
         fetchTutors();
     }, []);
 
+    const handleBookSlot = (slot: any) => {
+        // Implement booking logic here
+        console.log('Booking slot:', slot);
+        if (user?.emailVerified) {
+            // Proceed with booking
+            navigate(all_routes.instructorGrid);
+        } else {
+            // Redirect to login or show a message
+            navigate(all_routes.login);
+        }
+    };
+
     return (
         <div className="container py-4">
-            <h1 className="mb-4">Browse Tutor Availability</h1>
+            {/* <h1 className="mb-4">Browse Tutor Availability</h1> */}
             <div className="row g-4">
                 {tutors && tutors.length > 0 ? tutors.map((slot) => (
                     <div className="col-md-6 col-lg-4" key={slot.slotId}>
@@ -48,7 +65,8 @@ function Browsetutor() {
                                     <strong>Rate:</strong> {slot.currency} {slot.hourlyRate}/hr
                                 </div>
                                 {/* Add a button or link to book if needed */}
-                                <button className="btn btn-primary mt-auto">Book Slot</button>
+                                <button className="btn btn-primary mt-auto"
+                                onClick={() => handleBookSlot(slot)}>Book Slot</button>
                             </div>
                         </div>
                     </div>

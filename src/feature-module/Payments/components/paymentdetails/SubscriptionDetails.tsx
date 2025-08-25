@@ -54,7 +54,7 @@ const SubscriptionDetails: React.FC<SubscriptionDetailsProps> = ({ subscriptionr
         <h6 className="fw-bold text-black mb-2">NOTE:</h6>
         <div className="mb-2 text-dark">Cancel anytime by visiting the settings page in your account.</div>
         <div className="mb-2 text-danger">No refunds or credits for partial subscription periods unless required by law.</div>
-        <div className="mb-2 text-dark">By clicking “Start subscription” you agreed to our Terms and authorized monthly recurring charges of $2.99/month (plus applicable taxes).</div>
+        <div className="mb-2 text-dark">By clicking “Start subscription” you agreed to our Terms and authorized monthly recurring charges of {data.currency?.toUpperCase()} {data.nextChargeAmount}/month (plus applicable taxes).</div>
         <div className="mb-2 text-dark">Cancel prior to the start of any future billing periods to avoid future charges.</div>
       </div>
     </div>

@@ -16,9 +16,9 @@ export async function loginWithEmail(email: string, password: string) {
     // Firebase authentication
     const userCredential = await signInWithEmailAndPassword(auth, email, password);
     // Block login if user is not verified
-    if (userCredential.user && userCredential.user.emailVerified === false) {
-      throw { code: 'auth/email-not-verified' };
-    }
+    // if (userCredential.user && userCredential.user.emailVerified === false) {
+    //   throw { code: 'auth/email-not-verified' };
+    // }
     const token = await userCredential.user.getIdToken();
 
     console.log('User logged in:', userCredential.user);

@@ -21,15 +21,15 @@ const PaymentSuccessPage: React.FC = () => {
   return (
     <div className="container py-5 text-center">
       <h2 className="mb-4 text-success">Payment Successful!</h2>
-      <div className="mb-3">
+      {/* <div className="mb-3">
         <strong>Amount Paid:</strong> {total_amount} {currency}
-      </div>
+      </div> */}
       {/* Optionally show payment ID if not sensitive */}
-      {payment_intent_id && (
+      {/* {payment_intent_id && (
         <div className="mb-3">
           <strong>Payment ID:</strong> {payment_intent_id}
         </div>
-      )}
+      )} */}
       {/* Conditional rendering based on payment type using components */}
       {paymentType === "subscription" && (
         <SubscriptionDetails subscriptionresponse={subscriptionresponse} />

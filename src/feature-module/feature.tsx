@@ -117,10 +117,12 @@ const Feature = () => {
 
   useEffect(() => {
     // Block navigation if user is not verified
-    if (user && user.emailVerified === false) {
-      setLoading(false);
-      return;
-    }
+    // if (user 
+    //   // && (user.emailVerified === false && !user.providerData)
+    // ) {
+    //   setLoading(false);
+    //   return;
+    // }
     // On mount, check localStorage for activeRole and set it if found
     if (user && apiUser?.data?.subscription_plans?.length > 1) {
       const storedRole = localStorage.getItem('activeRole');
