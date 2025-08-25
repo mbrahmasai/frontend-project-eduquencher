@@ -138,6 +138,7 @@ import TutorAvailability from "../Main/Tutor/TutorAvailability";
 import TutorDashboard from "../Main/Tutor/dashboard/tutordashboard";
 import CreateForum from "../forum/createforum";
 import SuggestedTutors from "../Main/suggestedtutors";
+import Browsetutor from "../Main/components/Browsetutor";
 
 const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY!);
 
@@ -291,6 +292,11 @@ export const publicRoutes = [
     element: <VideoPlayer />,
     route: Route,
   },
+  {
+    path: routes.browsetutor,
+    element: <Browsetutor />,
+    route: Route,
+  }
 ];
 
 export const privateRoutes = [
@@ -944,6 +950,12 @@ export const privateRoutes = [
   {
     path: routes.suggestedtutors,
     element: <SuggestedTutors />,
+    route: Route,
+  },
+
+    {
+    path: routes.browsetutor,
+    element: <Browsetutor />,
     route: Route,
   }
 

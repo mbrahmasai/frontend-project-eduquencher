@@ -1293,6 +1293,13 @@ async processUpload(formData: FormData, token: string) {
     return this.request(API_ENDPOINTS.academics.academics);
   } 
 
+
+  async getAvailableTutors(){
+    return this.request(API_ENDPOINTS.browsetutoravailability.getAvailableTutors, {
+      method: 'GET',
+    });
+  }  
+
 }
 
 export const apiService = new ApiService();

@@ -73,16 +73,16 @@ const Footer = () => {
                     <h6 className="footer-title">Tutoring & Services</h6>
                     <ul>
                       <li>
-                        <Link to={all_routes.courseGrid}>Apply For Tutoring</Link>
+                        <Link to={all_routes.pricingPlan}>Apply For Tutoring</Link>
                       </li>
                       <li>
-                        <Link to={all_routes.becomeAnInstructor}>Apply For Trainer/Course Instructor</Link>
+                        <Link to={all_routes.pricingPlan}>Apply For Trainer/Course Instructor</Link>
                       </li>
                       <li>
                         <Link to={all_routes.instructorGrid}>Find a Tutor</Link>
                       </li>
                       <li>
-                        <Link to={all_routes.contactUs}>Request a Tutor</Link>
+                        <Link to={all_routes.pricingPlan}>Request a Tutor</Link>
                       </li>
 
                     </ul>

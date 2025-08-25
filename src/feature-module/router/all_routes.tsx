@@ -211,7 +211,7 @@ export const all_routes = {
 
     suggestedtutors: '/suggested-tutors',
 
-
+    browsetutor: '/browse-tutors'
 
     
 };

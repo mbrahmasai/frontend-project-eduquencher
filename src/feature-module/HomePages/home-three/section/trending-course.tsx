@@ -6,6 +6,48 @@ import { all_routes } from '../../../router/all_routes';
 
 const Trendingcourse = () => {
 
+    interface Tutor {
+        name: string;
+        title: string;
+        degree: string;
+        experience: string;
+        specialties: string;
+        image?: string;
+    }
+
+    const tutors: Tutor[] = [
+        {
+            name: "Joshua Cesario",
+            title: "Mathematics Expert",
+            degree: "Stanford graduate",
+            experience: "2+ years experience",
+            specialties: "Math, Science",
+        },
+        {
+            name: "Keache Liburd",
+            title: "Chemistry & Language Specialist",
+            degree: "Stanford Ph.D, Professor",
+            experience: "7 years experience",
+            specialties: "Chemistry, Math, English language arts",
+        },
+        {
+            name: "Samuel Beckett",
+            title: "High School Tutor",
+            degree: "Stanford graduate",
+            experience: "3+ years experience",
+            specialties:
+            "English, Math, Science, Social Studies, Chemistry, English Grammar (all ages), SAT/ACT Biology",
+        },
+        {
+            name: "David Paradzik",
+            title: "Multi-Subject Mentor",
+            degree: "Curriculum designer",
+            experience: "30 years of experience",
+            specialties:
+            "Music, SAT/ACT, Math, History, ESL, TOEFL, CSAT, ISEE, English, History, Curriculum design (except Higher Math)",
+        },
+    ];
+
     const route = all_routes;
     const [selectedItems, setSelectedItems] = useState(Array(12).fill(false));
     const handleItemClick = (index: number) => {
@@ -80,6 +122,13 @@ const Trendingcourse = () => {
           },
         ],
       };
+
+    const getInitials = (fullName: string) => {
+        const parts = fullName.split(" ");
+        const first = parts[0]?.charAt(0) ?? "";
+        const last = parts[1]?.charAt(0) ?? "";
+        return (first + last).toUpperCase();
+    };
 
     return (
         <>
@@ -734,176 +783,65 @@ const Trendingcourse = () => {
                     {/* Feature Instructors */}
                     <div className="feature-instructors mt-5">
                         <div className="section-header text-center aos" data-aos="fade-up">
-                            <h2>Featured Tutor</h2>
+                            <h2>Featured Tutors</h2>
                             <p className="mb-0">
                                 {" "}
                                 Our team combines cutting-edge design with robust development
                             </p>
                         </div>
                         <Slider {...trendingslider2} data-aos="fade-up">
-                            <div className="instructor-item instructor-item-two">
-                                <div className="instructors-img">
-                                    <Link to={route.instructorList} tabIndex={0}>
-                                        <ImageWithBasePath
-                                            className="img-fluid"
-                                            alt="Img"
-                                            src="assets/img/instructor/instructor-09.jpg"
+                            {tutors.map((tutor, index) => {
+                                const initials = tutor.name
+                                .split(" ")
+                                .map((n) => n[0])
+                                .join("")
+                                .toUpperCase();
+
+                                return (
+                                <div className="border rounded-xl p-3 shadow-sm hover:shadow-md transition">
+                                    {/* Avatar + Name in same row */}
+                                    <div className="d-flex align-items-start">
+                                        {/* Avatar */}
+                                        {tutor.image ? (
+                                        <img
+                                            src={tutor.image}
+                                            alt={tutor.name}
+                                            className="rounded-circle me-3"
+                                            style={{ width: "50px", height: "50px", objectFit: "cover" }}
                                         />
-                                    </Link>
-                                    <div className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-3">
-                                        <span className="verify">
-                                            <i className="isax isax-verify5" />
-                                        </span>
-                                        <Link to={route.courseList} className="course-count ms-auto">
-                                            2+ years
-                                        </Link>
-                                    </div>
-                                    <div className="position-absolute end-0 bottom-0 d-flex align-items-start w-100 z-index-2 p-3">
-                                        <Link
-                                            to="#"
-                                            key={1} className={`favourite ${selectedItems[1] ? 'selected' : ''} ms-auto`} onClick={() => handleItemClick(1)}
+                                        ) : (
+                                        <div
+                                            className="rounded-circle bg-secondary text-white d-flex justify-content-center align-items-center me-3"
+                                            style={{ width: "50px", height: "50px", fontWeight: "bold" }}
                                         >
-                                            <i className="isax isax-heart" />
-                                        </Link>
+                                            <span className='p-4'>{initials}</span>
+                                        </div>
+                                        )}
+
+                                        {/* Tutor name */}
+                                        <div>
+                                            <div>
+                                                <h5 className="mb-0 fw-bold">{tutor.name}</h5>
+                                            </div>
+                                            <div>
+                                                <div>
+                                                    <small className="mt-2 mb-1">{tutor.title}</small>
+                                                </div>
+                                                <div>
+                                                    <small className="mb-1">{tutor.degree}</small>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
+
+                                    {/* Other details below */}
+                                    <p className="mb-1">{tutor.experience}</p>
+                                    <p className="mb-0">
+                                        <strong>Specialties:</strong> {tutor.specialties}
+                                    </p>
                                 </div>
-                                <div className="instructor-content">
-                                    <h3 className="title">
-                                        <Link to={route.instructorDetails}>Joshua Cesario</Link>
-                                    </h3>
-                                    <span className="designation">Standford graduate with 2+ years teaching experience</span>
-                                    <div className="student-count">
-                                        <span>can teach Math, Science</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="instructor-item instructor-item-two">
-                                <div className="instructors-img">
-                                    <Link to={route.instructorList} tabIndex={0}>
-                                        <ImageWithBasePath
-                                            className="img-fluid"
-                                            alt="Img"
-                                            src="assets/img/instructor/instructor-10.jpg"
-                                        />
-                                    </Link>
-                                    <div className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-3">
-                                        <Link to={route.courseList} className="course-count ms-auto">
-                                            7 years
-                                        </Link>
-                                    </div>
-                                    <div className="position-absolute end-0 bottom-0 d-flex align-items-start w-100 z-index-2 p-3">
-                                        <Link to="#" key={2} className={`favourite ${selectedItems[2] ? 'selected' : ''} ms-auto`} onClick={() => handleItemClick(2)}>
-                                            <i className="isax isax-heart" />
-                                        </Link>
-                                    </div>
-                                </div>
-                                <div className="instructor-content">
-                                    <h3 className="title">
-                                        <Link to={route.instructorDetails}>Keache Liburd</Link>
-                                    </h3>
-                                    <span className="designation">Standford graduate with 7 years experience, did Ph.D and working as professor</span>
-                                    <div className="student-count">
-                                        <span>can teach Chemistry, Math and English language arts</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="instructor-item instructor-item-two">
-                                <div className="instructors-img">
-                                    <Link to={route.instructorList} tabIndex={0}>
-                                        <ImageWithBasePath
-                                            className="img-fluid"
-                                            alt="Img"
-                                            src="assets/img/instructor/instructor-11.jpg"
-                                        />
-                                    </Link>
-                                    <div className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-3">
-                                        <span className="verify">
-                                            <i className="isax isax-verify5" />
-                                        </span>
-                                        <Link to={route.courseList} className="course-count ms-auto">
-                                            3+ years
-                                        </Link>
-                                    </div>
-                                    <div className="position-absolute end-0 bottom-0 d-flex align-items-start w-100 z-index-2 p-3">
-                                        <Link to="#" key={3} className={`favourite ${selectedItems[3] ? 'selected' : ''} ms-auto`} onClick={() => handleItemClick(3)}>
-                                            <i className="isax isax-heart" />
-                                        </Link>
-                                    </div>
-                                </div>
-                                <div className="instructor-content">
-                                    <h3 className="title">
-                                        <Link to={route.instructorDetails}>Samuel Beckett</Link>
-                                    </h3>
-                                    <span className="designation">Graduated from Stanford with 3+ years of experience</span>
-                                    <div className="student-count">
-                                        <span>can teach highschoolers - english, math and science are most interesting , social studies, chemistry, english grammar all ages. SAT/ACT for biology</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="instructor-item instructor-item-two">
-                                <div className="instructors-img">
-                                    <Link to={route.instructorList} tabIndex={0}>
-                                        <ImageWithBasePath
-                                            className="img-fluid"
-                                            alt="Img"
-                                            src="assets/img/instructor/instructor-12.jpg"
-                                        />
-                                    </Link>
-                                    <div className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-3">
-                                        <span className="verify">
-                                            <i className="isax isax-verify5" />
-                                        </span>
-                                        <Link to={route.courseList} className="course-count ms-auto">
-                                            30 years
-                                        </Link>
-                                    </div>
-                                    <div className="position-absolute end-0 bottom-0 d-flex align-items-start w-100 z-index-2 p-3">
-                                        <Link to="#" key={4} className={`favourite ${selectedItems[5] ? 'selected' : ''} ms-auto`} onClick={() => handleItemClick(5)}>
-                                            <i className="isax isax-heart" />
-                                        </Link>
-                                    </div>
-                                </div>
-                                <div className="instructor-content">
-                                    <h3 className="title">
-                                        <Link to={route.instructorDetails}>David Paradzik</Link>
-                                    </h3>
-                                    <span className="designation">30 years of experience</span>
-                                    <div className="student-count">
-                                        <span>can teach Music, SAT/ACT, Math, history, ESL, TOFEL, CSAT, ISEE, higher ed English, history, music, curriculum design for all subjects except higher math</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="instructor-item instructor-item-two">
-                                <div className="instructors-img">
-                                    <Link to={route.instructorDetails} tabIndex={0}>
-                                        <ImageWithBasePath
-                                            className="img-fluid"
-                                            alt="Img"
-                                            src="assets/img/instructor/instructor-10.jpg"
-                                        />
-                                    </Link>
-                                    <div className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-3">
-                                        <Link to={route.courseList} className="course-count ms-auto">
-                                            15 Courses
-                                        </Link>
-                                    </div>
-                                    <div className="position-absolute end-0 bottom-0 d-flex align-items-start w-100 z-index-2 p-3">
-                                        <Link to="#" key={4} className={`favourite ${selectedItems[4] ? 'selected' : ''} ms-auto`} onClick={() => handleItemClick(4)}>
-                                            <i className="isax isax-heart" />
-                                        </Link>
-                                    </div>
-                                </div>
-                                <div className="instructor-content">
-                                    <h3 className="title">
-                                        <Link to={route.instructorDetails}>Patricia Mendoza</Link>
-                                    </h3>
-                                    <span className="designation">Web Developer</span>
-                                    <div className="student-count">
-                                        <i className="isax isax-profile-2user5 text-pink me-2" />
-                                        <span>50 Students</span>
-                                    </div>
-                                </div>
-                            </div>
+                                );
+                            })}
                         </Slider>
                     </div>
                     {/* /Feature Instructors */}

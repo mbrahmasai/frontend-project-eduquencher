@@ -131,7 +131,7 @@ const Banner = () => {
                                     </div>
                                     <div className="expert-content">
                                         <h4>
-                                            <span className="counterup"><CountUp end={10}/>10</span>K
+                                            <span className="counterup"><CountUp end={700}/></span>+
                                         </h4>
                                         <p>Online Courses</p>
                                     </div>
@@ -144,7 +144,7 @@ const Banner = () => {
                                     </div>
                                     <div className="expert-content">
                                         <h4>
-                                            <span className="counterup"><CountUp end={200}/></span>K
+                                            <span className="counterup"><CountUp end={30}/></span>
                                         </h4>
                                         <p>Expert Tutors</p>
                                     </div>
@@ -157,7 +157,7 @@ const Banner = () => {
                                     </div>
                                     <div className="expert-content">
                                         <h4>
-                                            <span className="counterup"><CountUp end={6} /></span>K
+                                            <span className="counterup"><CountUp end={6} /></span>
                                         </h4>
                                         <p>Ceritified Courses</p>
                                     </div>
@@ -170,8 +170,9 @@ const Banner = () => {
                                     </div>
                                     <div className="expert-content">
                                         <h4>
-                                            <span className="counterup"><CountUp end={60} /></span>K
+                                            <span className="counterup"><CountUp end={2000} /></span>
                                         </h4>
+                                        <p>(targeted)</p>
                                         <p>Online Students</p>
                                     </div>
                                 </div>

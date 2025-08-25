@@ -75,7 +75,7 @@ const StripePaymentPage: React.FC = () => {
           );
       
           if (response.success) {
-    navigate(all_routes.paymentSuccess, { state: { paymentIntentId, totalAmount, currency, bookingDetails } });
+            navigate(all_routes.paymentSuccess, { state: { paymentIntentId, totalAmount, currency, bookingDetails, paymentType: 'group' } });
 
             // navigate(all_routes.sessionConfirmation, {
             //   state: {

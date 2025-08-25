@@ -231,7 +231,10 @@ export interface ApiEndpoints {
       toggleFavorite: string;
       favorites: string;
     };
-};
+  browsetutoravailability: {
+    getAvailableTutors: string; // GET
+  }
+}
 
 
 // Get current environment configuration
@@ -514,6 +517,9 @@ export const API_ENDPOINTS: ApiEndpoints = {
   academics: {
     academics:'/user/explore/academics',
   },
+  browsetutoravailability: {
+    getAvailableTutors: '/user/explore/tutors/availability', // GET
+  }
 };
 
 // Utility function to replace path parameters

@@ -21,6 +21,9 @@ interface TutorBooking {
   currency: string;
   booking_status: string;
   session_topic: string;
+  zoom_meeting_id: string;
+  zoom_join_url: string;
+  meeting_password: string;
 }
 
 const TutorBookings: React.FC = () => {
@@ -130,7 +133,7 @@ const TutorBookings: React.FC = () => {
             </div>
 
             {/* Booking Ref + Price */}
-            <div className="d-flex gap-4 flex-wrap">
+            {/* <div className="d-flex gap-4 flex-wrap">
               <div className="d-flex align-items-center gap-2">
                 <FaHashtag className="text-secondary" /> {booking.booking_reference}
               </div>
@@ -138,6 +141,37 @@ const TutorBookings: React.FC = () => {
                 <FaDollarSign className="text-warning" /> {booking.total_amount}{" "}
                 {booking.currency}
               </div>
+
+              <span
+                className={`badge px-3 py-2 bg-success`}
+                >
+                  Join Now
+                </span>
+            </div> */}
+
+            {/* Booking Ref + Price + Join Button */}
+            <div className="d-flex justify-content-between align-items-center flex-wrap mt-2">
+              <div className="d-flex gap-4 flex-wrap">
+                <div className="d-flex align-items-center gap-2">
+                  <FaHashtag className="text-secondary" /> {booking.booking_reference}
+                </div>
+                <div className="d-flex align-items-center gap-2">
+                  <FaDollarSign className="text-warning" /> {booking.total_amount}{" "}
+                  {booking.currency}
+                </div>
+              </div>
+
+              {/* Join Now Button */}
+              {booking.zoom_join_url && (
+                <a
+                  href={booking.zoom_join_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary btn-sm px-3"
+                >
+                  Join Now
+                </a>
+              )}
             </div>
           </div>
         ))}
