@@ -13,6 +13,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../../context/AuthContext";
 import apiService from "../../../services/api/api.service";
 import { Button } from "react-bootstrap";
+import { all_routes } from "../../router/all_routes";
 
 interface TutorProfile {
   id: string;
@@ -98,7 +99,20 @@ const TutorAvailability: React.FC = () => {
 
   return (
     <div className="container mt-2">
-      <h2 className="mb-4">Tutor Availability</h2>
+      <div className="row align-items-center mb-4">
+        <div className="col">
+          <h2 className="fw-bold">Tutor Availability</h2>
+        </div>
+        <div className="col-auto">
+          <button
+            className="btn btn-primary rounded-pill"
+            style={{ minWidth: 200 }}
+            onClick={() => navigate(all_routes.createtutoravailability)}
+          >
+            Create Tutor Availability
+          </button>
+        </div>
+      </div>
         
       {loading ? (
         <div className="d-flex justify-content-center align-items-center my-3">

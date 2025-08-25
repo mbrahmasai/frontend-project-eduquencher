@@ -43,7 +43,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ service, onClick }) => {
         <div className="mt-auto">
           <div className="d-flex justify-content-between align-items-center">
             <small className="text-muted">
-              {service.features.length} features
+              {(service.features?.length ?? (service.features_left?.length || 0) + (service.features_right?.length || 0))} features
             </small>
             <i className="fas fa-arrow-right text-primary"></i>
           </div>

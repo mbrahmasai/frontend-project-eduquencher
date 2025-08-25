@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import apiService from '../../../services/api/api.service';
 import { useAuth } from '../../../context/AuthContext';
 import { Button, Modal, Input, message, Spin } from 'antd';
+import { useNavigate } from 'react-router-dom';
+import { all_routes } from '../../router/all_routes';
 
 interface TutorProfile {
   id: string;
@@ -24,6 +26,7 @@ interface TutorProfile {
 
 const MyTutorProfiles: React.FC = () => {
   const { idToken } = useAuth();
+  const navigate = useNavigate();
   const [profiles, setProfiles] = useState<TutorProfile[]>([]);
   const [loading, setLoading] = useState(false);
   const [editingProfile, setEditingProfile] = useState<TutorProfile | null>(null);
@@ -96,9 +99,23 @@ const MyTutorProfiles: React.FC = () => {
   return (
     <section className="course-content">
       <div className="container">
+        <div className="row align-items-center mb-4">
+          <div className="col">
+            <h2 className="template-grid-title fw-bold">My Tutor Profiles</h2>
+          </div>
+          <div className="col-auto">
+            <Button
+              type="primary"
+              className="rounded-pill"
+              style={{ minWidth: 180 }}
+              onClick={() => navigate(all_routes.CreateTutorProfile)}
+            >
+              Create Profile
+            </Button>
+          </div>
+        </div>
         <div className="row align-items-baseline">
           <div className="col-lg-12">
-            <h2 className="template-grid-title mb-4">My Tutor Profiles</h2>
             {loading ? <Spin /> : (
               <div className="row course-list-cover">
                 {profiles.length === 0 ? (
@@ -117,7 +134,9 @@ const MyTutorProfiles: React.FC = () => {
                         <p><b>Hourly Rate:</b> {profile.hourly_rate} {profile.currency}</p>
                         <p><b>Bio:</b> {profile.bio}</p>
                         <p><b>Timezone:</b> {profile.timezone}</p>
-                        <p><b>Verified:</b> {profile.is_verified ? 'Yes' : 'No'}</p>
+                        {/* <p><b>Verified:</b> {profile.is_verified ? 'Yes' : 'No'}</p> */}
+                        <p><b>Verified: Yes</b></p>
+
                       </div>
                       <div className="template-card-footer actions d-flex justify-content-end gap-2">
                         <Button type="primary" onClick={() => handleEdit(profile)} className="template-btn">Edit</Button>

@@ -60,7 +60,7 @@ const ServiceModal: React.FC<ServiceModalProps> = ({ service, show, onClose, onA
       return (
         <div className="alert alert-warning" role="alert">
           <i className="fas fa-credit-card me-2"></i>
-          <strong>One-time Payment Required:</strong> This service requires a ${service.price} {service.currency} payment to activate.
+          <strong>Monthly Payment Required:</strong> This service requires a ${service.price} {service.currency} payment to activate.
         </div>
       );
     } else {
@@ -129,20 +129,47 @@ const ServiceModal: React.FC<ServiceModalProps> = ({ service, show, onClose, onA
                   </h5>
                   
                   <div className="row">
-                    {service.features.map((feature, index) => (
-                      <div key={index} className="col-md-6 mb-3">
-                        <div className="d-flex align-items-start">
-                          <i className="fas fa-check-circle text-success me-2 mt-1"></i>
-                          <span>{feature}</span>
+                    {service.features_left && service.features_right ? (
+                      <div className="row">
+                        <div className="col-6">
+                          <h6>You will get access to:</h6>
+                          <ul className="list-unstyled">
+                            {service.features_left.map((item, idx) => (
+                              <li key={idx} className="mb-2">
+                                <span className="fa fa-check-circle text-success" style={{ marginRight: 8 }}></span>
+                                {item}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                        <div className="col-6">
+                          <h6>What you’ll learn:</h6>
+                          <ul className="list-unstyled">
+                            {service.features_right.map((item, idx) => (
+                              <li key={idx} className="mb-2">
+                                <span className="fa fa-check-circle text-success" style={{ marginRight: 8 }}></span>
+                                {item}
+                              </li>
+                            ))}
+                          </ul>
                         </div>
                       </div>
-                    ))}
+                    ) : (
+                      <ul className="list-unstyled">
+                        {service.features?.map((item, idx) => (
+                          <li key={idx} className="mb-2">
+                            <span className="fa fa-check-circle text-success" style={{ marginRight: 8 }}></span>
+                            <span dangerouslySetInnerHTML={{ __html: item }} />
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                   
                   {/* Additional Info */}
                   <div className="mt-4 p-3 bg-light rounded">
                     <div className="row text-center">
-                      <div className="col-4">
+                      {/* <div className="col-4">
                         <i className="fas fa-users text-primary fa-2x mb-2"></i>
                         <div>
                           <strong>Professional</strong>
@@ -165,7 +192,14 @@ const ServiceModal: React.FC<ServiceModalProps> = ({ service, show, onClose, onA
                           <br />
                           <small className="text-muted">Support</small>
                         </div>
-                      </div>
+                      </div> */}
+                      <span className="fw-semibold text-primary">
+                        Let’s get started! <span className="text-dark"> Your journey to confident communication begins now.</span>
+                        <br />
+                        <span className="text-secondary">Head to your dashboard, choose a scenario, and start practicing with your AI coach today.</span>
+                        <br />
+                        <span className="text-success"> Signup with monthly subscription to unlock unlimited access and you will get access to the tool within 24hrs.</span>
+                      </span>
                     </div>
                   </div>
                 </div>

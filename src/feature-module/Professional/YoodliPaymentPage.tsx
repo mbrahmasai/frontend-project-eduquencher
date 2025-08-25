@@ -393,7 +393,7 @@ const YoodliPaymentPage: React.FC = () => {
                       </div>
                     </div>
                     <div>
-                      <h3 className="mb-1 fw-bold">Yoodli AI Communication Coach</h3>
+                      <h3 className="mb-1 fw-bold">AI Communication Coach</h3>
                       <p className="mb-0 opacity-90">One-time lifetime access</p>
                     </div>
                   </div>

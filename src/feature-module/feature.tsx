@@ -170,13 +170,13 @@ const Feature = () => {
               : null
           ) : (
             <>
-            {(activeRole && activeRole.toLowerCase() !== 'user' && activeRole.trim() !== '' && !isSessionRoute) ?
+            {/* {(activeRole && activeRole.toLowerCase() !== 'user' && activeRole.trim() !== '' && !isSessionRoute) ?
               <div className="dashboard-title-highlight mb-4">
                 <h2 style={{ fontWeight: 700, color: '#3b82f6', background: '#f0f6ff', borderRadius: '8px', padding: '12px 24px', display: 'inline-block' }}>
                   {`${activeRole} Dashboard`}
                 </h2>
               </div>
-            : ''}
+            : ''} */}
               {/* {showProfileCard ? <ProfileCard /> : null} */}
               <div className="row">
                 {showSidebar && !isSessionRoute ? <CommonSidebar /> : null}

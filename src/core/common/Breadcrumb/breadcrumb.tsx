@@ -18,7 +18,7 @@ const Breadcrumb: React.FC<BreadcrumbProps> = ({ title }) => {
                 <div className="row">
                     <div className="col-md-12 col-12">
                     <h2 className="breadcrumb-title mb-2">{title}</h2>
-                    <nav aria-label="breadcrumb">
+                    {/* <nav aria-label="breadcrumb">
                         <ol className="breadcrumb justify-content-center mb-0">
                         <li className="breadcrumb-item">
                             <Link to={all_routes.homeone}>Home</Link>
@@ -27,7 +27,7 @@ const Breadcrumb: React.FC<BreadcrumbProps> = ({ title }) => {
                             {title}
                         </li>
                         </ol>
-                    </nav>
+                    </nav> */}
                     </div>
                 </div>
             </div>

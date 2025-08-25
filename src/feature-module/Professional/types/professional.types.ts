@@ -3,14 +3,16 @@ export interface ProfessionalService {
   title: string;
   description: string;
   icon: string;
-  features: string[];
+  features?: string[];
+  features_left?: string[]; // Add this
+  features_right?: string[]; // Add this
   redirectUrl: string;
   category: string;
-  price?: number;
-  currency?: string;
-  billing_type?: 'included' | 'one_time';
-  active?: boolean;
-  requires_additional_payment?: boolean;
+  price: number;
+  currency: string;
+  billing_type: string;
+  active: boolean;
+  requires_additional_payment: boolean;
   included_in_professional?: boolean;
 }
 

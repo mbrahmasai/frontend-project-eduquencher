@@ -29,18 +29,18 @@ const Banner = () => {
                     alt="img"
                     className="img-fluid banner-bg-02"
                 /> */}
-                <div>
+                <div className="container">
                     <div className="row align-items-center">
                         <div className="col-lg-6">
                             <div className="home-slide-face aos" data-aos="fade-up">
                                 <div className="home-slide-text ">
                                     <span className="fw-bold text-uppercase ">
-                                      <h2 className="text-secondary">EduQuencher</h2>
+                                      <h1 className="text-secondary">EduQuencher</h1>
                                     </span>
-                                    <h2 className="mt-4">
-                                        Quenching Your {" "}
+                                    <h1 className="mt-4">
+                                        Quenching  Your {" "}
                                         <span className="text-secondary">Thirst for </span> Knowledge 
-                                    </h2>
+                                    </h1>
                                     <p className="mt-4">
                                         EduQuencher is your all-in-one online learning platform. Whether you're a student looking for academic support, a professional focused on upskilling, or a parent searching for an affordable family plan, EduQuencher gives you the tools to learn, teach, and grow on your own terms.
                                     </p>
@@ -111,7 +111,7 @@ const Banner = () => {
                             </div>
                         </div>
                         <div className="col-lg-6 d-flex align-items-center">
-                            <div className="banner-image aos" data-aos="fade-up" style={{borderRadius: '20px', overflow: 'hidden'}}>
+                            <div className="banner-image aos" data-aos="fade-up">
                                 <ImageWithBasePath src="assets_new/images/Home/hero-2.jpg" alt="Img" />
                             </div>
                         </div>
@@ -121,7 +121,7 @@ const Banner = () => {
             {/* /Home Banner */}
 
             <div className="section student-course">
-                <div>
+                <div className="container">
                     <div className="course-widget">
                         <div className="row row-gap-4">
                             <div className="col-lg-3 col-md-6 d-flex">
@@ -131,7 +131,7 @@ const Banner = () => {
                                     </div>
                                     <div className="expert-content">
                                         <h4>
-                                            <span className="counterup"><CountUp end={750}/></span>
+                                            <span className="counterup"><CountUp end={10}/>10</span>K
                                         </h4>
                                         <p>Online Courses</p>
                                     </div>
@@ -144,7 +144,7 @@ const Banner = () => {
                                     </div>
                                     <div className="expert-content">
                                         <h4>
-                                            <span className="counterup"><CountUp end={30}/></span>
+                                            <span className="counterup"><CountUp end={200}/></span>K
                                         </h4>
                                         <p>Expert Tutors</p>
                                     </div>
@@ -157,7 +157,7 @@ const Banner = () => {
                                     </div>
                                     <div className="expert-content">
                                         <h4>
-                                            <span className="counterup"><CountUp end={6} /></span>
+                                            <span className="counterup"><CountUp end={6} /></span>K
                                         </h4>
                                         <p>Ceritified Courses</p>
                                     </div>
@@ -170,7 +170,7 @@ const Banner = () => {
                                     </div>
                                     <div className="expert-content">
                                         <h4>
-                                            <span className="counterup"><CountUp end={2} /></span>K
+                                            <span className="counterup"><CountUp end={60} /></span>K
                                         </h4>
                                         <p>Online Students</p>
                                     </div>

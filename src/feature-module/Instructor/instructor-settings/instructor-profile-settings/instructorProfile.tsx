@@ -208,7 +208,8 @@ const InstructorProfileSettings = () => {
                         <div className="col-md-6">
                           <div className="mb-3">
                             <label className="form-label">
-                              First Name <span className="text-danger"> *</span>
+                              First Name 
+                              {/* <span className="text-danger"> *</span> */}
                             </label>
                             <input
                               type="text"
@@ -221,7 +222,8 @@ const InstructorProfileSettings = () => {
                         <div className="col-md-6">
                           <div className="mb-3">
                             <label className="form-label">
-                              Last Name <span className="text-danger"> *</span>
+                              Last Name 
+                              {/* <span className="text-danger"> *</span> */}
                             </label>
                             <input
                               type="text"
@@ -234,7 +236,8 @@ const InstructorProfileSettings = () => {
                         <div className="col-md-6">
                           <div className="mb-3">
                             <label className="form-label">
-                              User Name <span className="text-danger"> *</span>
+                              User Name 
+                              {/* <span className="text-danger"> *</span> */}
                             </label>
                             <input
                               type="text"
@@ -250,7 +253,7 @@ const InstructorProfileSettings = () => {
                           <div className="mb-3">
                             <label className="form-label">
                               Phone Number{" "}
-                              <span className="text-danger"> *</span>
+                              {/* <span className="text-danger"> *</span> */}
                             </label>
                             <input
                               type="text"
@@ -265,7 +268,8 @@ const InstructorProfileSettings = () => {
                         <div className="col-md-12">
                           <div className="mb-4">
                             <label className="form-label">
-                              Bio <span className="text-danger"> *</span>
+                              Bio 
+                              {/* <span className="text-danger"> *</span> */}
                             </label>
                             <textarea
                               rows={4}

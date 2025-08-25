@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 const Careers = () => {
   return (
     <>
-    
+      <Breadcrumb title="Careers" />
 
       <div className="content">
         <div className="container">
@@ -25,14 +25,14 @@ const Careers = () => {
               {/* Roles Available */}
               <div className="mb-4">
                 <h2 className="fw-semibold h5 text-dark mb-3">Roles Available</h2>
-                <p className="text-muted mb-2">
-                  <strong>Academic Tutors:</strong> Support K–12 and college students in subjects like math,
-                  science, English, and more.
-                </p>
-                <p className="text-muted">
-                  <strong>Professional Instructors:</strong> Teach skill-based courses in areas such as
-                  business, design, technology, and career development.
-                </p>
+                <ul className="text-muted ps-3" style={{ listStyleType: 'disc' }}>
+                  <li className="mb-2">
+                    <strong>Academic Tutors:</strong> Support K–12 and college students in subjects like math, science, English, and more.
+                  </li>
+                  <li>
+                    <strong>Professional Instructors:</strong> Teach skill-based courses in areas such as business, design, technology, and career development.
+                  </li>
+                </ul>
               </div>
 
               {/* Why Choose EduQuencher */}
@@ -44,7 +44,7 @@ const Careers = () => {
                   At EduQuencher, we understand that every learner is unique. That's why we've designed a
                   platform that adapts to your needs, goals, and learning style.
                 </p>
-                <ul className="ps-3 text-muted">
+                <ul className="ps-3 text-muted" style={{ listStyleType: 'disc' }}>
                   <li className="mb-2">
                     <strong>AI Powered Communication Coaching: Your Personalized Learning Navigator</strong><br />
                     Our revolutionary AI coaching system goes beyond traditional methods. This powerful AI
@@ -84,8 +84,8 @@ const Careers = () => {
               {/* Role Descriptions */}
               <div className="mb-4">
                 <h3 className="fw-bold h6 text-dark mb-2">Role Description:</h3>
-                <p className="fw-semibold mb-1">Academic Tutor:</p>
-                <ul className="ps-3 text-muted mb-3">
+                <p className="fw-semibold mb-1">Academic Tutor: As a Tutor at EduQuencher, you will be instrumental in fostering academic growth and confidence in our users. Your responsibilities will include</p>
+                <ul className="ps-3 text-muted mb-3"  style={{ listStyleType: 'disc' }}>
                   <li>Personalized Instruction: Conducting engaging one-on-one or small group tutoring sessions, adapting your approach to meet the unique needs of each student.</li>
                   <li>Curriculum Development: Developing custom lesson plans and selecting appropriate learning materials that align with student goals and educational standards.</li>
                   <li>Progress Monitoring & Feedback: Meticulously tracking student progress, providing constructive feedback, and adjusting strategies to ensure optimal learning outcomes.</li>
@@ -93,8 +93,8 @@ const Careers = () => {
                   <li>Virtual Classroom Expertise: Effectively utilizing our online tutoring tools and platforms to create an interactive and dynamic virtual learning environment.</li>
                 </ul>
 
-                <p className="fw-semibold mb-1">Professional Instructor:</p>
-                <ul className="ps-3 text-muted">
+                <p className="fw-semibold mb-1">Professional Instructor: We’re seeking experienced and passionate instructors to create and deliver engaging online courses tailored to adult learners. Whether you're an expert in business, technology, design, financial advisory, or personal development, we want you to help learners gain real-world skills and advance their careers. </p>
+                <ul className="ps-3 text-muted"  style={{ listStyleType: 'disc' }}>
                   <li>Personalized Instruction: Design and deliver live or recorded online classes, conduct workshops or bootcamps, webinars for adult learners</li>
                   <li>Course Development: Develop course materials, including presentations, assignments, and assessments. Create skill-based certification paths aligned with industry standards</li>
                   <li>Conduct interactive sessions: Facilitate interactive learning experiences, such as group discussions or project-based activities</li>
@@ -105,7 +105,7 @@ const Careers = () => {
               {/* Ideal Candidates */}
               <div className="mb-4">
                 <h2 className="fw-semibold h5 text-dark mb-3">Ideal Candidates Will Have:</h2>
-                <ul className="ps-3 text-muted">
+                <ul className="ps-3 text-muted" style={{ listStyleType: 'disc' }}>
                   <li>Proven experience teaching or training adult learners (online or in-person)</li>
                   <li>Subject matter expertise in one or more areas: business, tech, design, healthcare, etc.</li>
                   <li>Strong communication and instructional design skills</li>
@@ -117,7 +117,8 @@ const Careers = () => {
               {/* Flexible Work */}
               <div className="mb-4">
                 <h2 className="fw-semibold h5 text-dark mb-3">Flexible Work Environment & Innovative Culture</h2>
-                <ul className="ps-3 text-muted">
+                <span className="text-muted">At EduQuencher, we believe in supporting our team members as much as we support our learners.</span>
+                <ul className="ps-3 text-muted" style={{ listStyleType: 'disc' }}>
                   <li><strong>Location:</strong> Enjoy the flexibility of remote work, with potential hybrid opportunities in select areas.</li>
                   <li><strong>Flexible Hours:</strong> Design a work schedule that fits your lifestyle, allowing for a healthy work-life balance.</li>
                   <li><strong>Nationwide Team:</strong> Join a collaborative and supportive team of passionate educators from across the country.</li>
@@ -142,7 +143,7 @@ const Careers = () => {
               <div className="row mb-4">
                 <div className="col-md-6">
                   <h3 className="text-dark fw-semibold mb-3">Must Have Qualifications:</h3>
-                  <ul className="ps-3 text-muted">
+                  <ul className="ps-3 text-muted"style={{ listStyleType: 'disc' }}>
                     <li>Bachelor's degree in a relevant field</li>
                     <li>Proven track record of success in a similar role, demonstrating significant achievements and contributions.</li>
                     <li>Excellent communication and interpersonal skills, capable of effectively collaborating with diverse teams and stakeholders.</li>
@@ -153,7 +154,7 @@ const Careers = () => {
                 </div>
                 <div className="col-md-6">
                   <h3 className="text-dark fw-semibold mb-3">Preferred Qualifications:</h3>
-                  <ul className="ps-3 text-muted">
+                  <ul className="ps-3 text-muted" style={{ listStyleType: 'disc' }}>
                     <li>Subject Matter Mastery</li>
                     <li>Pedagogical Skills</li>
                     <li>Technological Fluency</li>

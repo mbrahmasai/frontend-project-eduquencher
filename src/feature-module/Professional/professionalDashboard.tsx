@@ -73,15 +73,17 @@ const ProfessionalDashboard: React.FC = () => {
             title: 'AI Powered Communication Coach',
             description: serviceData.description,
             icon: '🤖',
-            features: [
+            features_left: [
               'Unlimited practice tools',
-              'Simulate interviews, pitches, and speaking scenarios',
               'Real-time speech feedback',
-              'Instant insights on pace, filler words, eye contact',
               'Personalized coaching',
-              'AI-generated tips tailored to your style',
-              'Progress tracking',
-              'Detailed analytics on communication improvement'
+              'Progress tracking'
+            ],
+            features_right: [
+              'Speak with confidence in professional and casual settings',
+              'Master storytelling, persuasion, and active listening',
+              'Reduce anxiety and improve clarity in high-stakes conversations',
+              'Build habits that make you a more effective communicator'
             ],
             redirectUrl: serviceData.url,
             category: 'AI Tools',
@@ -100,12 +102,13 @@ const ProfessionalDashboard: React.FC = () => {
             description: serviceData.description,
             icon: '🎓',
             features: [
-              'Career development courses',
-              'Professional certification programs',
-              'Industry-recognized credentials',
-              'Expert-led instruction',
-              'Flexible learning schedules',
-              'Portfolio building support'
+              '<strong>Interactive Lessons:</strong> Videos, quizzes, and activities that keep you engaged.',
+              '<strong>AI-Powered Learning:</strong> Personalized content that adapts to your progress and goals.',
+              '<strong>Learning Paths:</strong> Follow structured journeys that guide you step-by-step toward mastery.',
+              '<strong>Job Path Finder:</strong> See how you fit your ideal role and find ways to improve your skills.',
+              '<strong>Gamification:</strong> Earn points, badges, and climb leaderboards as you learn.',
+              '<strong>Progress Tracking:</strong> See how far you’ve come and what’s next on your path.',
+              '<strong>Certificates:</strong> Get recognized for your achievements with official course certificates.'
             ],
             redirectUrl: serviceData.url,
             category: 'Education',

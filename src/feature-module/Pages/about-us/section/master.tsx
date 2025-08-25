@@ -221,70 +221,86 @@ const Master = () => {
                     {/* Academics Section */}
                     <h4 className="mt-4 mb-2">Academics:</h4>
 
-                    <div className="mb-4">
-                      <h6 className="d-flex align-items-center mb-2">
-                        <i className="isax isax-tick-circle5 text-success fs-2o me-2" />
-                        Marketplace Model for Tutors & Classes
-                      </h6>
-                      <ul className="ms-4">
+                    <div className="row">
+                      {/* Marketplace Model */}
+                      <div className="col-md-6 mb-4">
+                        <h6 className="d-flex align-items-center mb-2">
+                          <i className="isax isax-tick-circle5 text-success fs-2o me-2" />
+                          Marketplace Model for Tutors & Classes
+                        </h6>
+                        <ul className="ms-4" style={{ listStyle: 'disc' }}>
                           <li>Users sign up either as learners or educators.</li>
                           <li>Educators can list courses, live sessions, or tutoring options.</li>
                           <li>Students browse, enroll, and pay through the platform.</li>
                         </ul>
-                    </div>
+                      </div>
 
-                    <div className="mb-4">
-                      <h6 className="d-flex align-items-center mb-2">
-                        <i className="isax isax-tick-circle5 text-success fs-2o me-2" />
-                        Community-Powered Learning
-                      </h6>
-                      <ul className="ms-4">
+                      {/* Community-Powered Learning */}
+                      <div className="col-md-6 mb-4">
+                        <h6 className="d-flex align-items-center mb-2">
+                          <i className="isax isax-tick-circle5 text-success fs-2o me-2" />
+                          Community-Powered Learning
+                        </h6>
+                        <ul className="ms-4" style={{ listStyle: 'disc' }}>
                           <li>Discussion forums or Q&A boards where tutors and learners can collaborate.</li>
                           <li>Peer-to-peer learning with student-led discussions and projects.</li>
                           <li>Educators get upvoted based on quality and engagement.</li>
                         </ul>
+                      </div>
                     </div>
 
                     {/* Professionals Section */}
                     <h4 className="mt-4 mb-2">Professionals:</h4>
-                    
-                    <div className="mb-4">
-                      <h6 className="d-flex align-items-center mb-2">
-                        <i className="isax isax-tick-circle5 text-success fs-2o me-2" />
-                        Skill-based learning options
-                      </h6>
-                    </div>
+                    <div className="row">
+                      {/* Skill-based learning */}
+                      <div className="col-md-6 mb-4">
+                        <div className="card h-100 p-4 shadow-sm">
+                          <h6 className="d-flex align-items-center mb-2">
+                            <i className="isax isax-tick-circle5 text-success fs-2o me-2" />
+                            Skill-based Learning Options
+                          </h6>
+                        </div>
+                      </div>
 
-                    <div className="mb-4">
-                      <h6 className="d-flex align-items-center mb-2">
-                        <i className="isax isax-tick-circle5 text-success fs-2o me-2" />
-                        Job Pathfinder
-                      </h6>
-                      <p className="ms-4">
-                        The Job Pathfinder feature helps users evaluate their progress toward the
-                        skills required for a specific job role.
-                      </p>
-                    </div>
+                      {/* Job Pathfinder */}
+                      <div className="col-md-6 mb-4">
+                        <div className="card h-100 p-4 shadow-sm">
+                          <h6 className="d-flex align-items-center mb-2">
+                            <i className="isax isax-tick-circle5 text-success fs-2o me-2" />
+                            Job Pathfinder
+                          </h6>
+                          <p className="mb-0">
+                            The Job Pathfinder feature helps users evaluate their progress toward the skills required for a specific job role.
+                          </p>
+                        </div>
+                      </div>
 
-                    <div className="mb-4">
-                      <h6 className="d-flex align-items-center mb-2">
-                        <i className="isax isax-tick-circle5 text-success fs-2o me-2" />
-                        Gamification
-                      </h6>
-                      <p className="ms-4">
-                        Learning paths for prepping the learner for their next role
-                      </p>
-                    </div>
+                      {/* Gamification */}
+                      <div className="col-md-6 mb-4">
+                        <div className="card h-100 p-4 shadow-sm">
+                          <h6 className="d-flex align-items-center mb-2">
+                            <i className="isax isax-tick-circle5 text-success fs-2o me-2" />
+                            Gamification
+                          </h6>
+                          <p className="mb-0">
+                            Learning paths for prepping the learner for their next role.
+                          </p>
+                        </div>
+                      </div>
 
-                    <div className="mb-4">
-                      <h6 className="d-flex align-items-center mb-2">
-                        <i className="isax isax-tick-circle5 text-success fs-2o me-2" />
-                        Certification prep
-                      </h6>
-                      <ul className="ms-4">
-                          <li>AI - Powered Interview simulation and public speech coaching</li>
-                          <li>Career building studio (resume writing and interview tips) with personal coach</li>
-                        </ul>
+                      {/* Certification Prep */}
+                      <div className="col-md-6 mb-4">
+                        <div className="card h-100 p-4 shadow-sm">
+                          <h6 className="d-flex align-items-center mb-2">
+                            <i className="isax isax-tick-circle5 text-success fs-2o me-2" />
+                            Certification Prep
+                          </h6>
+                          <ul className="mb-0 ps-3" style={{ listStyle: 'disc' }}>
+                            <li>AI - Powered Interview simulation and public speech coaching</li>
+                            <li>Career building studio (resume writing and interview tips) with personal coach</li>
+                          </ul>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -389,7 +405,7 @@ const Master = () => {
               </div>
             </div>
 
-            <section id="our-values"> 
+            <section id="our-values">
               <hr className="border my-5" />
               {/* What We Stand For - Content Only Section */}
               <div className="skills-item bg-light rounded-4 p-5 mt-5">
@@ -441,7 +457,7 @@ const Master = () => {
                 </div>
               </div>
             </section>
-            
+
 
 
 
@@ -492,7 +508,7 @@ const Master = () => {
                     <div className="d-flex gap-3">
                       <Link
                         to={{
-                            pathname: all_routes.pricingPlan,
+                          pathname: all_routes.pricingPlan,
                         }}
                         className="btn btn-secondary btn-xl"
                       >
@@ -500,7 +516,7 @@ const Master = () => {
                       </Link>
                       <Link
                         to={{
-                            pathname: all_routes.pricingPlan,
+                          pathname: all_routes.pricingPlan,
                         }}
                         className="btn btn-primary btn-xl"
                         title="Subscribe to Tutor Subscription"
