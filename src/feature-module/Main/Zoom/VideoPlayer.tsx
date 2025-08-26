@@ -286,7 +286,7 @@ const VideoPlayer: React.FC = () => {
       {/* Zoom session container */}
       <div
         id="sessionContainer"
-        style={{ width: '100%', height: '90vh', overflowY: 'auto', overflowX: 'auto' }}
+        style={{ width: '100%', height: '100vh', overflowY: 'auto', overflowX: 'auto' }}
       >
         {/* Session control buttons: only visible when sessionStarted */}
         {sessionStarted && (

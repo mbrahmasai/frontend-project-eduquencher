@@ -82,7 +82,7 @@ const CommonSidebar = () => {
             </ul>
           )}
           <hr />
-          <h6 className="mb-3">Account Settings</h6>
+          {/* <h6 className="mb-3">Account Settings</h6>
           <ul>
             <li>
               <Link
@@ -102,7 +102,7 @@ const CommonSidebar = () => {
                 Logout
               </Link>
             </li>
-          </ul>
+          </ul> */}
         </div>
       </div>
     </div>
