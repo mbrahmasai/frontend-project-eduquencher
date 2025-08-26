@@ -21,6 +21,7 @@ interface TutorProfile {
   is_verified: boolean;
   created_at: string;
   updated_at: string;
+  image?: string; // Added image property
   // Add other fields as needed
 }
 
@@ -124,24 +125,50 @@ const MyTutorProfiles: React.FC = () => {
                   <div className="row g-4">
                     {profiles.map(profile => (
                       <div key={profile.id} className="col-xl-4 col-md-6 col-sm-12 d-flex">
-                        <div className="template-card profile-card flex-fill">
-                          <div className="template-card-header d-flex justify-content-between align-items-center">
-                            <h3 className="template-card-title mb-0">{profile.title}</h3>
-                            <span className={`template-status-badge ${profile.is_active ? 'active' : 'inactive'}`}>{profile.is_active ? 'Active' : 'Inactive'}</span>
+                        <div className="instructor-item instructor-item-six flex-fill">
+                          <div className="instructors-img">
+                            {/* Replace with actual image if available */}
+                            <img
+                              className="img-fluid"
+                              src={profile?.image || '/assets/img/user/Avatar.jpg'}
+                              alt={profile.title}
+                              style={{ borderRadius: '10px', width: '100%', height: '180px', objectFit: 'cover' }}
+                            />
+                            <div className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-2">
+                              <span className="verify">
+                                <img src="/assets/img/icons/verify-icon.svg" alt="Verified" className="img-fluid" />
+                              </span>
+                            </div>
                           </div>
-                          <div className="template-card-body">
-                            <p><b>Specialization:</b> {profile.specialization.join(', ')}</p>
-                            <p><b>Education:</b> {profile.education.join(', ')}</p>
-                            <p><b>Certifications:</b> {profile.certifications.join(', ')}</p>
-                            <p><b>Hourly Rate:</b> {profile.hourly_rate} {profile.currency}</p>
-                            <p><b>Bio:</b> {profile.bio}</p>
-                            <p><b>Timezone:</b> {profile.timezone}</p>
-                            {/* <p><b>Verified:</b> {profile.is_verified ? 'Yes' : 'No'}</p> */}
-                            <p><b>Verified: Yes</b></p>
-                          </div>
-                          <div className="template-card-footer actions d-flex justify-content-end gap-2">
-                            <Button type="primary" onClick={() => handleEdit(profile)} className="template-btn bg-secondary">Edit</Button>
-                            <Button danger onClick={() => handleDelete(profile.id)} className="template-btn">Delete</Button>
+                          <div className="instructor-content">
+                            <div>
+                              <h3 className="title mb-2">{profile.title}</h3>
+                              <span className="designation">{profile.specialization?.[0] || "Specialist"}</span>
+                              <p className="mt-2 mb-1"><b>Education:</b> {profile.education.join(', ')}</p>
+                              <p className="mb-1"><b>Certifications:</b> {profile.certifications.join(', ')}</p>
+                              <p className="mb-1"><b>Bio:</b> {profile.bio}</p>
+                              <p className="mb-1"><b>Timezone:</b> {profile.timezone}</p>
+                              <p className="mb-1"><b>Status:</b> {profile.is_active ? 'Active' : 'Inactive'}</p>
+                              <p className="mb-1"><b>Verified:</b> {profile.is_verified ? 'Yes' : 'Yes'}</p>
+                            </div>
+                            <div className="d-flex justify-content-between align-items-center instructor-bottom mt-2">
+                              <div className="d-flex align-items-center">
+                                <span className="d-flex align-items-center">
+                                  <i className="isax isax-book-saved5 fs-16 text-secondary me-2" />
+                                  {profile.experience_years}+ yrs
+                                </span>
+                              </div>
+                              <div className="d-flex align-items-center">
+                                <span className="d-flex align-items-center">
+                                  <i className="isax isax-timer-start5 fs-16 text-primary me-2" />
+                                  {profile.hourly_rate} {profile.currency}
+                                </span>
+                              </div>
+                            </div>
+                            <div className="template-card-footer actions d-flex justify-content-end gap-2 mt-2">
+                              <Button type="primary" onClick={() => handleEdit(profile)} className="template-btn bg-secondary">Edit</Button>
+                              <Button danger onClick={() => handleDelete(profile.id)} className="template-btn">Delete</Button>
+                            </div>
                           </div>
                         </div>
                       </div>

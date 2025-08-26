@@ -7,40 +7,67 @@ import { useAuth } from "../../context/AuthContext";
 
 const ALLRoutes: React.FC = () => {
 
-  const {user,apiUser, idToken} = useAuth();
-  // console.log("User in ALLRoutes:", apiUser);
+  const {user,apiUser, idToken, activeRole} = useAuth();
+  // Track questionnaire completion per role
+  const roleKey = activeRole ? activeRole.toLowerCase() : '';
+  const questionnaireKey = roleKey ? `questionnaireCompleted_${roleKey}` : 'questionnaireCompleted';
+  const [questionnaireCompleted, setQuestionnaireCompleted] = React.useState(localStorage.getItem(questionnaireKey) === 'true');
 
-  useEffect(() => {
-    // You can perform side effects here, such as logging user info
-    console.log("User in ALLRoutes:", user);
-  }, [user, idToken]);
+  React.useEffect(() => {
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key === questionnaireKey) {
+        setQuestionnaireCompleted(e.newValue === 'true');
+      }
+    };
+    window.addEventListener('storage', handleStorage);
+    return () => window.removeEventListener('storage', handleStorage);
+  }, [questionnaireKey]);
+
+  React.useEffect(() => {
+    const interval = setInterval(() => {
+      const value = localStorage.getItem(questionnaireKey) === 'true';
+      setQuestionnaireCompleted(value);
+    }, 500);
+    return () => clearInterval(interval);
+  }, [questionnaireKey]);
 
   return (
     <Routes>
       {user
-      // ?.emailVerified || user?.providerData 
-      ? (
-          // Private routes for authenticated users
-          <Route element={<Feature />}>
-            {privateRoutes.map((route, idx) => (
-              <Route path={route.path} element={route.element} key={idx} />
-            ))}
-          </Route>
-      ) : (
-        // Public and auth routes for unauthenticated users
-        <>
-          <Route element={<AuthFeature />}>
-            {authRoutes.map((route, idx) => (
-              <Route path={route.path} element={route.element} key={idx} />
-            ))}
-          </Route>
-          <Route element={<Feature />}>
-            {publicRoutes.map((route, idx) => (
-              <Route path={route.path} element={route.element} key={idx} />
-            ))}
-          </Route>
-        </>
-      )}
+        ? (
+            // questionnaireCompleted
+            //   ? (
+                  // Questionnaire completed: show private routes
+                  <Route element={<Feature />}>
+                    {privateRoutes.map((route, idx) => (
+                      <Route path={route.path} element={route.element} key={idx} />
+                    ))}
+                  </Route>
+                // )
+              // : (
+              //     // Questionnaire NOT completed: show only public routes and header
+              //     <Route element={<Feature />}>
+              //       {publicRoutes.map((route, idx) => (
+              //         <Route path={route.path} element={route.element} key={idx} />
+              //       ))}
+              //     </Route>
+              //   )
+          )
+        : (
+          // Public and auth routes for unauthenticated users
+          <>
+            <Route element={<AuthFeature />}>
+              {authRoutes.map((route, idx) => (
+                <Route path={route.path} element={route.element} key={idx} />
+              ))}
+            </Route>
+            <Route element={<Feature />}>
+              {publicRoutes.map((route, idx) => (
+                <Route path={route.path} element={route.element} key={idx} />
+              ))}
+            </Route>
+          </>
+        )}
     </Routes>
   );
 };

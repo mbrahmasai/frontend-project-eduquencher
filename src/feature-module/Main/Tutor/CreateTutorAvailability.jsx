@@ -233,7 +233,7 @@ export default function CreateTutorAvailability() {
                 <div className="col-12 d-flex justify-content-center mt-3">
                   <button
                     type="submit"
-                    className="btn btn-primary btn-lg px-5 py-3 fw-bold shadow-sm"
+                    className="btn btn-primary btn-lg px-5 py-3 fw-bold shadow-sm bg-secondary"
                     style={{ borderRadius: 10 }}
                   >
                     Create Availability

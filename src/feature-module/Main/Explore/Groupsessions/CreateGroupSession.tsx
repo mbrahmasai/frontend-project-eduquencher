@@ -381,7 +381,7 @@ export default function CreateGroupSession() {
 
                 {/* Submit */}
                 <div className="col-12 d-flex justify-content-center mt-3">
-                  <button type="submit" className="btn btn-primary btn-lg px-5 py-3 fw-bold">
+                  <button type="submit" className="btn btn-primary btn-lg px-5 bg-secondary">
                     Create Group Session
                   </button>
                 </div>

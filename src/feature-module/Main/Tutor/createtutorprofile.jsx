@@ -85,7 +85,7 @@ function CreateTutorProfile() {
           left: 32,
           background: '#fff',
           border: '1.5px solid #1976d2',
-          color: '#1976d2',
+          color: 'secondary',
           borderRadius: 8,
           padding: '8px 18px',
           fontWeight: 600,
@@ -98,7 +98,7 @@ function CreateTutorProfile() {
       >
         ← Back
       </button>
-        <h2 style={{ textAlign: 'center', marginBottom: 32, color: '#1976d2', fontWeight: 700, fontSize: 32 }}>Create Tutor Profile</h2>
+        <h2 className='text-center mb-4 text-primary fw-bold' style={{ letterSpacing: 0.5 }}>Create Tutor Profile</h2>
 
         <form onSubmit={handleSubmit} style={{ width: '100%' }}>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32, width: '100%' }}>
@@ -116,7 +116,7 @@ function CreateTutorProfile() {
                     placeholder="Add specialization and press Enter"
                     style={{ ...inputStyle, marginBottom: 0, flex: 1 }}
                   />
-                  <button type="button" onClick={() => handleChipAdd('specialization')} style={{ padding: '8px 16px', borderRadius: 8, border: 'none', background: '#1976d2', color: '#fff', fontWeight: 600, cursor: 'pointer' }}>Add</button>
+                  <button type="button" onClick={() => handleChipAdd('specialization')} className='btn btn-primary bg-secondary'>Add</button>
                 </div>
                 <div style={{ marginTop: 6 }}>
                   {form.specialization.map((item, idx) => (
@@ -137,7 +137,7 @@ function CreateTutorProfile() {
                     placeholder="Add education and press Enter"
                     style={{ ...inputStyle, marginBottom: 0, flex: 1 }}
                   />
-                  <button type="button" onClick={() => handleChipAdd('education')} style={{ padding: '8px 16px', borderRadius: 8, border: 'none', background: '#1976d2', color: '#fff', fontWeight: 600, cursor: 'pointer' }}>Add</button>
+                  <button type="button" onClick={() => handleChipAdd('education')} className='btn btn-primary bg-secondary'>Add</button>
                 </div>
                 <div style={{ marginTop: 6 }}>
                   {form.education.map((item, idx) => (
@@ -155,7 +155,7 @@ function CreateTutorProfile() {
                     placeholder="Add certification and press Enter"
                     style={{ ...inputStyle, marginBottom: 0, flex: 1 }}
                   />
-                  <button type="button" onClick={() => handleChipAdd('certifications')} style={{ padding: '8px 16px', borderRadius: 8, border: 'none', background: '#1976d2', color: '#fff', fontWeight: 600, cursor: 'pointer' }}>Add</button>
+                  <button type="button" onClick={() => handleChipAdd('certifications')} className='btn btn-primary bg-secondary'>Add</button>
                 </div>
                 <div style={{ marginTop: 6 }}>
                   {form.certifications.map((item, idx) => (
@@ -184,7 +184,7 @@ function CreateTutorProfile() {
                     placeholder="Add language and press Enter"
                     style={{ ...inputStyle, marginBottom: 0, flex: 1 }}
                   />
-                  <button type="button" onClick={() => handleChipAdd('languages')} style={{ padding: '8px 16px', borderRadius: 8, border: 'none', background: '#1976d2', color: '#fff', fontWeight: 600, cursor: 'pointer' }}>Add</button>
+                  <button type="button" onClick={() => handleChipAdd('languages')} className='btn btn-primary bg-secondary'>Add</button>
                 </div>
                 <div style={{ marginTop: 6 }}>
                   {form.languages.map((item, idx) => (
@@ -200,18 +200,7 @@ function CreateTutorProfile() {
           <div style={{ display: 'flex', justifyContent: 'center', marginTop: 32 }}>
             <button
               type="submit"
-              style={{
-                padding: '10px 15px',
-                background: 'linear-gradient(90deg, #1976d2 60%, #64b5f6 100%)',
-                color: '#fff',
-                fontWeight: 400,
-                fontSize: 24,
-                border: 'none',
-                borderRadius: 10,
-                cursor: 'pointer',
-                boxShadow: '0 4px 16px #e3eaf7',
-                transition: 'background 0.2s',
-              }}
+              className='btn btn-primary bg-secondary'
             >
               Create Profile
             </button>

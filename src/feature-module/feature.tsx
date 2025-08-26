@@ -22,6 +22,10 @@ const Feature = () => {
   const [questionnaireUqId, setQuestionnaireUqId] = useState<string | null>(null);
   const [templateId, setTemplateId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  // Track questionnaire completion per role
+  const roleKey = activeRole ? activeRole.toLowerCase() : '';
+  const questionnaireKey = roleKey ? `questionnaireCompleted_${roleKey}` : 'questionnaireCompleted';
+  const [questionnaireCompleted, setQuestionnaireCompleted] = useState(localStorage.getItem(questionnaireKey) === 'true');
 
   const isSessionRoute = location.pathname === '/session';
 
@@ -101,16 +105,22 @@ const Feature = () => {
         setShowSidebar(true);
         setShowProfileCard(true);
         setShowQuestionnaire(false);
+        setQuestionnaireCompleted(true);
+        localStorage.setItem(questionnaireKey, 'true');
       } else {
         setShowSidebar(false);
         setShowProfileCard(false);
         setShowQuestionnaire(true);
+        setQuestionnaireCompleted(false);
+        localStorage.setItem(questionnaireKey, 'false');
       }
     } catch (err) {
       setShowSidebar(false);
       setShowProfileCard(false);
       setShowQuestionnaire(true);
       setQuestionnaireUqId(uqId);
+      setQuestionnaireCompleted(false);
+      localStorage.setItem('questionnaireCompleted', 'false');
     }
   }
       // Assuming you have a function to fetch user data
@@ -151,7 +161,10 @@ const Feature = () => {
 
   // Callback to recheck progress after questionnaire completion
   const handleQuestionnaireComplete = () => {
-    fetchUserData();
+  // Questionnaire completed, update state and localStorage for current role
+  setQuestionnaireCompleted(true);
+  localStorage.setItem(questionnaireKey, 'true');
+  fetchUserData();
   };
 
   // Removed verification warning from feature page. Only show on login screen after failed login.
@@ -166,28 +179,31 @@ const Feature = () => {
             <span className="ms-2">Loading...</span>
           </div>
         ) : (
-          showQuestionnaire ? (
-            typeof questionnaireUqId === "string"
-              ? <QuestionnaireForm uqId={questionnaireUqId} templateId={templateId ?? undefined} onComplete={handleQuestionnaireComplete} />
-              : null
-          ) : (
-            <>
-            {/* {(activeRole && activeRole.toLowerCase() !== 'user' && activeRole.trim() !== '' && !isSessionRoute) ?
-              <div className="dashboard-title-highlight mb-4">
-                <h2 style={{ fontWeight: 700, color: '#3b82f6', background: '#f0f6ff', borderRadius: '8px', padding: '12px 24px', display: 'inline-block' }}>
-                  {`${activeRole} Dashboard`}
-                </h2>
+          <>
+            {/* Main content and navigation */}
+            <div className="row">
+              {showSidebar && !isSessionRoute ? <CommonSidebar /> : null}
+              <div className={showSidebar && !isSessionRoute ? "col-lg-9" : "col-lg-12"}>
+                <Outlet />
               </div>
-            : ''} */}
-              {/* {showProfileCard ? <ProfileCard /> : null} */}
-              <div className="row">
-                {showSidebar && !isSessionRoute ? <CommonSidebar /> : null}
-                <div className={showSidebar && !isSessionRoute ? "col-lg-9" : "col-lg-12"}>
-                  <Outlet />
+            </div>
+            {/* Questionnaire modal overlay */}
+            {showQuestionnaire && typeof questionnaireUqId === "string" && (
+              <div className="modal fade show d-block" tabIndex={-1} style={{ background: 'rgba(0,0,0,0.3)', position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', zIndex: 9999 }}>
+                <div className="modal-dialog modal-xl modal-dialog-centered" style={{ maxWidth: '80%' }}>
+                  <div className="modal-content" style={{ borderRadius: '16px', overflow: 'hidden' }}>
+                    <div className="modal-header">
+                      <h5 className="modal-title">Complete Questionnaire</h5>
+                      <button type="button" className="btn-close" aria-label="Close" onClick={() => setShowQuestionnaire(false)}></button>
+                    </div>
+                    <div className="modal-body" style={{ padding: 0 }}>
+                      <QuestionnaireForm uqId={questionnaireUqId} templateId={templateId ?? undefined} onComplete={handleQuestionnaireComplete} />
+                    </div>
+                  </div>
                 </div>
               </div>
-            </>
-          )
+            )}
+          </>
         )}
       </div>
       {!isSessionRoute && <Footer />}
