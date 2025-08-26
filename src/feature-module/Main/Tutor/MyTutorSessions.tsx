@@ -109,7 +109,7 @@ const MyTutorSessions: React.FC = () => {
           </div>
           <div className="col-auto">
             <button
-              className="btn btn-primary rounded-pill"
+              className="btn btn-primary rounded-pill bg-secondary"
               style={{ minWidth: 180 }}
               onClick={() => navigate(all_routes.CreateGroupSession)}
             >

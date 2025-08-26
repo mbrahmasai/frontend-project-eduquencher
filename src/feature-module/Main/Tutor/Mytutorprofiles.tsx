@@ -106,7 +106,7 @@ const MyTutorProfiles: React.FC = () => {
           <div className="col-auto">
             <Button
               type="primary"
-              className="rounded-pill"
+              className="rounded-pill bg-secondary"
               style={{ minWidth: 180 }}
               onClick={() => navigate(all_routes.CreateTutorProfile)}
             >
@@ -114,37 +114,40 @@ const MyTutorProfiles: React.FC = () => {
             </Button>
           </div>
         </div>
-        <div className="row align-items-baseline">
+        <div className="row">
           <div className="col-lg-12">
             {loading ? <Spin /> : (
-              <div className="row course-list-cover">
+              <div className="template-grid">
                 {profiles.length === 0 ? (
                   <div className="col-12 text-center template-empty-state">No tutor profiles found.</div>
-                ) : profiles.map(profile => (
-                  <div key={profile.id} className="col-xl-4 col-md-6 d-flex">
-                    <div className="template-card profile-card flex-fill">
-                      <div className="template-card-header d-flex justify-content-between align-items-center">
-                        <h3 className="template-card-title mb-0">{profile.title}</h3>
-                        <span className={`template-status-badge ${profile.is_active ? 'active' : 'inactive'}`}>{profile.is_active ? 'Active' : 'Inactive'}</span>
+                ) : (
+                  <div className="row g-4">
+                    {profiles.map(profile => (
+                      <div key={profile.id} className="col-xl-4 col-md-6 col-sm-12 d-flex">
+                        <div className="template-card profile-card flex-fill">
+                          <div className="template-card-header d-flex justify-content-between align-items-center">
+                            <h3 className="template-card-title mb-0">{profile.title}</h3>
+                            <span className={`template-status-badge ${profile.is_active ? 'active' : 'inactive'}`}>{profile.is_active ? 'Active' : 'Inactive'}</span>
+                          </div>
+                          <div className="template-card-body">
+                            <p><b>Specialization:</b> {profile.specialization.join(', ')}</p>
+                            <p><b>Education:</b> {profile.education.join(', ')}</p>
+                            <p><b>Certifications:</b> {profile.certifications.join(', ')}</p>
+                            <p><b>Hourly Rate:</b> {profile.hourly_rate} {profile.currency}</p>
+                            <p><b>Bio:</b> {profile.bio}</p>
+                            <p><b>Timezone:</b> {profile.timezone}</p>
+                            {/* <p><b>Verified:</b> {profile.is_verified ? 'Yes' : 'No'}</p> */}
+                            <p><b>Verified: Yes</b></p>
+                          </div>
+                          <div className="template-card-footer actions d-flex justify-content-end gap-2">
+                            <Button type="primary" onClick={() => handleEdit(profile)} className="template-btn bg-secondary">Edit</Button>
+                            <Button danger onClick={() => handleDelete(profile.id)} className="template-btn">Delete</Button>
+                          </div>
+                        </div>
                       </div>
-                      <div className="template-card-body">
-                        <p><b>Specialization:</b> {profile.specialization.join(', ')}</p>
-                        <p><b>Education:</b> {profile.education.join(', ')}</p>
-                        <p><b>Certifications:</b> {profile.certifications.join(', ')}</p>
-                        <p><b>Hourly Rate:</b> {profile.hourly_rate} {profile.currency}</p>
-                        <p><b>Bio:</b> {profile.bio}</p>
-                        <p><b>Timezone:</b> {profile.timezone}</p>
-                        {/* <p><b>Verified:</b> {profile.is_verified ? 'Yes' : 'No'}</p> */}
-                        <p><b>Verified: Yes</b></p>
-
-                      </div>
-                      <div className="template-card-footer actions d-flex justify-content-end gap-2">
-                        <Button type="primary" onClick={() => handleEdit(profile)} className="template-btn">Edit</Button>
-                        <Button danger onClick={() => handleDelete(profile.id)} className="template-btn">Delete</Button>
-                      </div>
-                    </div>
+                    ))}
                   </div>
-                ))}
+                )}
               </div>
             )}
             {/* Pagination (optional, add logic if needed) */}

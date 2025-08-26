@@ -39,6 +39,7 @@ const InstructorDetails = () => {
       setError("");
       try {
         const res = await apiService.getBasicTutorProfile(tutorId, idToken);
+        console.log("Tutor Profile:", res);
         setTutor(res.data || res);
       } catch (err) {
         setError("Failed to load instructor details.");
@@ -185,14 +186,14 @@ const InstructorDetails = () => {
                   <div className="instructor-img">
                     <Link to="#">
                       <img
-                        src={tutor?.profile?.photo_url || "./assets/img/course/course-watch-01.jpg"}
+                        src={tutor?.profile?.photo_url || "/assets/img/user/Avatar.jpg"}
                         alt="Instructor"
-                        className="img-fluid"
+                        className="img-fluid rounded shadow-sm"
                       />
                     </Link>
-                    <Link to="#" className="btn heart">
+                    {/* <Link to="#" className="btn heart">
                       <i className="isax isax-heart5 text-danger" />
-                    </Link>
+                    </Link> */}
                   </div>
                   <div className="flex-fill">
                     <div className="pb-3 border-bottom mb-3">
@@ -220,7 +221,7 @@ const InstructorDetails = () => {
                         <h4>{tutor?.profile?.currency}/hr</h4>
                       </div>
                     </div>
-                    <div className="d-flex align-items-center justify-content-between flex-wrap">
+                    {/* <div className="d-flex align-items-center justify-content-between flex-wrap">
                       <div className="d-flex align-items-center counts-details">
                         <span className="d-flex align-items-center me-4">
                           <span className="d-flex align-items-center">
@@ -235,7 +236,7 @@ const InstructorDetails = () => {
                           {tutor?.profile?.total_hours_taught}hr
                         </span>
                       </div>
-                    </div>
+                    </div> */}
                   </div>
                 </div>
               </div>
@@ -275,7 +276,7 @@ const InstructorDetails = () => {
                   </div>
                 </div>
               </div>
-              <div className="card">
+              {/* <div className="card">
                 <div className="card-body">
                   <h5 className="mb-3">Experience</h5>
                   <div className="d-flex align-items-center mb-4">
@@ -299,8 +300,8 @@ const InstructorDetails = () => {
                     </div>
                   </div>
                 </div>
-              </div>
-              <div className="card border-0">
+              </div> */}
+              {/* <div className="card border-0">
                 <div className="card-body p-0">
                   <h5 className="mb-3">Courses</h5>
                   <Slider {...instructorDetailsSlider} className="course-carousal">
@@ -468,11 +469,11 @@ const InstructorDetails = () => {
                     </div>
                   </Slider>
                 </div>
-              </div>
+              </div> */}
             </div>
             <div className="col-lg-4">
               <div className="card">
-                <div className="card-body">
+                {/* <div className="card-body">
                   <h5 className="mb-3">Certifications</h5>
                   <div className="d-flex align-items-center">
                     <div className="certificate-img rounded-circle me-2">
@@ -503,7 +504,7 @@ const InstructorDetails = () => {
                       </h6>
                     </div>
                   </div>
-                </div>
+                </div> */}
               </div>
               <div className="card">
                 <div className="card-body">
@@ -517,7 +518,7 @@ const InstructorDetails = () => {
                       <p className="mb-0">{tutor?.profile?.email}</p>
                     </div>
                   </div>
-                  <div className="d-flex align-items-center mb-4">
+                  {/* <div className="d-flex align-items-center mb-4">
                     <span className="contact-icon rounded-circle d-flex align-items-center justify-content-center me-3">
                       <i className="isax isax-location" />
                     </span>
@@ -529,7 +530,7 @@ const InstructorDetails = () => {
                         877 Ferry Street, Huntsville, Alabama
                       </p>
                     </div>
-                  </div>
+                  </div> */}
                   <div className="d-flex align-items-center">
                     <span className="contact-icon rounded-circle d-flex align-items-center justify-content-center me-3">
                       <i className="isax isax-call" />
@@ -567,8 +568,8 @@ const InstructorDetails = () => {
                   </div>
 
                   <div className="mb-3">
-                    {availability && Array.isArray(availability.availability) && availability.availability.length > 0 ? (
-                      availability.availability.map((slot: any, idx: number) => {
+                    {filteredAvailability && Array.isArray(filteredAvailability) && filteredAvailability.length > 0 ? (
+                      filteredAvailability.map((slot: any, idx: number) => {
                         const start = new Date(slot.start_time);
                         const end = new Date(slot.end_time);
                         const dateLabel = start.toISOString().slice(0, 10);

@@ -505,7 +505,7 @@ const Register: React.FC = () => {
                         />
                         Microsoft
                       </button>
-                      <button
+                      {/* <button
                         type="button"
                         className="btn btn-light me-2 d-flex align-items-center justify-content-center"
                         onClick={facebookAuthHandler}
@@ -517,7 +517,7 @@ const Register: React.FC = () => {
                           className="me-2"
                         />
                         Facebook
-                      </button>
+                      </button> */}
                     </div>
                     <div className="fs-14 fw-normal d-flex align-items-center justify-content-center">
                       Already you have an account?

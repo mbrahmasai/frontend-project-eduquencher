@@ -105,7 +105,7 @@ const TutorAvailability: React.FC = () => {
         </div>
         <div className="col-auto">
           <button
-            className="btn btn-primary rounded-pill"
+            className="btn btn-primary rounded-pill bg-secondary"
             style={{ minWidth: 200 }}
             onClick={() => navigate(all_routes.createtutoravailability)}
           >
@@ -133,7 +133,7 @@ const TutorAvailability: React.FC = () => {
                 </h5>
                 <span
                 className={`badge px-3 py-2 ${
-                    slot.is_booked ? "bg-danger" : "bg-success"
+                    slot.is_booked ? "bg-success" : "bg-danger"
                 }`}
                 >
                 {slot.is_booked ? "Booked" : "Available"}
@@ -170,14 +170,14 @@ const TutorAvailability: React.FC = () => {
                     <strong>Platform:</strong>&nbsp;{slot.meeting_platform}
                 </div>
 
-                <div className="col-md-4 mb-2 text-md-end">
+                {/* <div className="col-md-4 mb-2 text-md-end">
                     <button 
                         className="btn btn-primary" 
                         disabled={slot.is_booked}
                     >
-                        {slot.is_booked ? "Booked" : "Book Slot"}
+                        {slot.is_booked ? "Booked" : null}
                     </button>
-                </div>
+                </div> */}
                 {slot.meeting_url && (
                                             <Button
                                               onClick={() => {
@@ -190,7 +190,8 @@ const TutorAvailability: React.FC = () => {
                                                 });
                                                 navigate(`/session?${params.toString()}`);
                                               }}
-                                              className="btn btn-primary btn-sm mt-2"
+                                              className="btn btn-primary btn-sm mt-2 bg-secondary"
+                                              style={{ maxWidth: 150 }}
                                             >
                                               Join Session
                                             </Button>

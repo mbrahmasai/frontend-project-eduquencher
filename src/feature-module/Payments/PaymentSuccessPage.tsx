@@ -41,7 +41,7 @@ const PaymentSuccessPage: React.FC = () => {
       {paymentType === "group" && (
         <GroupDetails session={session} />
       )}
-      <button className="btn btn-primary mt-4" onClick={() => navigate(all_routes.instructorsettings)}>Go to Dashboard</button>
+      <button className="btn btn-primary mt-4" onClick={() => navigate("/")}>Go to Home</button>
     </div>
   );
 };

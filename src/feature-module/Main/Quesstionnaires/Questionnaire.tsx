@@ -108,11 +108,34 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onCompl
     fetchSection();
   }, [idToken, activeRole, templateId]);
 
+
+  // Auto-fill full name and email into allAnswers when sections/questions are loaded
   useEffect(() => {
     if (sections.length > 0) {
       fetchProgressAndAnswers();
+
+      setAllAnswers(prev => {
+        const updated = { ...prev };
+        sections.forEach((sectionObj, sectionIdx) => {
+          (sectionObj.questions || []).forEach((q: Question, qIdx: number) => {
+            const key = q.id ?? qIdx;
+            // Only set if not already set
+            if (q.type === "text") {
+              if (q.text && q.text.toLowerCase().includes("full name") && !updated[sectionIdx]?.[key]) {
+                updated[sectionIdx] = updated[sectionIdx] || {};
+                updated[sectionIdx][key] = displayName;
+              }
+              if (q.text && q.text.toLowerCase().includes("email") && !updated[sectionIdx]?.[key]) {
+                updated[sectionIdx] = updated[sectionIdx] || {};
+                updated[sectionIdx][key] = email;
+              }
+            }
+          });
+        });
+        return updated;
+      });
     }
-  }, [sections]);
+  }, [sections, displayName, email]);
 
   // Use uqId for saving answers as well
   const AnsuqId = uqId;

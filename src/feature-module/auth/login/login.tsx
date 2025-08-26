@@ -60,6 +60,13 @@ const Login = () => {
       const rolesArray = user?.data?.subscription_plans ?? [];
       const roleNames = rolesArray.map((r: any) => (r.name || '').toLowerCase());
 
+      // Check for subscription intent
+      if (localStorage.getItem('intentToSubscribe') === 'true') {
+        localStorage.removeItem('intentToSubscribe');
+        navigate(route.pricingPlan);
+        return;
+      }
+
       console.log("User roles:", roleNames);
       if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
         navigate(route.studentDashboard);
@@ -87,11 +94,18 @@ const Login = () => {
     const roleNames = rolesArray.map((r: any) => (r.name || '').toLowerCase());
     console.log("User roles:", roleNames);
 
-      if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
-        navigate(route.studentDashboard);
-      } else {
-        navigate(route.about_us);
-      }
+    // Check for subscription intent
+    if (localStorage.getItem('intentToSubscribe') === 'true') {
+      localStorage.removeItem('intentToSubscribe');
+      navigate(route.pricingPlan);
+      return;
+    }
+
+    if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
+      navigate(route.studentDashboard);
+    } else {
+      navigate(route.about_us);
+    }
   } catch (error: any) {
     // Alert.name = "Google Sign-In Error";
     // Alert.message = error.message || "An error occurred during Google sign-in.";
@@ -107,6 +121,12 @@ const Login = () => {
       const { token, user } = await loginWithFacebook();
       const rolesArray = user?.data?.subscription_plans ?? [];
       const roleNames = rolesArray.map((r: any) => (r.name || '').toLowerCase());
+      // Check for subscription intent
+      if (localStorage.getItem('intentToSubscribe') === 'true') {
+        localStorage.removeItem('intentToSubscribe');
+        navigate(route.pricingPlan);
+        return;
+      }
       if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
         navigate(route.studentDashboard);
       } else {
@@ -127,6 +147,12 @@ const Login = () => {
       const rolesArray = user?.data?.subscription_plans ?? [];
       const roleNames = rolesArray.map((r: any) => (r.name || '').toLowerCase());
       console.log("User roles:", roleNames);
+      // Check for subscription intent
+      if (localStorage.getItem('intentToSubscribe') === 'true') {
+        localStorage.removeItem('intentToSubscribe');
+        navigate(route.pricingPlan);
+        return;
+      }
       if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
         navigate(route.studentDashboard);
       } else {
