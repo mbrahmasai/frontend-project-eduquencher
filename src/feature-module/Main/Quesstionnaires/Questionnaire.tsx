@@ -39,6 +39,13 @@ interface QuestionnaireProps {
 const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onComplete }) => {
   const { user, apiUser, idToken, activeRole } = useAuth();
   const [sections, setSections] = useState<any[]>([]);
+  const [zoomedImage, setZoomedImage] = React.useState<string | null>(null);
+  // Zoom modal state
+  const [zoomScale, setZoomScale] = React.useState(1);
+  const [zoomPos, setZoomPos] = React.useState({ x: 0, y: 0 });
+  const [dragging, setDragging] = React.useState(false);
+  const [dragStart, setDragStart] = React.useState<{ x: number; y: number } | null>(null);
+  
   const navigate = useNavigate();
   console.log('uqid',uqId);
 
@@ -249,7 +256,10 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onCompl
     'image/png',
     'image/jpeg',
     'application/pdf',
-    // add more as needed
+    'application/msword',
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    'application/doc'
   ];
 
   const [modalOpen, setModalOpen] = React.useState(false);
@@ -264,7 +274,7 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onCompl
     file: File
   ) => {
     if (!allowedTypes.includes(file.type)) {
-      setModalMessage('This file type is not allowed. Please upload a PNG, JPG, or PDF.');
+      setModalMessage('This file type is not allowed. Please upload a PNG, JPG, DOC or PDF.');
       setModalType('error');
       setModalOpen(true);
       return;
@@ -430,7 +440,7 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onCompl
               className="form-control pe-5"
               id={`dropdown-${sectionIdx}-${key}`}
               aria-label={question.text}
-              value={allAnswers[sectionIdx]?.[key] || ""}
+              value={typeof allAnswers[sectionIdx]?.[key] === "string" ? allAnswers[sectionIdx][key] : ""}
               onChange={e => handleInputChange(sectionIdx, key, e.target.value)}
               style={{ appearance: 'none', WebkitAppearance: 'none', MozAppearance: 'none' }}
             >
@@ -439,7 +449,6 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onCompl
                 <option key={optIdx} value={opt.value}>{opt.label}</option>
               ))}
             </select>
-            {/* Dropdown arrow icon (Unicode) */}
             <span style={{ position: 'absolute', right: 16, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', fontSize: '1.25rem', color: '#6c757d' }}>
               ▼
             </span>
@@ -479,7 +488,7 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onCompl
                 <span className="ms-2 spinner-border spinner-border-sm text-primary" role="status" aria-hidden="true"></span>
               )}
             </div>
-            <small className="text-muted">Accepted formats: PDF, DOC, JPG, PNG, etc.</small>
+            <small className="text-muted">Accepted formats: PDF, DOC, JPG, PNG</small>
             {error && <div className="text-danger small mt-1">This field is required.</div>}
             {/* Improved uploaded file UI */}
             {uploadedFile && (
@@ -498,9 +507,84 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onCompl
         // Use image URL from first option's value if available
         const imageUrl = question.options && question.options.length > 0 ? question.options[0].value : '';
         return (
-          <div className="mb-3">
+          <div className="mb-3 w-100">
             {imageUrl ? (
-              <img src={imageUrl} alt={question.text || 'Question Image'} className="img-fluid rounded shadow" style={{ maxWidth: '100%', height: 'auto' }} />
+              <>
+                <img
+                  src={imageUrl}
+                  alt={question.text || 'Question Image'}
+                  style={{ width: '70%', margin: 'auto', height: 'auto', objectFit: 'contain', borderRadius: '8px', boxShadow: '0 2px 8px #e3eaf7', cursor: 'zoom-in' }}
+                  onClick={() => {
+                    setZoomedImage(imageUrl);
+                    setZoomScale(1);
+                    setZoomPos({ x: 0, y: 0 });
+                  }}
+                />
+                {zoomedImage && (
+                  <div
+                    className="modal fade show d-block"
+                    tabIndex={-1}
+                    style={{ background: 'rgba(0,0,0,0.7)', position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', zIndex: 9999 }}
+                    onClick={e => {
+                      // Only close if clicking outside image
+                      if (e.target === e.currentTarget) setZoomedImage(null);
+                    }}
+                  >
+                    <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', height: '100%' }}>
+                      <div style={{ position: 'relative', width: '90vw', height: '90vh', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+                        <img
+                          src={zoomedImage}
+                          alt="Zoomed"
+                          draggable={false}
+                          style={{
+                            transform: `scale(${zoomScale}) translate(${zoomPos.x}px, ${zoomPos.y}px)`,
+                            transition: dragging ? 'none' : 'transform 0.2s',
+                            maxWidth: '90vw',
+                            maxHeight: '90vh',
+                            borderRadius: '12px',
+                            boxShadow: '0 4px 32px #000',
+                            cursor: dragging ? 'grabbing' : 'grab',
+                            userSelect: 'none',
+                          }}
+                          onMouseDown={e => {
+                            setDragging(true);
+                            setDragStart({ x: e.clientX, y: e.clientY });
+                          }}
+                          onMouseUp={() => setDragging(false)}
+                          onMouseLeave={() => setDragging(false)}
+                          onMouseMove={e => {
+                            if (dragging && dragStart) {
+                              setZoomPos(pos => ({
+                                x: pos.x + (e.clientX - dragStart.x),
+                                y: pos.y + (e.clientY - dragStart.y),
+                              }));
+                              setDragStart({ x: e.clientX, y: e.clientY });
+                            }
+                          }}
+                          onWheel={e => {
+                            e.preventDefault();
+                            let newScale = zoomScale + (e.deltaY < 0 ? 0.1 : -0.1);
+                            newScale = Math.max(1, Math.min(4, newScale));
+                            setZoomScale(newScale);
+                          }}
+                        />
+                        {/* Zoom controls */}
+                        <div style={{ position: 'absolute', top: 16, right: 16, display: 'flex', gap: 8 }}>
+                          <button type="button" className="btn btn-light btn-sm" onClick={() => setZoomScale(s => Math.min(s + 0.2, 4))} title="Zoom In">+
+                          </button>
+                          <button type="button" className="btn btn-light btn-sm" onClick={() => setZoomScale(s => Math.max(s - 0.2, 1))} title="Zoom Out">-
+                          </button>
+                          <button type="button" className="btn btn-light btn-sm" onClick={() => { setZoomScale(1); setZoomPos({ x: 0, y: 0 }); }} title="Reset">⟳
+                          </button>
+                          <button type="button" className="btn btn-danger btn-sm" onClick={() => setZoomedImage(null)} title="Close">×
+                          </button>
+                        </div>
+                      </div>
+                      <div className="text-white mt-2" style={{ fontSize: '1rem' }}>Use mouse wheel or buttons to zoom, drag to pan.</div>
+                    </div>
+                  </div>
+                )}
+              </>
             ) : (
               <span className="text-muted">No image available</span>
             )}
