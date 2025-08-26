@@ -37,7 +37,12 @@ interface QuestionnaireProps {
 }
 
 const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onComplete }) => {
+  // const { apiUser } = useAuth();
+  // Get display name and email from apiUser
   const { user, apiUser, idToken, activeRole } = useAuth();
+
+  const displayName = apiUser?.data?.display_name || apiUser?.data?.fullName || '';
+  const email = apiUser?.data?.email || user?.email || '';
   const [sections, setSections] = useState<any[]>([]);
   const [zoomedImage, setZoomedImage] = React.useState<string | null>(null);
   // Zoom modal state
@@ -319,7 +324,15 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onCompl
     const error = requiredErrors[sectionIdx]?.[key];
 
     switch (question.type) {
-      case "text":
+      case "text": {
+        // Auto-fill full name and email
+        let autoValue = allAnswers[sectionIdx]?.[key] || "";
+        if (question.text && question.text.toLowerCase().includes("full name") && !autoValue) {
+          autoValue = displayName;
+        }
+        if (question.text && question.text.toLowerCase().includes("email") && !autoValue) {
+          autoValue = email;
+        }
         return (
           <>
             <input
@@ -327,12 +340,13 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onCompl
               className="form-control"
               placeholder={question.text || "Enter text"}
               title={question.text}
-              value={allAnswers[sectionIdx]?.[key] || ""}
+              value={autoValue}
               onChange={e => handleInputChange(sectionIdx, key, e.target.value)}
             />
             {error && <div className="text-danger small mt-1">This field is required.</div>}
           </>
         );
+      }
       case "calendar":
         return (
           <>
