@@ -3,6 +3,7 @@ import Slider from "react-slick";
 import ImageWithBasePath from "../../../core/common/imageWithBasePath";
 import { Link, useNavigate } from "react-router-dom";
 import { all_routes } from "../../router/all_routes";
+import { Image } from "react-bootstrap";
 
 const hasNumber = (value: string): boolean => {
   return /[0-9]/.test(value);
@@ -184,10 +185,11 @@ const SetPassword = () => {
                 <div className="loginbox">
                   <div className="w-100">
                     <div className="d-flex align-items-center justify-content-between login-header">
-                      <ImageWithBasePath
+                      <Image
                         src="assets/img/logo.png"
                         className="img-fluid"
                         alt="Logo"
+                        style={{ width: '10%' }}
                       />
                       <Link to={route.homethree} className="link-1">
                         Back to Home

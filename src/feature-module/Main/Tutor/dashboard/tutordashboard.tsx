@@ -91,30 +91,28 @@ const TutorDashboard = () => {
 
               <div className="row mb-4 d-flex align-items-stretch">
                 <h4 className="mb-3 w-100">Quick Actions</h4>
-                <div className="col-md-3 d-flex">
-                  <div className="card text-white h-100 w-100" style={{ background: "#43A593" }}>
+                <div className="col-12 d-flex gap-4">
+                  <div className="card text-white h-100 flex-fill bg-secondary">
                     <Link to={all_routes.groupSession}>
-                    <div className="card-body">
-                      <h6 className="mb-2 fw-bold text-white">schedule Session</h6>
-                      <p className="mb-1 text-white">choose format</p>
-                      <Link
-                        to={all_routes.createtutoravailability}
-                        className="btn btn-dark btn-sm rounded-pill"
-                      >
-                        group
-                      </Link>
-                    <Link
-                        to={all_routes.CreateGroupSession}
-                        className="btn btn-dark btn-sm rounded-pill"
-                      >
-                        1 on 1
-                      </Link>
-                    </div>
+                      <div className="card-body">
+                        <h6 className="mb-2 fw-bold text-white">schedule Session</h6>
+                        <p className="mb-1 text-white">choose format</p>
+                        <Link
+                          to={all_routes.createtutoravailability}
+                          className="btn btn-dark btn-sm rounded-pill"
+                        >
+                          group
+                        </Link>
+                        <Link
+                          to={all_routes.CreateGroupSession}
+                          className="btn btn-dark btn-sm rounded-pill"
+                        >
+                          1 on 1
+                        </Link>
+                      </div>
                     </Link>
                   </div>
-                </div>
-                <div className="col-md-3 d-flex">
-                  <div className="card text-white h-100 w-100" style={{ background: "#435BA5" }}>
+                  <div className="card text-white h-100 flex-fill bg-primary">
                     <div className="card-body">
                       <h6 className="mb-3 fw-bold text-white">My Sessions</h6>
                       <p className="mb-1 text-white">React 1:1 with Sarah Chen</p>
@@ -129,9 +127,7 @@ const TutorDashboard = () => {
                       </Link>
                     </div>
                   </div>
-                </div>
-                <div className="col-md-3 d-flex">
-                  <div className="card text-white h-100 w-100" style={{ background: "#a57b43" }}>
+                  <div className="card text-white h-100 flex-fill bg-secondary">
                     <div className="card-body d-flex flex-column h-100">
                       <h6 className="mb-2 fw-bold text-white">Earnings summary</h6>
                       <p className="mb-3 text-white">$100</p>

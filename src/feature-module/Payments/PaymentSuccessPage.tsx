@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import SubscriptionDetails from "./components/paymentdetails/SubscriptionDetails";
 import OneOnOneDetails from "./components/paymentdetails/OneOnOneDetails";
 import GroupDetails from "./components/paymentdetails/GroupDetails";
+import { all_routes } from "../router/all_routes";
 
 const PaymentSuccessPage: React.FC = () => {
   const location = useLocation();
@@ -40,7 +41,7 @@ const PaymentSuccessPage: React.FC = () => {
       {paymentType === "group" && (
         <GroupDetails session={session} />
       )}
-      <button className="btn btn-primary mt-4" onClick={() => navigate("/")}>Go to Home</button>
+      <button className="btn btn-primary mt-4" onClick={() => navigate(all_routes.instructorsettings)}>Go to Dashboard</button>
     </div>
   );
 };

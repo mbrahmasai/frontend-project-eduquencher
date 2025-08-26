@@ -178,10 +178,11 @@ const Login = () => {
                 <div className="loginbox">
                   <div className="w-100">
                     <div className="d-flex align-items-center justify-content-between login-header">
-                      <ImageWithBasePath
+                      <Image
                         src="assets/img/logo.png"
                         className="img-fluid"
                         alt="Logo"
+                        style={{ width: '10%' }}
                       />
                       <Link to={route.homethree} className="link-1">
                         Back to Home
@@ -299,7 +300,7 @@ const Login = () => {
                         />
                         <span className="d-flex align-items-center">Microsoft</span>
                       </button>
-                      <button
+                      {/* <button
                         type="button"
                         className="btn btn-light me-2 d-flex align-items-center justify-content-center"
                         onClick={facebookAuthHandler}
@@ -311,7 +312,7 @@ const Login = () => {
                           className="me-2"
                         />
                         Facebook
-                      </button>
+                      </button> */}
                     </div>
                     <div className="fs-14 fw-normal d-flex align-items-center justify-content-center">
                       Don't you have an account?

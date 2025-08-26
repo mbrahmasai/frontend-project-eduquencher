@@ -131,7 +131,7 @@ function Exploreheader() {
                                             <div style={{ padding: 12 }}>Loading...</div>
                                         ) : academicData ? (
                                             <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-                                                {academicData.subjects.map(subject => (
+                                                {Array.from(new Set(academicData.subjects)).map(subject => (
                                                     <li
                                                         key={subject}
                                                         style={{
@@ -164,46 +164,56 @@ function Exploreheader() {
                                                                 }}
                                                             >
                                                                 <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-                                                                    {Object.keys(academicData.subject_type_class_mapping[subject]).map(type => (
-                                                                        <li
-                                                                            key={type}
-                                                                            style={{
-                                                                                padding: '12px 24px',
-                                                                                cursor: 'pointer',
-                                                                                background: hoveredAcademicType === type ? '#f5f5f5' : undefined,
-                                                                                position: 'relative'
-                                                                            }}
-                                                                            onMouseEnter={() => setHoveredAcademicType(type)}
-                                                                            onMouseLeave={() => setHoveredAcademicType(null)}
-                                                                        >
-                                                                            {type.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
+                                                                    {(() => {
+                                                                        // Get all unique levels for this subject across all types
+                                                                        const levelsSet = new Set<string>();
+                                                                        Object.values(academicData.subject_type_class_mapping[subject]).forEach((levelsArr: string[]) => {
+                                                                            levelsArr.forEach(level => levelsSet.add(level));
+                                                                        });
+                                                                        const levels = Array.from(levelsSet);
 
-                                                                            {hoveredAcademicType === type && (
-                                                                                <div
-                                                                                    style={{
-                                                                                        position: 'absolute',
-                                                                                        top: 0,
-                                                                                        left: '100%',
-                                                                                        marginLeft: 8,
-                                                                                        background: '#fff',
-                                                                                        boxShadow: '0 2px 8px rgba(0,0,0,0.12)',
-                                                                                        borderRadius: 8,
-                                                                                        minWidth: 140,
-                                                                                        zIndex: 40,
-                                                                                        padding: 0
-                                                                                    }}
-                                                                                >
-                                                                                    <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-                                                                                        {academicData.subject_type_class_mapping[subject][type].map(level => (
-                                                                                            <li key={level} style={{ padding: '12px 24px', cursor: 'pointer' }}>
-                                                                                                {level}
-                                                                                            </li>
-                                                                                        ))}
-                                                                                    </ul>
-                                                                                </div>
-                                                                            )}
-                                                                        </li>
-                                                                    ))}
+                                                                        return levels.map(level => (
+                                                                            <li
+                                                                                key={level}
+                                                                                style={{
+                                                                                    padding: '12px 24px',
+                                                                                    cursor: 'pointer',
+                                                                                    background: hoveredAcademicType === level ? '#f5f5f5' : undefined,
+                                                                                    position: 'relative'
+                                                                                }}
+                                                                                onMouseEnter={() => setHoveredAcademicType(level)}
+                                                                                onMouseLeave={() => setHoveredAcademicType(null)}
+                                                                            >
+                                                                                {level}
+                                                                                {hoveredAcademicType === level && (
+                                                                                    <div
+                                                                                        style={{
+                                                                                            position: 'absolute',
+                                                                                            top: 0,
+                                                                                            left: '100%',
+                                                                                            marginLeft: 8,
+                                                                                            background: '#fff',
+                                                                                            boxShadow: '0 2px 8px rgba(0,0,0,0.12)',
+                                                                                            borderRadius: 8,
+                                                                                            minWidth: 140,
+                                                                                            zIndex: 40,
+                                                                                            padding: 0
+                                                                                        }}
+                                                                                    >
+                                                                                        <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+                                                                                            {Object.entries(academicData.subject_type_class_mapping[subject])
+                                                                                                .filter(([type, levelsArr]) => levelsArr.includes(level))
+                                                                                                .map(([type]) => (
+                                                                                                    <li key={type} style={{ padding: '12px 24px', cursor: 'pointer' }}>
+                                                                                                        {type.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
+                                                                                                    </li>
+                                                                                                ))}
+                                                                                        </ul>
+                                                                                    </div>
+                                                                                )}
+                                                                            </li>
+                                                                        ));
+                                                                    })()}
                                                                 </ul>
                                                             </div>
                                                         )}

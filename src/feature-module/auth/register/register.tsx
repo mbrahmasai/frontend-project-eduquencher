@@ -314,10 +314,11 @@ const Register: React.FC = () => {
                 <div className="loginbox">
                   <div className="w-100">
                     <div className="d-flex align-items-center justify-content-between login-header">
-                      <ImageWithBasePath
+                      <Image
                         src="assets/img/logo.png"
                         className="img-fluid"
                         alt="Logo"
+                        style={{ width: '10%' }}
                       />
                       <Link to={route.homethree} className="link-1">
                         Back to Home

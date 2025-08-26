@@ -170,6 +170,7 @@ const PricePlanning = () => {
       if (response.success) {
         // Redirect or show success message
         // navigate(route.stripeCheckout, { state: { planId, clientSecret: response.clientSecret } });
+        
         navigate(route.paymentSuccess, { state: { planId, clientSecret: response.clientSecret, subscriptionresponse: response, paymentType: 'subscription' } });
       } else {
         setError(response.message || 'Subscription failed');
@@ -188,6 +189,8 @@ const PricePlanning = () => {
     setBuyError(null);
     const token = idToken || '';
     if (!token) {
+      // Track intent to buy subscription
+      localStorage.setItem('intentToSubscribe', 'true');
       navigate(route.login);
       return;
     }
