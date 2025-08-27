@@ -24,7 +24,7 @@ const AboutUs = () => {
     <>
          {/* <Breadcrumb title="About Us" /> */}
          <Master />
-         <AboutSection />
+         {/* <AboutSection /> */}
          
          <Benefits />
          {/* <Institution />

@@ -126,7 +126,7 @@ const StudentReferral: React.FC = () => {
         <button className="btn btn-primary" onClick={handleGenerateShortUrl} disabled={loading}>Generate Referral URL</button>
         {shortUrl && <span className="ms-2">Short URL: <a href={shortUrl} target="_blank" rel="noopener noreferrer">{shortUrl}</a></span>}
       </div>
-      <div className="mb-3 d-flex align-items-center flex-wrap gap-2">
+      {/* <div className="mb-3 d-flex align-items-center flex-wrap gap-2">
         <input
           type="text"
           className="form-control w-auto"
@@ -138,14 +138,14 @@ const StudentReferral: React.FC = () => {
         <button className="btn btn-success" onClick={handleApplyReferral} disabled={loading}>Apply Code</button>
         <button className="btn btn-info" onClick={handleTrackClick} disabled={loading}>Track Click</button>
         <button className="btn btn-secondary" onClick={handleCheckCode} disabled={loading}>Check Code</button>
-      </div>
+      </div> */}
       {applyResult && <div className="alert alert-success">Applied: {JSON.stringify(applyResult)}</div>}
       {trackResult && <div className="alert alert-info">Track Result: {JSON.stringify(trackResult)}</div>}
       {checkResult && <div className="alert alert-warning">Check Result: {JSON.stringify(checkResult)}</div>}
-      <div className="mb-3">
+      {/* <div className="mb-3">
         <button className="btn btn-warning" onClick={handleSpendCredits} disabled={loading}>Spend 10 Credits</button>
         {spendResult && <div className="alert alert-warning mt-2">Spend Result: {JSON.stringify(spendResult)}</div>}
-      </div>
+      </div> */}
       <div className="row">
         <div className="col-md-6">
           <h4>Referral Info</h4>

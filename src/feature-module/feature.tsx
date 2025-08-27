@@ -10,9 +10,11 @@ import DashboardHeader from "../core/common/dashboardHeader/header";
 import QuestionnaireForm from "../feature-module/Main/Quesstionnaires/Questionnaire";
 import apiService from "../services/api/api.service";
 import { Breadcrumb } from "antd";
+import { all_routes } from "./router/all_routes";
 
 
 const Feature = () => {
+
   const location = useLocation();
   const navigate = useNavigate();
   const { user, apiUser, activeRole, setActiveRole, idToken } = useAuth();
@@ -158,6 +160,69 @@ const Feature = () => {
     loadUserData();
     // eslint-disable-next-line
   }, [user, apiUser, activeRole, setActiveRole]);
+
+
+    // Navigate to dashboard when role changes
+  // Common routes for all roles
+  const commonRoutes = [
+                        '/home',
+                        '/messages', 
+                        '/explore', 
+                        '/course', 
+                        '/blog', 
+                        '/forum', 
+                        '/cart', 
+                        '/files', 
+                        '/calendar',
+                        '/pages/pricing-plan',
+                      '/pages/contact-us',
+                      '/pages/about-us',
+                      '/demo',
+                      '/settings',
+                      '/support',
+                      '/transactions',
+                      '/careers',
+                      '/referrals',
+                      ];
+  // Allowed route prefixes for each role
+  const allowedRoutes: Record<string, string[]> = {
+    learner: ['/dashboard', '/student','/session/group-session',
+              '/my/learner/bookings',
+              '/request-tutor',
+              '/suggested-tutors',
+              '/explore/tutors',
+               ...commonRoutes],
+    tutor: ['/tutor',
+            '/my/tutor/availability',
+            '/user/my-sessions',
+            '/my/tutor/sessions',
+            '/my/tutor/profiles',
+             ...commonRoutes],
+    professional: ['/professional','/Become-an-Instructor',
+      '/explore/microsoft-courses',
+      '/explore/talent-lms-courses',
+      ...commonRoutes],
+    // Add more roles and their allowed route prefixes as needed
+  };
+
+  useEffect(() => {
+    if (activeRole) {
+      // Map role to dashboard route
+      let dashboardRoute = '/dashboard';
+      if (activeRole.toLowerCase() === 'learner') dashboardRoute = all_routes.studentDashboard;
+      else if (activeRole.toLowerCase() === 'tutor') dashboardRoute = all_routes.tutordashboard;
+      else if (activeRole.toLowerCase() === 'professional') dashboardRoute = all_routes.professionalDashboard;
+
+      // Get allowed prefixes for current role
+      const roleKey = activeRole.toLowerCase();
+      const allowed = allowedRoutes[roleKey] || [];
+      // Check if current route starts with any allowed prefix
+      const isOnAllowedRoute = allowed.some(prefix => location.pathname.startsWith(prefix));
+      if (!isOnAllowedRoute) {
+        navigate(dashboardRoute, { replace: true });
+      }
+    }
+  }, [activeRole, navigate, location.pathname]);
 
   // Callback to recheck progress after questionnaire completion
   const handleQuestionnaireComplete = () => {

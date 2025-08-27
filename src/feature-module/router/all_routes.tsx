@@ -91,7 +91,7 @@ export const all_routes = {
     studentWishlist:'/student/student-wishlist',
     studentQuiz:'/student/student-quiz',
     studentQuizQuestion:'/student/student-quiz-questions',
-    studentReferral:'/student/student-referral',
+    studentReferral:'/referrals',
     studentTickets:'/student/student-tickets',
     studentSettings:'/student/settings',
     studentChangePassword:'/student/student-change-password',
@@ -211,7 +211,10 @@ export const all_routes = {
 
     suggestedtutors: '/suggested-tutors',
 
-    browsetutor: '/browse-tutors'
+    browsetutor: '/browse-tutors',
 
-    
+    myrecordings: '/files',
+
+    talentlmscourses: '/explore/talent-lms-courses'
+
 };

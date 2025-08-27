@@ -130,7 +130,7 @@ function Calender() {
   );
 
   return (
-    <div style={{ height: '90vh', padding: '24px', background: '#fff' }}>
+    <div style={{ height: '100vh', padding: '24px', background: '#fff' }}>
       <h2 style={{ marginBottom: 24 }}>Meetings Calendar</h2>
       <div style={{ marginBottom: 16, display: 'flex', alignItems: 'center', gap: 12 }}>
         <label htmlFor="month-select" style={{ fontWeight: 500 }}>Select Month:</label>

@@ -8,6 +8,7 @@ import ImageWithBasePath from '../../../core/common/imageWithBasePath'
 import { all_routes } from '../../router/all_routes'
 import PaymentHistory from '../../Payments/Paymenthistory'
 import FeatureTutor from '../../Main/FeatureTutor'
+import Browsetutor from '../../Main/components/Browsetutor'
 
 const StudentDashboard = () => {
   const [selectedItems, setSelectedItems] = useState(Array(4).fill(false));
@@ -164,8 +165,11 @@ const StudentDashboard = () => {
                   </div>
                 </div>
               </div>
+      <h2 className="mb-4" style={{ color: "#435BA5", fontWeight: 700 }}>Featured Tutors</h2>
 
-              <FeatureTutor />
+
+                <Browsetutor />
+              {/* <FeatureTutor /> */}
 
               <PaymentHistory />
 

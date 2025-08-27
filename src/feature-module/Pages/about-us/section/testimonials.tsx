@@ -3,6 +3,7 @@ import ImageWithBasePath from "../../../../core/common/imageWithBasePath";
 import { Link } from "react-router-dom";
 import { all_routes } from "../../../router/all_routes";
 import Slider from "react-slick";
+import Browsetutor from "../../../Main/components/Browsetutor";
 
 const Testimonials = () => {
   const route = all_routes;
@@ -41,8 +42,9 @@ const Testimonials = () => {
             <h2>Top Class &amp; Professional Instructors</h2>
             <p>Words from Those Who’ve Experienced Real Growth.</p>
           </div>
-          <Slider {...testimonialsSlider} className="testimonials-slider lazy mt-4">
-            <div>
+          {/* <Slider {...testimonialsSlider} className="testimonials-slider lazy mt-4"> */}
+            <Browsetutor />
+            {/* <div>
               <div className="testimonials-item rounded-3 bg-white">
                 <div className="position-relative d-inline-flex mb-2">
                   <div className="avatar rounded-circle avatar-xxl border border-white border-3">
@@ -72,8 +74,8 @@ const Testimonials = () => {
                   <i className="fa-solid fa-star text-warning" />
                 </div>
               </div>
-            </div>
-            <div>
+            </div> */}
+            {/* <div>
               <div className="testimonials-item rounded-3 bg-white">
                 <div className="position-relative d-inline-flex mb-2">
                   <div className="avatar rounded-circle avatar-xxl border border-white border-3">
@@ -164,8 +166,8 @@ const Testimonials = () => {
                   <i className="fa-solid fa-star text-warning" />
                 </div>
               </div>
-            </div>
-          </Slider>
+            </div> */}
+          {/* </Slider> */}
         </div>
       </section>
       {/* testimonials */}

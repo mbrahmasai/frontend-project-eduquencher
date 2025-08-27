@@ -9,6 +9,8 @@ import {
 } from "react-icons/fa";
 import apiService from "../../../services/api/api.service";
 import { useAuth } from "../../../context/AuthContext";
+import { Button } from "react-bootstrap";
+import { useNavigate } from "react-router-dom";
 
 interface TutorBooking {
   id: string;
@@ -24,10 +26,12 @@ interface TutorBooking {
   zoom_meeting_id: string;
   zoom_join_url: string;
   meeting_password: string;
+  tutor_id: string;
 }
 
 const TutorBookings: React.FC = () => {
-  const { idToken } = useAuth();
+  const { idToken, apiUser, activeRole } = useAuth();
+  const navigate = useNavigate();
   const [bookings, setBookings] = useState<TutorBooking[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -132,29 +136,12 @@ const TutorBookings: React.FC = () => {
               </div>
             </div>
 
-            {/* Booking Ref + Price */}
-            {/* <div className="d-flex gap-4 flex-wrap">
-              <div className="d-flex align-items-center gap-2">
-                <FaHashtag className="text-secondary" /> {booking.booking_reference}
-              </div>
-              <div className="d-flex align-items-center gap-2">
-                <FaDollarSign className="text-warning" /> {booking.total_amount}{" "}
-                {booking.currency}
-              </div>
-
-              <span
-                className={`badge px-3 py-2 bg-success`}
-                >
-                  Join Now
-                </span>
-            </div> */}
-
             {/* Booking Ref + Price + Join Button */}
             <div className="d-flex justify-content-between align-items-center flex-wrap mt-2">
               <div className="d-flex gap-4 flex-wrap">
-                <div className="d-flex align-items-center gap-2">
+                {/* <div className="d-flex align-items-center gap-2">
                   <FaHashtag className="text-secondary" /> {booking.booking_reference}
-                </div>
+                </div> */}
                 <div className="d-flex align-items-center gap-2">
                   <FaDollarSign className="text-warning" /> {booking.total_amount}{" "}
                   {booking.currency}
@@ -163,14 +150,21 @@ const TutorBookings: React.FC = () => {
 
               {/* Join Now Button */}
               {booking.zoom_join_url && (
-                <a
-                  href={booking.zoom_join_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-secondary btn-sm px-3"
+                <Button
+                  onClick={() => {
+                    const params = new URLSearchParams({
+                      sessionName: booking.zoom_meeting_id || '',
+                      userName: apiUser?.data.display_name || '',
+                      isHost: (activeRole === 'Tutor' || activeRole === 'instructor') ? '1' : '0',
+                      bookingId: booking.id,
+                      tutorId: booking.tutor_id,
+                    });
+                    navigate(`/session?${params.toString()}`);
+                  }}
+                  className="btn btn-primary btn-sm"
                 >
                   Join Now
-                </a>
+                </Button>
               )}
             </div>
           </div>

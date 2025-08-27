@@ -10,6 +10,17 @@ const ContactUs = () => {
   const [statuses, setStatuses] = useState<string[]>([]);
   const [supportTypes, setSupportTypes] = useState<string[]>([]);
   const [selectedCategory, setSelectedCategory] = useState('');
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    subject: '',
+    category: '',
+    message: '',
+  });
+  const [submitting, setSubmitting] = useState(false);
+  const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   // const [selectedPriority, setSelectedPriority] = useState('');
   // const [selectedStatus, setSelectedStatus] = useState('');
   const [selectedSupportType, setSelectedSupportType] = useState('');
@@ -36,6 +47,37 @@ const ContactUs = () => {
   useEffect(() => {
     fetchCategories();
   }, []);
+
+  // Handle input change
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+    if (name === 'category') setSelectedCategory(value);
+  };
+
+  // Handle form submit
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitting(true);
+    setSubmitSuccess(false);
+    setSubmitError('');
+    try {
+      await apiService.createContactTicket({
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        subject: formData.subject,
+        category: formData.category,
+        message: formData.message,
+      }, idToken || '');
+      setSubmitSuccess(true);
+      setFormData({ name: '', email: '', phone: '', subject: '', category: '', message: '' });
+    } catch (err: any) {
+      setSubmitError('Failed to submit enquiry.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   return (
     <>
@@ -128,7 +170,7 @@ const ContactUs = () => {
               <div className="card mb-0">
                 <div className="card-body p-4 p-sm-5 p-md-6">
                   <h4 className="mb-3">Send Us Message</h4>
-                  <form>
+                  <form onSubmit={handleSubmit}>
                     <div className="row">
                       <div className="col-sm-6">
                         <div className="mb-4">
@@ -138,6 +180,10 @@ const ContactUs = () => {
                           <input
                             type="text"
                             className="form-control form-control-lg"
+                            name="name"
+                            value={formData.name}
+                            onChange={handleInputChange}
+                            required
                           />
                         </div>
                       </div>
@@ -148,8 +194,12 @@ const ContactUs = () => {
                             <span className="ms-1 text-danger">*</span>
                           </label>
                           <input
-                            type="text"
+                            type="email"
                             className="form-control form-control-lg"
+                            name="email"
+                            value={formData.email}
+                            onChange={handleInputChange}
+                            required
                           />
                         </div>
                       </div>
@@ -161,6 +211,9 @@ const ContactUs = () => {
                           <input
                             type="text"
                             className="form-control form-control-lg"
+                            name="phone"
+                            value={formData.phone}
+                            onChange={handleInputChange}
                           />
                         </div>
                       </div>
@@ -170,6 +223,9 @@ const ContactUs = () => {
                           <input
                             type="text"
                             className="form-control form-control-lg"
+                            name="subject"
+                            value={formData.subject}
+                            onChange={handleInputChange}
                           />
                         </div>
                       </div>
@@ -189,8 +245,9 @@ const ContactUs = () => {
                                   id="category-select"
                                   className="form-control form-control"
                                   style={{ minWidth: 180, fontSize: 16 }}
-                                  value={selectedCategory}
-                                  onChange={e => setSelectedCategory(e.target.value)}
+                                  name="category"
+                                  value={formData.category}
+                                  onChange={handleInputChange}
                                   required
                                 >
                                   <option value="">Select category</option>
@@ -214,16 +271,22 @@ const ContactUs = () => {
                       <textarea
                         className="form-control form-control-lg"
                         rows={4}
-                        defaultValue={""}
+                        name="message"
+                        value={formData.message}
+                        onChange={handleInputChange}
+                        required
                       />
                     </div>
                     <div className="d-grid">
                       <button
                         type="submit"
                         className="btn btn-secondary btn-lg"
+                        disabled={submitting}
                       >
-                        Send Enquiry
+                        {submitting ? 'Sending...' : 'Send Enquiry'}
                       </button>
+                      {submitSuccess && <div className="alert alert-success mt-3">Enquiry submitted successfully!</div>}
+                      {submitError && <div className="alert alert-danger mt-3">{submitError}</div>}
                     </div>
                   </form>
                 </div>

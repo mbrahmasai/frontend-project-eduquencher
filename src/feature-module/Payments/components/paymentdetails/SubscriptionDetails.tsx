@@ -52,6 +52,11 @@ const SubscriptionDetails: React.FC<SubscriptionDetailsProps> = ({ subscriptionr
       </div>
       <div className="mt-4 p-3 bg-warning bg-opacity-25 rounded-3 border border-warning">
         <h6 className="fw-bold text-black mb-2">NOTE:</h6>
+        <div className="mb-2">
+          <span className="fw-bold text-primary" style={{ background: '#fffbe6', padding: '6px 12px', borderRadius: '6px', border: '1px solid #ffe58f' }}>
+            Stripe may temporarily charge <span style={{ color: '#d4380d', fontWeight: 700, background: '#fff1f0', padding: '2px 8px', borderRadius: '4px', border: '1px solid #ffa39e' }}>$0.50</span> to verify your card. <span style={{ color: '#389e0d', fontWeight: 700 }}>This is not a fee</span>—the amount will be <span style={{ color: '#389e0d', fontWeight: 700 }}>automatically refunded</span> to your card shortly after verification.
+          </span>
+        </div>
         <div className="mb-2 text-dark">Cancel anytime by visiting the settings page in your account.</div>
         <div className="mb-2 text-danger">No refunds or credits for partial subscription periods unless required by law.</div>
         <div className="mb-2 text-dark">By clicking “Start subscription” you agreed to our Terms and authorized monthly recurring charges of {data.currency?.toUpperCase()} {data.nextChargeAmount}/month (plus applicable taxes).</div>

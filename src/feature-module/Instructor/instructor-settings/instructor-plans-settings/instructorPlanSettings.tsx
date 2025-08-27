@@ -186,7 +186,7 @@ const InstructorPlanSettings = () => {
                   </div>
                 </div>
               </div>
-              <div className="d-flex flex-wrap gap-2 align-items-center justify-content-between p-3">
+              {/* <div className="d-flex flex-wrap gap-2 align-items-center justify-content-between p-3">
                 <h5 className="fs-18">Transaction History</h5>
                 <div className="dropdown">
                   <Link
@@ -542,7 +542,7 @@ const InstructorPlanSettings = () => {
                     </tr>
                   </tbody>
                 </table>
-              </div>
+              </div> */}
             </div>
           </div>
         </div>

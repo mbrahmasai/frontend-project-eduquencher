@@ -50,7 +50,7 @@ const Benefits = () => {
                   <div className="p-4 rounded-pill bg-secondary-transparent d-inline-flex">
                     <i className="isax isax-bookmark5 fs-24" />
                   </div>
-                  <h5 className="mt-3 mb-1">Lifetime Access</h5>
+                  <h5 className="mt-3 mb-1">Lifetime Access (For some courses)</h5>
                   <p>
                     When you enroll in our courses, you’re not just signing up
                     for a temporary learning to experience you’re making.

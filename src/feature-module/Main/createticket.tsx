@@ -10,6 +10,19 @@ const CreateTicket = () => {
   const [statuses, setStatuses] = useState<string[]>([]);
   const [supportTypes, setSupportTypes] = useState<string[]>([]);
   const [selectedCategory, setSelectedCategory] = useState('');
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    subject: '',
+    category: '',
+    priority: '',
+    supportType: '',
+    issue: '',
+  });
+  const [submitting, setSubmitting] = useState(false);
+  const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [selectedPriority, setSelectedPriority] = useState('');
   const [selectedStatus, setSelectedStatus] = useState('');
   const [selectedSupportType, setSelectedSupportType] = useState('');
@@ -55,6 +68,41 @@ const CreateTicket = () => {
     fetchCategories();
   }, []);
 
+  // Handle input change
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+    if (name === 'category') setSelectedCategory(value);
+    if (name === 'priority') setSelectedPriority(value);
+    if (name === 'supportType') setSelectedSupportType(value);
+  };
+
+  // Handle form submit
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitting(true);
+    setSubmitSuccess(false);
+    setSubmitError('');
+    try {
+      await apiService.createContactTicket({
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        subject: formData.subject,
+        category: formData.category,
+        priority: formData.priority,
+        supportType: formData.supportType,
+        issue: formData.issue,
+      }, idToken || '');
+      setSubmitSuccess(true);
+      setFormData({ name: '', email: '', phone: '', subject: '', category: '', priority: '', supportType: '', issue: '' });
+    } catch (err: any) {
+      setSubmitError('Failed to submit ticket.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
     <>
       {/* <Breadcrumb title="Contact Us" /> */}
@@ -81,7 +129,7 @@ const CreateTicket = () => {
               <div className="card mb-0">
                 <div className="card-body p-4 p-sm-5 p-md-6">
                   <h4 className="mb-3">Add Ticket</h4>
-                  <form>
+                  <form onSubmit={handleSubmit}>
                     <div className="row">
                       <div className="col-sm-6">
                         <div className="mb-4">
@@ -91,6 +139,10 @@ const CreateTicket = () => {
                           <input
                             type="text"
                             className="form-control form-control-lg"
+                            name="name"
+                            value={formData.name}
+                            onChange={handleInputChange}
+                            required
                           />
                         </div>
                       </div>
@@ -101,8 +153,12 @@ const CreateTicket = () => {
                             <span className="ms-1 text-danger">*</span>
                           </label>
                           <input
-                            type="text"
+                            type="email"
                             className="form-control form-control-lg"
+                            name="email"
+                            value={formData.email}
+                            onChange={handleInputChange}
+                            required
                           />
                         </div>
                       </div>
@@ -114,6 +170,9 @@ const CreateTicket = () => {
                           <input
                             type="text"
                             className="form-control form-control-lg"
+                            name="phone"
+                            value={formData.phone}
+                            onChange={handleInputChange}
                           />
                         </div>
                       </div>
@@ -123,6 +182,9 @@ const CreateTicket = () => {
                           <input
                             type="text"
                             className="form-control form-control-lg"
+                            name="subject"
+                            value={formData.subject}
+                            onChange={handleInputChange}
                           />
                         </div>
                       </div>
@@ -142,11 +204,12 @@ const CreateTicket = () => {
                                   id="category-select"
                                   className="form-control form-control"
                                   style={{ minWidth: 180, fontSize: 16 }}
-                                  value={selectedCategory}
-                                  onChange={e => setSelectedCategory(e.target.value)}
+                                  name="category"
+                                  value={formData.category}
+                                  onChange={handleInputChange}
                                   required
                                 >
-                                  <option value="">Select category</option>
+                                  <option value="">Select Category</option>
                                   {categories.map((cat, idx) => (
                                     <option key={idx} value={cat}>{cat}</option>
                                   ))}
@@ -158,11 +221,12 @@ const CreateTicket = () => {
                                   id="priority-select"
                                   className="form-control form-control"
                                   style={{ minWidth: 180, fontSize: 16 }}
-                                  value={selectedPriority}
-                                  onChange={e => setSelectedPriority(e.target.value)}
+                                  name="priority"
+                                  value={formData.priority}
+                                  onChange={handleInputChange}
                                   required
                                 >
-                                  <option value="">Select priority</option>
+                                  <option value="">Select Priority</option>
                                   {priorities.map((priority, idx) => (
                                     <option key={idx} value={priority}>{priority}</option>
                                   ))}
@@ -192,11 +256,12 @@ const CreateTicket = () => {
                                   id="support-type-select"
                                   className="form-control form-control"
                                   style={{ minWidth: 180, fontSize: 16 }}
-                                  value={selectedSupportType}
-                                  onChange={e => setSelectedSupportType(e.target.value)}
+                                  name="supportType"
+                                  value={formData.supportType}
+                                  onChange={handleInputChange}
                                   required
                                 >
-                                  <option value="">Select support</option>
+                                  <option value="">Select Support</option>
                                   {supportTypes.map((type, idx) => (
                                     <option key={idx} value={type}>{type}</option>
                                   ))}
@@ -233,16 +298,22 @@ const CreateTicket = () => {
                       <textarea
                         className="form-control form-control-lg"
                         rows={4}
-                        defaultValue={""}
+                        name="issue"
+                        value={formData.issue}
+                        onChange={handleInputChange}
+                        required
                       />
                     </div>
                     <div className="d-grid">
                       <button
                         type="submit"
                         className="btn btn-secondary btn-lg"
+                        disabled={submitting}
                       >
-                        Submit Ticket
+                        {submitting ? 'Submitting...' : 'Submit Ticket'}
                       </button>
+                      {submitSuccess && <div className="alert alert-success mt-3">Ticket submitted successfully!</div>}
+                      {submitError && <div className="alert alert-danger mt-3">{submitError}</div>}
                     </div>
                   </form>
                 </div>

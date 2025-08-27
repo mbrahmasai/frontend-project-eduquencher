@@ -133,7 +133,7 @@ const TutorAvailability: React.FC = () => {
                 </h5>
                 <span
                 className={`badge px-3 py-2 ${
-                    slot.is_booked ? "bg-success" : "bg-danger"
+                    slot.is_booked ? "bg-danger" : "bg-success"
                 }`}
                 >
                 {slot.is_booked ? "Booked" : "Available"}

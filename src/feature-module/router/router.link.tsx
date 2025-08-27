@@ -139,6 +139,8 @@ import TutorDashboard from "../Main/Tutor/dashboard/tutordashboard";
 import CreateForum from "../forum/createforum";
 import SuggestedTutors from "../Main/suggestedtutors";
 import Browsetutor from "../Main/components/Browsetutor";
+import MyRecordings from "../Main/Tutor/Myrecordings";
+import TalentlmsCourses from "../Main/Explore/professionalCourses/TalentLMScourses";
 
 const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY!);
 
@@ -961,6 +963,16 @@ export const privateRoutes = [
     {
     path: routes.browsetutor,
     element: <Browsetutor />,
+    route: Route,
+  },
+  {
+    path: routes.myrecordings,
+    element: <MyRecordings />,
+    route: Route,
+  },
+  {
+    path: routes.talentlmscourses,
+    element: <TalentlmsCourses />,
     route: Route,
   }
 
