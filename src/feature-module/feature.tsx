@@ -188,6 +188,7 @@ const Feature = () => {
                         '/browse-tutors',
                         '/payment',
                         '/checkout',
+                        '/session'
                       ];
   // Allowed route prefixes for each role
   const allowedRoutes: Record<string, string[]> = {
