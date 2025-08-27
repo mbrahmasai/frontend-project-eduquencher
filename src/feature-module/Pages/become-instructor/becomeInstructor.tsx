@@ -128,7 +128,10 @@ useEffect(() => {
           ? <QuestionnaireForm uqId={questionnaireUqId} templateId={'7e6759f5-46ca-400a-bc2e-eafd7019b0fd'} onComplete={handleQuestionnaireComplete} />
           : null
       ) : (
-        <div className="container py-4">Congrats you became a tutor</div>
+        <div className="container py-4">🎉 Congratulations! Your instructor form has been successfully submitted.
+          <br />
+          Once the review process is complete, you'll be granted access to create and publish courses on EduQuencher.
+        </div>
       )}
     </div>
   );

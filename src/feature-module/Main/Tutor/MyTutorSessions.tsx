@@ -43,7 +43,6 @@ const MyTutorSessions: React.FC = () => {
   const [sessions, setSessions] = useState<TutorSession[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [sessionType, setSessionType] = useState('');
   const [meta, setMeta] = useState<Meta>({
     page: 1,
     limit: 10,
@@ -69,7 +68,7 @@ const MyTutorSessions: React.FC = () => {
         const token = idToken || '';
         console.log('Fetching tutor sessions...', { user: apiUser?.data?.id , activeRole});
         const response = await apiService.getTutorSessions(
-          { tutor_id: activeRole === 'Tutor' ? apiUser?.data?.id : undefined, session_type: sessionType, page: meta.page, limit: meta.limit } as TutorSessionsParams,
+          { tutor_id: activeRole === 'Tutor' ? apiUser?.data?.id : undefined, session_type: "group", page: meta.page, limit: meta.limit } as TutorSessionsParams,
           token
         );
 
@@ -96,7 +95,7 @@ const MyTutorSessions: React.FC = () => {
     if (idToken) {
       fetchSessions();
     }
-  }, [idToken, sessionType, meta.page, meta.limit]);
+  }, [idToken, meta.page, meta.limit]);
 
   const totalPages = Math.ceil(meta.total / meta.limit);
 
@@ -105,7 +104,7 @@ const MyTutorSessions: React.FC = () => {
         {/* Heading */}
         <div className="row align-items-center mb-4">
           <div className="col">
-            <h2 className="fw-bold">My Tutor Sessions</h2>
+            <h2 className="fw-bold">My Group Sessions</h2>
           </div>
           <div className="col-auto">
             <button
@@ -114,36 +113,6 @@ const MyTutorSessions: React.FC = () => {
               onClick={() => navigate(all_routes.CreateGroupSession)}
             >
               Create Session
-            </button>
-          </div>
-        </div>
-
-        {/* Filters Row */}
-        <div className="row mb-4">
-          <div className="col-12 d-flex flex-wrap align-items-center gap-3">
-            <label className="me-2 fw-medium">Format:</label>
-            {FORMAT_OPTIONS.map((opt) => (
-              <label className="custom_check me-2" key={opt.value}>
-                <input
-                  type="radio"
-                  checked={sessionType === opt.value}
-                  onChange={() => {
-                    setSessionType(opt.value);
-                    setMeta((prev) => ({ ...prev, page: 1 })); // reset to first page
-                  }}
-                />
-                <span className="checkmark" /> {opt.label}
-              </label>
-            ))}
-            <button
-              type="button"
-              className="clear-text btn btn-link p-0 ms-2"
-              onClick={() => {
-                setSessionType('');
-                setMeta((prev) => ({ ...prev, page: 1 }));
-              }}
-            >
-              Clear
             </button>
           </div>
         </div>
@@ -214,22 +183,22 @@ const MyTutorSessions: React.FC = () => {
                             {session.currency} {session.price_per_participant}
                           </div>
                           {session.meeting_url && (
-                                                      <Button
-                                                        onClick={() => {
-                                                          const params = new URLSearchParams({
-                                                            sessionName: session.meeting_id || '',
-                                                            userName: apiUser?.data.display_name || '',
-                                                            isHost: (activeRole === 'Tutor' || activeRole === 'Instructor') ? '1' : '0',
-                                                            bookingId: session.id,
-                                                            // tutorId: session.tutor_id,
-                                                          });
-                                                          navigate(`/session?${params.toString()}`);
-                                                        }}
-                                                        className="btn btn-primary btn-sm mt-2"
-                                                      >
-                                                        Join Session
-                                                      </Button>
-                                                    )}
+                            <Button
+                              onClick={() => {
+                                const params = new URLSearchParams({
+                                  sessionName: session.meeting_id || '',
+                                  userName: apiUser?.data.display_name || '',
+                                  isHost: (activeRole === 'Tutor' || activeRole === 'Instructor') ? '1' : '0',
+                                  bookingId: session.id,
+                                  // tutorId: session.tutor_id,
+                                });
+                                navigate(`/session?${params.toString()}`);
+                              }}
+                              className="btn btn-primary btn-sm mt-2"
+                            >
+                              Join Session
+                            </Button>
+                          )}
                         </div>
                       </div>
                     </div>

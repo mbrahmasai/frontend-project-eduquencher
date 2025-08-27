@@ -95,24 +95,24 @@ const TutorDashboard = () => {
                   <div className="card text-white h-100 flex-fill bg-secondary">
                     <Link to={all_routes.groupSession}>
                       <div className="card-body">
-                        <h6 className="mb-2 fw-bold text-white">schedule Session</h6>
-                        <p className="mb-1 text-white">choose format</p>
+                        <h6 className="mb-2 fw-bold text-white">Schedule Session</h6>
+                        <p className="mb-1 text-white">Choose Format</p>
                         <Link
                           to={all_routes.createtutoravailability}
-                          className="btn btn-dark btn-sm rounded-pill"
+                          className="btn btn-secondary btn-sm rounded-pill"
                         >
-                          group
+                          GROUP
                         </Link>
                         <Link
                           to={all_routes.CreateGroupSession}
-                          className="btn btn-dark btn-sm rounded-pill"
+                          className="btn btn-secondary btn-sm rounded-pill"
                         >
-                          1 on 1
+                          1:1
                         </Link>
                       </div>
                     </Link>
                   </div>
-                  <div className="card text-white h-100 flex-fill bg-primary">
+                  <div className="card text-white h-100 flex-fill bg-secondary">
                     <div className="card-body">
                       <h6 className="mb-3 fw-bold text-white">My Sessions</h6>
                       <p className="mb-1 text-white">React 1:1 with Sarah Chen</p>
@@ -121,7 +121,7 @@ const TutorDashboard = () => {
                       <p className="mb-2 text-white">Tomorrow, 2:00 PM</p>
                       <Link
                         to={all_routes.getmytutorsessions}
-                        className="btn btn-dark btn-sm rounded-pill"
+                        className="btn btn-secondary btn-sm rounded-pill"
                       >
                         Join
                       </Link>
@@ -129,7 +129,7 @@ const TutorDashboard = () => {
                   </div>
                   <div className="card text-white h-100 flex-fill bg-secondary">
                     <div className="card-body d-flex flex-column h-100">
-                      <h6 className="mb-2 fw-bold text-white">Earnings summary</h6>
+                      <h6 className="mb-2 fw-bold text-white">Earnings Summary</h6>
                       <p className="mb-3 text-white">$100</p>
                       {/* <div className="d-flex flex-wrap gap-2 mb-3">
                         <span className="badge rounded-pill bg-primary">JavaScript</span>

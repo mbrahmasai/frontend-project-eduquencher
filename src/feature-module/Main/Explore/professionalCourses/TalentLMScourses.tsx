@@ -55,7 +55,7 @@ const TalentlmsCourses: React.FC = () => {
                         })()
                       : '-'
                   }</p>
-                  <button className="btn btn-primary mt-auto" onClick={() => setSelectedCourse(course)}>View Details</button>
+                  <button className="btn btn-secondary mt-auto" onClick={() => setSelectedCourse(course)}>View Details</button>
                 </div>
               </div>
             </div>

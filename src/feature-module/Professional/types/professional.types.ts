@@ -6,6 +6,7 @@ export interface ProfessionalService {
   features?: string[];
   features_left?: string[]; // Add this
   features_right?: string[]; // Add this
+  summary?: string[];
   redirectUrl: string;
   category: string;
   price: number;

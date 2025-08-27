@@ -10,23 +10,32 @@ interface ServiceModalProps {
 
 const ServiceModal: React.FC<ServiceModalProps> = ({ service, show, onClose, onAction }) => {
   if (!show) return null;
-
+  const summaryClasses = ["text-dark", "text-secondary", "text-success"];
+ const handleSendMail = () => {
+    window.open('https://outlook.office.com/mail/deeplink/compose?to=career@eduquencher.com&subject=' +
+      encodeURIComponent('Access Request for ' + service.title) +
+      '&body=' +
+      encodeURIComponent('Hi,\n\nI would like to access the service: ' + service.title + '.'),
+      '_blank'
+    );
+  };
+ 
   const getActionButton = () => {
     if (service.billing_type === 'included' && service.active) {
       return (
-        <button 
-          type="button" 
-          className="btn btn-primary"
-          onClick={() => onAction(service)}
+        <button
+          type="button"
+          className="btn btn-secondary"
+          onClick={handleSendMail}
         >
           <i className="fas fa-external-link-alt me-2"></i>
-          Access Service
+          Request Access
         </button>
       );
     } else if (service.billing_type === 'one_time' && !service.active) {
       return (
-        <button 
-          type="button" 
+        <button
+          type="button"
           className="btn btn-success"
           onClick={() => onAction(service)}
         >
@@ -36,8 +45,8 @@ const ServiceModal: React.FC<ServiceModalProps> = ({ service, show, onClose, onA
       );
     } else {
       return (
-        <button 
-          type="button" 
+        <button
+          type="button"
           className="btn btn-secondary"
           disabled
         >
@@ -51,14 +60,14 @@ const ServiceModal: React.FC<ServiceModalProps> = ({ service, show, onClose, onA
   const getServiceStatus = () => {
     if (service.billing_type === 'included' && service.active) {
       return (
-        <div className="alert alert-success" role="alert">
+        <div className="btn btn-secondary" role="alert">
           <i className="fas fa-check-circle me-2"></i>
           <strong>Included with Professional:</strong> This service is included in your subscription at no additional cost.
         </div>
       );
     } else if (service.billing_type === 'one_time' && !service.active) {
       return (
-        <div className="alert alert-warning" role="alert">
+        <div className="btn btn-primary" role="alert">
           <i className="fas fa-credit-card me-2"></i>
           <strong>Monthly Payment Required:</strong> This service requires a ${service.price} {service.currency} payment to activate.
         </div>
@@ -194,11 +203,12 @@ const ServiceModal: React.FC<ServiceModalProps> = ({ service, show, onClose, onA
                         </div>
                       </div> */}
                       <span className="fw-semibold text-primary">
-                        Let’s get started! <span className="text-dark"> Your journey to confident communication begins now.</span>
-                        <br />
-                        <span className="text-secondary">Head to your dashboard, choose a scenario, and start practicing with your AI coach today.</span>
-                        <br />
-                        <span className="text-success"> Signup with monthly subscription to unlock unlimited access and you will get access to the tool within 24hrs.</span>
+                        {service.summary?.map((line, idx) => (
+                          <span key={idx} className={summaryClasses[idx]}>
+                            {line}
+                            <br />
+                          </span>
+                        ))}
                       </span>
                     </div>
                   </div>

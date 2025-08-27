@@ -187,19 +187,32 @@ const MicrosoftCourses: React.FC = () => {
           <div className="row g-4">
             {displayedModules.map((module) => (
               <div key={module.uid} className="col-xl-4 col-md-6 d-flex">
-                <div className="card flex-fill">
-                  <div className="card-body">
-                    <h5 className="card-title fw-semibold mb-2 text-primary">{module.title}</h5>
+                <div className="card flex-fill d-flex flex-column">
+                  <div className="card-body d-flex flex-column">
+                    <h5 className="card-title fw-semibold mb-2 text-primary">
+                      {module.title}
+                    </h5>
                     <p className="mb-2">
-                      <span className="me-2">Level: <strong>{(module.levels && module.levels[0]) ?? "N/A"}</strong></span>
-                      <span>Duration: <strong>{module.durationInMinutes ?? module.duration_in_minutes ?? "N/A"} mins</strong></span>
+                      <span className="me-2">
+                        Level: <strong>{(module.levels && module.levels[0]) ?? "N/A"}</strong>
+                      </span>
+                      <span>
+                        Duration:{" "}
+                        <strong>{module.durationInMinutes ?? module.duration_in_minutes ?? "N/A"} mins</strong>
+                      </span>
                     </p>
-                    <button
-                      className="btn btn-primary"
-                      onClick={() => navigate("/main/course-details", { state: { module } })}
-                    >
-                      View Details & Start Learning ➜
-                    </button>
+
+                    {/* Pushes button to bottom */}
+                    <div className="mt-auto">
+                      <button
+                        className="btn btn-secondary w-100"
+                        onClick={() =>
+                          navigate("/main/course-details", { state: { module } })
+                        }
+                      >
+                        View Details & Start Learning ➜
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -207,7 +220,7 @@ const MicrosoftCourses: React.FC = () => {
           </div>
           {visibleCount < filteredModules.length && (
             <div className="text-center mt-4">
-              <button onClick={handleLoadMore} className="btn btn-success px-4 py-2 fw-semibold">
+              <button onClick={handleLoadMore} className="btn btn-secondary px-4 py-2 fw-semibold">
                 Load More
               </button>
             </div>

@@ -91,7 +91,12 @@ const ProfessionalDashboard: React.FC = () => {
             currency: serviceData.currency,
             billing_type: serviceData.billing_type,
             active: serviceData.active,
-            requires_additional_payment: serviceData.requires_additional_payment
+            requires_additional_payment: serviceData.requires_additional_payment,
+            summary: [
+              'Let’s get started! Your journey to confident communication begins now.',
+              'Head to your dashboard, choose a scenario, and start practicing with your AI coach today.',
+              'Signup with monthly subscription to unlock unlimited access and you will get access to the tool within 24hrs.'
+            ]
           };
           break;
 
@@ -117,7 +122,13 @@ const ProfessionalDashboard: React.FC = () => {
             billing_type: serviceData.billing_type,
             active: serviceData.active,
             requires_additional_payment: serviceData.requires_additional_payment,
-            included_in_professional: serviceData.included_in_professional
+            included_in_professional: serviceData.included_in_professional,
+            summary: [
+              'Ready to dive in? Visit your dashboard to begin.',
+              'Send an email to trainings@eduquencher.com to unlock full access.',
+              'Access to the tool will be granted within 24 hours.'
+              
+            ]
           };
           break;
 
@@ -134,7 +145,12 @@ const ProfessionalDashboard: React.FC = () => {
             currency: serviceData.currency,
             billing_type: serviceData.billing_type,
             active: serviceData.active,
-            requires_additional_payment: serviceData.requires_additional_payment
+            requires_additional_payment: serviceData.requires_additional_payment,
+            summary: [
+              'Let’s get started! Head to your dashboard.',
+              'Drop an email to trainings@eduquencher.com to unlock full access.',
+              'you will get access to the tool within 24hrs.'
+            ]
           };
       }
 
@@ -186,7 +202,10 @@ const ProfessionalDashboard: React.FC = () => {
       currency: 'USD',
       billing_type: 'included',
       active: true,
-      requires_additional_payment: false
+      requires_additional_payment: false,
+      summary: [
+              'Send an email to trainings@eduquencher.com to schedule personalized one on one session with coach.'
+            ]
     });
 
     return transformedServices;
@@ -301,7 +320,7 @@ const ProfessionalDashboard: React.FC = () => {
                   </p>
                 </div>
                 <div className="col-md-4 text-end">
-                  <div className="badge bg-success fm-6 px-3 py-2">
+                  <div className="badge bg-secondary fm-6 px-3 py-2">
                     Subscription: Active
                   </div>
                 </div>

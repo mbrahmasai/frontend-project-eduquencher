@@ -23,6 +23,7 @@ const Footer = () => {
                   </p>
                 </div>
                 <div className="d-flex align-items-center gap-2 flex-wrap">
+                   <span style={{color: 'white'}}>Coming Soon to App Store and Google Play</span>
                   <Link to="#">
                     <ImageWithBasePath
                       src="assets/img/icons/appstore.svg"
@@ -58,7 +59,7 @@ const Footer = () => {
                         <Link to={all_routes.careers}>Careers</Link>
                       </li>
                       <li>
-                        <Link to={all_routes.instructorTickets}>Provide Feedback</Link>
+                        <Link to={'https://qualtricsxmwbwnfffsf.qualtrics.com/jfe/form/SV_29yvdHyJDdGu9FA'}>Provide Feedback</Link>
                       </li>
                       <li>
                         <Link to={all_routes.contactUs}>Contact Us</Link>
@@ -95,7 +96,7 @@ const Footer = () => {
                     <h6 className="footer-title">Course Categories</h6>
                     <div className="d-flex gap-4 flex-nowrap w-100">
                       <div style={{ flex: 1, minWidth: 0 }}>
-                        <Link to={all_routes.courseDetails} className="fw-semibold">Acadamics</Link>
+                        <Link to={all_routes.courseDetails} className="fw-semibold">Academics</Link>
                         <ul className="mt-4 ps-3 small">
                           <li><Link to="#">English Language Arts</Link></li>
                           <li><Link to="#">Mathematics</Link></li>
