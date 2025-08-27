@@ -119,13 +119,12 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onCompl
         sections.forEach((sectionObj, sectionIdx) => {
           (sectionObj.questions || []).forEach((q: Question, qIdx: number) => {
             const key = q.id ?? qIdx;
-            // Only set if not already set
             if (q.type === "text") {
-              if (q.text && q.text.toLowerCase().includes("full name") && !updated[sectionIdx]?.[key]) {
+              if (q.text && q.text.toLowerCase().includes("full name")) {
                 updated[sectionIdx] = updated[sectionIdx] || {};
                 updated[sectionIdx][key] = displayName;
               }
-              if (q.text && q.text.toLowerCase().includes("email") && !updated[sectionIdx]?.[key]) {
+              if (q.text && q.text.toLowerCase().includes("email")) {
                 updated[sectionIdx] = updated[sectionIdx] || {};
                 updated[sectionIdx][key] = email;
               }

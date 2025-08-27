@@ -168,7 +168,7 @@ const Feature = () => {
                         '/home',
                         '/index-3',
                         '/messages', 
-                        '/explore', 
+                        // '/explore', 
                         '/course', 
                         '/blog', 
                         '/forum', 
@@ -225,11 +225,21 @@ const Feature = () => {
       const allowed = allowedRoutes[roleKey] || [];
       // Check if current route starts with any allowed prefix
       const isOnAllowedRoute = allowed.some(prefix => location.pathname.startsWith(prefix));
+
+      // Block dashboard access for learner/tutor if questionnaire not completed
+      const isDashboardRoute = location.pathname.startsWith(all_routes.studentDashboard) || location.pathname.startsWith(all_routes.tutordashboard);
+      if ((roleKey === 'learner' || roleKey === 'tutor') && isDashboardRoute && !questionnaireCompleted) {
+        // Redirect to safe page and show questionnaire
+        navigate('/pages/about-us', { replace: true });
+        setShowQuestionnaire(true);
+        return;
+      }
+
       if (!isOnAllowedRoute) {
         navigate(dashboardRoute, { replace: true });
       }
     }
-  }, [activeRole, navigate, location.pathname]);
+  }, [activeRole, navigate, location.pathname, questionnaireCompleted]);
 
   // Callback to recheck progress after questionnaire completion
   const handleQuestionnaireComplete = () => {
