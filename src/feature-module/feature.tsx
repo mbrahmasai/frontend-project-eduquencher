@@ -166,6 +166,7 @@ const Feature = () => {
   // Common routes for all roles
   const commonRoutes = [
                         '/home',
+                        '/index-3',
                         '/messages', 
                         '/explore', 
                         '/course', 
@@ -175,14 +176,18 @@ const Feature = () => {
                         '/files', 
                         '/calendar',
                         '/pages/pricing-plan',
-                      '/pages/contact-us',
-                      '/pages/about-us',
-                      '/demo',
-                      '/settings',
-                      '/support',
-                      '/transactions',
-                      '/careers',
-                      '/referrals',
+                        '/pages/contact-us',
+                        '/pages/about-us',
+                        '/demo',
+                        '/settings',
+                        '/support',
+                        '/transactions',
+                        '/careers',
+                        '/referrals',
+                        '/index-3#latest-blog',
+                        '/browse-tutors',
+                        '/payment',
+                        '/checkout',
                       ];
   // Allowed route prefixes for each role
   const allowedRoutes: Record<string, string[]> = {
@@ -202,16 +207,18 @@ const Feature = () => {
       '/explore/microsoft-courses',
       '/explore/talent-lms-courses',
       ...commonRoutes],
+      user: [...commonRoutes],
     // Add more roles and their allowed route prefixes as needed
   };
 
   useEffect(() => {
     if (activeRole) {
       // Map role to dashboard route
-      let dashboardRoute = '/dashboard';
+      let dashboardRoute = '/pages/about-us';
       if (activeRole.toLowerCase() === 'learner') dashboardRoute = all_routes.studentDashboard;
       else if (activeRole.toLowerCase() === 'tutor') dashboardRoute = all_routes.tutordashboard;
       else if (activeRole.toLowerCase() === 'professional') dashboardRoute = all_routes.professionalDashboard;
+      else if (activeRole.toLowerCase() === 'user') dashboardRoute = '/pages/about-us';
 
       // Get allowed prefixes for current role
       const roleKey = activeRole.toLowerCase();

@@ -1362,7 +1362,7 @@ const Master = () => {
                                             </Link>{" "} */}
                                             <Link
                                                 to={{
-                                                    pathname: all_routes.instructorGrid,
+                                                    pathname: all_routes.browsetutor,
                                                 }}
                                                 className="btn btn-primary btn-xl"
                                             >

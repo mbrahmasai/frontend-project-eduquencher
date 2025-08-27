@@ -80,7 +80,7 @@ const Footer = () => {
                         <Link to={all_routes.pricingPlan}>Apply For Trainer/Course Instructor</Link>
                       </li>
                       <li>
-                        <Link to={all_routes.instructorGrid}>Find a Tutor</Link>
+                        <Link to={all_routes.browsetutor}>Find a Tutor</Link>
                       </li>
                       <li>
                         <Link to={all_routes.pricingPlan}>Request a Tutor</Link>

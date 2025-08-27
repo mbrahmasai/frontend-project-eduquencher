@@ -29,7 +29,7 @@ const AboutUs = () => {
          <Benefits />
          {/* <Institution />
          <Counter /> */}
-         <Testimonials />
+         {/* <Testimonials /> */}
          {/* <Faq /> */}
     </>
   )

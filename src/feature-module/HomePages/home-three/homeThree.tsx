@@ -30,7 +30,7 @@ const HomeThree = () => {
       {/* <Topcategories /> */}
       {/* <Feature /> */}
       {/* <Masterskill /> */}
-      <Trendingcourse />
+      {/* <Trendingcourse /> */}
       {/* <Leadingcompany /> */}
       {/* <Knowledge /> */}
       {/* <Testimonial /> */}

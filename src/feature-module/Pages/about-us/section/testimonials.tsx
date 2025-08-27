@@ -43,7 +43,7 @@ const Testimonials = () => {
             <p>Words from Those Who’ve Experienced Real Growth.</p>
           </div>
           {/* <Slider {...testimonialsSlider} className="testimonials-slider lazy mt-4"> */}
-            <Browsetutor />
+            {/* <Browsetutor /> */}
             {/* <div>
               <div className="testimonials-item rounded-3 bg-white">
                 <div className="position-relative d-inline-flex mb-2">
