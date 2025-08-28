@@ -8,6 +8,7 @@ import Counter from './section/counter'
 import Testimonials from './section/testimonials'
 import Faq from './section/faq'
 import Master from './section/master'
+import Browsetutor from '../../Main/components/Browsetutor'
 
 const AboutUs = () => {
   const location = useLocation()
@@ -30,6 +31,7 @@ const AboutUs = () => {
          {/* <Institution />
          <Counter /> */}
          {/* <Testimonials /> */}
+         <Browsetutor />
          {/* <Faq /> */}
     </>
   )

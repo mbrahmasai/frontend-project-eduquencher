@@ -18,7 +18,7 @@ const Banner = () => {
     return (
         <>
             {/* Home Banner */}
-            <section className="banner-section-three  align-items-center" style={{ width: '100%', backgroundColor: '#f8f9fa' }}>
+            <section className="banner-section-three px-0" style={{ width: '100%', backgroundColor: '#f8f9fa' }}>
                 {/* className="master-skills-sec pt-5" */}
                 {/* <ImageWithBasePath
                     src="assets/img/bg/bg-3.png"

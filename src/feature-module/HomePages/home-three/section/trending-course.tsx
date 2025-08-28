@@ -791,7 +791,6 @@ const Trendingcourse = () => {
                             </p>
                         </div>
                         {/* <Slider {...trendingslider2} data-aos="fade-up"> */}
-                            <Browsetutor />
                         {/* </Slider> */}
 
                         {/* <Slider {...trendingslider2} data-aos="fade-up">

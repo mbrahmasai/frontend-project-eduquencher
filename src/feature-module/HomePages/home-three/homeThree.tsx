@@ -12,6 +12,7 @@ import Becomeinstructor from './section/become-instructor'
 import Latestblog from './section/latest-blog'
 import Master from './section/master'
 import { useLocation } from 'react-router-dom'
+import Browsetutor from '../../Main/components/Browsetutor'
 const HomeThree = () => {
   const location = useLocation()
   
@@ -31,6 +32,8 @@ const HomeThree = () => {
       {/* <Feature /> */}
       {/* <Masterskill /> */}
       {/* <Trendingcourse /> */}
+      <Browsetutor />
+
       {/* <Leadingcompany /> */}
       {/* <Knowledge /> */}
       {/* <Testimonial /> */}

@@ -37,6 +37,7 @@ function Browsetutor() {
 
         return (
             <div className="container py-4">
+                <h2 className="mb-4 text-center">Browse Tutors</h2>
                 {tutors && tutors.length > 0 ? (
                     <Slider
                         dots={true}
