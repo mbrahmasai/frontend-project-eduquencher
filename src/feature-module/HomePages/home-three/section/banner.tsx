@@ -18,10 +18,11 @@ const Banner = () => {
     return (
         <>
             {/* Home Banner */}
-            <section className="banner-section-three d-flex align-items-center">
+            <section className="banner-section-three  align-items-center" style={{ width: '100%', backgroundColor: '#f8f9fa' }}>
+                {/* className="master-skills-sec pt-5" */}
                 {/* <ImageWithBasePath
                     src="assets/img/bg/bg-3.png"
-                    alt="img"
+                    alt="img"       
                     className="img-fluid banner-bg-01"
                 />
                 <ImageWithBasePath
@@ -57,7 +58,7 @@ const Banner = () => {
                                                 to={{
                                                     pathname: all_routes.pricingPlan,
                                                 }}
-                                                className="btn btn-primary btn-xl"
+                                                className="btn bg-primary btn-xl"
                                             >
                                                 Start Learning Now
                                             </Link>
@@ -172,7 +173,7 @@ const Banner = () => {
                                         <h4>
                                             <span className="counterup"><CountUp end={2000} /></span>
                                         </h4>
-                                        <p>(targeted)</p>
+                                        <p>(Targeted)</p>
                                         <p>Online Students</p>
                                     </div>
                                 </div>

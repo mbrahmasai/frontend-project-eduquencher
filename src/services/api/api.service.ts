@@ -2,6 +2,8 @@ import { getApiConfig, API_ENDPOINTS, buildEndpoint } from '../../config/api/api
 import { useAuth } from '../../context/AuthContext';
 
 class ApiService {
+
+
   // =============================
   // Tutor Job Postings APIs
   // =============================
@@ -327,28 +329,98 @@ class ApiService {
   // =============================
   // Chat APIs
   // =============================
-  async startChat(payload: any, token: string) {
-    return this.request(API_ENDPOINTS.chats.start, {
+  // =============================
+  // Chat Messaging Complete - API & WebSocket Testing
+  // =============================
+
+  // Health Check - WebSocket Service
+  async chatWsHealthCheck() {
+    return this.request(API_ENDPOINTS.chats.wsHealth, { method: 'GET' });
+  }
+
+  // Health Check - Chat API
+  async chatApiHealthCheck() {
+    return this.request(API_ENDPOINTS.chats.chatHealth, { method: 'GET' });
+  }
+
+  // Create or Find Chat
+  async createOrFindChat(learner_id: string, tutor_id: string, token?: string) {
+    return this.request(API_ENDPOINTS.chats.createOrFindChat, {
       method: 'POST',
-      body: JSON.stringify(payload),
+      body: JSON.stringify({ learner_id, tutor_id })
     }, token);
   }
 
-  async getChatMessages(chatId: string, token: string) {
-    const endpoint = buildEndpoint(API_ENDPOINTS.chats.messages, { chatId });
-    return this.request(endpoint, {}, token);
+  // List User Chats
+  async listUserChats(user_id: string, role: 'learner' | 'tutor', token?: string) {
+    const endpoint = `${API_ENDPOINTS.chats.listUserChats}?user_id=${user_id}&role=${role}`;
+    return this.request(endpoint, { method: 'GET' }, token);
   }
 
-  async sendChatMessage(chatId: string, messageData: any, token: string) {
-    const endpoint = buildEndpoint(API_ENDPOINTS.chats.messages, { chatId });
-    return this.request(endpoint, {
+  // Get Chat Messages
+  async getChatMessagesRest(chat_id: string, limit = 50, offset = 0, token?: string) {
+    const endpoint = `${API_ENDPOINTS.chats.getChatMessages(chat_id)}?limit=${limit}&offset=${offset}`;
+    return this.request(endpoint, { method: 'GET' }, token);
+  }
+
+  // Send Text Message
+  async sendTextMessage(chat_id: string, sender_id: string, message: string, message_type = 'text', token?: string) {
+    return this.request(API_ENDPOINTS.chats.sendMessage(chat_id), {
       method: 'POST',
-      body: JSON.stringify(messageData),
+      body: JSON.stringify({ sender_id, message, message_type })
     }, token);
   }
 
-  async getChats(token: string) {
-    return this.request(API_ENDPOINTS.chats.list, {}, token);
+  // Send Booking Message
+  async sendBookingMessage(chat_id: string, sender_id: string, message: string, meta: any, token?: string) {
+    return this.request(API_ENDPOINTS.chats.sendMessage(chat_id), {
+      method: 'POST',
+      body: JSON.stringify({ sender_id, message, message_type: 'booking', meta })
+    }, token);
+  }
+
+  // Send Payment Message
+  async sendPaymentMessage(chat_id: string, sender_id: string, message: string, meta: any, token?: string) {
+    return this.request(API_ENDPOINTS.chats.sendMessage(chat_id), {
+      method: 'POST',
+      body: JSON.stringify({ sender_id, message, message_type: 'payment', meta })
+    }, token);
+  }
+
+  // Send System Message
+  async sendSystemMessage(chat_id: string, message: string, meta: any, token?: string) {
+    return this.request(API_ENDPOINTS.chats.sendMessage(chat_id), {
+      method: 'POST',
+      body: JSON.stringify({ sender_id: 'system', message, message_type: 'system', meta })
+    }, token);
+  }
+
+  // Get Online Users in Chat
+  async getOnlineUsersInChat(chat_id: string, token?: string) {
+    return this.request(API_ENDPOINTS.chats.getOnlineUsersInChat(chat_id), { method: 'GET' }, token);
+  }
+
+  // Get User Online Status
+  async getUserOnlineStatus(user_id: string, token?: string) {
+    return this.request(API_ENDPOINTS.chats.getUserOnlineStatus(user_id), { method: 'GET' }, token);
+  }
+
+  // Set User Status Manually
+  async setUserStatus(user_id: string, status: string, message = '', token?: string) {
+    return this.request(API_ENDPOINTS.chats.setUserStatus(user_id), {
+      method: 'POST',
+      body: JSON.stringify({ status, message })
+    }, token);
+  }
+
+  // Get All Online Users
+  async getAllOnlineUsers(token?: string) {
+    return this.request(API_ENDPOINTS.chats.getAllOnlineUsers, { method: 'GET' }, token);
+  }
+
+  // Get WebSocket Statistics
+  async getWebsocketStats(token?: string) {
+    return this.request(API_ENDPOINTS.chats.getWebsocketStats, { method: 'GET' }, token);
   }
 
   // =============================

@@ -83,9 +83,17 @@ export interface ApiEndpoints {
     deleteComment: string;
   };
   chats: {
-    start: string;
-    messages: string;
-    list: string;
+    wsHealth: string;
+    chatHealth: string;
+    createOrFindChat: string;
+    listUserChats: string;
+    getChatMessages: (chat_id: string) => string;
+    sendMessage: (chat_id: string) => string;
+    getOnlineUsersInChat: (chat_id: string) => string;
+    getUserOnlineStatus: (user_id: string) => string;
+    setUserStatus: (user_id: string) => string;
+    getAllOnlineUsers: string;
+    getWebsocketStats: string;
   };
   tutor: {
     // TUTOR PROFILE MANAGEMENT
@@ -355,9 +363,17 @@ export const API_ENDPOINTS: ApiEndpoints = {
     deleteComment: '/user/forum/comments/:commentId',
   },
   chats: {
-    start: '/user/chats/start',
-    messages: '/user/chats/:chatId/messages',
-    list: '/user/chats',
+    wsHealth: '/user/ws/health',
+    chatHealth: '/user/chats/health',
+    createOrFindChat: '/user/chats',
+    listUserChats: '/user/chats', // Use query params: ?user_id=...&role=...
+    getChatMessages: (chat_id: string) => `/user/chats/${chat_id}/messages`,
+    sendMessage: (chat_id: string) => `/user/chats/${chat_id}/messages`,
+    getOnlineUsersInChat: (chat_id: string) => `/user/chats/${chat_id}/online-users`,
+    getUserOnlineStatus: (user_id: string) => `/user/users/${user_id}/status`,
+    setUserStatus: (user_id: string) => `/user/users/${user_id}/status`,
+    getAllOnlineUsers: '/user/online-users?include_details=true',
+    getWebsocketStats: '/user/websocket/stats',
   },
 
   tutor: {

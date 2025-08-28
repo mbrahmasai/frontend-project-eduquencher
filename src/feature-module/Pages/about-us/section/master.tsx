@@ -259,6 +259,12 @@ const Master = () => {
                             <i className="isax isax-tick-circle5 text-success fs-2o me-2" />
                             Skill-based Learning Options
                           </h6>
+                          <ul className="mb-0 ps-3" style={{ listStyle: 'disc' }}>
+                            <li><h6>Interactive Lessons:</h6> Videos, quizzes, and activities that keep you engaged.</li>
+                            <li><h6>AI-Powered Learning:</h6> Personalized content that adapts to your progress and goals.</li>
+                            <li><h6>Learning Paths:</h6> Follow structured journeys that guide you step-by-step toward mastery.</li>
+                            <li><h6>Job Path Finder:</h6> See how you fit your ideal role and find ways to improve your skills.</li>
+                          </ul>
                         </div>
                       </div>
 
@@ -267,11 +273,16 @@ const Master = () => {
                         <div className="card h-100 p-4 shadow-sm">
                           <h6 className="d-flex align-items-center mb-2">
                             <i className="isax isax-tick-circle5 text-success fs-2o me-2" />
-                            Job Pathfinder
+                            Skill-based Learning Options
                           </h6>
-                          <p className="mb-0">
+                          {/* <p className="mb-0">
                             The Job Pathfinder feature helps users evaluate their progress toward the skills required for a specific job role.
-                          </p>
+                          </p> */}
+                          <ul className="mb-0 ps-3" style={{ listStyle: 'disc' }}>
+                            <li><h6>Gamification:</h6> Earn points, badges, and climb leaderboards as you learn.</li>
+                            <li><h6>Progress Tracking:</h6> See how far you’ve come and what’s next on your path.</li>
+                            <li><h6>Certificates:</h6> Get recognized for your achievements with official course certificates.</li>
+                          </ul>
                         </div>
                       </div>
 
@@ -280,11 +291,17 @@ const Master = () => {
                         <div className="card h-100 p-4 shadow-sm">
                           <h6 className="d-flex align-items-center mb-2">
                             <i className="isax isax-tick-circle5 text-success fs-2o me-2" />
-                            Gamification
+                            AI Communication Coach (need subscription)
                           </h6>
-                          <p className="mb-0">
+                          {/* <p className="mb-0">
                             Learning paths for prepping the learner for their next role.
-                          </p>
+                          </p> */}
+                          <ul className="mb-0 ps-3" style={{ listStyle: 'disc' }}>
+                            <li><h6>Practice Tools:</h6> Unlimited Simulate interviews, pitches, and impromptu speaking scenarios.</li>
+                            <li><h6>Real-Time Speech Feedback:</h6> Get instant insights on your pace, filler words, eye contact, and more.</li>
+                            <li><h6>Personalized Coaching:</h6> AI-generated tips tailored to your unique speaking style.</li>
+                            <li><h6>Progress Tracking:</h6> See how your communication improves over time with detailed analytics.</li>
+                          </ul>
                         </div>
                       </div>
 
@@ -293,11 +310,18 @@ const Master = () => {
                         <div className="card h-100 p-4 shadow-sm">
                           <h6 className="d-flex align-items-center mb-2">
                             <i className="isax isax-tick-circle5 text-success fs-2o me-2" />
-                            Certification Prep
+                            Career Builder
                           </h6>
-                          <ul className="mb-0 ps-3" style={{ listStyle: 'disc' }}>
+                          {/* <ul className="mb-0 ps-3" style={{ listStyle: 'disc' }}>
                             <li>AI - Powered Interview simulation and public speech coaching</li>
                             <li>Career building studio (resume writing and interview tips) with personal coach</li>
+                          </ul> */}
+                          <ul className="mb-0 ps-3" style={{ listStyle: 'disc' }}>
+                                <li><h6>1:1 Coaching:</h6> for resume writing and interview preparation</li>
+                                <li><h6>Tailored Resume Templates:</h6> designed for specific roles and industries</li>
+                                <li><h6>Career Transition Guidance:</h6> with insights into evolving industry trends</li>
+                                <li><h6>End-to-End Support Programs:</h6> including personalized workshops and multi-week coaching to help you confidently navigate your job search</li>
+
                           </ul>
                         </div>
                       </div>

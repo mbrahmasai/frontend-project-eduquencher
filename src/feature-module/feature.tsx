@@ -167,7 +167,6 @@ const Feature = () => {
   const commonRoutes = [
                         '/home',
                         '/index-3',
-                        '/messages', 
                         // '/explore', 
                         '/course', 
                         '/blog', 
@@ -197,12 +196,16 @@ const Feature = () => {
               '/request-tutor',
               '/suggested-tutors',
               '/explore/tutors',
+                        '/messages', 
+
                ...commonRoutes],
     tutor: ['/tutor',
             '/my/tutor/availability',
             '/user/my-sessions',
             '/my/tutor/sessions',
             '/my/tutor/profiles',
+                        '/messages', 
+
              ...commonRoutes],
     professional: ['/professional','/Become-an-Instructor',
       '/explore/microsoft-courses',
