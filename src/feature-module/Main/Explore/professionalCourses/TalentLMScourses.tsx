@@ -82,7 +82,7 @@ const TalentlmsCourses: React.FC = () => {
                   {/* Add more fields as needed */}
                 </div>
                 <div className="modal-footer">
-                  <button type="button" className="btn btn-secondary" onClick={() => setSelectedCourse(null)}>Close</button>
+                  <button type="button" className="btn btn-secondary" onClick={() => window.open('https://eduquencher.talentlms.com/index', '_blank')}>Go to course</button>
                 </div>
               </div>
             </div>

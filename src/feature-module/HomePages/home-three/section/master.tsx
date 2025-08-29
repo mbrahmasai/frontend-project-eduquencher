@@ -3,8 +3,10 @@ import ImageWithBasePath from "../../../../core/common/imageWithBasePath";
 import { Link } from "react-router-dom";
 import ALLRoutes from "../../../router/router";
 import { all_routes } from "../../../router/all_routes";
+import { useAuth } from "../../../../context/AuthContext";
 
 const Master = () => {
+    const {user} = useAuth();
     return (
         <>
             {/* Master Skills */}
@@ -363,6 +365,7 @@ const Master = () => {
                                                 </li>
                                             </ul>
                                             <div className="d-flex gap-3">
+                                                {!user?
                                                 <Link
                                                     to={{
                                                         pathname: all_routes.register,
@@ -371,6 +374,7 @@ const Master = () => {
                                                 >
                                                     Join Our Community
                                                 </Link>
+                                                :null}
                                             </div>
                                         </div>
                                     </div>
@@ -492,7 +496,7 @@ const Master = () => {
                                                     to={{
                                                         pathname: all_routes.pricingPlan,
                                                     }}
-                                                    className="btn btn-primary btn-xl"
+                                                    className="btn bg-primary btn-xl"
                                                 >
                                                     Start Free Trial
                                                 </Link>
@@ -1364,7 +1368,7 @@ const Master = () => {
                                                 to={{
                                                     pathname: all_routes.browsetutor,
                                                 }}
-                                                className="btn btn-primary btn-xl"
+                                                className="btn bg-primary btn-xl"
                                             >
                                                 Find a Tutor Online
                                             </Link>

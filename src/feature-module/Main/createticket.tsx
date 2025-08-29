@@ -20,6 +20,13 @@ const CreateTicket = () => {
     supportType: '',
     issue: '',
   });
+  type UploadedFile = {
+    name: string;
+    type: string;
+    size: number;
+    url: string;
+  };
+  const [uploadedFile, setUploadedFile] = useState<UploadedFile | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [submitError, setSubmitError] = useState('');
@@ -39,9 +46,17 @@ const CreateTicket = () => {
     setUploading(true);
     setUploadError(null);
     setUploadedFileName(null);
+    setUploadedFile(null);
     try {
-      await apiService.uploadContactAttachment(file, idToken || '');
+      const uploadResult = await apiService.uploadContactAttachment(file, idToken || '');
+      // Expect uploadResult to contain url, filename, type, size
       setUploadedFileName(file.name);
+      setUploadedFile({
+        name: file.name,
+        type: file.type,
+        size: file.size,
+        url: uploadResult?.url || uploadResult?.fileUrl || '',
+      } as any);
     } catch (err: any) {
       setUploadError('Failed to upload file');
     } finally {
@@ -84,20 +99,33 @@ const CreateTicket = () => {
     setSubmitSuccess(false);
     setSubmitError('');
     try {
+      // Build attachments array if file is uploaded
+      let attachments = [];
+      if (uploadedFile && uploadedFile.url) {
+        attachments.push({
+          filename: uploadedFile.name,
+          url: uploadedFile.url,
+          type: uploadedFile.type,
+          size: uploadedFile.size
+        });
+      }
       await apiService.createContactTicket({
         name: formData.name,
         email: formData.email,
         phone: formData.phone,
-        subject: formData.subject,
         category: formData.category,
+        subject: formData.subject,
+        message: formData.issue,
+        support_type: formData.supportType,
         priority: formData.priority,
-        supportType: formData.supportType,
-        issue: formData.issue,
+        attachments
       }, idToken || '');
       setSubmitSuccess(true);
       setFormData({ name: '', email: '', phone: '', subject: '', category: '', priority: '', supportType: '', issue: '' });
+      setUploadedFile(null);
+      setUploadedFileName(null);
     } catch (err: any) {
-      setSubmitError('Failed to submit ticket.');
+      setSubmitError(`Failed to submit ticket. ${err?.message || err}`);
     } finally {
       setSubmitting(false);
     }

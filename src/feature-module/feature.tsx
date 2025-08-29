@@ -187,16 +187,25 @@ const Feature = () => {
                         '/browse-tutors',
                         '/payment',
                         '/checkout',
-                        '/session'
+                        '/session',
+                        '/event',
+                        '/create-forum',
+                        '/terms-conditions',
+                        '/pages/privacy-policy',
+
                       ];
   // Allowed route prefixes for each role
   const allowedRoutes: Record<string, string[]> = {
-    learner: ['/dashboard', '/student','/session/group-session',
+    learner: ['/dashboard', 
+              '/student',
+              '/session/group-session',
               '/my/learner/bookings',
               '/request-tutor',
               '/suggested-tutors',
               '/explore/tutors',
-                        '/messages', 
+              '/messages',
+              '/pages/instructor-details',
+
 
                ...commonRoutes],
     tutor: ['/tutor',
@@ -207,9 +216,11 @@ const Feature = () => {
                         '/messages', 
 
              ...commonRoutes],
-    professional: ['/professional','/Become-an-Instructor',
+    professional: ['/professional',
+      '/Become-an-Instructor',
       '/explore/microsoft-courses',
       '/explore/talent-lms-courses',
+      '/main/course-details',
       ...commonRoutes],
       user: [...commonRoutes],
     // Add more roles and their allowed route prefixes as needed

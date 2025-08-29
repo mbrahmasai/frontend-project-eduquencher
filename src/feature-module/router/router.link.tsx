@@ -141,6 +141,7 @@ import SuggestedTutors from "../Main/suggestedtutors";
 import Browsetutor from "../Main/components/Browsetutor";
 import MyRecordings from "../Main/Tutor/Myrecordings";
 import TalentlmsCourses from "../Main/Explore/professionalCourses/TalentLMScourses";
+import Demo from "../Main/demo";
 
 const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY!);
 
@@ -789,6 +790,17 @@ export const privateRoutes = [
   //   element: <Questionnaire uqId={questionnaireUqId} />,
   //   route: Route,
   // },
+
+    {
+    path: routes.staticBlogDetail,
+    element: <StaticBlogDetail />,
+    route: Route,
+  },
+  {
+    path: routes.staticBlogDetail2,
+    element: <StaticBlogDetail2 />,
+    route: Route,
+  },
   {
     path: routes.calendar,
     element: <Calendar />,
@@ -973,6 +985,11 @@ export const privateRoutes = [
   {
     path: routes.talentlmscourses,
     element: <TalentlmsCourses />,
+    route: Route,
+  },
+  {
+    path: routes.demo,
+    element: <Demo />,
     route: Route,
   }
 

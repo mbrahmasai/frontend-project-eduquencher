@@ -16,7 +16,8 @@ const PaymentSuccessPage: React.FC = () => {
     paymentType,
     subscriptionresponse,
     costDetails,
-    session
+    session,
+    role
   } = location.state || {};
 
   return (
@@ -33,7 +34,7 @@ const PaymentSuccessPage: React.FC = () => {
       )} */}
       {/* Conditional rendering based on payment type using components */}
       {paymentType === "subscription" && (
-        <SubscriptionDetails subscriptionresponse={subscriptionresponse} />
+        <SubscriptionDetails subscriptionresponse={subscriptionresponse} role={role} />
       )}
       {paymentType === "1on1" && (
         <OneOnOneDetails costDetails={costDetails} bookingDetails={costDetails} />
@@ -41,7 +42,12 @@ const PaymentSuccessPage: React.FC = () => {
       {paymentType === "group" && (
         <GroupDetails session={session} />
       )}
-      <button className="btn btn-primary mt-4" onClick={() => navigate("/")}>Go to Home</button>
+      {paymentType === "subscription" ? (
+        // <button className="btn btn-primary mt-4" onClick={() => navigate("/")}>Go to Home</button>
+        null
+      ) : (
+        <button className="btn btn-primary mt-4" onClick={() => navigate("/")}>Go to Home</button>
+      )}
     </div>
   );
 };

@@ -542,7 +542,7 @@ const Master = () => {
                         to={{
                           pathname: all_routes.pricingPlan,
                         }}
-                        className="btn btn-primary btn-xl"
+                        className="btn bg-primary btn-xl"
                         title="Subscribe to Tutor Subscription"
                       >
                         Become a Tutor

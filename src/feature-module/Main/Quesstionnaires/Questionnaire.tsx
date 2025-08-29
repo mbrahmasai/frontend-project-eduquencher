@@ -28,6 +28,8 @@ type Question = {
   options?: QuestionOption[];
   value?: string; // Add this line to support image questions
   label?: string; // Add this line to fix the error
+  ease_read_only?: boolean; // Add this line to support read-only fields
+  is_readonly?: boolean; // Add this line to fix the error
 };
 
 interface QuestionnaireProps {
@@ -202,6 +204,16 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onCompl
       if (progress?.overall_progress?.completion_percentage === 100) {
         // Notify parent to recheck progress
         if (onComplete) onComplete();
+        // Navigate to dashboard based on role
+        if (activeRole.toLowerCase() === 'learner') {
+          navigate(all_routes.studentDashboard);
+        } else if (activeRole.toLowerCase() === 'tutor') {
+          navigate(all_routes.tutordashboard);
+        } else if (activeRole.toLowerCase() === 'professional') {
+          navigate(all_routes.professionalDashboard);
+        } else {
+          navigate(all_routes.homethree); // fallback
+        }
       } else {
         // Optionally show error or stay on form
         alert("Please complete all required questions.");
@@ -219,6 +231,21 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onCompl
       answer_text: string;
     }
 
+    // Ensure readonly fields are present in allAnswers before validation
+    sectionQuestions.forEach((q: Question, qIdx: number) => {
+      const key: string | number = q.id ?? qIdx;
+      const isReadOnly = !!q.is_readonly;
+      let answer: any = allAnswers[sectionIdx]?.[key];
+      if (isReadOnly && (!answer || String(answer).trim() === "")) {
+        // Autofill value for readonly fields
+        if (q.text && q.text.toLowerCase().includes("full name")) {
+          handleInputChange(sectionIdx, key, displayName);
+        } else if (q.text && q.text.toLowerCase().includes("email")) {
+          handleInputChange(sectionIdx, key, email);
+        }
+      }
+    });
+
     // Validate required fields
     const sectionErrors: Record<string | number, boolean> = {};
     let hasError = false;
@@ -226,6 +253,15 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onCompl
       if (q.is_required) {
         const key: string | number = q.id ?? qIdx;
         let answer: any = allAnswers[sectionIdx]?.[key];
+        const isReadOnly = !!q.is_readonly;
+        // If readonly and missing, use autofill value for validation
+        if (!answer || String(answer).trim() === "") {
+          if (q.text && q.text.toLowerCase().includes("full name")) {
+            answer = displayName;
+          } else if (q.text && q.text.toLowerCase().includes("email")) {
+            answer = email;
+          }
+        }
         if (q.type === "multi-select" && Array.isArray(answer)) {
           if (!answer || answer.length === 0) {
             sectionErrors[key] = true;
@@ -345,6 +381,7 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onCompl
     const key = question.id ?? 0;
     const error = requiredErrors[sectionIdx]?.[key];
 
+    const isReadOnly = !!question.is_readonly;
     switch (question.type) {
       case "text": {
         // Auto-fill full name and email
@@ -364,6 +401,8 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onCompl
               title={question.text}
               value={autoValue}
               onChange={e => handleInputChange(sectionIdx, key, e.target.value)}
+              readOnly={isReadOnly}
+              style={isReadOnly ? { backgroundColor: '#f0f0f0' } : {}}
             />
             {error && <div className="text-danger small mt-1">This field is required.</div>}
           </>
@@ -379,6 +418,8 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onCompl
               title={question.text}
               value={allAnswers[sectionIdx]?.[key] || ""}
               onChange={e => handleInputChange(sectionIdx, key, e.target.value)}
+              readOnly={isReadOnly}
+              style={isReadOnly ? { backgroundColor: '#f0f0f0' } : {}}
             />
             {error && <div className="text-danger small mt-1">This field is required.</div>}
           </>
@@ -393,6 +434,8 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onCompl
               title={question.text}
               value={allAnswers[sectionIdx]?.[key] || ""}
               onChange={e => handleInputChange(sectionIdx, key, e.target.value)}
+              readOnly={isReadOnly}
+              style={isReadOnly ? { backgroundColor: '#f0f0f0' } : {}}
             />
             {error && <div className="text-danger small mt-1">This field is required.</div>}
           </>
@@ -408,6 +451,8 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onCompl
                 rows={5}
                 value={allAnswers[sectionIdx]?.[key] || ""}
                 onChange={e => handleInputChange(sectionIdx, key, e.target.value)}
+                readOnly={isReadOnly}
+                style={isReadOnly ? { backgroundColor: '#f0f0f0' } : {}}
               />
               {error && <div className="text-danger small mt-1">This field is required.</div>}
             </div>
@@ -478,7 +523,8 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onCompl
               aria-label={question.text}
               value={typeof allAnswers[sectionIdx]?.[key] === "string" ? allAnswers[sectionIdx][key] : ""}
               onChange={e => handleInputChange(sectionIdx, key, e.target.value)}
-              style={{ appearance: 'none', WebkitAppearance: 'none', MozAppearance: 'none' }}
+              style={isReadOnly ? { backgroundColor: '#f0f0f0', appearance: 'none', WebkitAppearance: 'none', MozAppearance: 'none' } : { appearance: 'none', WebkitAppearance: 'none', MozAppearance: 'none' }}
+              disabled={isReadOnly}
             >
               <option value="">Select</option>
               {(question.options || []).map((opt: QuestionOption, optIdx: number) => (

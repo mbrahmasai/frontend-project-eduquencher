@@ -1,10 +1,25 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Breadcrumb from "../../../core/common/Breadcrumb/breadcrumb";
+import { useLocation } from "react-router-dom";
 
 const TermsCondition = () => {
+    const location = useLocation()
+  
+    useEffect(() => {
+      if (location.hash) {
+        const element = document.querySelector(location.hash)
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth', block: 'center' })
+          // Add top gap (e.g., 40px)
+          // setTimeout(() => {
+          //   window.scrollBy({ top: 40, left: 0, behavior: 'smooth' })
+          // }, 300)
+        }
+      }
+    }, [location])
   return (
     <>
-      <Breadcrumb title="Terms of Use" />
+      {/* <Breadcrumb title="Terms of Use" /> */}
       <div className="content">
         <div className="container">
           <div className="row">
@@ -506,7 +521,7 @@ const TermsCondition = () => {
                 for details.
               </p>
 
-              <h4>Subscription Terms</h4>
+              <section id="subscription-terms"><h4 className="fw-semibold mt-4 mb-2">Subscription Terms</h4></section>
               <p className="mb-3">
                 This section outlines additional terms that apply to your use of EduQuencher’s subscription-based collections as a learner (“Subscription Plans”). By subscribing, you agree to the terms in this section.
                 <strong>Note</strong>: Use of EduQuencher for institutional or enterprise purposes may be governed by a separate agreement between EduQuencher and the subscribing organization.

@@ -215,6 +215,8 @@ export const all_routes = {
 
     myrecordings: '/files',
 
-    talentlmscourses: '/explore/talent-lms-courses'
+    talentlmscourses: '/explore/talent-lms-courses',
+
+    demo:'/demo'
 
 };

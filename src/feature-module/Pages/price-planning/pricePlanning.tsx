@@ -77,7 +77,7 @@ function PaymentMethodModal({ open, onClose, onPaymentMethodCreated, plan }: { o
                     <h6 className="fw-bold text-black mb-2">NOTE:</h6>
                     <div className="mb-2 text-dark">Cancel anytime by visiting the settings page in your account.</div>
                     <div className="mb-2 text-danger">No refunds or credits for partial subscription periods unless required by law.</div>
-                    <div className="mb-2 text-dark">By clicking “Start subscription” you agree to our <Link to={all_routes.termsConditions} className="text-secondary fw-bold">Terms</Link> and authorize Monthly recurring charges of {plan.price}/month (plus applicable taxes) starting today.</div>
+                    <div className="mb-2 text-dark">By clicking “Start subscription” you agree to our <Link to={`${all_routes.termsConditions}#subscription-terms`} className="text-secondary fw-bold">Terms</Link> and authorize Monthly recurring charges of {plan.price}/month (plus applicable taxes) starting today.</div>
                     <div className="mb-2 text-dark">Cancel prior to the start of any future billing periods to avoid future charges.</div>
                   </div>
                 </div>
@@ -152,7 +152,7 @@ const PricePlanning = () => {
     fetchPlans();
   }, []);
 
-  const handleSubscribe = async (planId: string, paymentMethodId: string) => {
+  const handleSubscribe = async (planId: string, paymentMethodId: string, name: string) => {
     setLoading(true);
     setError(null);
     try {
@@ -187,7 +187,9 @@ const PricePlanning = () => {
               paymentType: 'subscription',
               totalAmount: response.amount || 0,
               currency: response.currency || 'usd',
-              paymentIntentId: response.setupIntentId || response.subscriptionId || 'debug_id'
+              paymentIntentId: response.setupIntentId || response.subscriptionId || 'debug_id',
+              role: name
+              // role: role
             } 
           });
         }, 100);
@@ -206,7 +208,8 @@ const PricePlanning = () => {
             paymentType: 'subscription',
             totalAmount: response.amount || 0,
             currency: response.currency || 'usd',
-            paymentIntentId: response.setupIntentId || response.subscriptionId
+            paymentIntentId: response.setupIntentId || response.subscriptionId,
+
           } 
         });
         console.log("Navigation triggered successfully");
@@ -246,11 +249,11 @@ const PricePlanning = () => {
     setShowPaymentModal(true);
   };
 
-  const handlePaymentMethodCreated = (paymentMethodId: string) => {
-    if (selectedPlanId) {
-      handleSubscribe(selectedPlanId, paymentMethodId);
-    }
-  };
+const handlePaymentMethodCreated = (paymentMethodId: string) => {
+  if (selectedPlanId && selectedPlan) {
+    handleSubscribe(selectedPlanId, paymentMethodId, selectedPlan.name);
+  }
+};
 
   return (
     <>
@@ -266,11 +269,28 @@ const PricePlanning = () => {
       <section className="pricing-plan-sec">
         <div className="container">
           <div className="row">
-            <div className="col-lg-5 mx-auto">
-              <div className="text-center">
-                <p className="fw-medium text-secondary mb-2">We keep it simple</p>
-                <h2 className="main-title mb-2">Choose The Right Plan</h2>
-                <p>Improve the way your work, discover a brand new tool and drop the hassle once and for all.</p>
+            <div className="col-lg-9 mx-auto">
+              <div className="text-center text-white py-3 mb-3 bg-secondary  border-2 border-primary rounded-3">
+                  <h2 className="fw-bold py-2 text-white">
+                    Join the Early Access Program
+                  </h2>
+                  <p className="text-white py-2">( First 100 early adopters )</p>
+              </div>
+              <div >
+                {/* <p className="fw-medium text-secondary mb-2">We keep it simple</p> */}
+                <h2 className="main-title mb-2 text-center">Choose The Right Plan</h2>
+                {/* <p>Improve the way your work, discover a brand new tool and drop the hassle once and for all.</p> */}
+                <div className="text-left m-4" style={{ width: '100%', display: 'flex', gap: '32px' }}>
+                  <ul className="list-dot" style={{ flex: 1 }}>
+                    <li><i className="fa-solid fa-circle fs-6 me-2 text-primary" />3 months for free subscription for all learners and tutors.</li>
+                    <li><i className="fa-solid fa-circle fs-6 me-2 text-primary" />A $10 credit per friend/learner you refer.</li>
+                  </ul>
+                  <ul className="list-dot" style={{ flex: 1 }}>
+                    <li><i className="fa-solid fa-circle fs-6 me-2 text-primary" />Gift cards for Providing feedback/testimonials.</li>
+                    <li><i className="fa-solid fa-circle fs-6 me-2 text-primary" />And if you’re a tutor — 90% of the earnings for your first few classes.</li>
+                  </ul>
+                </div>
+
               </div>
             </div>
           </div>

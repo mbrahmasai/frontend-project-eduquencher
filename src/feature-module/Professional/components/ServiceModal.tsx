@@ -1,5 +1,7 @@
 import React from 'react';
 import { ProfessionalService } from '../types/professional.types';
+import { all_routes } from '../../router/all_routes';
+import { useNavigate } from 'react-router';
 
 interface ServiceModalProps {
   service: ProfessionalService;
@@ -9,6 +11,7 @@ interface ServiceModalProps {
 }
 
 const ServiceModal: React.FC<ServiceModalProps> = ({ service, show, onClose, onAction }) => {
+  const navigate = useNavigate();
   if (!show) return null;
   const summaryClasses = ["text-dark", "text-secondary", "text-success"];
  const handleSendMail = () => {
@@ -21,7 +24,7 @@ const ServiceModal: React.FC<ServiceModalProps> = ({ service, show, onClose, onA
   };
  
   const getActionButton = () => {
-    if (service.billing_type === 'included' && service.active) {
+    if (service.billing_type === 'included' && service.id === 'career-builder' && service.active) {
       return (
         <button
           type="button"
@@ -41,6 +44,28 @@ const ServiceModal: React.FC<ServiceModalProps> = ({ service, show, onClose, onA
         >
           <i className="fas fa-credit-card me-2"></i>
           Pay ${service.price} to Access
+        </button>
+      );
+    } else if (service.id === 'microsoft-learn' && service.active) {
+      return (
+        <button
+          type="button"
+          className="btn btn-secondary"
+          onClick={() => navigate(all_routes.microsoftCourses)}
+        >
+          <i className="fas fa-external-link-alt me-2"></i>
+          Explore Microsoft Learn
+        </button>
+      );
+    } else if (service.id === 'professional-courses' && service.active) {
+      return (
+        <button
+          type="button"
+          className="btn btn-secondary"
+          onClick={() => navigate(all_routes.talentlmscourses)}
+        >
+          <i className="fas fa-external-link-alt me-2"></i>
+          Explore Professional courses
         </button>
       );
     } else {

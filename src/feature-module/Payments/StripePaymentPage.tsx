@@ -28,7 +28,8 @@ const StripePaymentPage: React.FC = () => {
     // add other payment info as needed
     onPaymentSuccess,
     session,
-    subscriptionresponse
+    subscriptionresponse,
+    role
   } = location.state || {};
 
   if (!clientSecret) {
@@ -137,7 +138,7 @@ const StripePaymentPage: React.FC = () => {
       </div> */}
       {/* Conditional rendering based on payment type using components */}
       {paymentType === "subscription" && (
-        <SubscriptionDetails subscriptionresponse={subscriptionresponse} />
+        <SubscriptionDetails subscriptionresponse={subscriptionresponse} role={role} />
       )}
       {paymentType === "1on1" && (
         <OneOnOneDetails costDetails={costDetails} bookingDetails={bookingDetails} />

@@ -67,7 +67,10 @@ const InstructorDetails = () => {
         console.log('availability',res)
         setAvailability(res.data || res);
         // Filter slots where is_booked === false
-        const slots = (res.data?.availability || res.availability || []).filter((slot: any) => slot.is_booked === false);
+        const slots = (res.data?.availability || res.availability || [])
+          .filter((slot: any) => slot.is_booked === false 
+          && slot.meetingdetails != null
+        );
         setFilteredAvailability(slots);
       } catch (err) { }
     };
@@ -100,7 +103,21 @@ const InstructorDetails = () => {
       } else {
         setCostError("Failed to calculate cost");
       }
-    } catch (err) {
+    } catch (err: any) {
+      console.log("Error fetching cost breakdown:", err);
+      // Handle specific error for slot not found/unavailable
+      if (err?.message && err?.message.includes('HTTP error! status: 400')) {
+        try {
+          const match = err.message.match(/response: (\{.*\})/);
+          if (match && match[1]) {
+            const resp = JSON.parse(match[1]);
+            if (resp.error === "Availability slot not found or no longer available") {
+              setCostError("This slot is no longer available. Please select another slot.");
+              return;
+            }
+          }
+        } catch {}
+      }
       setCostError("Failed to calculate cost");
     } finally {
       setCostLoading(false);

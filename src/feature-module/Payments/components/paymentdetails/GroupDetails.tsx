@@ -39,7 +39,7 @@ interface GroupDetailsProps {
 }
 
 const GroupDetails: React.FC<GroupDetailsProps> = ({ session }) => {
-  const { payment_required, total_amount, currency, cost_breakdown, session_details } = session;
+  const { total_amount, currency, cost_breakdown, session_details } = session;
   return (
     <div className="row">
       {/* Left Side: Session Details & Payment Info */}
@@ -47,7 +47,7 @@ const GroupDetails: React.FC<GroupDetailsProps> = ({ session }) => {
         <h4 className="mb-3">Group Session Payment</h4>
         <div className="card mb-3">
           <div className="card-body">
-            <div className="mb-2"><strong>Payment Required:</strong> {payment_required ? "Yes" : "No"}</div>
+            {/* <div className="mb-2"><strong>Payment Required:</strong> {payment_required ? "Yes" : "No"}</div> */}
             {/* Removed sensitive info: payment_intent_id, client_secret */}
             <div className="mb-2"><strong>Total Amount:</strong> {total_amount} {currency}</div>
           </div>

@@ -110,9 +110,28 @@ const SessionDetails = () => {
             return { success: true };
         }
         return { success: false };
-    } catch (err) {
+    } catch (err: any) {
         console.error("Failed to fetch group session cost", err);
-        setError("Failed to fetch session cost. Please try again later.");
+        // Support both Axios-style error and fetch API error
+        let errorMessage = "Something went wrong. Please try again.";
+        if (err?.response?.status === 400 && err?.response?.data?.error === "You are already enrolled in this session") {
+            setError("already_enrolled");
+        } else if (err?.message && err?.message.includes('HTTP error! status: 400')) {
+            // Try to parse the error response if available
+            try {
+                const match = err.message.match(/response: (\{.*\})/);
+                if (match && match[1]) {
+                    const resp = JSON.parse(match[1]);
+                    if (resp.error === "You are already enrolled in this session") {
+                        setError("already_enrolled");
+                        return { success: false };
+                    }
+                }
+            } catch {}
+            setError(errorMessage);
+        } else {
+            setError(errorMessage);
+        }
         return { success: false };
     }
     finally {
@@ -141,45 +160,47 @@ const SessionDetails = () => {
 
   
 const handleEnrollNow = async () => {
-  try {
-    setLoadingEnroll(true);
-    console.log("Enrolling in session:", stripeKey);
-    const response = await apiService.createGroupSessionPaymentIntent(
-      session!.sessionId,
-      false,
-      0,
-      idToken ?? ""
-    );
+    try {
+        setLoadingEnroll(true);
+        const response = await apiService.createGroupSessionPaymentIntent(
+            session!.sessionId,
+            false,
+            0,
+            idToken ?? ""
+        );
 
-    if (response?.success) {
-      const data = response.data;
-      const { payment_required, client_secret, payment_intent_id } = data;
-      
-        if (payment_required) {
-            setClientSecret(client_secret);
-            setPaymentIntentId(payment_intent_id);
-            navigate(all_routes.stripeCheckout, {
-                state: {
-                    clientSecret: client_secret,
-                    // costDetails: costDetails,
-                    totalAmount: sessionCost.cost_breakdown.total_amount,
-                    currency: data.currency,
-                    paymentIntentId: data.payment_intent_id,
-                    session: session
-                }
-            });
-        } else {
-            navigate(route.sessionConfirmation, {
-            state: { bookingStatus: "success", course: session },
-            });
+        if (response?.success) {
+            const data = response.data;
+            const { payment_required, client_secret, payment_intent_id } = data;
+            if (payment_required) {
+                setClientSecret(client_secret);
+                setPaymentIntentId(payment_intent_id);
+                navigate(all_routes.stripeCheckout, {
+                    state: {
+                        clientSecret: client_secret,
+                        totalAmount: sessionCost.cost_breakdown.total_amount,
+                        currency: data.currency,
+                        paymentIntentId: data.payment_intent_id,
+                        session: session
+                    }
+                });
+            } else {
+                navigate(route.sessionConfirmation, {
+                    state: { bookingStatus: "success", course: session },
+                });
+            }
         }
+    } catch (err: any) {
+        // Check for specific error response from API
+        if (err?.response?.status === 400 && err?.response?.data?.error === "You are already enrolled in this session") {
+            setError("already_enrolled");
+        } else {
+            setError("Something went wrong. Please try again.");
+        }
+        console.error("Enrollment failed", err);
+    } finally {
+        setLoadingEnroll(false);
     }
-  } catch (err) {
-    console.error("Enrollment failed", err);
-    setError("Something went wrong. Please try again.");
-  } finally {
-    setLoadingEnroll(false);
-  }
 };
 
 
@@ -1019,7 +1040,13 @@ const onPaymentSuccess = async () => {
                                             </div>
                                             {/* Book Slot Button */}
                                             <div className="d-flex flex-column align-items-center mb-2">
-                                            {error && <div style={{ color: '#b02a37', marginBottom: 8, fontWeight: 500 }}>{error}</div>}
+                                                                                        {error === "already_enrolled" ? (
+                                                                                            <div className="alert alert-warning text-center" style={{marginBottom: 8}}>
+                                                                                                You are already enrolled in this session. Your booking is confirmed!
+                                                                                            </div>
+                                                                                        ) : error && (
+                                                                                            <div style={{ color: '#b02a37', marginBottom: 8, fontWeight: 500 }}>{error}</div>
+                                                                                        )}
                                             <button
                                                 className="btn btn-primary"
                                                 style={{minWidth: 180, fontWeight: 600, fontSize: '1.08rem'}}

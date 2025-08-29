@@ -1,11 +1,27 @@
 import React from "react";
+import { all_routes } from "../../../router/all_routes";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../../../../context/AuthContext";
 
 interface SubscriptionDetailsProps {
   subscriptionresponse: any;
+  role: string;
 }
 
-const SubscriptionDetails: React.FC<SubscriptionDetailsProps> = ({ subscriptionresponse }) => {
+const SubscriptionDetails: React.FC<SubscriptionDetailsProps> = ({ subscriptionresponse, role }) => {
+  const navigate = useNavigate();
+  const {setActiveRole} = useAuth();
   const data = subscriptionresponse?.data || {};
+  console.log('Subscription Response:', subscriptionresponse);
+
+  const handleclick = () => {
+    // navigate("/");
+    localStorage.setItem('activeRole', role);
+    setActiveRole(role);
+    navigate(all_routes.homethree);
+
+  };
+
   return (
     <div className="mb-3 p-4 bg-white rounded-4 shadow border">
       <h3 className="fw-bold text-success mb-3">
@@ -59,9 +75,11 @@ const SubscriptionDetails: React.FC<SubscriptionDetailsProps> = ({ subscriptionr
         </div>
         <div className="mb-2 text-dark">Cancel anytime by visiting the settings page in your account.</div>
         <div className="mb-2 text-danger">No refunds or credits for partial subscription periods unless required by law.</div>
-        <div className="mb-2 text-dark">By clicking “Start subscription” you agreed to our Terms and authorized monthly recurring charges of {data.currency?.toUpperCase()} {data.nextChargeAmount}/month (plus applicable taxes).</div>
+        <div className="mb-2 text-dark">By clicking “Start subscription” you agreed to our <Link to={`${all_routes.termsConditions}#subscription-terms`} className="text-secondary fw-bold">Terms</Link> and authorized monthly recurring charges of {data.currency?.toUpperCase()} {data.nextChargeAmount}/month (plus applicable taxes).</div>
         <div className="mb-2 text-dark">Cancel prior to the start of any future billing periods to avoid future charges.</div>
       </div>
+      <button className="btn btn-primary mt-4" onClick={() => handleclick()}>Go to {role} dashboard</button>
+
     </div>
   );
 };

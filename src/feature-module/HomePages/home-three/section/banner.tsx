@@ -6,10 +6,12 @@ import CountUp from 'react-countup'
 import { all_routes } from '../../../router/all_routes'
 import { useNavigate } from 'react-router-dom'
 import { Link } from "react-router-dom";
+import { useAuth } from '../../../../context/AuthContext'
 
 const Banner = () => {
     const route = all_routes
     const navigate = useNavigate();
+    const {user} = useAuth();
     const handleSubmit = (event: React.FormEvent) => {
         event.preventDefault(); 
         const Path = route.courseList; 
@@ -46,6 +48,7 @@ const Banner = () => {
                                         EduQuencher is your all-in-one online learning platform. Whether you're a student looking for academic support, a professional focused on upskilling, or a parent searching for an affordable family plan, EduQuencher gives you the tools to learn, teach, and grow on your own terms.
                                     </p>
                                     <div className="d-flex gap-3 my-5">
+                                        {!user?
                                             <Link
                                                 to={{
                                                     pathname: all_routes.register,
@@ -54,6 +57,7 @@ const Banner = () => {
                                             >
                                                Sign Up for Free
                                             </Link>
+                                            : null}
                                             <Link
                                                 to={{
                                                     pathname: all_routes.pricingPlan,

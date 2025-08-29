@@ -33,19 +33,26 @@ const InstructorGrid = () => {
     });
   };
 
-  const fetchTutors = async () => {
-    try {
-      const response = await apiService.browseTutors({}, idToken || '');
-      // console.log('Fetched tutors:', response);
-      if (response.success && Array.isArray(response.data)) {
-        setTutors(response.data);
-        setMeta(response.meta);
-        setSelectedItems(Array(response.data.length).fill(false));
-      }
-    } catch (error) {
-      console.error('Failed to fetch tutors:', error);
+const fetchTutors = async () => {
+  try {
+    // 1. Get available slots (returns array of slot objects)
+    const availableRes = await apiService.getAvailableTutors();
+    const availableSlots = Array.isArray(availableRes?.data) ? availableRes.data : [];
+    const availableTutorIds = Array.from(new Set(availableSlots.map((slot: { tutorId: string }) => slot.tutorId)));
+
+    // 2. Get all tutors
+    const response = await apiService.browseTutors({}, idToken || '');
+    if (response.success && Array.isArray(response.data)) {
+      // 3. Filter tutors by available tutor IDs
+      const filteredTutors = response.data.filter((t: any) => availableTutorIds.includes(t.user_id));
+      setTutors(filteredTutors);
+      setMeta(response.meta);
+      setSelectedItems(Array(filteredTutors.length).fill(false));
     }
-  };
+  } catch (error) {
+    console.error('Failed to fetch tutors:', error);
+  }
+};
   useEffect(() => {
     if (idToken) {
       fetchTutors();

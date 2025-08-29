@@ -75,7 +75,7 @@ function Browsetutor() {
                                         <div className="mb-2">
                                             <strong>Rate:</strong> {slot.currency} {slot.hourlyRate}/hr
                                         </div>
-                                        <button className="btn btn-primary mt-auto"
+                                        <button className="btn bg-primary mt-auto"
                                             onClick={() => handleBookSlot(slot)}>Book Slot</button>
                                     </div>
                                 </div>
