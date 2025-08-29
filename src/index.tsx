@@ -16,6 +16,7 @@ import "../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js";
 // Import environment and API configurations
 import { initializeApi } from './config/api/api.config';
 import { AuthProvider } from './context/AuthContext';
+import { MaintenanceWrapper } from './components/maintenance';
 
 // Initialize the application
 async function initializeApp() {
@@ -30,13 +31,15 @@ async function initializeApp() {
   
   root.render(
     <React.StrictMode>
-      <Provider store={store}>
-        <AuthProvider>
-          <BrowserRouter basename={base_path}>
-            <ALLRoutes />
-          </BrowserRouter>
-        </AuthProvider>
-      </Provider>
+      <MaintenanceWrapper>
+        <Provider store={store}>
+          <AuthProvider>
+            <BrowserRouter basename={base_path}>
+              <ALLRoutes />
+            </BrowserRouter>
+          </AuthProvider>
+        </Provider>
+      </MaintenanceWrapper>
     </React.StrictMode>
   );
 }

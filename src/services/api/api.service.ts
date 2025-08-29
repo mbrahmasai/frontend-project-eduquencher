@@ -1,6 +1,113 @@
 import { getApiConfig, API_ENDPOINTS, buildEndpoint } from '../../config/api/api.config';
 import { useAuth } from '../../context/AuthContext';
 
+// Global variable to track API error maintenance state
+let apiErrorMaintenanceTriggered = false;
+let maintenanceTimeoutId: NodeJS.Timeout | null = null;
+
+// Function to trigger API error maintenance
+const triggerApiErrorMaintenance = (error: any) => {
+  // Check if API error maintenance is enabled
+  const isApiErrorMaintenanceEnabled = process.env.REACT_APP_API_ERROR_MAINTENANCE === 'true';
+  
+  if (!isApiErrorMaintenanceEnabled) {
+    console.log('🔧 API Error Maintenance is disabled via environment variable');
+    return false;
+  }
+
+  // Only trigger for severe server issues
+  if (!shouldTriggerMaintenance(error)) {
+    console.log('🔧 API Error does not warrant maintenance page:', {
+      status: error?.response?.status,
+      type: error?.code || 'HTTP_ERROR',
+      hasResponse: !!error?.response,
+      message: error?.message?.substring(0, 100) + '...'
+    });
+    return false;
+  }
+
+  if (!apiErrorMaintenanceTriggered) {
+    apiErrorMaintenanceTriggered = true;
+    
+    // Set global state for maintenance detection
+    (window as any).__API_ERROR_MAINTENANCE_TRIGGERED__ = true;
+    
+    console.log('🚨 Severe API Error detected - triggering maintenance page:', {
+      status: error?.response?.status,
+      type: error?.code || 'HTTP_ERROR',
+      message: error?.message?.substring(0, 100) + '...',
+      reason: 'Server infrastructure issue detected'
+    });
+    
+    // Clear any existing timeout
+    if (maintenanceTimeoutId) {
+      clearTimeout(maintenanceTimeoutId);
+    }
+    
+    // Auto-clear after 5 minutes
+    maintenanceTimeoutId = setTimeout(() => {
+      apiErrorMaintenanceTriggered = false;
+      (window as any).__API_ERROR_MAINTENANCE_TRIGGERED__ = false;
+      console.log('⏰ API Error Maintenance auto-cleared after timeout');
+    }, 5 * 60 * 1000);
+    
+    // Reload the page to trigger maintenance wrapper check
+    window.location.reload();
+    return true;
+  }
+  return false;
+};
+
+// Function to check if an error should trigger maintenance
+const shouldTriggerMaintenance = (error: any): boolean => {
+  // Only trigger maintenance for severe server issues, not regular API errors
+  
+  // 1. Server completely down (5xx errors)
+  if (error?.response?.status >= 500 && error?.response?.status < 600) {
+    // But exclude certain 5xx errors that are business logic errors
+    const excludedServerErrors = [
+      502, // Bad Gateway - might be temporary
+      504, // Gateway Timeout - might be temporary
+    ];
+    
+    if (!excludedServerErrors.includes(error.response.status)) {
+      return true;
+    }
+  }
+  
+  // 2. Network connectivity issues (no internet/server unreachable)
+  if (error?.code === 'NETWORK_ERROR' || error?.message?.includes('Network Error')) {
+    return true;
+  }
+  
+  // 3. Complete connection failure (server unreachable)
+  if (error?.message?.includes('Failed to fetch') && !error?.response) {
+    return true;
+  }
+  
+  // 4. DNS resolution failures
+  if (error?.message?.includes('ERR_NAME_NOT_RESOLVED')) {
+    return true;
+  }
+  
+  // 5. Connection timeout (server not responding)
+  if (error?.name === 'AbortError') {
+    return true;
+  }
+  
+  // DO NOT trigger maintenance for:
+  // - 400 Bad Request (client error)
+  // - 401 Unauthorized (auth issue)
+  // - 403 Forbidden (permission issue)
+  // - 404 Not Found (resource not found)
+  // - 422 Validation Error (form validation)
+  // - 502 Bad Gateway (temporary load balancer issue)
+  // - 504 Gateway Timeout (temporary timeout)
+  // - Any error with a proper response body (business logic errors)
+  
+  return false;
+};
+
 class ApiService {
 
 
@@ -146,7 +253,14 @@ class ApiService {
           environment: this.config.isProduction ? 'production' : 'development',
           response: errorText
         });
-        throw new Error(`HTTP error! status: ${response.status}, response: ${errorText}`);
+        
+        const error = new Error(`HTTP error! status: ${response.status}, response: ${errorText}`);
+        (error as any).response = response;
+        
+        // Only trigger maintenance for severe server issues, not regular API errors
+        triggerApiErrorMaintenance(error);
+        
+        throw error;
       }
 
       const data = await response.json();
@@ -163,6 +277,10 @@ class ApiService {
         environment: this.config?.isProduction ? 'production' : 'development',
         error: error
       });
+      
+      // Only trigger maintenance for severe connectivity issues, not regular errors
+      triggerApiErrorMaintenance(error);
+      
       throw error;
     }
   }
