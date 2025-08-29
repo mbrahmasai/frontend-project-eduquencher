@@ -24,15 +24,11 @@ const Message = () => {
   const [messageInput, setMessageInput] = useState('');
 
   const handleSendMessage = async () => {
-    if (!messageInput.trim() || !activeChatId) return;
+    if (!messageInput.trim() || !activeChatId || !apiUser?.id) return;
     try {
-      const payload = {
-        message: messageInput.trim(),
-        message_type: 'text',
-      };
-      await apiService.sendChatMessage(activeChatId, payload, idToken||'');
+      await apiService.sendTextMessage(activeChatId, apiUser.id, messageInput.trim(), 'text', idToken||'');
       // Optionally, fetch messages again or optimistically add to chatMessages
-      const response = await apiService.getChatMessages(activeChatId, idToken||'');
+      const response = await apiService.getChatMessagesRest(activeChatId, 50, 0, idToken||'');
       setChatMessages(response.data || []);
       setMessageInput('');
     } catch (error) {
@@ -62,11 +58,11 @@ const Message = () => {
 
   const fetchMessages = async () => {
     try {
-      if (!idToken) {
-        console.error('No idToken available for fetching messages.');
+      if (!idToken || !apiUser?.id) {
+        console.error('No idToken or user ID available for fetching messages.');
         return;
       }
-      const response = await apiService.getChats(idToken);
+      const response = await apiService.listUserChats(apiUser.id, 'learner', idToken);
       setMessages(response.data);
       console.log('Fetched messages:', response.data);
     } catch (error) {
@@ -92,23 +88,21 @@ const Message = () => {
       // If chat.id exists, just load messages for that chat
       if (chat.id) {
         setActiveChatId(chat.id);
-        const response = await apiService.getChatMessages(chat.id, idToken||'');
+        const response = await apiService.getChatMessagesRest(chat.id, 50, 0, idToken||'');
         setChatMessages(response.data || []);
       } else {
         // No existing chat, so start a new one
         console.log('chat:', chat);
-        const payload = {
-          learner_id: chat.learner_id,
-          tutor_id: chat.tutor_id,
-        };
+        const learner_id = apiUser?.id || '';
+        const tutor_id = chat.tutor_id || chat.id;
 
-        console.log('Starting chat with payload', payload);
-        const startResponse = await apiService.startChat(payload, idToken||'');
+        console.log('Starting chat between learner and tutor:', { learner_id, tutor_id });
+        const startResponse = await apiService.createOrFindChat(learner_id, tutor_id, idToken||'');
         console.log('Start chat response:', startResponse);
         const chatId = startResponse.data?.id;
         if (chatId) {
           setActiveChatId(chatId);
-          const response = await apiService.getChatMessages(chatId, idToken||'');
+          const response = await apiService.getChatMessagesRest(chatId, 50, 0, idToken||'');
           setChatMessages(response.data || []);
         } else {
           setActiveChatId(null);

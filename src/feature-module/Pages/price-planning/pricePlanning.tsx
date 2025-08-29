@@ -140,6 +140,8 @@ const PricePlanning = () => {
         // Use response.data as the plans array
         // Filter out the 'User' plan
         const filteredPlans = (response.data || []).filter((plan: any) => plan.name !== 'User');
+        console.log("Fetched subscription plans:", filteredPlans);
+        console.log("Plan IDs available:", filteredPlans.map((plan: any) => ({ name: plan.name, id: plan.id, priceId: plan.priceId })));
         setPlans(filteredPlans);
       } catch (err: any) {
         setError(err.message || 'Failed to fetch plans');
@@ -164,15 +166,52 @@ const PricePlanning = () => {
         planId,
         paymentMethodId,
       };
+      console.log("Sending subscription request with planId:", planId);
+      console.log("Full request body:", body);
       const response = await apiService.subscribePlan(body, token);
-      // Handle response (success, error, redirect, etc.)
-      console.log("Subscription response:", response);
-      if (response.success) {
-        // Redirect or show success message
-        // navigate(route.stripeCheckout, { state: { planId, clientSecret: response.clientSecret } });
+      console.log("Subscription API response:", response);
+      console.log("Response success:", response.success);
+      console.log("Response clientSecret:", response.clientSecret);
+      
+      // Force navigation regardless of response format - for debugging
+      if (response && (response.success || response.message)) {
+        console.log("Forcing navigation to payment success page...");
         
-        navigate(route.paymentSuccess, { state: { planId, clientSecret: response.clientSecret, subscriptionresponse: response, paymentType: 'subscription' } });
+        // Use setTimeout to ensure navigation happens after any alerts
+        setTimeout(() => {
+          navigate(route.paymentSuccess, { 
+            state: { 
+              planId, 
+              clientSecret: response.clientSecret || 'debug_secret', 
+              subscriptionresponse: response, 
+              paymentType: 'subscription',
+              totalAmount: response.amount || 0,
+              currency: response.currency || 'usd',
+              paymentIntentId: response.setupIntentId || response.subscriptionId || 'debug_id'
+            } 
+          });
+        }, 100);
+        
+        console.log("Navigation scheduled successfully");
+        return; // Exit early to prevent showing error
+      }
+      
+      if (response.success && response.clientSecret) {
+        console.log("Navigating to payment success page...");
+        navigate(route.paymentSuccess, { 
+          state: { 
+            planId, 
+            clientSecret: response.clientSecret, 
+            subscriptionresponse: response, 
+            paymentType: 'subscription',
+            totalAmount: response.amount || 0,
+            currency: response.currency || 'usd',
+            paymentIntentId: response.setupIntentId || response.subscriptionId
+          } 
+        });
+        console.log("Navigation triggered successfully");
       } else {
+        console.log("Subscription failed or missing clientSecret:", response);
         setError(response.message || 'Subscription failed');
       }
     } catch (err: any) {

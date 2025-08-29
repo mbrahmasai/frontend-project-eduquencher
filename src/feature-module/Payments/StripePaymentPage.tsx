@@ -41,11 +41,27 @@ const StripePaymentPage: React.FC = () => {
   }
 
   const handlePaymentSuccess = async () => {
+    console.log("Payment success handler called with paymentType:", paymentType);
+    
     if (typeof onPaymentSuccess === "function") {
       onPaymentSuccess();
     }
-    // Optionally redirect or show confirmation
-    if (costDetails?.slot_details) {
+    
+    // Handle different payment types
+    if (paymentType === "subscription") {
+      console.log("Navigating to payment success page for subscription");
+      // For subscriptions, navigate directly to success page
+      navigate(all_routes.paymentSuccess, { 
+        state: { 
+          paymentIntentId, 
+          totalAmount, 
+          currency, 
+          subscriptionresponse, 
+          paymentType: 'subscription' 
+        } 
+      });
+    } else if (costDetails?.slot_details) {
+      // One-on-one session booking
       console.log("Booking cost details:", costDetails);
       const res = await apiService.bookOneOnOneSession({
         stripePaymentIntentId: paymentIntentId,
@@ -62,48 +78,48 @@ const StripePaymentPage: React.FC = () => {
       navigate(all_routes.paymentSuccess, { state: { paymentIntentId, totalAmount, currency, costDetails, paymentType: '1on1' } });
 
     } else {
+      // Group session booking
+      try {
+        const response = await apiService.confirmGroupSessionPayment(
+          paymentIntentId ?? "",
+          session!.sessionId,
+          "",
+          "",
+          false,
+          0,
+          idToken ?? ""
+        );
+    
+        if (response.success) {
+          navigate(all_routes.paymentSuccess, { state: { paymentIntentId, totalAmount, currency, bookingDetails, paymentType: 'group' } });
 
-        try {
-          const response = await apiService.confirmGroupSessionPayment(
-            paymentIntentId ?? "",
-            session!.sessionId,
-            "",
-            "",
-            false,
-            0,
-            idToken ?? ""
-          );
-      
-          if (response.success) {
-            navigate(all_routes.paymentSuccess, { state: { paymentIntentId, totalAmount, currency, bookingDetails, paymentType: 'group' } });
-
-            // navigate(all_routes.sessionConfirmation, {
-            //   state: {
-            //     bookingStatus: "success",
-            //     bookingReference: response.data.booking.booking_reference,
-            //     course: session
-            //   }
-            // });
-          } else {
-            navigate(all_routes.sessionConfirmation, {
-              state: {
-                bookingStatus: "failure",
-                bookingReference: response.booking_reference || null,
-                course: session
-              }
-            });
-          }
-        } catch (err) {
-          console.error("Payment confirmation error:", err);
+          // navigate(all_routes.sessionConfirmation, {
+          //   state: {
+          //     bookingStatus: "success",
+          //     bookingReference: response.data.booking.booking_reference,
+          //     course: session
+          //   }
+          // });
+        } else {
           navigate(all_routes.sessionConfirmation, {
             state: {
               bookingStatus: "failure",
-              bookingReference: null,
+              bookingReference: response.booking_reference || null,
               course: session
             }
           });
         }
-      };
+      } catch (err) {
+        console.error("Payment confirmation error:", err);
+        navigate(all_routes.sessionConfirmation, {
+          state: {
+            bookingStatus: "failure",
+            bookingReference: null,
+            course: session
+          }
+        });
+      }
+    }
   };
 
   return (
@@ -134,6 +150,7 @@ const StripePaymentPage: React.FC = () => {
         <StripeCheckoutForm
           clientSecret={clientSecret}
           onPaymentSuccess={handlePaymentSuccess}
+          paymentType={paymentType}
         />
       </Elements>
     </div>

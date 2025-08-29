@@ -69,31 +69,50 @@ class ApiService {
   private config: any;
   private baseUrl: string = '';
 
-  async initialize() {
-    this.config = await getApiConfig();
+  initialize() {
+    this.config = getApiConfig();
     this.baseUrl = this.config.baseUrl;
+  }
+
+  private getHeaders(token?: string): Record<string, string> {
+    let headers: Record<string, string> = {
+      ...this.config.headers,
+    };
+
+    // Add authorization token if provided
+    if (token) {
+      headers['Authorization'] = `Bearer ${token}`;
+    }
+
+    // API key is already included in config.headers if needed (production only)
+    return headers;
   }
 
     // const {user, apiUser, accessToken} = useAuth();
 
   async request<T = any>(endpoint: string, options: RequestInit = {}, token?: string): Promise<T> {
     if (!this.config) {
-      await this.initialize();
+      this.initialize();
     }
 
     const url = `${this.baseUrl}${endpoint}`;
     
-    let defaultHeaders: Record<string, string> = {
-      ...this.config.headers,
-    };
+    // Get headers with API key included (if production)
+    let defaultHeaders = this.getHeaders(token);
+    
     // Only set Content-Type to application/json if not sending FormData
     const isFormData = options.body instanceof FormData;
     if (!isFormData) {
       defaultHeaders['Content-Type'] = 'application/json';
     }
-    if (token) {
-      defaultHeaders['Authorization'] = `Bearer ${token}`;
-    }
+
+    // Log request info
+    console.log('🚀 API Request:', {
+      method: options.method || 'GET',
+      url,
+      environment: this.config.isProduction ? 'production' : 'development',
+      hasApiKey: this.config.isProduction ? !!this.config.apiKey : 'not required in dev',
+    });
 
     try {
       const controller = new AbortController();
@@ -108,17 +127,42 @@ class ApiService {
         signal: controller.signal,
       });
 
-      console.log(`API Request:,${response}`);
-
       clearTimeout(timeoutId);
 
       if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+        // Enhanced error handling for API key issues
+        if (this.config.isProduction) {
+          if (response.status === 401) {
+            console.error('🔒 Unauthorized - API Key may be invalid');
+          } else if (response.status === 403) {
+            console.error('🚫 Forbidden - API Key may be missing or invalid');
+          }
+        }
+        
+        const errorText = await response.text();
+        console.error('❌ API Error:', {
+          status: response.status,
+          url,
+          environment: this.config.isProduction ? 'production' : 'development',
+          response: errorText
+        });
+        throw new Error(`HTTP error! status: ${response.status}, response: ${errorText}`);
       }
 
-      return await response.json();
+      const data = await response.json();
+      console.log('✅ API Response:', {
+        status: response.status,
+        url,
+        environment: this.config.isProduction ? 'production' : 'development'
+      });
+      
+      return data;
     } catch (error) {
-      console.error('API Request failed:', error);
+      console.error('❌ Network Error:', {
+        url,
+        environment: this.config?.isProduction ? 'production' : 'development',
+        error: error
+      });
       throw error;
     }
   }
@@ -1213,14 +1257,28 @@ async processUpload(formData: FormData, token: string) {
     }
   });
 
+  // Get configuration from environment variables
+  const baseUrl = process.env.REACT_APP_API_BASE_URL || 'http://localhost:3000';
+  const tenantId = process.env.REACT_APP_TENANT_ID || 'default';
+  const isProduction = process.env.NODE_ENV === 'production';
+  const apiKey = process.env.REACT_APP_API_KEY;
+  
+  // Build headers with proper authentication
+  const headers: Record<string, string> = {
+    'Authorization': `Bearer ${token}`,
+    'x-tenant-id': tenantId
+    // DO NOT set Content-Type for FormData!
+  };
+  
+  // Add API key in production
+  if (isProduction && apiKey) {
+    headers['X-API-Key'] = apiKey;
+  }
+  
   // Direct API call, bypassing config/request abstraction
-  const response = await fetch('http://98.81.72.197/api/upload/process-upload', {
+  const response = await fetch(`${baseUrl}/api/upload/process-upload`, {
     method: 'POST',
-    headers: {
-      'Authorization': `Bearer ${token}`,
-      'x-tenant-id': '00000000-0000-0000-0000-000000000001'
-      // DO NOT set Content-Type for FormData!
-    },
+    headers,
     body: formData,
   });
 

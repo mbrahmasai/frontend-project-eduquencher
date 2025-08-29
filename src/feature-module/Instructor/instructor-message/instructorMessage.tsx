@@ -12,7 +12,7 @@ import { url } from 'inspector'
 const InstructorMessage = () => {
   const [showSearch, setShowSearch] = useState<any>(false);
   const [messages, setMessages] = useState<any>([]);
-  const { idToken } = useAuth();
+  const { idToken, apiUser } = useAuth();
   // console.log('+++', idToken)
   // let idToken = 'eyJhbGciOiJSUzI1NiIsImtpZCI6Ijk1MWRkZTkzMmViYWNkODhhZmIwMDM3YmZlZDhmNjJiMDdmMDg2NmIiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoidmluYXkgYmFuZGFyYXB1IiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0xnMmRkcFdxQk1pUFpwcFhqUFNwbkZkX0QxaVpBSnVmRkdtU3V3clhvcm15eEVPdz1zOTYtYyIsImlzcyI6Imh0dHBzOi8vc2VjdXJldG9rZW4uZ29vZ2xlLmNvbS9lZHVxdWVuY2hlci1kZXYiLCJhdWQiOiJlZHVxdWVuY2hlci1kZXYiLCJhdXRoX3RpbWUiOjE3NTM2Njg0MzUsInVzZXJfaWQiOiI1M3FZYWd6c1pqUld6cFdvTVBSQ3E5blMzMG8yIiwic3ViIjoiNTNxWWFnenNaalJXenBXb01QUkNxOW5TMzBvMiIsImlhdCI6MTc1Mzg4NjEzNCwiZXhwIjoxNzUzODg5NzM0LCJlbWFpbCI6ImJhbmRhcmFwdXZpbmF5QGdtYWlsLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjp0cnVlLCJmaXJlYmFzZSI6eyJpZGVudGl0aWVzIjp7Imdvb2dsZS5jb20iOlsiMTEzMzYyNTAxNTUzNTA0MzQ0NjkyIl0sImVtYWlsIjpbImJhbmRhcmFwdXZpbmF5QGdtYWlsLmNvbSJdfSwic2lnbl9pbl9wcm92aWRlciI6Imdvb2dsZS5jb20ifX0.GPCym58HFz6VVGfAb_sqOVAW4jKvWkXriG2fajmBJwZ4_m_rbcwrXgm_PBBFhU5xu9c0zPgKK75roBc9lHCzdc-TAgl3evGxwlUL2YtJFr2an444LDfv5G3PzCCfn3V_f8BYVjaMa7KeNPyppj059nujiWjtABmhQP8ZZi_87Vp-UFS_wUWdy5HQTNmZJ3b_i-XtjGy7AMXE2gfsU5I7Lthf-peAy7cTmFSJqTD6m_JHIyq46DDhEYO8ZoP3w1jzH4KKj1-pQrmigdZ64wJYCjXRHElV-r4s79e6CfDwl9P1NyLZUHuk-sLfnkZHG_N-JROrsrp3hTnXchsDAK_ybw';
   const [activeChatId, setActiveChatId] = useState<string | null>(null);
@@ -21,15 +21,11 @@ const InstructorMessage = () => {
   const [messageInput, setMessageInput] = useState('');
 
   const handleSendMessage = async () => {
-    if (!messageInput.trim() || !activeChatId) return;
+    if (!messageInput.trim() || !activeChatId || !apiUser?.id) return;
     try {
-      const payload = {
-        message: messageInput.trim(),
-        message_type: 'text',
-      };
-      await apiService.sendChatMessage(activeChatId, payload, idToken||'');
+      await apiService.sendTextMessage(activeChatId, apiUser.id, messageInput.trim(), 'text', idToken||'');
       // Optionally, fetch messages again or optimistically add to chatMessages
-      const response = await apiService.getChatMessages(activeChatId, idToken||'');
+      const response = await apiService.getChatMessagesRest(activeChatId, 50, 0, idToken||'');
       setChatMessages(response.data || []);
       setMessageInput('');
     } catch (error) {
@@ -46,11 +42,11 @@ const InstructorMessage = () => {
 
   const fetchMessages = async () => {
     try {
-      if (!idToken) {
-        console.error('No idToken available for fetching messages.');
+      if (!idToken || !apiUser?.id) {
+        console.error('No idToken or user ID available for fetching messages.');
         return;
       }
-      const response = await apiService.getChats(idToken);
+      const response = await apiService.listUserChats(apiUser.id, 'tutor', idToken);
       setMessages(response.data);
       console.log('Fetched messages:', response.data);
     } catch (error) {
@@ -65,22 +61,21 @@ const InstructorMessage = () => {
   const startChat = async (chat: any) => {
     setLoadingChat(true);
     try {
-      // Pass learner_id and tutor_id from chat object
-      const payload = {
-        learner_id: chat.learner_id,
-        tutor_id: chat.tutor_id,
-      };
-      const startResponse = await apiService.startChat(payload, idToken||'');
+      // Use createOrFindChat API method with learner_id and tutor_id
+      const learner_id = chat.learner_id || '';
+      const tutor_id = apiUser?.id || '';
+      
+      const startResponse = await apiService.createOrFindChat(learner_id, tutor_id, idToken||'');
       const chatId = startResponse.data?.id;
       // Only proceed if chatId is valid (not empty string or null/undefined)
       if (chatId) {
         setActiveChatId(chatId);
-        const response = await apiService.getChatMessages(chatId, idToken||'');
+        const response = await apiService.getChatMessagesRest(chatId, 50, 0, idToken||'');
         setChatMessages(response.data || []);
       } else {
         setActiveChatId(null);
         setChatMessages([]);
-        console.error('No valid chatId returned from startChat');
+        console.error('No valid chatId returned from createOrFindChat');
       }
     } catch (error) {
       console.error('Error starting chat:', error);

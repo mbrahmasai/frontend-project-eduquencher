@@ -1,6 +1,3 @@
-import { create } from 'domain';
-import { environment } from '../environments/environment.dev';
-
 export interface ApiConfig {
   baseUrl: string;
   timeout: number;
@@ -8,6 +5,8 @@ export interface ApiConfig {
   retryDelay: number;
   mockMode: boolean;
   headers: Record<string, string>;
+  apiKey?: string;
+  isProduction: boolean;
 }
 
 export interface ApiEndpoints {
@@ -245,37 +244,54 @@ export interface ApiEndpoints {
 }
 
 
-// Get current environment configuration
-const getCurrentEnvironment = () => {
-  const env = (window as any)?.APP_ENV || 'development';
-  
-  switch (env) {
-    case 'production':
-      return import('../environments/environment.prod').then(mod => mod.environment);
-    case 'staging':
-      return import('../environments/environment.staging').then(mod => mod.environment);
-    case 'local':
-      return import('../environments/environment.local').then(mod => mod.environment);
-    default:
-      return Promise.resolve(environment);
-  }
-};
-
 // API Configuration
-export const getApiConfig = async (): Promise<ApiConfig> => {
-  const env = await getCurrentEnvironment();
+export const getApiConfig = (): ApiConfig => {
+  const isProduction = process.env.NODE_ENV === 'production';
+  const apiKey = process.env.REACT_APP_API_KEY;
+  const baseUrl = process.env.REACT_APP_API_BASE_URL || 'http://localhost:3000';
+  const mockMode = process.env.REACT_APP_MOCK_API === 'true';
+  const timeout = parseInt(process.env.REACT_APP_API_TIMEOUT || '30000', 10);
+  const environment = process.env.REACT_APP_ENVIRONMENT || 'development';
+  const tenantId = process.env.REACT_APP_TENANT_ID || 'default';
+  const appVersion = process.env.REACT_APP_APP_VERSION || '1.0.0';
+  
+  // Log environment info
+  console.log('🔧 API Configuration:', {
+    environment: isProduction ? 'production' : 'development',
+    baseUrl,
+    hasApiKey: isProduction ? !!apiKey : 'not required in dev',
+    mockMode
+  });
+  
+  // Validate API key in production
+  if (isProduction && !apiKey) {
+    console.error('❌ REACT_APP_API_KEY required for production but not configured.');
+  } else if (!isProduction) {
+    console.log('🔧 Development mode - API key not required');
+  }
+  
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+    'Accept': 'application/json',
+    'x-tenant-id': tenantId,
+    'x-app-version': appVersion,
+    'x-environment': environment,
+  };
+  
+  // Only add API key in production
+  if (isProduction && apiKey) {
+    headers['X-API-Key'] = apiKey;
+  }
   
   return {
-    baseUrl: env.api.baseUrl,
-    timeout: env.api.timeout,
-    retryAttempts: env.api.retryAttempts,
-    retryDelay: env.api.retryDelay,
-    mockMode: env.api.mockMode,
-    headers: {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json',
-      ...env.headers,
-    },
+    baseUrl,
+    timeout,
+    retryAttempts: 3,
+    retryDelay: 1000,
+    mockMode,
+    apiKey: isProduction ? apiKey : undefined,
+    isProduction,
+    headers,
   };
 };
 
@@ -558,9 +574,9 @@ export const API_FEATURE_MODES = {
 } as const;
 
 // Initialize API configuration
-export const initializeApi = async (): Promise<void> => {
+export const initializeApi = (): void => {
   try {
-    const config = await getApiConfig();
+    const config = getApiConfig();
     
     // Set up global API configuration
     (window as any).__API_CONFIG__ = config;
