@@ -191,7 +191,7 @@ const Feature = () => {
                         '/event',
                         '/create-forum',
                         '/terms-conditions',
-                        '/pages/privacy-policy',
+                        '/pages/privacy-policy'
 
                       ];
   // Allowed route prefixes for each role
@@ -213,7 +213,7 @@ const Feature = () => {
             '/user/my-sessions',
             '/my/tutor/sessions',
             '/my/tutor/profiles',
-                        '/messages', 
+            '/messages', 
 
              ...commonRoutes],
     professional: ['/professional',
