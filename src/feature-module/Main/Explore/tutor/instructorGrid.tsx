@@ -39,16 +39,31 @@ const fetchTutors = async () => {
     const availableRes = await apiService.getAvailableTutors();
     const availableSlots = Array.isArray(availableRes?.data) ? availableRes.data : [];
     const availableTutorIds = Array.from(new Set(availableSlots.map((slot: { tutorId: string }) => slot.tutorId)));
+    console.log('Available Tutor IDs:', availableTutorIds);
 
-    // 2. Get all tutors
-    const response = await apiService.browseTutors({}, idToken || '');
-    if (response.success && Array.isArray(response.data)) {
-      // 3. Filter tutors by available tutor IDs
-      const filteredTutors = response.data.filter((t: any) => availableTutorIds.includes(t.user_id));
-      setTutors(filteredTutors);
-      setMeta(response.meta);
-      setSelectedItems(Array(filteredTutors.length).fill(false));
+    // 2. Get tutor details for each ID individually
+    const tutorProfiles: any[] = [];
+    for (const tutorId of availableTutorIds) {
+      const profileRes = await apiService.getBasicTutorProfile(String(tutorId), idToken || '');
+      if (profileRes?.data) {
+        // If API returns an array, spread it; else push single object
+        if (Array.isArray(profileRes.data)) {
+          tutorProfiles.push(...profileRes.data);
+        } else {
+          tutorProfiles.push(profileRes.data);
+        }
+      }
     }
+  console.log('Tutor Profiles:', tutorProfiles);
+
+  // Filter tutors to only those with available slots and flatten structure
+  const tutorsWithAvailability = tutorProfiles
+    .filter(t => Array.isArray(t.availability) && t.availability.length > 0)
+    .map(t => ({ ...t.profile, availability: t.availability }));
+  console.log('Tutors with availability:', tutorsWithAvailability);
+  setTutors(tutorsWithAvailability);
+  setMeta({ page: 1, limit: 10, total: tutorsWithAvailability.length });
+  setSelectedItems(Array(tutorsWithAvailability.length).fill(false));
   } catch (error) {
     console.error('Failed to fetch tutors:', error);
   }

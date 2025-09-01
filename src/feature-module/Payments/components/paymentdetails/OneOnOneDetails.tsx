@@ -1,4 +1,6 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
+import { all_routes } from "../../../router/all_routes";
 
 interface MeetingDetails {
   platform: string;
@@ -60,8 +62,12 @@ interface OneOnOneDetailsProps {
 }
 
 const OneOnOneDetails: React.FC<OneOnOneDetailsProps> = ({ costDetails, bookingDetails }) => {
+  const navigate = useNavigate();
   if (!costDetails) return null;
   const { slot_details, cost_breakdown, payment_summary, policies } = costDetails;
+  const handleClick = () => {
+    navigate(all_routes.getmylearnerbookings);
+  }
   return (
     <div className="row">
       {/* Left Side: Slot & Tutor Details */}
@@ -123,7 +129,10 @@ const OneOnOneDetails: React.FC<OneOnOneDetailsProps> = ({ costDetails, bookingD
             <div><strong>Payment Required:</strong> {payment_summary.payment_required ? "Yes" : "No"}</div>
           </div>
         </div>
+
       </div>
+      <button className="btn btn-primary mt-4" onClick={() => handleClick()}>Go to sessions</button>
+
     </div>
   );
 };

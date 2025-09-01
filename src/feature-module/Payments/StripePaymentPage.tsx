@@ -68,7 +68,7 @@ const StripePaymentPage: React.FC = () => {
         stripePaymentIntentId: paymentIntentId,
         availabilitySlotId: costDetails.slot_details.id,
         paymentMethodId: "pm_card_visa", // or use actual payment method ID if available
-        sessionTopic: "topic", // replace with actual topic
+        sessionTopic: costDetails.slot_details.subject || "topic", // replace with actual topic
         selectedDuration: costDetails.slot_details.duration_minutes || 60,
       }, idToken || '');
 

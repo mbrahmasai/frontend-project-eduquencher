@@ -9,6 +9,7 @@ import { all_routes } from '../../router/all_routes'
 import PaymentHistory from '../../Payments/Paymenthistory'
 import FeatureTutor from '../../Main/FeatureTutor'
 import BrowseTutors from '../../Main/browsetutors'
+import Browsetutor from '../../Main/components/Browsetutor'
 
 const StudentDashboard = () => {
   const [selectedItems, setSelectedItems] = useState(Array(4).fill(false));
@@ -168,7 +169,7 @@ const StudentDashboard = () => {
 
               {/* //<FeatureTutor / */}
               <h3 className="mb-3">Featured Tutors</h3>
-              <BrowseTutors />
+              <Browsetutor title='' />
 
               <PaymentHistory />
 

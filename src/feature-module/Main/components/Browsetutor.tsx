@@ -7,7 +7,10 @@ import { useAuth } from '../../../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import { all_routes } from '../../router/all_routes';
 
-function Browsetutor() {
+interface BrowsetutorProps { title?: string }
+
+
+function Browsetutor({ title }: BrowsetutorProps) {
     const { user } = useAuth();
     const [tutors, setTutors] = useState<any[]>([]);
     const navigate = useNavigate();
@@ -26,9 +29,9 @@ function Browsetutor() {
     const handleBookSlot = (slot: any) => {
         // Implement booking logic here
         console.log('Booking slot:', slot);
-        if (user?.emailVerified) {
+        if (user) {
             // Proceed with booking
-            navigate(all_routes.instructorGrid);
+            navigate(all_routes.instructorDetails.replace(':id', slot.tutorId));
         } else {
             // Redirect to login or show a message
             navigate(all_routes.login);
@@ -37,7 +40,9 @@ function Browsetutor() {
 
         return (
             <div className="container py-4">
-                <h2 className="mb-4 text-center">Browse Tutors</h2>
+
+                {title && <h2 className="mb-4 text-center">{title}</h2>}
+
                 {tutors && tutors.length > 0 ? (
                     <Slider
                         dots={true}

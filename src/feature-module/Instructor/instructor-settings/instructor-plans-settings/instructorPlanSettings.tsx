@@ -37,17 +37,17 @@ const InstructorPlanSettings = () => {
               </div>
               <InstructorSettingsLink />
               <div className="row">
-                <div className="col-xl-5">
+                <div className="col-lg-12">
                   <div className="card mb-3">
                     <div className="card-body">
-                      <div className="d-flex justify-content-between align-items-center border-bottom pb-3">
+                      <div className="d-flex align-items-center border-bottom pb-3">
                         <h5 className="fs-18">Active Plans</h5>
-                        <Link to="#" className="btn download-btn fs-12">Download PDF</Link>
+                        {/* <Link to="#" className="btn download-btn fs-12">Download PDF</Link> */}
                       </div>
                       {/* Filter out 'User' plan and display remaining plans */}
                       {apiUser?.data.subscription_plans && apiUser.data.subscription_plans.filter((plan: any) => plan.name !== 'User').length > 0 ? (
                         apiUser.data.subscription_plans.filter((plan: any) => plan.name !== 'User').map((plan: any) => (
-                          <div key={plan.id} className="d-flex align-items-center justify-content-between border-bottom mb-3 py-4">
+                          <div key={plan.id} className="d-flex align-items-center justify-content-between border-bottom mb-3 py-4 col-lg-12">
                             <div>
                               <h6 className="mb-1 fw-bold text-primary">{plan.name}</h6>
                               <span className="fs-14 text-muted">
@@ -74,7 +74,7 @@ const InstructorPlanSettings = () => {
                             </div>
                             <div className="d-flex flex-column gap-2 align-items-end">
                               <button onClick={() => navigate(all_routes.support)} className="btn bg-gray-100 rounded-pill me-1 fs-12" type="button">Cancel Subscription</button>
-                              <button onClick={() => navigate(all_routes.pricingPlan)} className="btn btn-secondary rounded-pill fs-12" data-bs-toggle="modal" data-bs-target="#pricing-plan" type="submit">Update Plan</button>
+                              {/* <button onClick={() => navigate(all_routes.pricingPlan)} className="btn btn-secondary rounded-pill fs-12" data-bs-toggle="modal" data-bs-target="#pricing-plan" type="submit">Update Plan</button> */}
                             </div>
                           </div>
                         ))
@@ -84,7 +84,7 @@ const InstructorPlanSettings = () => {
                     </div>
                   </div>
                 </div>
-                <div className="col-xl-7">
+                {/* <div className="col-xl-7">
                   <div className="card saved-card-items p-0 mb-3">
                     <div className="card-body">
                       <div className="d-flex flex-wrap gap-2 justify-content-between align-items-center border-bottom mb-3 pb-3">
@@ -184,7 +184,7 @@ const InstructorPlanSettings = () => {
                       </div>
                     </div>
                   </div>
-                </div>
+                </div> */}
               </div>
               {/* <div className="d-flex flex-wrap gap-2 align-items-center justify-content-between p-3">
                 <h5 className="fs-18">Transaction History</h5>

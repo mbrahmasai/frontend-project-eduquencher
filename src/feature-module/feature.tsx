@@ -191,7 +191,8 @@ const Feature = () => {
                         '/event',
                         '/create-forum',
                         '/terms-conditions',
-                        '/pages/privacy-policy'
+                        '/pages/privacy-policy',
+                        '/instructor/instructor-plans',
 
                       ];
   // Allowed route prefixes for each role

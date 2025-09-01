@@ -166,7 +166,7 @@ function CreateTutorProfile() {
             </div>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               <label style={labelStyle}>Hourly Rate ($)
-                <input name="hourlyRate" type="number" min={0} value={form.hourlyRate} onChange={handleChange} placeholder="e.g. 50" style={inputStyle} required />
+                <input name="hourly_rate" type="number" min={0} value={form.hourly_rate} onChange={handleChange} placeholder="e.g. 50" style={inputStyle} required />
               </label>
               <label style={labelStyle}>Bio
                 <textarea name="bio" value={form.bio} onChange={handleChange} placeholder="Short bio..." style={{ ...inputStyle, minHeight: 60, resize: 'vertical' }} required />

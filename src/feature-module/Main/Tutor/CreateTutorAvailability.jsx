@@ -9,6 +9,12 @@ import { useNavigate } from 'react-router-dom';
 
 export default function CreateTutorAvailability() {
   const navigate = useNavigate();
+  // Helper to generate a random meeting ID
+  function generateMeetingId() {
+    // Example: random 10-digit number, or use UUID if preferred
+    return Math.random().toString().slice(2, 12);
+  }
+
   const [form, setForm] = useState({
     tutor_profile_id: '',
     start_time: '',
@@ -22,13 +28,16 @@ export default function CreateTutorAvailability() {
     is_recurring: false,
     meeting_platform: 'Zoom',
     meeting_url: '',
-    meeting_id: '',
+    meeting_id: generateMeetingId(),
     meeting_password: ''
   });
   const [submitted, setSubmitted] = useState(false);
   const { idToken } = useAuth();
   const [profiles, setProfiles] = useState([]);
   const [selectedProfileId, setSelectedProfileId] = useState('');
+  const [errors, setErrors] = useState({});
+    const [errorModalOpen, setErrorModalOpen] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
   useEffect(() => {
     async function fetchProfiles() {
@@ -60,6 +69,23 @@ export default function CreateTutorAvailability() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitted(false);
+    // Validation
+    const newErrors = {};
+    if (!form.tutor_profile_id && !selectedProfileId) newErrors.tutor_profile_id = 'Tutor profile is required.';
+    if (!form.start_time) newErrors.start_time = 'Start time is required.';
+    if (!form.end_time) newErrors.end_time = 'End time is required.';
+    if (!form.subject) newErrors.subject = 'Subject is required.';
+    if (!form.class_level) newErrors.class_level = 'Class level is required.';
+    // Check that end time is after start time
+    if (form.start_time && form.end_time) {
+      const start = new Date(form.start_time);
+      const end = new Date(form.end_time);
+      if (end <= start) {
+        newErrors.end_time = 'End time must be after start time.';
+      }
+    }
+    setErrors(newErrors);
+    if (Object.keys(newErrors).length > 0) return;
     // Ensure tutor_profile_id is set
     // Convert start_time and end_time to ISO 8601 format
     const toISO = (val) => val ? new Date(val).toISOString() : '';
@@ -85,12 +111,67 @@ export default function CreateTutorAvailability() {
       await apiService.createTutorAvailability(payload, idToken);
       setSubmitted(true);
     } catch (err) {
-      alert('Failed to submit availability.');
+          let msg = 'Failed to submit availability.';
+          console.log("Error submitting availability:", err);
+          if (err?.response?.data) {
+            const data = err.response.data;
+            console.log("Error response data:", data);
+            if (typeof data === 'string') {
+              msg = data;
+            } else if (data.error) {
+              msg = data.error;
+            } else if (data.message) {
+              msg = data.message;
+              console.log("Error message:", msg);
+            } else {
+              msg = JSON.stringify(data);
+            }
+          } else if (err?.message) {
+            msg = err.message;
+          }
+          setErrorMessage(msg);
+          setErrorModalOpen(true);
     }
   };
 
   return (
-    <div className="container-fluid">
+    <>
+      {/* Error Modal */}
+      {errorModalOpen && (
+        <>
+          <div
+            className="modal fade show"
+            style={{
+              display: 'block',
+              position: 'fixed',
+              top: 0,
+              left: 0,
+              width: '100vw',
+              height: '100vh',
+              zIndex: 1055,
+              background: 'rgba(0,0,0,0.3)',
+              pointerEvents: 'auto',
+            }}
+            tabIndex="-1"
+          >
+            <div className="modal-dialog modal-dialog-centered" style={{pointerEvents: 'auto'}}>
+              <div className="modal-content">
+                <div className="modal-header">
+                  <h5 className="modal-title text-danger">Error</h5>
+                  <button type="button" className="btn-close" onClick={()=>setErrorModalOpen(false)}></button>
+                </div>
+                <div className="modal-body">
+                  <p>{errorMessage}</p>
+                </div>
+                <div className="modal-footer">
+                  <button type="button" className="btn btn-secondary" onClick={()=>setErrorModalOpen(false)}>Close</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </>
+      )}
+      <div className="container-fluid">
       <div className="row align-items-center mb-4">
         <div className="col-auto">
           <button
@@ -114,12 +195,13 @@ export default function CreateTutorAvailability() {
               <form onSubmit={handleSubmit} className="row g-4">
                 {/* Tutor Profile Dropdown */}
                 <div className="col-12">
-                  <label className="fw-semibold mb-2">Tutor Profile</label>
+                  <label className="fw-semibold mb-2">Tutor Profile <span style={{color:'red'}}>*</span></label>
                   <select
                     value={selectedProfileId}
                     onChange={handleProfileChange}
                     required
                     className="form-select form-select-lg"
+                    style={errors.tutor_profile_id ? {borderColor:'red'} : {}}
                   >
                     <option value="">Select a profile</option>
                     {(Array.isArray(profiles) ? profiles : []).map(profile => (
@@ -128,10 +210,11 @@ export default function CreateTutorAvailability() {
                       </option>
                     ))}
                   </select>
+                  {errors.tutor_profile_id && <div className="text-danger mt-1">{errors.tutor_profile_id}</div>}
                 </div>
                 <div className="col-md-6">
                   <label className="fw-semibold mb-2">
-                    <AccessTimeIcon className="me-2 text-primary" /> Start Time
+                    <AccessTimeIcon className="me-2 text-primary" /> Start Time <span style={{color:'red'}}>*</span>
                   </label>
                   <input
                     type="datetime-local"
@@ -140,11 +223,13 @@ export default function CreateTutorAvailability() {
                     onChange={handleChange}
                     required
                     className="form-control form-control-lg"
+                    style={errors.start_time ? {borderColor:'red'} : {}}
                   />
+                  {errors.start_time && <div className="text-danger mt-1">{errors.start_time}</div>}
                 </div>
                 <div className="col-md-6">
                   <label className="fw-semibold mb-2">
-                    <AccessTimeIcon className="me-2 text-primary" /> End Time
+                    <AccessTimeIcon className="me-2 text-primary" /> End Time <span style={{color:'red'}}>*</span>
                   </label>
                   <input
                     type="datetime-local"
@@ -153,11 +238,13 @@ export default function CreateTutorAvailability() {
                     onChange={handleChange}
                     required
                     className="form-control form-control-lg"
+                    style={errors.end_time ? {borderColor:'red'} : {}}
                   />
+                  {errors.end_time && <div className="text-danger mt-1">{errors.end_time}</div>}
                 </div>
                 <div className="col-md-6">
                   <label className="fw-semibold mb-2">
-                    <SubjectIcon className="me-2 text-primary" /> Subject
+                    <SubjectIcon className="me-2 text-primary" /> Subject <span style={{color:'red'}}>*</span>
                   </label>
                   <input
                     type="text"
@@ -167,11 +254,13 @@ export default function CreateTutorAvailability() {
                     placeholder="e.g. Mathematics"
                     required
                     className="form-control form-control-lg"
+                    style={errors.subject ? {borderColor:'red'} : {}}
                   />
+                  {errors.subject && <div className="text-danger mt-1">{errors.subject}</div>}
                 </div>
                 <div className="col-md-6">
                   <label className="fw-semibold mb-2">
-                    <SchoolIcon className="me-2 text-primary" /> Class Level
+                    <SchoolIcon className="me-2 text-primary" /> Class Level <span style={{color:'red'}}>*</span>
                   </label>
                   <input
                     type="text"
@@ -181,7 +270,9 @@ export default function CreateTutorAvailability() {
                     placeholder="e.g. High School"
                     required
                     className="form-control form-control-lg"
+                    style={errors.class_level ? {borderColor:'red'} : {}}
                   />
+                  {errors.class_level && <div className="text-danger mt-1">{errors.class_level}</div>}
                 </div>
                 <div className="col-md-6">
                   <label className="fw-semibold mb-2">
@@ -193,7 +284,7 @@ export default function CreateTutorAvailability() {
                     value={form.price_override}
                     onChange={handleChange}
                     min={0}
-                    placeholder="e.g. 55"
+                    placeholder="e.g. 55 (Leave blank to use profile rate)"
                     className="form-control form-control-lg"
                   />
                 </div>
@@ -208,18 +299,8 @@ export default function CreateTutorAvailability() {
                     className="form-control form-control-lg"
                   />
                 </div> */}
-                <div className="col-md-6">
-                  <label className="fw-semibold mb-2">Meeting ID</label>
-                  <input
-                    type="text"
-                    name="meeting_id"
-                    value={form.meeting_id}
-                    onChange={handleChange}
-                    placeholder="123-456-7890"
-                    className="form-control form-control-lg"
-                  />
-                </div>
-                <div className="col-md-6">
+                {/* Meeting ID is now generated automatically and not shown to the user */}
+                {/* <div className="col-md-6">
                   <label className="fw-semibold mb-2">Meeting Password</label>
                   <input
                     type="text"
@@ -229,7 +310,7 @@ export default function CreateTutorAvailability() {
                     placeholder="CONNECT123"
                     className="form-control form-control-lg"
                   />
-                </div>
+                </div> */}
                 <div className="col-12 d-flex justify-content-center mt-3">
                   <button
                     type="submit"
@@ -250,6 +331,7 @@ export default function CreateTutorAvailability() {
         </div>
       </div>
     </div>
+    </>
   );
 };
 

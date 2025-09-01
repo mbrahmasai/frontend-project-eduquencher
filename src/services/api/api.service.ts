@@ -1527,6 +1527,10 @@ async processUpload(formData: FormData, token: string) {
     }, token);
   }
 
+  async gettutorReviews(tutorId: string, token: string) {
+    const endpoint = API_ENDPOINTS.reviews.gettutorReviews.replace(':tutor_id', tutorId);
+    return this.request(endpoint, {}, token);
+  }
 
   async getPaymentHistory(token: string, page = 1, limit = 20) {
     return this.request(

@@ -221,6 +221,7 @@ export interface ApiEndpoints {
   };
   reviews:{
     createReview: '/user/booking/reviews', // POST
+    gettutorReviews: string; // GET
   };
     payment: {
     history: string;
@@ -539,6 +540,7 @@ export const API_ENDPOINTS: ApiEndpoints = {
 
   reviews: {
     createReview: '/user/booking/reviews', // POST
+    gettutorReviews: '/user/booking/reviews/:tutor_id', // GET
   },
 
   payment: {

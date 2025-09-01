@@ -1,4 +1,6 @@
 import React from "react";
+import { all_routes } from "../../../router/all_routes";
+import { useNavigate } from "react-router-dom";
 
 interface MeetingDetails {
   platform: string;
@@ -39,7 +41,11 @@ interface GroupDetailsProps {
 }
 
 const GroupDetails: React.FC<GroupDetailsProps> = ({ session }) => {
+  const navigate = useNavigate();
   const { total_amount, currency, cost_breakdown, session_details } = session;
+    const handleClick = () => {
+      navigate(all_routes.getmylearnerbookings);
+    }
   return (
     <div className="row">
       {/* Left Side: Session Details & Payment Info */}
@@ -79,6 +85,8 @@ const GroupDetails: React.FC<GroupDetailsProps> = ({ session }) => {
           </tbody>
         </table>
       </div>
+      <button className="btn btn-primary mt-4" onClick={() => handleClick()}>Go to sessions</button>
+
     </div>
   );
 };

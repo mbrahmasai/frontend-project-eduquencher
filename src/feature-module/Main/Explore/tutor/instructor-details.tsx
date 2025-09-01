@@ -29,6 +29,8 @@ const InstructorDetails = () => {
   const [creditsToUse, setCreditsToUse] = useState(0);
   const [costLoading, setCostLoading] = useState(false);
   const [costError, setCostError] = useState("");
+  const [showNotesModal, setShowNotesModal] = useState(false);
+  const [notesInput, setNotesInput] = useState("");
 
   const tutorId = id || location.state?.tutor_id || location.state?.user_id;
 
@@ -69,7 +71,7 @@ const InstructorDetails = () => {
         // Filter slots where is_booked === false
         const slots = (res.data?.availability || res.availability || [])
           .filter((slot: any) => slot.is_booked === false 
-          && slot.meetingdetails != null
+          // && slot.meetingdetails != null
         );
         setFilteredAvailability(slots);
       } catch (err) { }
@@ -80,17 +82,17 @@ const InstructorDetails = () => {
   const fetchCostBreakdown = async (slotIdx: number, couponCode = coupon, credits = creditsToUse) => {
     if (!filteredAvailability || !Array.isArray(filteredAvailability) || slotIdx == null || !idToken) return;
     const slot = filteredAvailability[slotIdx];
+    console.log('slot', slot);
     setCostLoading(true);
     setCostError("");
     try {
-      console.log("Calculating cost for slot:", slot);
       const res = await apiService.calculateLearnerBookingCost({
         availabilitySlotId: slot.id || slot.availability_slot_id,
-        tutorProfileId: tutor?.profile?.id || tutor?.profile?.tutor_profile_id,
+        tutorProfileId: slot?.tutor_profile?.id,
         startTime: slot.start_time,
         endTime: slot.end_time,
         subject: "Mathematics", // or use selected subject
-        notes: "Need help with calculus", // or use user input
+        notes: notesInput || "Need help with calculus", // use notes from modal
         selectedDuration: slot.duration || 60,
         useCredits: credits > 0,
         creditsToUse: credits,
@@ -154,6 +156,7 @@ const InstructorDetails = () => {
     }
     setBookError("");
     const selectedSlot = availability.availability[selectedSlotIdx];
+    console.log('selected slot', selectedSlot);
     try {
       // 1. Call backend to create PaymentIntent for this booking
       const res = await apiService.createOneOnOneSessionPaymentIntent({
@@ -161,9 +164,9 @@ const InstructorDetails = () => {
         tutorProfileId: tutor?.profile?.id || tutor?.profile?.tutor_profile_id,
         startTime: selectedSlot.start_time,
         endTime: selectedSlot.end_time,
-        subject: "Mathematics", // or use selected subject
-        notes: "Need help with calculus", // or use user input
-        amount: costDetails?.cost_breakdown?.total_amount || selectedSlot.price_override || tutor?.profile?.hourly_rate,
+        subject: selectedSlot.subject || "anonymous", // or use selected subject
+        notes: notesInput || "Need help with calculus", // use notes from modal
+        amount: costDetails?.cost_breakdown?.total_amount || selectedSlot.price_override || selectedSlot?.tutor_profile?.hourly_rate,
         selectedDuration: selectedSlot.duration || 60,
       }, idToken || '');
 
@@ -278,9 +281,9 @@ const InstructorDetails = () => {
                           <div>
                             <h6 className="mb-1">{edu}</h6>
                           </div>
-                          <p className="fs-16">
+                          {/* <p className="fs-16">
                             International University - (2004 - 2010)
-                          </p>
+                          </p> */}
                         </div>
                       ))
                     ) : (
@@ -620,6 +623,7 @@ const InstructorDetails = () => {
                               onClick={() => {
                                 setSelectedSlotIdx(idx);
                                 setBookError("");
+                                setShowNotesModal(true);
                               }}
                             >
                               <span style={{ fontSize: '1rem', color: '#222', fontWeight: 700, marginBottom: 2 }}>{dateLabel} | {startTime} - {endTime}</span>
@@ -635,6 +639,33 @@ const InstructorDetails = () => {
                     )}
                   </div>
 
+                  {/* Notes Modal */}
+                  {showNotesModal && (
+                    <div className="modal fade show" style={{ display: 'block', background: 'rgba(0,0,0,0.3)' }} tabIndex={-1}>
+                      <div className="modal-dialog modal-dialog-centered">
+                        <div className="modal-content">
+                          <div className="modal-header">
+                            <h5 className="modal-title">Add Notes for Tutor</h5>
+                            <button type="button" className="btn-close" onClick={() => setShowNotesModal(false)}></button>
+                          </div>
+                          <div className="modal-body">
+                            <textarea
+                              className="form-control"
+                              rows={4}
+                              placeholder="Describe what you need help with..."
+                              value={notesInput}
+                              onChange={e => setNotesInput(e.target.value)}
+                            />
+                          </div>
+                          <div className="modal-footer">
+                            <button type="button" className="btn btn-primary" onClick={() => setShowNotesModal(false)}>
+                              Save Notes
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
               <div className="card mb-3" style={{maxWidth: 400, margin: '0 auto', boxShadow: '0 2px 12px #0001'}}>

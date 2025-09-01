@@ -42,12 +42,12 @@ const PaymentSuccessPage: React.FC = () => {
       {paymentType === "group" && (
         <GroupDetails session={session} />
       )}
-      {paymentType === "subscription" ? (
+      {/* {paymentType === "subscription" ? (
         // <button className="btn btn-primary mt-4" onClick={() => navigate("/")}>Go to Home</button>
         null
       ) : (
         <button className="btn btn-primary mt-4" onClick={() => navigate("/")}>Go to Home</button>
-      )}
+      )} */}
     </div>
   );
 };
