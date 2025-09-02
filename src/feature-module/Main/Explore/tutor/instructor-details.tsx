@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from "react";
+// import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import Breadcrumb from "../../../../core/common/Breadcrumb/breadcrumb";
 import ImageWithBasePath from "../../../../core/common/imageWithBasePath";
 import { Link, useParams, useLocation, useNavigate } from "react-router-dom";
@@ -8,6 +9,11 @@ import apiService from "../../../../services/api/api.service";
 import { useAuth } from "../../../../context/AuthContext";
 
 const InstructorDetails = () => {
+  // Additional tutor info states
+  const [comprehensiveProfile, setComprehensiveProfile] = useState<any>(null);
+  const [expertise, setExpertise] = useState<any>(null);
+  const [education, setEducation] = useState<any>(null);
+  const [reviews, setReviews] = useState<any>({});
   const route = all_routes;
 
   const { id } = useParams();
@@ -31,25 +37,41 @@ const InstructorDetails = () => {
   const [costError, setCostError] = useState("");
   const [showNotesModal, setShowNotesModal] = useState(false);
   const [notesInput, setNotesInput] = useState("");
+  const [expanded, setExpanded] = React.useState(false);
 
-  const tutorId = id || location.state?.tutor_id || location.state?.user_id;
+  const tutorId = useMemo(() => id || location.state?.tutor_id || location.state?.user_id, [id, location.state]);
 
   useEffect(() => {
-    const fetchTutor = async () => {
+    const fetchAllTutorInfo = async () => {
       if (!tutorId || !idToken) return;
       setLoading(true);
       setError("");
       try {
-        const res = await apiService.getBasicTutorProfile(tutorId, idToken);
-        console.log("Tutor Profile:", res);
-        setTutor(res.data || res);
+        // Basic profile
+        const basicRes = await apiService.getBasicTutorProfile(tutorId, idToken);
+        setTutor(basicRes.data || basicRes);
+        // Comprehensive profile
+        const compRes = await apiService.getComprehensiveTutorProfile(tutorId, idToken);
+        setComprehensiveProfile(compRes.data || compRes);
+        // Expertise
+        const expRes = await apiService.getTutorExpertise(tutorId, idToken);
+        console.log('Expertise Response:', expRes);
+        setExpertise(expRes.data || expRes);
+        // Education
+        const eduRes = await apiService.getTutorEducation(tutorId, idToken);
+        console.log('Education Response:', eduRes);
+        setEducation(eduRes.data || eduRes);
+        // Reviews
+        const revRes = await apiService.getTutorReviews(tutorId, {} , idToken);
+        console.log('Reviews Response:', revRes);
+        setReviews(revRes.data || revRes || {});
       } catch (err) {
         setError("Failed to load instructor details.");
       } finally {
         setLoading(false);
       }
     };
-    fetchTutor();
+    fetchAllTutorInfo();
   }, [tutorId, idToken]);
 
   useEffect(() => {
@@ -155,7 +177,7 @@ const InstructorDetails = () => {
       return;
     }
     setBookError("");
-    const selectedSlot = availability.availability[selectedSlotIdx];
+    const selectedSlot = filteredAvailability[selectedSlotIdx];
     console.log('selected slot', selectedSlot);
     try {
       // 1. Call backend to create PaymentIntent for this booking
@@ -194,8 +216,13 @@ const InstructorDetails = () => {
   };
 
   return (
+      
     <>
+    {/* Comprehensive Profile */}
+
+
       {/* <Breadcrumb title="Instructor Details" /> */}
+      
 
       <div className="instructor-detail-content">
         <div className="container">
@@ -203,73 +230,82 @@ const InstructorDetails = () => {
             <div className="col-lg-8">
               <div className="card bg-light mb-4">
                 <div className="card-body instructor-details">
-                  <div className="instructor-img">
-                    <Link to="#">
-                      <img
-                        src={tutor?.profile?.photo_url || "/assets/img/user/Avatar.jpg"}
-                        alt="Instructor"
-                        className="img-fluid rounded shadow-sm"
-                      />
-                    </Link>
-                    {/* <Link to="#" className="btn heart">
-                      <i className="isax isax-heart5 text-danger" />
-                    </Link> */}
-                  </div>
-                  <div className="flex-fill">
-                    <div className="pb-3 border-bottom mb-3">
-                      <div className="d-flex align-items-center justify-content-between mb-1">
-                        <h6 className="fw-bold">
-                          <Link to="#">{tutor?.profile?.display_name || tutor?.profile?.title}</Link>
-                        </h6>
+                  <div className="row justify-content-between align-items-center">
+                    <div className="col-md-6 align-items-center border-end">
+                      <div className="d-flex justify-content-center align-items-center mb-3" style={{width: '100%'}}>
+                        <img
+                          src={tutor?.profile?.avatar || "/assets/img/user/Avatar.jpg"}
+                          alt="Instructor"
+                          className="img-fluid rounded-circle border"
+                          style={{maxWidth:100, boxShadow:'0 2px 8px #0002'}}
+                        />
                       </div>
-                      <div className="d-flex align-items-center mb-1">
-                        <Link to="#" className="fs-14 me-2">
-                          {tutor?.profile?.specialization?.join(", ")}
-                        </Link>
-                        <span className="me-2">
-                          <i className="fa-solid fa-star text-warning" />
-                        </span>
-                        <span className="fs-14">{parseFloat(tutor?.profile?.avg_rating || 0).toFixed(1)} ({tutor?.profile?.total_reviews} Reviews)</span>
+                      {/* <div className="fw-bold fs-4 mb-1">{comprehensiveProfile?.display_name || comprehensiveProfile?.title || ""}</div> */}
+                      <div className="text-muted mb-2">Profile title: {comprehensiveProfile?.title || ""}</div>
+                      <div className="mb-2">
+                        Status: <span className={`badge px-3 py-2 ${comprehensiveProfile?.is_verified ? 'bg-success' : 'bg-success'}`}>{comprehensiveProfile?.is_verified ? "Verified" : "Verified"}</span>
                       </div>
-                      <div>
-                        <p>{tutor?.profile?.bio}</p>
+                      {comprehensiveProfile?.verification_date && (
+                        <div className="mb-2 text-muted" style={{fontSize:'0.95rem'}}>
+                          <i className="fa fa-calendar-check me-1" />Verified on: {new Date(comprehensiveProfile.verification_date).toLocaleDateString()}
+                        </div>
+                      )}
+                      <div className="mb-2">
+                        <span className="me-2"><i className="fa fa-globe" /> {comprehensiveProfile?.timezone || ""}</span>
                       </div>
-                      <div>
-                        <h3>{tutor?.profile?.hourly_rate}</h3>
-                      </div>
-                      <div>
-                        <h4>{tutor?.profile?.currency}/hr</h4>
+                      <div className="mb-2">
+                        <span className="me-2"><i className="fa fa-language" /> {Array.isArray(comprehensiveProfile?.languages) ? comprehensiveProfile.languages.map((lang:string,idx:number)=>(<span key={idx} className="badge bg-primary text-white mx-1">{lang}</span>)) : comprehensiveProfile?.languages || ""}</span>
                       </div>
                     </div>
-                    {/* <div className="d-flex align-items-center justify-content-between flex-wrap">
-                      <div className="d-flex align-items-center counts-details">
-                        <span className="d-flex align-items-center me-4">
-                          <span className="d-flex align-items-center">
-                            <i className="isax isax-book-saved5 fs-16 text-secondary me-2" />
+                    <div className="col-md-6">
+                      <div className="pb-3 border-bottom mb-3">
+                        <div className="d-flex align-items-center justify-content-between mb-1">
+                          <h6 className="fw-bold">
+                            <Link to="#">{comprehensiveProfile?.display_name || comprehensiveProfile?.title || "Instructor"}</Link>
+                          </h6>
+                        </div>
+                        <div className="d-flex align-items-center mb-1">
+                          <span className="fs-14 me-2">
+                            {Array.isArray(comprehensiveProfile?.specialization) && comprehensiveProfile?.specialization.length > 0
+                              ? comprehensiveProfile.specialization.join(", ")
+                              : ""}
                           </span>
-                          {tutor?.profile?.total_sessions}+ Lesson
-                        </span>
-                        <span className="d-flex align-items-center">
-                          <span className="d-flex align-items-center">
-                            <i className="isax isax-profile-2user5 fs-16 text-secondary me-2" />
+                          <span className="me-2">
+                            <i className="fa-solid fa-star text-warning" />
                           </span>
-                          {tutor?.profile?.total_hours_taught}hr
-                        </span>
+                          <span className="fs-14">{parseFloat(comprehensiveProfile?.avg_rating || 0).toFixed(1)} ({comprehensiveProfile?.total_reviews || 0} Reviews)</span>
+                        </div>
+                        {/* <div>
+                          <p>{comprehensiveProfile?.bio || "No bio provided."}</p>
+                        </div> */}
+                        <div>
+                          <h3>{comprehensiveProfile?.hourly_rate || "-"}</h3>
+                        </div>
+                        <div>
+                          <h4>{comprehensiveProfile?.currency ? `${comprehensiveProfile?.currency}/hr` : ""}</h4>
+                        </div>
                       </div>
-                    </div> */}
+                      <div className="d-flex align-items-center justify-content-between flex-wrap">
+                        <div className="d-flex align-items-center counts-details">
+                          <span className="d-flex align-items-center me-4">
+                            <span className="d-flex align-items-center">
+                              <i className="isax isax-book-saved5 fs-16 text-secondary me-2" />
+                            </span>
+                            {comprehensiveProfile?.total_sessions || 0}+ Lesson
+                          </span>
+                          <span className="d-flex align-items-center">
+                            <span className="d-flex align-items-center">
+                              <i className="isax isax-profile-2user5 fs-16 text-secondary me-2" />
+                            </span>
+                            {comprehensiveProfile?.total_hours_taught || 0} hr
+                          </span>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
               <div className="card">
-                <div className="card-body">
-                  <h5 className="mb-3">About Me</h5>
-                  <p className="mb-3">
-                    {tutor?.profile?.bio || "No additional information available."}
-                  </p>
-                  <Link to="#" className="read-more-btn">
-                    Read More
-                  </Link>
-                </div>
               </div>
               <div className="card">
                 <div className="card-body">
@@ -296,274 +332,231 @@ const InstructorDetails = () => {
                   </div>
                 </div>
               </div>
-              {/* <div className="card">
-                <div className="card-body">
-                  <h5 className="mb-3">Experience</h5>
-                  <div className="d-flex align-items-center mb-4">
-                    <span className="bg-light border avatar avatar-lg text-gray-9 flex-shrink-0 me-3">
-                      <i className="isax isax-briefcase" />
-                    </span>
-                    <div>
-                      <h6 className="mb-1">
-                        Web Design &amp; Development Team Leader
-                      </h6>
-                      <p>Creative Agency - (2013 - 2016)</p>
-                    </div>
+
+
+    {/* {comprehensiveProfile && ( */}
+    {comprehensiveProfile && (
+      <>
+        {/* Profile Card */}
+        {/* <div className="card mb-3">
+          <div className="card-body text-center">
+            <img
+              src={comprehensiveProfile.photo_url || "/assets/img/user/Avatar.jpg"}
+              alt="Instructor"
+              className="img-fluid rounded-circle border mb-2"
+              style={{maxWidth:100, boxShadow:'0 2px 8px #0002'}}
+            />
+            <div className="fw-bold fs-4 mb-1">{comprehensiveProfile.display_name || comprehensiveProfile.title}</div>
+            <div className="text-muted mb-2">{comprehensiveProfile.title}</div>
+            <div className="mb-2">
+              <span className={`badge px-3 py-2 ${comprehensiveProfile.is_verified ? 'bg-success' : 'bg-secondary'}`}>{comprehensiveProfile.is_verified ? "Verified" : "Not Verified"}</span>
+            </div>
+            {comprehensiveProfile.verification_date && (
+              <div className="mb-2 text-muted" style={{fontSize:'0.95rem'}}>
+                <i className="fa fa-calendar-check me-1" />Verified on: {new Date(comprehensiveProfile.verification_date).toLocaleDateString()}
+              </div>
+            )}
+            <div className="mb-2">
+              <span className="me-2"><i className="fa fa-globe" /> {comprehensiveProfile.timezone}</span>
+            </div>
+            <div className="mb-2">
+              <span className="me-2"><i className="fa fa-language" /> {Array.isArray(comprehensiveProfile.languages) ? comprehensiveProfile.languages.map((lang:string,idx:number)=>(<span key={idx} className="badge bg-info text-dark mx-1">{lang}</span>)) : comprehensiveProfile.languages}</span>
+            </div>
+          </div>
+        </div> */}
+        {/* About Card */}
+        <div className="card mb-3">
+          <div className="card-body">
+            <h5 className="mb-3"><i className="fa fa-user me-2" />About</h5>
+            {(() => {
+              const bio = comprehensiveProfile.bio || "No bio provided.";
+              const maxLen = 180;
+              const isLong = bio.length > maxLen;
+              return (
+                <>
+                  <div className="mb-2">
+                    <strong>Bio:</strong> <span className="text-muted">{isLong && !expanded ? bio.slice(0, maxLen) + "..." : bio}</span>
                   </div>
-                  <div className="d-flex align-items-center">
-                    <span className="bg-light border avatar avatar-lg text-gray-9 flex-shrink-0 me-3">
-                      <i className="isax isax-briefcase" />
-                    </span>
-                    <div>
-                      <h6 className="mb-1">Project Manager</h6>
-                      <p>CJobcy Technology Pvt.Ltd - (Present)</p>
-                    </div>
-                  </div>
-                </div>
-              </div> */}
-              {/* <div className="card border-0">
-                <div className="card-body p-0">
-                  <h5 className="mb-3">Courses</h5>
-                  <Slider {...instructorDetailsSlider} className="course-carousal">
-                    <div>
-                      <div className="course-item course-item-three mx-2 mb-0">
-                        <div className="course-carousal-img position-relative overflow-hidden rounded-3 mb-3">
-                          <Link to={route.courseDetails}>
-                            <ImageWithBasePath
-                              className="img-fluid rounded-3"
-                              src="./assets/img/course/course-02.jpg"
-                              alt="img"
-                            />
-                          </Link>
-                          <div className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-2">
-                            <Link className="like" to="#">
-                              <i className="isax isax-heart color-active" />
-                            </Link>
-                          </div>
-                        </div>
-                        <div className="d-flex flex-wrap align-items-center justify-content-between">
-                          <div className="d-flex align-items-center">
-                            <div className="avatar avatar-sm rounded-circle">
-                              <ImageWithBasePath
-                                className="img-fluid rounded-circle object-fit-cover"
-                                src="./assets/img/avatar/avatar2.jpg"
-                                alt="img"
-                              />
-                            </div>
-                            <p className="ms-2">
-                              <Link to={route.instructorDetails}>Ana Reyes</Link>
-                            </p>
-                          </div>
-                          <span className="tag-btn">Wordpress</span>
-                        </div>
-                        <h5 className="mt-3 mb-2 text-truncate line-clamb-2">
-                          <Link to={route.courseDetails}>
-                            Wordpress for Beginners - Master Wordpress Quickly
-                          </Link>
-                        </h5>
-                        <div className="d-flex align-items-center">
-                          <i className="ti ti-star-filled text-warning" />
-                          <p className="ms-2">4.4 (160 Reviews)</p>
-                        </div>
-                        <div className="d-flex justify-content-between mt-3 align-items-center">
-                          <h6 className="fs-16 text-secondary">$140</h6>
-                          <Link
-                            to={route.courseGrid}
-                            className="btn view-course-btn"
-                          >
-                            View Course
-                            <i className="fs-8 fas fa-angle-right ms-2" />
-                          </Link>
-                        </div>
-                      </div>
-                    </div>
-                    <div>
-                      <div className="course-item course-item-three mx-2 mb-0">
-                        <div className="course-carousal-img position-relative overflow-hidden rounded-3 mb-3">
-                          <Link to={route.courseDetails}>
-                            <ImageWithBasePath
-                              className="img-fluid rounded-3"
-                              src="./assets/img/course/course-03.jpg"
-                              alt="img"
-                            />
-                          </Link>
-                          <div className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-2">
-                            <Link className="like" to="#">
-                              <i className="isax isax-heart color-active" />
-                            </Link>
-                          </div>
-                        </div>
-                        <div className="d-flex flex-wrap align-items-center justify-content-between">
-                          <div className="d-flex align-items-center">
-                            <div className="avatar avatar-sm rounded-circle">
-                              <ImageWithBasePath
-                                className="img-fluid rounded-circle object-fit-cover"
-                                src="./assets/img/avatar/avatar3.jpg"
-                                alt="img"
-                              />
-                            </div>
-                            <p className="ms-2">
-                              <Link to={route.instructorDetails}>
-                                Andrew Pirtle
-                              </Link>
-                            </p>
-                          </div>
-                          <span className="tag-btn">Design</span>
-                        </div>
-                        <h5 className="mt-3 mb-2 text-truncate line-clamb-2">
-                          <Link to={route.courseDetails}>
-                            Sketch from A to Z (2024): Become an app designer
-                          </Link>
-                        </h5>
-                        <div className="d-flex align-items-center">
-                          <i className="ti ti-star-filled text-warning" />
-                          <p className="ms-2">4.6 (170 Reviews)</p>
-                        </div>
-                        <div className="d-flex justify-content-between mt-3 align-items-center">
-                          <h6 className="fs-16 text-secondary">$160</h6>
-                          <Link
-                            to={route.courseGrid}
-                            className="btn view-course-btn"
-                          >
-                            View Course
-                            <i className="fs-8 fas fa-angle-right ms-2" />
-                          </Link>
-                        </div>
-                      </div>
-                    </div>
-                    <div>
-                      <div className="course-item course-item-three mx-2 mb-0">
-                        <div className="course-carousal-img position-relative overflow-hidden rounded-3 mb-3">
-                          <Link to={route.courseDetails}>
-                            <ImageWithBasePath
-                              className="img-fluid rounded-3"
-                              src="./assets/img/course/course-04.jpg"
-                              alt="img"
-                            />
-                          </Link>
-                          <div className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-2">
-                            <Link className="like" to="#">
-                              <i className="isax isax-heart color-active" />
-                            </Link>
-                          </div>
-                        </div>
-                        <div className="d-flex flex-wrap align-items-center justify-content-between">
-                          <div className="d-flex align-items-center">
-                            <div className="avatar avatar-sm rounded-circle">
-                              <ImageWithBasePath
-                                className="img-fluid rounded-circle object-fit-cover"
-                                src="./assets/img/avatar/avatar4.jpg"
-                                alt="img"
-                              />
-                            </div>
-                            <p className="ms-2">
-                              <Link to={route.instructorDetails}>Christy</Link>
-                            </p>
-                          </div>
-                          <span className="tag-btn">Programming</span>
-                        </div>
-                        <h5 className="mt-3 mb-2">
-                          <Link
-                            to={route.courseDetails}
-                            className=" text-truncate line-clamb-2"
-                          >
-                            Build Responsive Real World Websites with Crash
-                            Course
-                          </Link>
-                        </h5>
-                        <div className="d-flex align-items-center">
-                          <i className="ti ti-star-filled text-warning" />
-                          <p className="ms-2">4.2 (220 Reviews)</p>
-                        </div>
-                        <div className="d-flex justify-content-between mt-3 align-items-center">
-                          <h6 className="fs-16 text-secondary">$200</h6>
-                          <Link
-                            to={route.courseGrid}
-                            className="btn view-course-btn"
-                          >
-                            View Course
-                            <i className="fs-8 fas fa-angle-right ms-2" />
-                          </Link>
-                        </div>
-                      </div>
-                    </div>
-                  </Slider>
-                </div>
-              </div> */}
+                  {isLong && (
+                    <button
+                      type="button"
+                      className="btn btn-link p-0 read-more-btn"
+                      style={{fontWeight:600, fontSize:'1rem'}}
+                      onClick={() => setExpanded(e => !e)}
+                    >
+                      {expanded ? "Show Less" : "Read More"}
+                    </button>
+                  )}
+                </>
+              );
+            })()}
+            {comprehensiveProfile.teaching_philosophy && (
+              <div className="mb-2"><strong>Teaching Philosophy:</strong> <span className="text-muted">{comprehensiveProfile.teaching_philosophy}</span></div>
+            )}
+          </div>
+        </div>
+        {/* Experience & Rates Card */}
+        <div className="card mb-3">
+          <div className="card-body">
+            <h5 className="mb-3"><i className="fa fa-briefcase me-2" />Experience & Rates</h5>
+            <div className="row mb-2">
+              <div className="col-6"><strong>Experience:</strong> <span className="text-muted">{comprehensiveProfile.experience_years} years</span></div>
+              <div className="col-6"><strong>Hourly Rate:</strong> <span className="text-muted">{comprehensiveProfile.hourly_rate} {comprehensiveProfile.currency}/hr</span></div>
+            </div>
+          </div>
+        </div>
+        {/* Stats Card */}
+        <div className="card mb-3">
+          <div className="card-body">
+            <h5 className="mb-3"><i className="fa fa-chart-bar me-2" />Stats</h5>
+            <div className="row mb-2">
+              <div className="col-6"><strong>Total Sessions:</strong> <span className="text-muted">{comprehensiveProfile.total_sessions}</span></div>
+              <div className="col-6"><strong>Total Hours Taught:</strong> <span className="text-muted">{comprehensiveProfile.total_hours_taught}</span></div>
+            </div>
+            <div className="row mb-2 align-items-center">
+              <div className="col-6">
+                <strong>Average Rating:</strong>
+                <span className="ms-2 text-warning">
+                  {Array.from({length: Math.round(parseFloat(comprehensiveProfile.avg_rating || 0))}).map((_,i)=>(<i key={i} className="fa fa-star" />))}
+                  <span className="ms-1">{parseFloat(comprehensiveProfile.avg_rating || 0).toFixed(1)}</span>
+                </span>
+                <span className="ms-2 text-muted">({comprehensiveProfile.total_reviews} Reviews)</span>
+              </div>
+              <div className="col-6">
+                <strong>Buffer Time:</strong> <span className="text-muted" title="Time between sessions">{comprehensiveProfile.buffer_time_minutes} min</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        {/* Booking Policies Card */}
+        <div className="card mb-3">
+          <div className="card-body">
+            <h5 className="mb-3"><i className="fa fa-calendar-alt me-2" />Booking Policies</h5>
+            <div className="row mb-2">
+              <div className="col-6"><strong>Advance Booking:</strong> <span className="text-muted">up to {comprehensiveProfile.advance_booking_days} days</span></div>
+              <div className="col-6"><strong>Cancellation Policy:</strong> <span className="text-muted">{comprehensiveProfile.cancellation_hours} hrs before</span></div>
+            </div>
+            <div className="row mb-2">
+              <div className="col-6"><strong>Reschedule Policy:</strong> <span className="text-muted">{comprehensiveProfile.reschedule_hours} hrs before</span></div>
+            </div>
+          </div>
+        </div>
+        {/* Teaching Stats Card */}
+        {comprehensiveProfile.teaching_stats && (
+          <div className="card mb-3">
+            <div className="card-body">
+              <h5 className="mb-3"><i className="fa fa-chalkboard-teacher me-2" />Teaching Stats</h5>
+              <div className="d-flex flex-wrap gap-3 mt-1">
+                <span className="badge bg-primary">Bookings: {comprehensiveProfile.teaching_stats.total_bookings}</span>
+                <span className="badge bg-primary">Hours: {comprehensiveProfile.teaching_stats.total_hours}</span>
+                <span className="badge bg-primary">Avg Rating: {comprehensiveProfile.teaching_stats.avg_session_rating}</span>
+              </div>
+            </div>
+          </div>
+        )}
+      </>
+    )}
+            {/* Expertise */}
+      <div className="card mb-3">
+        <div className="card-body">
+          <h5 className="mb-3">Expertise</h5>
+          {expertise?.specialization?.length > 0 ? (
+            <div>
+              {expertise.specialization.map((exp: string, idx: number) => (
+                <span key={idx} className="badge bg-info me-2 mb-2">{exp}</span>
+              ))}
+            </div>
+          ) : (
+            <div className="text-muted d-flex align-items-center">
+              <i className="fa fa-lightbulb me-2" />
+              No expertise info available.
+            </div>
+          )}
+          <div className="mt-2">
+            <strong>Languages:</strong>{" "}
+            {expertise?.languages?.map((lang: string, idx: number) => (
+              <span key={idx} className="badge bg-secondary me-1">{lang}</span>
+            ))}
+          </div>
+          {expertise?.experience_years > 0 && (
+            <div className="mt-2">
+              <strong>Experience:</strong> {expertise.experience_years} years
+            </div>
+          )}
+          {expertise?.teaching_philosophy && expertise.teaching_philosophy.trim() && (
+            <div className="mt-2">
+              <strong>Teaching Philosophy:</strong> {expertise.teaching_philosophy}
+            </div>
+          )}
+        </div>
+      </div>
+      {/* Education */}
+      <div className="card mb-3">
+        <div className="card-body">
+          <h5 className="mb-3">Education & Certifications</h5>
+          {education?.education?.length > 0 && education.education[0] !== "no" ? (
+            <div className="mb-2">
+              <strong>Education:</strong>{" "}
+              {education.education.map((edu: string, idx: number) => (
+                <span key={idx} className="badge bg-info me-1">{edu}</span>
+              ))}
+            </div>
+          ) : (
+            <div className="text-muted d-flex align-items-center">
+              <i className="fa fa-graduation-cap me-2" />
+              No education info available.
+            </div>
+          )}
+          {education?.certifications?.length > 0 && education.certifications[0] !== "no" && (
+            <div className="mb-2">
+              <strong>Certifications:</strong>{" "}
+              {education.certifications.map((cert: string, idx: number) => (
+                <span key={idx} className="badge bg-success me-1">{cert}</span>
+              ))}
+            </div>
+          )}
+          {/* <div className="mb-2">
+            <span className={`badge px-3 py-2 ${education?.is_verified ? 'bg-success' : 'bg-secondary'}`}>
+              {education?.is_verified ? "Verified" : education?.verification_status || "Not Verified"}
+            </span>
+            {education?.verification_date && (
+              <span className="ms-2 text-muted" style={{fontSize:'0.95rem'}}>
+                <i className="fa fa-calendar-check me-1" />Verified on: {new Date(education.verification_date).toLocaleDateString()}
+              </span>
+            )}
+          </div> */}
+        </div>
+      </div>
+      {/* Reviews */}
+      <div className="card mb-3">
+        <div className="card-body">
+          <h5 className="mb-3">Reviews</h5>
+          {reviews?.reviews?.length > 0 ? (
+            reviews.reviews.map((rev: any, idx: number) => (
+              <div key={idx} className="mb-2">
+                <strong>{rev.reviewer_name || 'Anonymous'}:</strong> {rev.comment}
+                <span className="ms-2 text-warning">{rev.rating} <i className="fa fa-star" /></span>
+              </div>
+            ))
+          ) : (
+            <div className="text-muted d-flex align-items-center">
+              <i className="fa fa-comment-dots me-2" />
+              No reviews yet.
+            </div>
+          )}
+          <div className="mt-2">
+            <strong>Overall:</strong>{" "}
+            <span className="text-warning">
+              {Array.from({length: Math.round(reviews?.overall_stats?.average_rating || 0)}).map((_,i)=>(<i key={i} className="fa fa-star" />))}
+              <span className="ms-1">{reviews?.overall_stats?.average_rating?.toFixed(1) || '0.0'}</span>
+            </span>
+            <span className="ms-2 text-muted">({reviews?.overall_stats?.total_reviews || 0} Reviews)</span>
+          </div>
+        </div>
+      </div>
+
             </div>
             <div className="col-lg-4">
-              <div className="card">
-                {/* <div className="card-body">
-                  <h5 className="mb-3">Certifications</h5>
-                  <div className="d-flex align-items-center">
-                    <div className="certificate-img rounded-circle me-2">
-                      <ImageWithBasePath
-                        src="assets/img/certificates/certificate-01.svg"
-                        alt="img"
-                        className="img-fluid"
-                      />
-                    </div>
-                    <div className="certificate-img rounded-circle me-2">
-                      <ImageWithBasePath
-                        src="assets/img/certificates/certificate-02.svg"
-                        alt="img"
-                        className="img-fluid"
-                      />
-                    </div>
-                    <div className="certificate-img rounded-circle me-2">
-                      <ImageWithBasePath
-                        src="assets/img/certificates/certificate-03.svg"
-                        alt="img"
-                        className="img-fluid"
-                      />
-                    </div>
-                    <div className="certificate-img rounded-circle">
-                      <h6>
-                        {tutor?.profile?.certifications.join(", ")}
-                        <br />
-                      </h6>
-                    </div>
-                  </div>
-                </div> */}
-              </div>
-              <div className="card">
-                <div className="card-body">
-                  <h5 className="mb-3">Contact Details</h5>
-                  <div className="d-flex align-items-center mb-4">
-                    <span className="contact-icon rounded-circle d-flex align-items-center justify-content-center me-3">
-                      <i className="fa-regular fa-envelope" />
-                    </span>
-                    <div>
-                      <h6 className="mb-0">Email</h6>
-                      <p className="mb-0">{tutor?.profile?.email}</p>
-                    </div>
-                  </div>
-                  {/* <div className="d-flex align-items-center mb-4">
-                    <span className="contact-icon rounded-circle d-flex align-items-center justify-content-center me-3">
-                      <i className="isax isax-location" />
-                    </span>
-                    <div>
-                      <h6 className="fs-16 fw-medium text-gray-9 mb-0">
-                        Address
-                      </h6>
-                      <p className="mb-0 text-truncate">
-                        877 Ferry Street, Huntsville, Alabama
-                      </p>
-                    </div>
-                  </div> */}
-                  <div className="d-flex align-items-center">
-                    <span className="contact-icon rounded-circle d-flex align-items-center justify-content-center me-3">
-                      <i className="isax isax-call" />
-                    </span>
-                    <div>
-                      <h6 className="fs-16 fw-medium text-gray-9 mb-0">
-                        Phone
-                      </h6>
-                      <p className="mb-0">{tutor?.profile?.phone_number || "N/A"} </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
               <div className="card">
                 <div className="card-body">
                   <h5 className="mb-3">Tutor Availability</h5>

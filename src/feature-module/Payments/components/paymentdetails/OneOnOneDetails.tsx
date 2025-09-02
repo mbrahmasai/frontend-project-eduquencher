@@ -65,9 +65,7 @@ const OneOnOneDetails: React.FC<OneOnOneDetailsProps> = ({ costDetails, bookingD
   const navigate = useNavigate();
   if (!costDetails) return null;
   const { slot_details, cost_breakdown, payment_summary, policies } = costDetails;
-  const handleClick = () => {
-    navigate(all_routes.getmylearnerbookings);
-  }
+
   return (
     <div className="row">
       {/* Left Side: Slot & Tutor Details */}
@@ -131,7 +129,6 @@ const OneOnOneDetails: React.FC<OneOnOneDetailsProps> = ({ costDetails, bookingD
         </div>
 
       </div>
-      <button className="btn btn-primary mt-4" onClick={() => handleClick()}>Go to sessions</button>
 
     </div>
   );

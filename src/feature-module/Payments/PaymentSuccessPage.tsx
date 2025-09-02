@@ -20,6 +20,10 @@ const PaymentSuccessPage: React.FC = () => {
     role
   } = location.state || {};
 
+    const handleClick = () => {
+    navigate(all_routes.getmylearnerbookings);
+  }
+
   return (
     <div className="container py-5 text-center">
       <h2 className="mb-4 text-secondary">Payment Successful!</h2>
@@ -42,12 +46,13 @@ const PaymentSuccessPage: React.FC = () => {
       {paymentType === "group" && (
         <GroupDetails session={session} />
       )}
-      {/* {paymentType === "subscription" ? (
+      {paymentType === "1on1" || paymentType === "group" ? (
         // <button className="btn btn-primary mt-4" onClick={() => navigate("/")}>Go to Home</button>
-        null
+        <button className="btn btn-primary mt-4" onClick={() => handleClick()}>Go to sessions</button>
+
       ) : (
-        <button className="btn btn-primary mt-4" onClick={() => navigate("/")}>Go to Home</button>
-      )} */}
+          null
+      )}
     </div>
   );
 };
