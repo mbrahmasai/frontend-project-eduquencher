@@ -31,7 +31,7 @@ const AboutUs = () => {
          {/* <Institution />
          <Counter /> */}
          {/* <Testimonials /> */}
-         <Browsetutor />
+         <Browsetutor title='Featured Tutors'/>
          {/* <Faq /> */}
     </>
   )
