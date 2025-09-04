@@ -238,7 +238,24 @@ const Header = () => {
             ))}
            
           </ul>
-          
+          <div className="mobile-auth-btns mt-3 d-flex gap-2 d-lg-none">
+            <Link
+              to={all_routes.login}
+              className="btn btn-light w-100"
+              onClick={onhandleCloseMenu}
+            >
+              <i className="isax isax-lock-circle me-2" />
+              Sign In
+            </Link>
+            <Link
+              to={all_routes.register}
+              className="btn btn-secondary w-100"
+              onClick={onhandleCloseMenu}
+            >
+              <i className="isax isax-user-edit me-2" />
+              Register
+            </Link>
+          </div>
         </div>
 
         {   
