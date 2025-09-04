@@ -249,7 +249,27 @@ export interface ApiEndpoints {
 export const getApiConfig = (): ApiConfig => {
   const isProduction = process.env.NODE_ENV === 'production';
   const apiKey = process.env.REACT_APP_API_KEY;
-  const baseUrl = process.env.REACT_APP_API_BASE_URL || 'http://localhost:3000';
+  
+  const getBaseUrl = (): string => {
+    const envBaseUrl = process.env.REACT_APP_API_BASE_URL;
+    
+    if (!isProduction) {
+      return envBaseUrl || 'http://localhost:3000';
+    }
+    
+    if (typeof window !== 'undefined') {
+      const currentHost = window.location.host;
+      const currentProtocol = window.location.protocol;
+      
+      if (currentHost.includes('eduquencher.com')) {
+        return `${currentProtocol}//${currentHost}:3000`;
+      }
+    }
+    
+    return envBaseUrl || 'https://eduquencher.com:3000';
+  };
+  
+  const baseUrl = getBaseUrl();
   const mockMode = process.env.REACT_APP_MOCK_API === 'true';
   const timeout = parseInt(process.env.REACT_APP_API_TIMEOUT || '30000', 10);
   const environment = process.env.REACT_APP_ENVIRONMENT || 'development';
@@ -260,6 +280,7 @@ export const getApiConfig = (): ApiConfig => {
   console.log('🔧 API Configuration:', {
     environment: isProduction ? 'production' : 'development',
     baseUrl,
+    currentHost: typeof window !== 'undefined' ? window.location.host : 'server-side',
     hasApiKey: isProduction ? !!apiKey : 'not required in dev',
     mockMode
   });

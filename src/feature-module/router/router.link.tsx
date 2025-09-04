@@ -319,7 +319,7 @@ export const privateRoutes = [
   {
     path: "/",
     name: "Root",
-    element: <Navigate to={all_routes.about_us} />,
+    element: <Navigate to="/index-3" />,
     route: Route,
   },
   {
