@@ -98,16 +98,16 @@ const Master = () => {
                 <div className="row justify-content-between align-items-center">
                   <div className="col-md-6 d-flex flex-column justify-content-center align-items-start" data-aos="fade-up">
                     <h2>Students </h2>
-                    <p className="text-start" style={{marginRight: '32px'}}>
+                    <p className="text-start">
                       You can use our e-learning app for academics to find help with school subjects. Take live or recorded lessons, complete practice activities, and work with verified educators. The platform supports school success across grades and topics.
                     </p>
                   </div>
                   <div className="col-md-6 d-flex justify-content-end align-items-center" data-aos="fade-up">
-                    <ImageWithBasePath
-                      src="assets_new/images/aboutus/AboutUsImg1.png"
+                    <Image
+                      src="/assets_new/images/aboutus/AboutUsImg1.png"
                       alt="Img"
-                      className="img-fluid rounded-4"
-                      width={500}
+                      className="img-fluid rounded-4 w-100"
+                      style={{maxHeight: '320px', objectFit: 'cover'}}
                     />
                   </div>
                 </div>
@@ -119,14 +119,16 @@ const Master = () => {
                 <div className="row align-items-center justify-content-center">
                   {/* Master skills Image */}
                   <div className="col-md-6 d-flex justify-content-start align-items-center" data-aos="fade-up">
-                    <ImageWithBasePath
-                      src="assets_new/images/aboutus/AboutUsImg2.png"
+                    {/* <ImageWithBasePath */}
+                    <Image
+                      src="/assets_new/images/aboutus/AboutUsImg2.png"
                       alt="Img"
-                      className="img-fluid rounded-4"
-                      width={500}
+                      className="img-fluid rounded-4 w-100"
+                      style={{maxHeight: '320px', objectFit: 'cover'}}
                     />
+                    {/* /> */}
                   </div>
-                  <div className="col-md-6 d-flex flex-column justify-content-center" data-aos="fade-up">
+                  <div className="col-md-6 d-flex flex-column justify-content-center align-items-start" data-aos="fade-up">
                     <h2>Professionals </h2>
                     <p>
                       Use our e-learning application for professional courses to learn new skills for your career. Our platform includes self-paced classes, live sessions, and skill-based certification courses across business, coding, design, and more.
@@ -140,24 +142,18 @@ const Master = () => {
               <div className="skills-wrap">
                 <div className="row row-gap-4 align-items-center justify-content-center text-center">
                   {/* Master skills Content */}
-                  <div
-                    className="col-xl-5 col-lg-6 col-md-12 order-lg-0 order-md-0 order-0 d-flex flex-column justify-content-center align-items-start"
-                    data-aos="fade-up"
-                  >
+                  <div className="col-md-6 d-flex flex-column justify-content-center align-items-start" data-aos="fade-up">
                     <h2>Families </h2>
                     <p className="text-start" >
                       With our family subscription education plan, you get access for children and adults in one account. You don't need to juggle different platforms or payments. We make it easy to manage learning at home.
                     </p>
                   </div>
-                  <div
-                    className="col-xl-7 col-lg-6 col-md-12 order-lg-1 order-md-1 order-1 d-flex justify-content-end align-items-center"
-                    data-aos="fade-up"
-                  >
-                    <ImageWithBasePath
-                      src="assets_new/images/aboutus/AboutUsImg3.png"
+                  <div className="col-md-6 d-flex justify-content-end align-items-center" data-aos="fade-up">
+                    <Image
+                      src="/assets_new/images/aboutus/AboutUsImg3.png"
                       alt="Img"
-                      className="img-fluid rounded-4"
-                      width={500}
+                      className="img-fluid rounded-4 w-100"
+                      style={{maxHeight: '320px', objectFit: 'cover'}}
                     />
                   </div>
                 </div>
@@ -171,11 +167,11 @@ const Master = () => {
                   {/* Master skills Image */}
                   <div className="col-md-6 d-flex justify-content-start align-items-center" data-aos="fade-up">
 
-                    <ImageWithBasePath
-                      src="assets_new/images/aboutus/AboutUsImg4.png"
+                    <Image
+                      src="/assets_new/images/aboutus/AboutUsImg4.png"
                       alt="Img"
-                      className="img-fluid rounded-4"
-                      width={500}
+                      className="img-fluid rounded-4 w-100"
+                      style={{maxHeight: '320px', objectFit: 'cover'}}
                     />
                   </div>
                   <div className="col-md-6 d-flex flex-column justify-content-center" data-aos="fade-up">
