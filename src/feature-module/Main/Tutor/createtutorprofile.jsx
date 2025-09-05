@@ -6,10 +6,10 @@ import { useNavigate } from 'react-router-dom';
 const initialState = {
   title: '',
   specialization: [],
-  experienceYears: '',
+  experience_years: '',
   education: [],
   certifications: [],
-  hourlyRate: '',
+  hourly_rate: '',
   bio: '',
   teachingPhilosophy: '',
   languages: [],
@@ -42,10 +42,18 @@ function CreateTutorProfile() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await apiService.createTutorProfile(form, idToken);
+      const formData = {
+        ...form,
+        experience_years: parseInt(form.experience_years, 10) || 0,
+        hourly_rate: parseFloat(form.hourly_rate) || 0,
+      };      
+      console.log('Submitting form data:', formData);
+      await apiService.createTutorProfile(formData, idToken);
       alert('Profile Created!');
+      navigate(-1);
     } catch (err) {
-      alert('Failed to create profile.');
+      console.error('Profile creation error:', err);
+      alert('Failed to create profile: ' + (err.response?.data?.message || err.message));
     }
   };
 
@@ -72,10 +80,10 @@ function CreateTutorProfile() {
   };
 
   return (
-    <div style={{ width: '100vw', minHeight: '100vh', background: '#fafdff', padding: '40px 0', display: 'flex', justifyContent: 'flex-start', alignItems: 'flex-start' }}>
+    <div style={{ background: '#fafdff',  justifyContent: 'flex-start', alignItems: 'flex-start', boxShadow: '0px 4px 4px 0px rgba(212, 212, 212, 0.2509803922)' }}>
 
 
-      <div style={{ width: '100%', maxWidth: 900, marginLeft: 60, background: '#fff', borderRadius: 18, boxShadow: '0 6px 32px rgba(52,152,219,0.10)', padding: 40, border: '1.5px solid #e3eaf7', display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
+      <div style={{ background: '#fff', borderRadius: 10, padding: 40, border: '1px solid var(--gray-100)', display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
       {/* Back Button */}
       <button
         onClick={() => navigate(-1)}
@@ -125,7 +133,7 @@ function CreateTutorProfile() {
                 </div>
               </label>
               <label style={labelStyle}>Years of Experience
-                <input name="experienceYears" type="number" min={0} value={form.experienceYears} onChange={handleChange} placeholder="e.g. 5" style={inputStyle} required />
+                <input name="experience_years" type="number" min={0} value={form.experience_years} onChange={handleChange} placeholder="e.g. 5" style={inputStyle} required />
               </label>
               <label style={labelStyle}>Education
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
@@ -166,7 +174,7 @@ function CreateTutorProfile() {
             </div>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               <label style={labelStyle}>Hourly Rate ($)
-                <input name="hourly_rate" type="number" min={0} value={form.hourly_rate} onChange={handleChange} placeholder="e.g. 50" style={inputStyle} required />
+                <input name="hourly_rate" type="number" min={0} step="0.01" value={form.hourly_rate} onChange={handleChange} placeholder="e.g. 50.00" style={inputStyle} required />
               </label>
               <label style={labelStyle}>Bio
                 <textarea name="bio" value={form.bio} onChange={handleChange} placeholder="Short bio..." style={{ ...inputStyle, minHeight: 60, resize: 'vertical' }} required />

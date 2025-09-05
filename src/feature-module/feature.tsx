@@ -270,6 +270,7 @@ const Feature = () => {
   return (
     <div className="main-wrapper">
       {!isSessionRoute && (user ? <DashboardHeader /> : <Header />)}
+      <div className="content">
       <div className="container">
         {loading ? (
           <div className="text-center py-5">
@@ -303,6 +304,7 @@ const Feature = () => {
             )}
           </>
         )}
+      </div>
       </div>
       {!isSessionRoute && <Footer />}
       {!isSessionRoute && <BackToTop />}

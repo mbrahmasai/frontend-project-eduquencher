@@ -9,7 +9,7 @@ const InstructorSidebar = () => {
     <div className="col-lg-3 ">
     <div className="settings-sidebar mb-lg-0 theiaStickySidebar">
       <div>
-        <h6 className="mb-3">Main Menu</h6>
+        <h6 className="pb-3 border-bottom mb-3">Main Menu</h6>
         <ul className="mb-3 pb-1">
           {instructorSidebarData.map((menu:any ,index:any)=>(
             <li key={index}>

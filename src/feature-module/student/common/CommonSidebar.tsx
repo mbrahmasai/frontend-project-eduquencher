@@ -50,7 +50,7 @@ const CommonSidebar = () => {
     <div className="col-lg-3 ">
       <div className="settings-sidebar theiaStickySidebar">
         <div>
-          <h6 className="mb-3">Main Menu</h6>
+          <h6 className="pb-3 border-bottom mb-3">Main Menu</h6>
           {loading ? (
             <div className="text-center py-3">Loading...</div>
           ) : error ? (
