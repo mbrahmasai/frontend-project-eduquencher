@@ -15,7 +15,7 @@ const ServiceModal: React.FC<ServiceModalProps> = ({ service, show, onClose, onA
   if (!show) return null;
   const summaryClasses = ["text-dark", "text-secondary", "text-success"];
  const handleSendMail = () => {
-    window.open('https://outlook.office.com/mail/deeplink/compose?to=career@eduquencher.com&subject=' +
+    window.open('https://outlook.office.com/mail/deeplink/compose?to=trainings@eduquencher.com&subject=' +
       encodeURIComponent('Access Request for ' + service.title) +
       '&body=' +
       encodeURIComponent('Hi,\n\nI would like to access the service: ' + service.title + '.'),
@@ -24,7 +24,7 @@ const ServiceModal: React.FC<ServiceModalProps> = ({ service, show, onClose, onA
   };
  
   const getActionButton = () => {
-    if (service.billing_type === 'included' && service.id === 'career-builder' && service.active) {
+    if (service.billing_type === 'nothing' && service.id === 'career-builder' && service.active) {
       return (
         <button
           type="button"
@@ -97,6 +97,10 @@ const ServiceModal: React.FC<ServiceModalProps> = ({ service, show, onClose, onA
           <strong>Monthly Payment Required:</strong> This service requires a ${service.price} {service.currency} payment to activate.
         </div>
       );
+    } else if (service.billing_type === 'nothing' && service.active) {
+      return (
+        null
+      );
     } else {
       return (
         <div className="alert alert-info" role="alert">
@@ -132,7 +136,7 @@ const ServiceModal: React.FC<ServiceModalProps> = ({ service, show, onClose, onA
               <div className="d-flex align-items-center">
                 <span className="me-3" style={{ fontSize: '2rem' }}>{service.icon}</span>
                 <div>
-                  <h4 className="modal-title mb-0" id="serviceModalTitle">
+                  <h4 className="modal-title mb-0 text-white" id="serviceModalTitle">
                     {service.title}
                   </h4>
                   <small className="opacity-75">{service.category}</small>

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import apiService from '../../../services/api/api.service';
 import { useAuth } from '../../../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
+import { all_routes } from '../../router/all_routes';
 
 const initialState = {
   title: '',
@@ -16,12 +17,12 @@ const initialState = {
   timezone: '',
 };
 
-
 function CreateTutorProfile() {
   const [form, setForm] = useState(initialState);
   const [chipInput, setChipInput] = useState({ specialization: '', education: '', certifications: '', languages: '' });
   const { idToken } = useAuth();
   const navigate = useNavigate();
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -49,8 +50,7 @@ function CreateTutorProfile() {
       };      
       console.log('Submitting form data:', formData);
       await apiService.createTutorProfile(formData, idToken);
-      alert('Profile Created!');
-      navigate(-1);
+      setShowSuccessModal(true);
     } catch (err) {
       console.error('Profile creation error:', err);
       alert('Failed to create profile: ' + (err.response?.data?.message || err.message));
@@ -79,7 +79,8 @@ function CreateTutorProfile() {
     cursor: 'pointer',
   };
 
-  return (
+   return (
+    <>
     <div style={{ background: '#fafdff',  justifyContent: 'flex-start', alignItems: 'flex-start', boxShadow: '0px 4px 4px 0px rgba(212, 212, 212, 0.2509803922)' }}>
 
 
@@ -216,7 +217,31 @@ function CreateTutorProfile() {
         </form>
       </div>
     </div>
+    
+     {/* Success Modal */}
+      {showSuccessModal && (
+        <div className="modal fade show" style={{ display: 'block', background: 'rgba(0,0,0,0.3)' }} tabIndex={-1}>
+          <div className="modal-dialog modal-dialog-centered">
+            <div className="modal-content">
+              <div className="modal-header">
+                <h5 className="modal-title">Profile Created Successfully!</h5>
+                <button type="button" className="btn-close" onClick={() => setShowSuccessModal(false)}></button>
+              </div>
+              <div className="modal-body">
+                <p>Your tutor profile has been created.</p>
+              </div>
+              <div className="modal-footer">
+                <button type="button" className="btn btn-primary" onClick={() => { setShowSuccessModal(false); navigate(all_routes.getallmytutorprofiles); }}>
+                  Go to Profiles
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
+
 
 export default CreateTutorProfile;

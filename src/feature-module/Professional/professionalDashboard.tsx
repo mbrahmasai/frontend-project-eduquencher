@@ -74,7 +74,7 @@ const ProfessionalDashboard: React.FC = () => {
             description: serviceData.description,
             icon: '🤖',
             features_left: [
-              'Unlimited practice tools',
+              'Unlimited interview simulations',
               'Real-time speech feedback',
               'Personalized coaching',
               'Progress tracking'
@@ -125,7 +125,6 @@ const ProfessionalDashboard: React.FC = () => {
             included_in_professional: serviceData.included_in_professional,
             summary: [
               'Ready to dive in? Visit your dashboard to begin.',
-              'Send an email to trainings@eduquencher.com to unlock full access.',
               'Access to the tool will be granted within 24 hours.'
               
             ]
@@ -200,7 +199,7 @@ const ProfessionalDashboard: React.FC = () => {
       category: 'Career Development',
       price: 0,
       currency: 'USD',
-      billing_type: 'included',
+      billing_type: 'nothing',
       active: true,
       requires_additional_payment: false,
       summary: [

@@ -2,6 +2,7 @@ import React from "react";
 import ImageWithBasePath from "../../../../core/common/imageWithBasePath";
 import { Link } from "react-router-dom";
 import { all_routes } from "../../../router/all_routes";
+import { Image } from "react-bootstrap";
 
 const Master = () => {
   return (
@@ -42,8 +43,8 @@ const Master = () => {
             {/* What We Stand For - Content Only Section */}
             <div className="skills-item  mt-5">
               <div className="skills-wrap">
-                <div className="row align-items-center">
-                  <div className="col-12" data-aos="fade-up">
+                <div className="row justify-content-center align-items-center">
+                  <div className="col-md-6" data-aos="fade-up">
                     <h2>Why EduQuencher Exists </h2>
                     <p>
                       Access to quality education is still out of reach for many
@@ -59,6 +60,19 @@ const Master = () => {
                       learning without high costs or complex systems.
                     </p>
                   </div>
+                  <div className="col-md-6 mt-4 justify-content-center" data-aos="fade-up">
+                        <div style={{position:'relative',width:'100%',paddingBottom:'56.25%',height:0}}>
+                          <iframe
+                            src="https://www.youtube.com/embed/BYrNFGd01VI?si=NwyT3JF9jiZMF7Yl"
+                            title="YouTube video player"
+                            frameBorder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerPolicy="strict-origin-when-cross-origin"
+                            allowFullScreen
+                            style={{position:'absolute',top:0,left:0,width:'100%',height:'100%'}}
+                          ></iframe>
+                        </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -66,7 +80,7 @@ const Master = () => {
             <div className="skills-item  mt-5 mb-3">
               <div className="skills-wrap">
                 <div className="row align-items-center">
-                  <div className="col-12" data-aos="fade-up">
+                  <div className="col-12 text-center" data-aos="fade-up">
                     <h2>Who We Serve </h2>
                     <p>
                       EduQuencher was built for people at different stages of
@@ -81,66 +95,45 @@ const Master = () => {
           <div className="course-info-two">
             <div className="skills-item bg-light rounded-4 p-5">
               <div className="skills-wrap">
-                <div className="row row-gap-4 align-items-center justify-content-center text-center">
-                  {/* Master skills Content */}
-                  <div
-                    className="col-xl-5 col-lg-6 col-md-12 order-lg-0 order-md-0 order-0 d-flex flex-column justify-content-center align-items-start"
-                    data-aos="fade-up"
-                  >
+                <div className="row justify-content-between align-items-center">
+                  <div className="col-md-6 d-flex flex-column justify-content-center align-items-start" data-aos="fade-up">
                     <h2>Students </h2>
-                    <p className="text-start" style={{ fontSize: '1.5rem' }}>
+                    <p className="text-start">
                       You can use our e-learning app for academics to find help with school subjects. Take live or recorded lessons, complete practice activities, and work with verified educators. The platform supports school success across grades and topics.
                     </p>
                   </div>
-                  {/* /Master skills Content */}
-                  {/* Master skills Image */}
-                  <div
-                    className="col-xl-7 col-lg-6 col-md-12 order-lg-1 order-md-1 order-1 d-flex justify-content-center align-items-center"
-                    data-aos="fade-up"
-                  >
-                    <div className="join-mentor-img d-flex justify-content-center align-items-center">
-                      <ImageWithBasePath
-                        src="assets_new/images/aboutus/AboutUsImg1.png"
-                        alt="Img"
-                        className="img-fluid rounded-4"
-                        width={550}
-                      />
-                    </div>
+                  <div className="col-md-6 d-flex justify-content-end align-items-center" data-aos="fade-up">
+                    <Image
+                      src="/assets_new/images/aboutus/AboutUsImg1.png"
+                      alt="Img"
+                      className="img-fluid rounded-4 w-100"
+                      style={{maxHeight: '320px', objectFit: 'cover'}}
+                    />
                   </div>
-                  {/* /Master skills Image */}
                 </div>
               </div>
             </div>
             <hr className="border my-5" />
             <div className="skills-item bg-light rounded-4 p-5">
               <div className="skills-wrap">
-                <div className="row row-gap-4 align-items-center justify-content-center text-center">
+                <div className="row align-items-center justify-content-center">
                   {/* Master skills Image */}
-                  <div
-                    className="col-xl-7 col-lg-6 col-md-12 order-lg-0 order-md-0 order-0 d-flex justify-content-center align-items-center"
-                    data-aos="fade-up"
-                  >
-                    <div className="join-mentor-img d-flex justify-content-center align-items-center">
-                      <ImageWithBasePath
-                        src="assets_new/images/aboutus/AboutUsImg2.png"
-                        alt="Img"
-                        className="img-fluid rounded-4"
-                        width={550}
-                      />
-                    </div>
+                  <div className="col-md-6 d-flex justify-content-start align-items-center" data-aos="fade-up">
+                    {/* <ImageWithBasePath */}
+                    <Image
+                      src="/assets_new/images/aboutus/AboutUsImg2.png"
+                      alt="Img"
+                      className="img-fluid rounded-4 w-100"
+                      style={{maxHeight: '320px', objectFit: 'cover'}}
+                    />
+                    {/* /> */}
                   </div>
-                  {/* /Master skills Image */}
-                  {/* Master skills Content */}
-                  <div
-                    className="col-xl-5 col-lg-6 col-md-12 order-lg-1 order-md-1 order-1 d-flex flex-column justify-content-center align-items-start"
-                    data-aos="fade-up"
-                  >
+                  <div className="col-md-6 d-flex flex-column justify-content-center align-items-start" data-aos="fade-up">
                     <h2>Professionals </h2>
-                    <p className="text-start" style={{ fontSize: '1.5rem' }}>
+                    <p>
                       Use our e-learning application for professional courses to learn new skills for your career. Our platform includes self-paced classes, live sessions, and skill-based certification courses across business, coding, design, and more.
                     </p>
                   </div>
-                  {/* /Master skills Content */}
                 </div>
               </div>
             </div>
@@ -149,64 +142,45 @@ const Master = () => {
               <div className="skills-wrap">
                 <div className="row row-gap-4 align-items-center justify-content-center text-center">
                   {/* Master skills Content */}
-                  <div
-                    className="col-xl-5 col-lg-6 col-md-12 order-lg-0 order-md-0 order-0 d-flex flex-column justify-content-center align-items-start"
-                    data-aos="fade-up"
-                  >
+                  <div className="col-md-6 d-flex flex-column justify-content-center align-items-start" data-aos="fade-up">
                     <h2>Families </h2>
-                    <p className="text-start" style={{ fontSize: '1.5rem' }}>
+                    <p className="text-start" >
                       With our family subscription education plan, you get access for children and adults in one account. You don't need to juggle different platforms or payments. We make it easy to manage learning at home.
                     </p>
                   </div>
-                  {/* /Master skills Content */}
-                  {/* Master skills Image */}
-                  <div
-                    className="col-xl-7 col-lg-6 col-md-12 order-lg-1 order-md-1 order-1 d-flex justify-content-center align-items-center"
-                    data-aos="fade-up"
-                  >
-                    <div className="join-mentor-img d-flex justify-content-center align-items-center">
-                      <ImageWithBasePath
-                        src="assets_new/images/aboutus/AboutUsImg3.png"
-                        alt="Img"
-                        className="img-fluid rounded-4"
-                        width={550}
-                      />
-                    </div>
+                  <div className="col-md-6 d-flex justify-content-end align-items-center" data-aos="fade-up">
+                    <Image
+                      src="/assets_new/images/aboutus/AboutUsImg3.png"
+                      alt="Img"
+                      className="img-fluid rounded-4 w-100"
+                      style={{maxHeight: '320px', objectFit: 'cover'}}
+                    />
                   </div>
-                  {/* /Master skills Image */}
                 </div>
               </div>
             </div>
             <hr className="border my-5" />
             <div className="skills-item bg-light rounded-4 p-5">
               <div className="skills-wrap">
-                <div className="row row-gap-4 align-items-center justify-content-center text-center">
+                <div className="row align-items-center justify-content-center">
+                  
                   {/* Master skills Image */}
-                  <div
-                    className="col-xl-7 col-lg-6 col-md-12 order-lg-0 order-md-0 order-0 d-flex justify-content-center align-items-center"
-                    data-aos="fade-up"
-                  >
-                    <div className="join-mentor-img d-flex justify-content-center align-items-center">
-                      <ImageWithBasePath
-                        src="assets_new/images/aboutus/AboutUsImg4.png"
-                        alt="Img"
-                        className="img-fluid rounded-4"
-                        width={550}
-                      />
-                    </div>
+                  <div className="col-md-6 d-flex justify-content-start align-items-center" data-aos="fade-up">
+
+                    <Image
+                      src="/assets_new/images/aboutus/AboutUsImg4.png"
+                      alt="Img"
+                      className="img-fluid rounded-4 w-100"
+                      style={{maxHeight: '320px', objectFit: 'cover'}}
+                    />
                   </div>
-                  {/* /Master skills Image */}
-                  {/* Master skills Content */}
-                  <div
-                    className="col-xl-5 col-lg-6 col-md-12 order-lg-1 order-md-1 order-1 d-flex flex-column justify-content-center align-items-start"
-                    data-aos="fade-up"
-                  >
+                  <div className="col-md-6 d-flex flex-column justify-content-center" data-aos="fade-up">
+
                     <h2>Tutors and Educators </h2>
-                    <p className="text-start" style={{ fontSize: '1.5rem' }}>
+                    <p className="text-start">
                       Our marketplace for tutors helps you list classes, find learners, and earn income. You control your schedule, set your prices, and build your teaching profile. Whether you want to tutor part-time or offer full courses, you can grow here.
                     </p>
                   </div>
-                  {/* /Master skills Content */}
                 </div>
               </div>
             </div>

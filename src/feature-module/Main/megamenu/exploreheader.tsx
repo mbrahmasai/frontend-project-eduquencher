@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '../../../context/AuthContext';
 import apiService from '../../../services/api/api.service';
+import { useNavigate } from 'react-router-dom';
 
 const staticAcademicSubjects = [
     {
@@ -99,6 +100,8 @@ function Exploreheader() {
     const [showStaticAcademic, setShowStaticAcademic] = useState(false);
     const [hoveredStaticSubject, setHoveredStaticSubject] = useState<string | null>(null);
 
+    const navigate = useNavigate();
+
     // Fetch academic data on hover
     const handleAcademicHover = async () => {
         setHoveredMain('academic');
@@ -143,7 +146,7 @@ function Exploreheader() {
                     onMouseLeave={() => {
                         dropdownCloseTimeout.current = setTimeout(() => {
                             setShowDropdown(false);
-                        }, 150);
+                        }, 400);
                     }}
                     style={{ padding: '8px 16px', borderRadius: 6, background: '#fff', color: 'black', border: 'none', cursor: 'pointer' }}
                 >
@@ -244,7 +247,14 @@ function Exploreheader() {
                                                         >
                                                             <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
                                                                 {item.subSections.map(sub => (
-                                                                    <li key={sub} style={{ padding: '12px 24px', cursor: 'pointer' }}>
+                                                                    <li
+                                                                        key={sub}
+                                                                        style={{ padding: '12px 24px', cursor: 'pointer' }}
+                                                                        onClick={() => {
+                                                                            navigate(`/browse-tutors?subject=${encodeURIComponent(sub)}`);
+                                                                            setShowDropdown(false);
+                                                                        }}
+                                                                    >
                                                                         {sub}
                                                                     </li>
                                                                 ))}
@@ -299,7 +309,9 @@ function Exploreheader() {
                                             borderRadius: 8,
                                             minWidth: 320,
                                             zIndex: 20,
-                                            padding: 0
+                                            padding: 0,
+                                            maxHeight: 400, 
+                                            overflowY: 'auto' 
                                         }}
                                     >
                                         {loadingCategories ? (

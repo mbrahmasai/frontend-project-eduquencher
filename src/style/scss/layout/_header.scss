@@ -707,7 +707,7 @@ header {
             &:last-child {
                 margin-right: 0;
             }
-            @include respond-below(xl) {
+            @include respond-below(lg) {
                 display: none !important;
             }
         }

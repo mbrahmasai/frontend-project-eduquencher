@@ -98,14 +98,14 @@ const TutorDashboard = () => {
                         <h6 className="mb-2 fw-bold text-white">Schedule Session</h6>
                         <p className="mb-1 text-white">Choose Format</p>
                         <Link
-                          to={all_routes.createtutoravailability}
-                          className="btn btn-secondary btn-sm rounded-pill"
+                          to={all_routes.CreateGroupSession}
+                          className="btn bg-secondary btn-sm rounded-pill"
                         >
                           GROUP
                         </Link>
                         <Link
-                          to={all_routes.CreateGroupSession}
-                          className="btn btn-secondary btn-sm rounded-pill"
+                          to={all_routes.createtutoravailability}
+                          className="btn bg-secondary btn-sm rounded-pill"
                         >
                           1:1
                         </Link>
@@ -130,7 +130,7 @@ const TutorDashboard = () => {
                   <div className="card text-white h-100 flex-fill bg-secondary">
                     <div className="card-body d-flex flex-column h-100">
                       <h6 className="mb-2 fw-bold text-white">Earnings Summary</h6>
-                      <p className="mb-3 text-white">$100</p>
+                      <p className="mb-3 text-white">N/A</p>
                       {/* <div className="d-flex flex-wrap gap-2 mb-3">
                         <span className="badge rounded-pill bg-primary">JavaScript</span>
                         <span className="badge rounded-pill bg-pink">Design</span>

@@ -18,8 +18,7 @@ const Footer = () => {
                 </div>
                 <div className="footer-about-content">
                   <p>
-                    Platform designed to help organizations, educators, and learners
-                    manage, deliver, and track learning and training activities.
+                    EduQuencher is your all-in-one online learning platform designed to meet the diverse needs of students, professionals, educators, and families.
                   </p>
                 </div>
                 <div className="d-flex align-items-center gap-2 flex-wrap">
