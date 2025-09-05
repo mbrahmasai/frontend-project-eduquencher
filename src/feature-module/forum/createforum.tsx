@@ -40,7 +40,7 @@ function CreateForum() {
   };
 
   return (
-    <div className="d-flex justify-content-center align-items-center" style={{ minHeight: '90vh', background: '#f5f7fa' }}>
+    <div className="d-flex justify-content-center align-items-center" style={{ minHeight: '90vh' }}>
       <div
         className="shadow-lg rounded-4 p-4"
         style={{
@@ -55,7 +55,7 @@ function CreateForum() {
         </h3>
         <form onSubmit={handleSubmit}>
           <div className="mb-3">
-            <label className="form-label fw-semibold">Title</label>
+            <label className="form-label fw-semibold">Title <span style={{color:'red'}}>*</span></label>
             <input
               className="form-control"
               value={title}
@@ -65,7 +65,7 @@ function CreateForum() {
             />
           </div>
           <div className="mb-3">
-            <label className="form-label fw-semibold">Slug</label>
+            <label className="form-label fw-semibold">Slug <span style={{color:'red'}}>*</span></label>
             <input
               className="form-control"
               value={slug}
@@ -75,7 +75,7 @@ function CreateForum() {
             />
           </div>
           <div className="mb-3">
-            <label className="form-label fw-semibold">Content</label>
+            <label className="form-label fw-semibold">Content <span style={{color:'red'}}>*</span></label>
             <textarea
               className="form-control"
               value={content}
@@ -86,7 +86,7 @@ function CreateForum() {
             />
           </div>
           <div className="mb-3">
-            <label className="form-label fw-semibold">Description</label>
+            <label className="form-label fw-semibold">Description <span style={{color:'red'}}>*</span> </label>
             <textarea
               className="form-control"
               value={description}
@@ -97,7 +97,7 @@ function CreateForum() {
             />
           </div>
           <div className="mb-3">
-            <label className="form-label fw-semibold">Category</label>
+            <label className="form-label fw-semibold">Category <span style={{color:'red'}}>*</span></label>
             <input
               className="form-control"
               value={category}
@@ -136,7 +136,7 @@ function CreateForum() {
           </div>
           <button
             type="submit"
-            className="btn btn-success w-100 py-2 fw-bold"
+            className="btn btn-primary w-100 py-2 fw-bold"
             style={{ fontSize: 18, letterSpacing: 1 }}
           >
             Create Forum
