@@ -75,7 +75,7 @@ function CreateTutorProfile() {
       <div style={{ justifyContent: 'flex-start', alignItems: 'flex-start' }}>
         {/* Back Button */}
          <button
-            className="btn btn-primary rounded-pill mb-4"
+            className="btn bg-primary rounded-pill mb-4"
             style={{ minWidth: 100 }}
             onClick={() => navigate(-1)}
           >
@@ -103,7 +103,7 @@ function CreateTutorProfile() {
                       className='form-control'
                       style={{ marginBottom: 0, flex: 1 }}
                     />
-                    <button type="button" onClick={() => handleChipAdd('specialization')} className='btn btn-primary '>Add</button>
+                    <button type="button" onClick={() => handleChipAdd('specialization')} className='btn bg-primary '>Add</button>
                   </div>
                   <div style={{ marginTop: 6 }}>
                     {form.specialization.map((item, idx) => (
@@ -125,7 +125,7 @@ function CreateTutorProfile() {
                       className='form-control'
                       style={{ marginBottom: 0, flex: 1 }}
                     />
-                    <button type="button" onClick={() => handleChipAdd('education')} className='btn btn-primary '>Add</button>
+                    <button type="button" onClick={() => handleChipAdd('education')} className='btn bg-primary '>Add</button>
                   </div>
                   <div style={{ marginTop: 6 }}>
                     {form.education.map((item, idx) => (
@@ -144,7 +144,7 @@ function CreateTutorProfile() {
                       className='form-control'
                       style={{ marginBottom: 0, flex: 1 }}
                     />
-                    <button type="button" onClick={() => handleChipAdd('certifications')} className='btn btn-primary '>Add</button>
+                    <button type="button" onClick={() => handleChipAdd('certifications')} className='btn bg-primary '>Add</button>
                   </div>
                   <div style={{ marginTop: 6 }}>
                     {form.certifications.map((item, idx) => (
@@ -174,7 +174,7 @@ function CreateTutorProfile() {
                       className='form-control'
                       style={{ marginBottom: 0, flex: 1 }}
                     />
-                    <button type="button" onClick={() => handleChipAdd('languages')} className='btn btn-primary '>Add</button>
+                    <button type="button" onClick={() => handleChipAdd('languages')} className='btn bg-primary '>Add</button>
                   </div>
                   <div style={{ marginTop: 6 }}>
                     {form.languages.map((item, idx) => (
@@ -190,7 +190,7 @@ function CreateTutorProfile() {
             <div style={{ display: 'flex', justifyContent: 'center', marginTop: 32 }}>
               <button
                 type="submit"
-                className='btn btn-primary'
+                className='btn bg-primary'
               >
                 Create Profile
               </button>
@@ -212,7 +212,7 @@ function CreateTutorProfile() {
                 <p>Your tutor profile has been created.</p>
               </div>
               <div className="modal-footer">
-                <button type="button" className="btn btn-primary" onClick={() => { setShowSuccessModal(false); navigate(all_routes.getallmytutorprofiles); }}>
+                <button type="button" className="btn bg-primary" onClick={() => { setShowSuccessModal(false); navigate(all_routes.getallmytutorprofiles); }}>
                   Go to Profiles
                 </button>
               </div>

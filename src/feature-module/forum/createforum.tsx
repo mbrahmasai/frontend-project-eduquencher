@@ -136,7 +136,7 @@ function CreateForum() {
           </div>
           <button
             type="submit"
-            className="btn btn-primary w-100 py-2 fw-bold"
+            className="btn bg-primary w-100 py-2 fw-bold"
             style={{ fontSize: 18, letterSpacing: 1 }}
           >
             Create Forum

@@ -186,7 +186,7 @@ export default function CreateGroupSession() {
               <div className="modal-footer">
                 <button
                   type="button"
-                  className="btn btn-primary"
+                  className="btn bg-primary"
                   onClick={() => {
                     setShowSuccessModal(false);
                     navigate(all_routes.getmytutorsessions);
@@ -204,7 +204,7 @@ export default function CreateGroupSession() {
         <div className="row align-items-center">
           <div className="col-auto">
             <button
-              className="btn btn-primary rounded-pill"
+              className="btn bg-primary rounded-pill"
               style={{ minWidth: 100 }}
               onClick={() => navigate(-1)}
             >
@@ -523,7 +523,7 @@ export default function CreateGroupSession() {
 
                   {/* Submit */}
                   <div className="col-12 d-flex justify-content-center mt-3">
-                    <button type="submit" className="btn btn-primary btn-lg px-4">
+                    <button type="submit" className="btn bg-primary btn-lg px-4">
                       Create Group Session
                     </button>
                   </div>

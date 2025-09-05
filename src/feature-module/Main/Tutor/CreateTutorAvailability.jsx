@@ -208,7 +208,7 @@ export default function CreateTutorAvailability() {
         <div className="row align-items-center">
           <div className="col-auto">
             <button
-              className="btn btn-primary rounded-pill"
+              className="btn bg-primary rounded-pill"
               style={{ minWidth: 100 }}
               onClick={() => navigate(-1)}
             >
@@ -346,7 +346,7 @@ export default function CreateTutorAvailability() {
                   <div className="col-12 d-flex justify-content-center mt-3">
                     <button
                       type="submit"
-                      className="btn btn-primary btn-lg rounded-pill"
+                      className="btn bg-primary btn-lg rounded-pill"
                       style={{ borderRadius: 10 }}
                     >
                       Create Availability
