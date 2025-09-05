@@ -1,9 +1,20 @@
 import React, { useEffect } from "react";
-import {  Route, Routes } from "react-router";
+import {  Route, Routes, useLocation } from "react-router";
 import { authRoutes, privateRoutes, publicRoutes } from "./router.link";
 import Feature from "../feature";
 import AuthFeature from "../authFeature";
 import { useAuth } from "../../context/AuthContext";
+
+// ScrollToTop component
+const ScrollToTop: React.FC = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+};
 
 const ALLRoutes: React.FC = () => {
 
@@ -32,43 +43,46 @@ const ALLRoutes: React.FC = () => {
   }, [questionnaireKey]);
 
   return (
-    <Routes>
-      {user
-        ? (
-            // questionnaireCompleted
-            //   ? (
-                  // Questionnaire completed: show private routes
-                  <Route element={<Feature />}>
-                    {privateRoutes.map((route, idx) => (
-                      <Route path={route.path} element={route.element} key={idx} />
-                    ))}
-                  </Route>
-                // )
-              // : (
-              //     // Questionnaire NOT completed: show only public routes and header
-              //     <Route element={<Feature />}>
-              //       {publicRoutes.map((route, idx) => (
-              //         <Route path={route.path} element={route.element} key={idx} />
-              //       ))}
-              //     </Route>
-              //   )
-          )
-        : (
-          // Public and auth routes for unauthenticated users
-          <>
-            <Route element={<AuthFeature />}>
-              {authRoutes.map((route, idx) => (
-                <Route path={route.path} element={route.element} key={idx} />
-              ))}
-            </Route>
-            <Route element={<Feature />}>
-              {publicRoutes.map((route, idx) => (
-                <Route path={route.path} element={route.element} key={idx} />
-              ))}
-            </Route>
-          </>
-        )}
-    </Routes>
+    <>
+      <ScrollToTop />
+      <Routes>
+        {user
+          ? (
+              // questionnaireCompleted
+              //   ? (
+                    // Questionnaire completed: show private routes
+                    <Route element={<Feature />}>
+                      {privateRoutes.map((route, idx) => (
+                        <Route path={route.path} element={route.element} key={idx} />
+                      ))}
+                    </Route>
+                  // )
+                // : (
+                //     // Questionnaire NOT completed: show only public routes and header
+                //     <Route element={<Feature />}>
+                //       {publicRoutes.map((route, idx) => (
+                //         <Route path={route.path} element={route.element} key={idx} />
+                //       ))}
+                //     </Route>
+                //   )
+            )
+          : (
+            // Public and auth routes for unauthenticated users
+            <>
+              <Route element={<AuthFeature />}>
+                {authRoutes.map((route, idx) => (
+                  <Route path={route.path} element={route.element} key={idx} />
+                ))}
+              </Route>
+              <Route element={<Feature />}>
+                {publicRoutes.map((route, idx) => (
+                  <Route path={route.path} element={route.element} key={idx} />
+                ))}
+              </Route>
+            </>
+          )}
+      </Routes>
+    </>
   );
 };
 

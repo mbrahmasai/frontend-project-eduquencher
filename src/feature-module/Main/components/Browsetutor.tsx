@@ -14,17 +14,37 @@ function Browsetutor({ title }: BrowsetutorProps) {
     const { user } = useAuth();
     const [tutors, setTutors] = useState<any[]>([]);
     const navigate = useNavigate();
+    
     useEffect(() => {
         const fetchTutors = async () => {
-            try {
-                const availableTutors = await apiService.getAvailableTutors();
-                setTutors(availableTutors.data);
-            } catch (error) {
-                console.error('Error fetching available tutors:', error);
-            }
+        try {
+            const availableTutors = await apiService.getAvailableTutors();
+
+            const uniqueTutors = Object.values(
+            availableTutors.data.reduce((acc: any, slot: any) => {
+                if (!acc[slot.tutorId]) {
+                acc[slot.tutorId] = {
+                    tutorId: slot.tutorId,
+                    name: slot.name,
+                    subject: slot.subject,
+                    photoUrl: slot.photoUrl,
+                    rating: slot.rating,
+                    totalReviews: slot.totalReviews,
+                    hourlyRate: slot.hourlyRate,
+                    currency: slot.currency,
+                };
+                }
+                return acc;
+            }, {})
+            );
+
+            setTutors(uniqueTutors);
+        } catch (error) {
+            console.error("Error fetching available tutors:", error);
+        }
         };
         fetchTutors();
-    }, []);
+        }, []);
 
     const handleBookSlot = (slot: any) => {
         // Implement booking logic here
@@ -70,18 +90,13 @@ function Browsetutor({ title }: BrowsetutorProps) {
                                             </div>
                                         </div>
                                         <div className="mb-2">
-                                            <strong>Time:</strong>
-                                            <br />
-                                            {new Date(slot.start_time).toLocaleString()} - {new Date(slot.end_time).toLocaleTimeString()}
-                                        </div>
-                                        <div className="mb-2">
                                             <strong>Rating:</strong> {slot.rating} ⭐ ({slot.totalReviews} reviews)
                                         </div>
                                         <div className="mb-2">
                                             <strong>Rate:</strong> {slot.currency} {slot.hourlyRate}/hr
                                         </div>
                                         <button className="btn bg-primary mt-auto"
-                                            onClick={() => handleBookSlot(slot)}>Book Slot</button>
+                                            onClick={() => handleBookSlot(slot)}>Available Slots</button>
                                     </div>
                                 </div>
                             </div>

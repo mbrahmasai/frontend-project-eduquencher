@@ -286,7 +286,18 @@ const handlePaymentMethodCreated = (paymentMethodId: string) => {
                     <li><i className="fa-solid fa-circle fs-6 me-2 text-primary" />A $10 credit per friend/learner you refer.</li>
                   </ul>
                   <ul className="list-dot" style={{ flex: 1 }}>
-                    <li><i className="fa-solid fa-circle fs-6 me-2 text-primary" />Gift cards for Providing feedback/testimonials.</li>
+                    <li>
+                      <i className="fa-solid fa-circle fs-6 me-2 text-primary" />
+                      Gift cards for{" "}
+                      <a
+                        href="https://qualtricsxmwbwnfffsf.qualtrics.com/jfe/form/SV_29yvdHyJDdGu9FA"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-secondary fw-semibold"
+                      >
+                        Providing feedback/testimonials.
+                      </a>
+                    </li>
                     <li><i className="fa-solid fa-circle fs-6 me-2 text-primary" />And if you’re a tutor — 90% of the earnings for your first few classes.</li>
                   </ul>
                 </div>
