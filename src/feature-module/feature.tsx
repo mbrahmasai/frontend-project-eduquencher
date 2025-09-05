@@ -193,6 +193,8 @@ const Feature = () => {
                         '/terms-conditions',
                         '/pages/privacy-policy',
                         '/instructor/instructor-plans',
+                        '/pages/instructor-details',
+                        '/explore/talent-lms-courses',
 
                       ];
   // Allowed route prefixes for each role

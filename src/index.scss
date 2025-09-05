@@ -549,6 +549,23 @@
   
 }
 
+/* Custom slick slider arrows */
+.custom-slider-arrows .slick-prev:before,
+.custom-slider-arrows .slick-next:before {
+  color: #0c548c !important; /* Bootstrap pink or any visible color */
+  font-size: 32px;
+}
+
+/* Custom slick slider dots */
+.custom-slider-dots li button:before {
+  color: #0c548c !important; /* Bootstrap pink or any visible color */
+  font-size: 16px;
+}
+
+.custom-slider-dots li.slick-active button:before {
+  color: #198754 !important; /* Bootstrap green for active dot */
+}
+
 .container {
   width: 100% !important;
   max-width: 100% !important;

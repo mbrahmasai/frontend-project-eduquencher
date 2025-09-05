@@ -21,7 +21,7 @@ const TalentlmsCoursesComponent: React.FC = () => {
       setLoading(true);
       setError('');
       try {
-        const res = await apiService.getLandingCourses(idToken || '');
+        const res = await apiService.getLandingCourses(idToken || '', { categoryId: 'f3cc3ceb-67b4-4f62-9896-8c88e5e14229' });
         console.log('Fetched courses:', res.data);
         setCourses(res.data || []);
       } catch (err) {
@@ -76,7 +76,7 @@ const TalentlmsCoursesComponent: React.FC = () => {
           </div>
         </div>
       )}
-      <h2 className="mb-4 text-center">Trending Courses</h2>
+      <h2 className="mb-4 text-center bottom-border-2">Trending Courses</h2>
       {loading ? (
         <div className="text-center py-5">
           <span className="spinner-border" role="status" aria-hidden="true"></span>
@@ -92,26 +92,38 @@ const TalentlmsCoursesComponent: React.FC = () => {
           slidesToShow={3}
           slidesToScroll={1}
           responsive={[{ breakpoint: 992, settings: { slidesToShow: 2 } }, { breakpoint: 576, settings: { slidesToShow: 1 } }]}
+          dotsClass='slick-dots custom-slider-dots'
+          className='custom-slider-arrows'
         >
           {courses.map((course, idx) => (
             <div key={idx}>
-              <div className="card h-100 shadow-sm">
-                <div className="card-body d-flex flex-column">
-                  <h5 className="mb-2">{course.title || 'Untitled'}</h5>
-                  <p className="mb-1"><b>Category:</b> {course.category || '-'}</p>
-                  <p className="mb-1"><b>Level:</b> {course.level || '-'}</p>
-                  <p className="mb-1"><b>Price:</b> {course.price || '-'}</p>
-                  <p className="mb-1"><b>Description:</b> {
-                    course.description
-                      ? (() => {
-                          const text = course.description.replace(/<[^>]+>/g, '').replace(/\r?\n/g, ' ');
-                          return text.length > 80 ? text.slice(0, 80) + '...' : text || '-';
-                        })()
-                      : '-'
-                  }</p>
-                  <button className="btn btn-secondary mt-auto" onClick={() => setSelectedCourse(course)}>View Details</button>
-                </div>
+            <div className="card h-100 shadow-sm">
+              <img
+                src={course.thumbnail_url || course.big_avatar}
+                alt={course.title}
+                className="card-img-top"
+                style={{ objectFit: 'cover', maxHeight: 180 }}
+              />
+              <div className="card-body d-flex flex-column">
+                <h5 className="mb-2">{course.title || 'Untitled'}</h5>
+                {/* <p className="mb-1"><b>Category:</b> {course.category || course.category_id || '-'}</p> */}
+                {/* <p className="mb-1"><b>Level:</b> {course.level || '-'}</p> */}
+                <p className="mb-1"><b>Price:</b> ${course.price || '-'}</p>
+                <p className="mb-1"><b>Certification:</b> {course.certification || '-'}</p>
+                <p className="mb-1"><b>Duration:</b> {course.certification_duration || '-'}</p>
+                {/* <p className="mb-1"><b>Code:</b> {course.code || '-'}</p> */}
+                {/* <p className="mb-1"><b>Provider:</b> {course.lms_provider || '-'}</p> */}
+                <p className="mb-1"><b>Description:</b> {
+                  course.description
+                    ? (() => {
+                        const text = course.description.replace(/<[^>]+>/g, '').replace(/\r?\n/g, ' ');
+                        return text.length > 80 ? text.slice(0, 80) + '...' : text || '-';
+                      })()
+                    : '-'
+                }</p>
+                <button className="btn btn-secondary mt-auto" onClick={() => setSelectedCourse(course)}>View Details</button>
               </div>
+            </div>
             </div>
           ))}
         </Slider>
@@ -128,7 +140,7 @@ const TalentlmsCoursesComponent: React.FC = () => {
                 <button type="button" className="btn-close" onClick={() => setSelectedCourse(null)}></button>
               </div>
               <div className="modal-body">
-                <p><b>Category:</b> {selectedCourse.category || '-'}</p>
+                {/* <p><b>Category:</b> {selectedCourse.category || '-'}</p> */}
                 <p><b>Level:</b> {selectedCourse.level || '-'}</p>
                 <p className="mb-1"><b>Price:</b> {selectedCourse.price || '-'}</p>
 

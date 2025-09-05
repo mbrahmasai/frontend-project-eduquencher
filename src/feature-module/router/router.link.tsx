@@ -305,6 +305,12 @@ export const publicRoutes = [
   element: <PaymentSuccessPage />,
   route: Route,
 },
+
+  {
+    path: routes.talentlmscourses,
+    element: <TalentlmsCourses />,
+    route: Route,
+  },
 ];
 
 export const privateRoutes = [

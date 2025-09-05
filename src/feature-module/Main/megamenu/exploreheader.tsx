@@ -3,6 +3,7 @@ import { useAuth } from '../../../context/AuthContext';
 import apiService from '../../../services/api/api.service';
 // import { useNavigate } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
+import { all_routes } from '../../router/all_routes';
 
 type TimerRef = ReturnType<typeof setTimeout> | null;
 
@@ -211,6 +212,7 @@ function Exploreheader() {
               categories.map((cat) => {
                 const catId = cat.id ?? cat.value;
                 const title = cat.title ?? cat.label ?? 'Untitled';
+                const isLeaf = !Array.isArray(cat.children) || cat.children.length === 0;
                 return (
                   <li
                     key={String(catId)}
@@ -221,7 +223,22 @@ function Exploreheader() {
                     }}
                     onMouseEnter={() => setHoveredCategory(cat)}
                   >
-                    <span>{title}</span>
+                    <span
+                      onClick={e => {
+                        e.stopPropagation();
+                        if (isLeaf && catId) {
+                          navigate(all_routes.talentlmscourses + `?categoryId=${encodeURIComponent(String(catId))}`);
+                          setShowDropdown(false);
+                        }
+                      }}
+                      style={{
+                        textDecoration: isLeaf ? 'underline' : undefined,
+                        color: isLeaf ? '#007bff' : undefined,
+                        cursor: isLeaf ? 'pointer' : 'default'
+                      }}
+                    >
+                      {title}
+                    </span>
                     {Array.isArray(cat.children) && cat.children.length > 0 && (
                       <span style={{ color: '#888' }}>›</span>
                     )}
@@ -278,23 +295,41 @@ function Exploreheader() {
             >
               <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
                 {Array.isArray(hoveredCategory.children) && hoveredCategory.children.length ? (
-                  hoveredCategory.children.map((child) => (
-                    <li
-                      key={String(child.id)}
-                      style={{
-                        padding: '12px 20px',
-                        cursor: 'pointer',
-                        display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                        background: (hoveredChild as Child)?.id === child.id ? '#f9f7ff' : undefined
-                      }}
-                      onMouseEnter={() => setHoveredChild(child)}
-                    >
-                      <span>{child.title}</span>
-                      {Array.isArray(child.subChildren) && child.subChildren.length > 0 && (
-                        <span style={{ color: '#888' }}>›</span>
-                      )}
-                    </li>
-                  ))
+                  hoveredCategory.children.map((child) => {
+                    const isLeaf = !Array.isArray(child.subChildren) || child.subChildren.length === 0;
+                    return (
+                      <li
+                        key={String(child.id)}
+                        style={{
+                          padding: '12px 20px',
+                          cursor: 'pointer',
+                          display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+                          background: (hoveredChild as Child)?.id === child.id ? '#f9f7ff' : undefined
+                        }}
+                        onMouseEnter={() => setHoveredChild(child)}
+                      >
+                        <span
+                          onClick={e => {
+                            e.stopPropagation();
+                            if (isLeaf && child.id) {
+                              navigate(all_routes.talentlmscourses + `?categoryId=${encodeURIComponent(String(child.id))}`);
+                              setShowDropdown(false);
+                            }
+                          }}
+                          style={{
+                            textDecoration: isLeaf ? 'underline' : undefined,
+                            color: isLeaf ? '#007bff' : undefined,
+                            cursor: isLeaf ? 'pointer' : 'default'
+                          }}
+                        >
+                          {child.title}
+                        </span>
+                        {Array.isArray(child.subChildren) && child.subChildren.length > 0 && (
+                          <span style={{ color: '#888' }}>›</span>
+                        )}
+                      </li>
+                    );
+                  })
                 ) : null}
               </ul>
             </div>
@@ -313,9 +348,24 @@ function Exploreheader() {
           style={panelStyle({ left: panel3Left + 296 })}
         >
           <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-            {(hoveredChild as Child).subChildren!.map((sc) => (
-              <li key={String(sc.id)} style={{ padding: '12px 20px', cursor: 'pointer' }}>{sc.title}</li>
-            ))}
+            {(hoveredChild as Child).subChildren!.map((sc) => {
+              const isLeaf = true; // subChildren are always leaf
+              return (
+                <li
+                  key={String(sc.id)}
+                  style={{ padding: '12px 20px', cursor: 'pointer', color: '#007bff', textDecoration: 'underline' }}
+                  onClick={e => {
+                    e.stopPropagation();
+                    if (isLeaf && sc.id) {
+                      navigate(all_routes.talentlmscourses + `?categoryId=${encodeURIComponent(String(sc.id))}`);
+                      setShowDropdown(false);
+                    }
+                  }}
+                >
+                  {sc.title}
+                </li>
+              );
+            })}
           </ul>
         </div>
       )}
