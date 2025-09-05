@@ -14,17 +14,17 @@ interface Category {
 }
 
 const staticAcademicSubjects: { subject: string; subSections: string[] }[] = [
-  { subject: 'English Language Arts', subSections: ['Phonics','Reading Comprehension','Grammar','Writing and grammar','Literature','Essay writing'] },
-  { subject: 'Mathematics', subSections: ['Counting','Arithmetic','Fractions','Algebra','Geometry','Trigonometry','Calculus','Statistics'] },
-  { subject: 'Science', subSections: ['Life Science','Earth Science','Physical Science','Biology','Chemistry','Physics','Environmental Science'] },
-  { subject: 'Social Studies', subSections: ['Community','U.S. History','World History','Civics','Geography','Economics','Government'] },
-  { subject: 'World Languages', subSections: ['Spanish','French','German','Latin','Mandarin'] },
-  { subject: 'Arts', subSections: ['Visual Arts','Music','Theater','Dance'] },
-  { subject: 'Technology & Computer Science', subSections: ['Digital Literacy','Coding (Scratch, Python)','Robotics','Web Design'] },
-  { subject: 'Health & Physical Education', subSections: ['Nutrition','Fitness','Mental Health','Team Sports'] },
-  { subject: 'Career & Technical Education (CTE)', subSections: ['Business','Marketing','Culinary Arts','Engineering','Agriculture'] },
-  { subject: 'Life Skills', subSections: ['Financial Literacy','Study Skills','Time Management','College & Career Prep'] },
-  { subject: 'Advanced & Specialized Courses (Grades 9–12)', subSections: ['Calculus','Psychology','Biology'] },
+  { subject: 'English Language Arts', subSections: ['Phonics', 'Reading Comprehension', 'Grammar', 'Writing and grammar', 'Literature', 'Essay writing'] },
+  { subject: 'Mathematics', subSections: ['Counting', 'Arithmetic', 'Fractions', 'Algebra', 'Geometry', 'Trigonometry', 'Calculus', 'Statistics'] },
+  { subject: 'Science', subSections: ['Life Science', 'Earth Science', 'Physical Science', 'Biology', 'Chemistry', 'Physics', 'Environmental Science'] },
+  { subject: 'Social Studies', subSections: ['Community', 'U.S. History', 'World History', 'Civics', 'Geography', 'Economics', 'Government'] },
+  { subject: 'World Languages', subSections: ['Spanish', 'French', 'German', 'Latin', 'Mandarin'] },
+  { subject: 'Arts', subSections: ['Visual Arts', 'Music', 'Theater', 'Dance'] },
+  { subject: 'Technology & Computer Science', subSections: ['Digital Literacy', 'Coding (Scratch, Python)', 'Robotics', 'Web Design'] },
+  { subject: 'Health & Physical Education', subSections: ['Nutrition', 'Fitness', 'Mental Health', 'Team Sports'] },
+  { subject: 'Career & Technical Education (CTE)', subSections: ['Business', 'Marketing', 'Culinary Arts', 'Engineering', 'Agriculture'] },
+  { subject: 'Life Skills', subSections: ['Financial Literacy', 'Study Skills', 'Time Management', 'College & Career Prep'] },
+  { subject: 'Advanced & Specialized Courses (Grades 9–12)', subSections: ['Calculus', 'Psychology', 'Biology'] },
 ];
 
 function Exploreheader() {
@@ -34,31 +34,30 @@ function Exploreheader() {
   // open/hover state
   const [showDropdown, setShowDropdown] = useState(false);
   const dropdownCloseTimeout = useRef<TimerRef>(null);
-  const [hoveredMain, setHoveredMain] = useState<'academic'|'professional'|null>(null);
+  const [hoveredMain, setHoveredMain] = useState<'academic' | 'professional' | null>(null);
 
   // professional data
   const [categories, setCategories] = useState<Category[]>([]);
   const [loadingCategories, setLoadingCategories] = useState(false);
   const [showCategories, setShowCategories] = useState(false);
-  const [hoveredCategory, setHoveredCategory] = useState<Category|null>(null);
+  const [hoveredCategory, setHoveredCategory] = useState<Category | null>(null);
   const [hoveredChild, setHoveredChild] = useState<Child | { id: 'na' } | null>(null);
 
   // academic data
   const [showStaticAcademic, setShowStaticAcademic] = useState(false);
-  const [hoveredStaticSubject, setHoveredStaticSubject] = useState<string|null>(null);
-  const [hoveredSubSection, setHoveredSubSection] = useState<string|null>(null);
+  const [hoveredStaticSubject, setHoveredStaticSubject] = useState<string | null>(null);
+  const [hoveredSubSection, setHoveredSubSection] = useState<string | null>(null);
 
   // layout: anchor + positions for separate boxes
-  const buttonRef = useRef<HTMLButtonElement|null>(null);
-  const panel1Ref = useRef<HTMLDivElement|null>(null);
-  const panel2Ref = useRef<HTMLDivElement|null>(null);
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
+  const panel1Ref = useRef<HTMLDivElement | null>(null);
+  const panel2Ref = useRef<HTMLDivElement | null>(null);
 
   const [panelTop, setPanelTop] = useState<number>(0);
   const [panel1Left, setPanel1Left] = useState<number>(0);
   const [panel2Left, setPanel2Left] = useState<number>(0);
   const [panel3Left, setPanel3Left] = useState<number>(0);
 
-  // ******* responsive height: 80% of device height *******
   const computePanelHeight = () => Math.max(320, Math.floor(window.innerHeight * 0.8));
   const [panelHeightPx, setPanelHeightPx] = useState<number>(computePanelHeight());
 
@@ -72,7 +71,6 @@ function Exploreheader() {
     };
   }, []);
 
-  // when dropdown opens, place the first box under the button
   useEffect(() => {
     if (!showDropdown || !buttonRef.current) return;
     const b = buttonRef.current.getBoundingClientRect();
@@ -80,14 +78,12 @@ function Exploreheader() {
     setPanel1Left(Math.round(b.left));
   }, [showDropdown]);
 
-  // place panel2 next to panel1
   useEffect(() => {
     if (!panel1Ref.current) return;
     const r1 = panel1Ref.current.getBoundingClientRect();
     setPanel2Left(Math.round(r1.right));
   }, [showStaticAcademic, showCategories, panelHeightPx]);
 
-  // place panel3 next to panel2
   useEffect(() => {
     if (!panel2Ref.current) return;
     const r2 = panel2Ref.current.getBoundingClientRect();
@@ -115,8 +111,8 @@ function Exploreheader() {
     position: 'fixed',
     top: panelTop,
     left: 0,
-    width: 288,                 // column width (tweak as you like)
-    height: panelHeightPx,      // <-- 80% of device height (min 320px)
+    width: 288,                 
+    height: panelHeightPx,      
     background: '#fff',
     border: '1px solid #e0e0e0',
     borderRadius: 8,
@@ -137,7 +133,7 @@ function Exploreheader() {
         Explore <span style={{ marginLeft: 6 }}>▼</span>
       </button>
 
-      {/* PANEL 1 — top level */}
+     
       {showDropdown && (
         <div
           ref={panel1Ref}
@@ -175,16 +171,22 @@ function Exploreheader() {
         </div>
       )}
 
-      {/* PANEL 2 — second level */}
       {showDropdown && (showStaticAcademic || showCategories) && (
         <div
           ref={panel2Ref}
           onMouseEnter={clearDropdownTimer}
-          onMouseLeave={() => { dropdownCloseTimeout.current = setTimeout(() => closeAll(), 1000); }}
+          onMouseLeave={() => {
+            dropdownCloseTimeout.current = setTimeout(() => {
+              setHoveredStaticSubject(null);
+              setHoveredCategory(null);
+              setHoveredChild(null);
+              setHoveredSubSection(null);
+            }, 100);
+          }}
           style={panelStyle({ left: panel2Left })}
         >
           <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-            {/* Academic list */}
+      
             {showStaticAcademic && staticAcademicSubjects.map((item) => (
               <li
                 key={item.subject}
@@ -196,11 +198,13 @@ function Exploreheader() {
                 onMouseEnter={() => setHoveredStaticSubject(item.subject)}
               >
                 <span>{item.subject}</span>
-                <span style={{ color: '#888' }}>›</span>
+                {item.subSections.length > 0 && (
+                  <span style={{ color: '#888' }}>›</span>
+                )}
               </li>
             ))}
 
-            {/* Professional list */}
+       
             {showCategories && (loadingCategories ? (
               <li style={{ padding: 12 }}>Loading...</li>
             ) : categories.length ? (
@@ -218,7 +222,9 @@ function Exploreheader() {
                     onMouseEnter={() => setHoveredCategory(cat)}
                   >
                     <span>{title}</span>
-                    <span style={{ color: '#888' }}>›</span>
+                    {Array.isArray(cat.children) && cat.children.length > 0 && (
+                      <span style={{ color: '#888' }}>›</span>
+                    )}
                   </li>
                 );
               })
@@ -229,21 +235,24 @@ function Exploreheader() {
         </div>
       )}
 
-      {/* PANEL 3 — third level */}
+
       {showDropdown && (
         <>
-          {/* Academic -> subSections */}
           {showStaticAcademic && hoveredStaticSubject && (
             <div
               onMouseEnter={clearDropdownTimer}
-              onMouseLeave={() => { dropdownCloseTimeout.current = setTimeout(() => closeAll(), 1000); }}
+              onMouseLeave={() => {
+                dropdownCloseTimeout.current = setTimeout(() => {
+                  setHoveredSubSection(null);
+                }, 100);
+              }}
               style={panelStyle({ left: panel3Left })}
             >
               <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
                 {staticAcademicSubjects.find(s => s.subject === hoveredStaticSubject)?.subSections.map((sub) => (
                   <li
                     key={sub}
-                    style={{ padding: '12px 20px', cursor: 'pointer', background: hoveredSubSection === sub ? '#eee' : undefined }}
+                    style={{ padding: '12px 20px', cursor: 'pointer', background: hoveredSubSection === sub ? '#f1ecff' : undefined }}
                     onMouseEnter={() => setHoveredSubSection(sub)}
                     onClick={() => {
                       navigate(`/browse-tutors?subject=${encodeURIComponent(sub)}`);
@@ -256,12 +265,15 @@ function Exploreheader() {
               </ul>
             </div>
           )}
-
-          {/* Professional -> child/subchildren */}
+ 
           {showCategories && hoveredCategory && (
             <div
               onMouseEnter={clearDropdownTimer}
-              onMouseLeave={() => { dropdownCloseTimeout.current = setTimeout(() => closeAll(), 1000); }}
+              onMouseLeave={() => {
+                dropdownCloseTimeout.current = setTimeout(() => {
+                  setHoveredChild(null);
+                }, 100);
+              }}
               style={panelStyle({ left: panel3Left })}
             >
               <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
@@ -278,33 +290,32 @@ function Exploreheader() {
                       onMouseEnter={() => setHoveredChild(child)}
                     >
                       <span>{child.title}</span>
-                      <span style={{ color: '#888' }}>›</span>
+                      {Array.isArray(child.subChildren) && child.subChildren.length > 0 && (
+                        <span style={{ color: '#888' }}>›</span>
+                      )}
                     </li>
                   ))
-                ) : (
-                  <li style={{ padding: 12, color: '#888', fontStyle: 'italic' }}>NA</li>
-                )}
+                ) : null}
               </ul>
             </div>
           )}
         </>
       )}
 
-      {/* PANEL 4 — professional deepest */}
-      {showDropdown && showCategories && hoveredChild && (hoveredChild as Child).id && (
+      {showDropdown && showCategories && hoveredChild && (hoveredChild as Child).id && Array.isArray((hoveredChild as Child).subChildren) && (hoveredChild as Child).subChildren!.length > 0 && (
         <div
           onMouseEnter={clearDropdownTimer}
-          onMouseLeave={() => { dropdownCloseTimeout.current = setTimeout(() => closeAll(), 1000); }}
-          style={panelStyle({ left: panel3Left + 296 /* 288 + 8 gap */ })}
+          onMouseLeave={() => {
+            dropdownCloseTimeout.current = setTimeout(() => {
+              setHoveredChild(null);
+            }, 100);
+          }}
+          style={panelStyle({ left: panel3Left + 296 })}
         >
           <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-            {Array.isArray((hoveredChild as Child).subChildren) && (hoveredChild as Child).subChildren!.length ? (
-              (hoveredChild as Child).subChildren!.map((sc) => (
-                <li key={String(sc.id)} style={{ padding: '12px 20px', cursor: 'pointer' }}>{sc.title}</li>
-              ))
-            ) : (
-              <li style={{ padding: 12, color: '#888', fontStyle: 'italic' }}>No subcategories available</li>
-            )}
+            {(hoveredChild as Child).subChildren!.map((sc) => (
+              <li key={String(sc.id)} style={{ padding: '12px 20px', cursor: 'pointer' }}>{sc.title}</li>
+            ))}
           </ul>
         </div>
       )}
