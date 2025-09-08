@@ -2,24 +2,24 @@ import React from "react";
 import Breadcrumb from "../../../../core/common/Breadcrumb/breadcrumb";
 import { Link } from "react-router-dom";
 import ProfileCard from "../../common/profileCard";
-import StudentSidebar from "../../common/studentSidebar";
+import StudentSidebar from "../../common/CommonSidebar";
 import SettingsLinks from "../settingsLinks/settingsLinks";
 import SettingsModal from "../settingsModal/settingsModal";
 
 const StudentBillingAddress = () => {
   return (
     <>
-      <Breadcrumb title="Settings" />
+      {/* <Breadcrumb title="Settings" /> */}
       <div className="content">
         <div className="container">
           {/* Profile */}
-          <ProfileCard />
+          {/* <ProfileCard /> */}
           {/* /Profile */}
           <div className="row">
             {/* Sidebar */}
-            <StudentSidebar />
+            {/* <StudentSidebar /> */}
             {/* Sidebar */}
-            <div className="col-lg-9">
+            <div className="col-lg-12">
               <div className="mb-3">
                 <h5>Settings</h5>
               </div>

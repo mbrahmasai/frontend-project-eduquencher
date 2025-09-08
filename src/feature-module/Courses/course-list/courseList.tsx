@@ -1,25 +1,87 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Breadcrumb from '../../../core/common/Breadcrumb/breadcrumb'
 import { Link } from 'react-router-dom'
 import ImageWithBasePath from '../../../core/common/imageWithBasePath'
 import { Slider } from 'antd'
 import type { SliderSingleProps } from 'antd';
 import { all_routes } from '../../router/all_routes'
+import apiService from '../../../services/api/api.service'
+import { API_ENDPOINTS } from '../../../config/api/api.config'
+
+type Course = {
+  id: string;
+  title: string;
+  description: string;
+  level: string | null;
+  category_id: number | null;
+  price: string;
+  shared_url: string;
+  certification: string | null;
+  image?: string; // Optional
+};
+
 
 const CourseList = () => {
 
   const [selectedItems, setSelectedItems] = useState(Array(10).fill(false));
+  const [courses, setCourses] = useState<Course[]>([]);
+  const [meta, setMeta] = useState({ total: 0, page: 1, limit: 20 });
+
+
   const handleItemClick = (index: number) => {
-      setSelectedItems((prevSelectedItems) => {
-          const updatedSelectedItems = [...prevSelectedItems];
-          updatedSelectedItems[index] = !updatedSelectedItems[index];
-          return updatedSelectedItems;
-      });
+    setSelectedItems((prevSelectedItems) => {
+      const updatedSelectedItems = [...prevSelectedItems];
+      updatedSelectedItems[index] = !updatedSelectedItems[index];
+      return updatedSelectedItems;
+    });
   };
+
+  useEffect(() => {
+    const fetchCourses = async () => {
+      try {
+        const token = localStorage.getItem('token') || '';
+        const response = await apiService.getCourses();
+
+        if (response && typeof response === 'object' && 'data' in response) {
+          const courseList = response.data as Course[];
+          setCourses(courseList);
+          setMeta(response.meta);
+          setSelectedItems(Array(courseList.length).fill(false));
+        } else {
+          console.log('Unexpected response:', response);
+        }
+      } catch (error) {
+        console.error('Failed to fetch courses:', error);
+      }
+    };
+    fetchCourses();
+  }, []);
+
 
   const route = all_routes;
 
   const formatter: NonNullable<SliderSingleProps['tooltip']>['formatter'] = (value) => `$${value}`;
+
+  const totalPages = Math.ceil(meta.total / meta.limit);
+  const currentPage = meta.page;
+
+  const handlePageChange = async (page: number) => {
+    try {
+      // const token = localStorage.getItem('token') || '';
+      const response = await apiService.getCourses()
+        // `${API_ENDPOINTS.users.exploreCourses}?page=${page}&limit=${meta.limit}`,
+      // );
+
+      if (response && 'data' in response && 'meta' in response) {
+        setCourses(response.data);
+        setMeta(response.meta);
+        setSelectedItems(Array(response.data.length).fill(false));
+      }
+    } catch (error) {
+      console.error("Error changing page:", error);
+    }
+  };
+
   return (
     <>
       <Breadcrumb title='Course List' />
@@ -391,7 +453,7 @@ const CourseList = () => {
                             <div className="view-icons mb-2 mb-sm-0">
                               <Link to={route.courseGrid} className="grid-view">
                                 <i className="feather-grid" />
-                              
+
                               </Link>
                               <Link to={route.courseList} className="list-view active">
                                 <i className="isax isax-task" />
@@ -419,442 +481,122 @@ const CourseList = () => {
                 </div>
                 {/* /Filter */}
                 <div className="row course-list-wrap">
-                  <div className="col-12">
-                    <div className="courses-list-item">
-                      <div className="d-md-flex align-items-center">
-                        <div className="position-relative overflow-hidden rounded-3 card-image">
-                          <Link to={route.courseDetails}>
-                            <ImageWithBasePath
-                              className="img-fluid rounded-3"
-                              src="./assets/img/course/course-01.jpg"
-                              alt="img"
-                            />
-                          </Link>
-                          <div className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-2" key={1} onClick={() => handleItemClick(1)}>
-                            <Link to="#" className={`like ${selectedItems[1]? 'selected':''}`}>
-                              <i className="isax isax-heart" />
-                            </Link>
-                          </div>
-                        </div>
-                        <div className="course-list-contents w-100 ps-0 ps-md-3 pt-4 pt-md-0">
-                          <div className="d-flex flex-wrap align-items-center justify-content-between">
-                            <div className="d-flex align-items-center">
-                              <div className="avatar avatar-sm rounded-circle">
-                                <Link to="#">
-                                  <ImageWithBasePath
-                                    className="img-fluid rounded-circle"
-                                    src="./assets/img/avatar/avatar1.jpg"
-                                    alt="img"
-                                  />
+                  {courses.length > 0 ? (
+                    courses.map((course, idx) => (
+                      <div className="col-12" key={course.id}>
+                        <div className="courses-list-item">
+                          <div className="d-md-flex align-items-center">
+                            <div className="position-relative overflow-hidden rounded-3 card-image">
+                              <Link to={route.courseDetails.replace(":id", course.id)}>
+                                <ImageWithBasePath
+                                  className="img-fluid rounded-3"
+                                  src={course.image || './assets/img/course/course-watch-01.jpg'} // Fallback image
+                                  alt={course.title}
+                                />
+                              </Link>
+                              <div className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-2" onClick={() => handleItemClick(idx)}>
+                                <Link to="#" className={`like ${selectedItems[idx] ? "selected" : ""}`}>
+                                  <i className="isax isax-heart" />
                                 </Link>
                               </div>
-                              <p className="ms-2">
-                                <Link to={route.instructorDetails}>David Benitez</Link>
-                              </p>
                             </div>
-                            <span>
-                              <Link className="tag-btn" to="#">
-                                Design
-                              </Link>
-                            </span>
-                          </div>
-                          <h4 className="mt-3 mb-2">
-                            <Link to={route.courseDetails}>
-                              Information About UI/UX Design Degree
-                            </Link>
-                          </h4>
-                          <div className="d-flex align-items-center">
-                            <p className="d-flex align-items-center mb-0">
-                              <i className="fa-solid fa-star text-warning me-2" /> 4.9
-                              (200 Reviews)
-                            </p>
-                            <span className="dot" />
-                            <p>Intermediate</p>
-                          </div>
-                          <div className="d-flex justify-content-between mt-3 align-items-center">
-                            <h5 className="text-secondary">$120</h5>
-                            <Link
-                              to={route.courseDetails}
-                              className="btn btn-dark btn-sm d-inline-flex align-items-center"
-                            >
-                              Get Course
-                              <i className="fs-8 fas fa-angle-right ms-2" />
-                            </Link>
+                            <div className="course-list-contents w-100 ps-0 ps-md-3 pt-4 pt-md-0">
+                              <div className="d-flex justify-content-between">
+                                <span>
+                                  <Link className="tag-btn" to="#">
+                                    Category ID: {course.category_id ?? 'N/A'}
+                                  </Link>
+                                </span>
+                              </div>
+
+                              {/* Full width title */}
+                              <h4 className="mt-3 mb-2 w-100">
+                                <Link to={route.courseDetails.replace(":id", course.id)} className="text-break d-block">
+                                  {course.title}
+                                </Link>
+                              </h4>
+
+                              <div className="d-flex align-items-center">
+                                <p className="mb-0">Level: {course.level ?? 'Not specified'}</p>
+                              </div>
+                              <div className="d-flex justify-content-between mt-3 align-items-center">
+                                <h5 className="text-secondary">${course.price}</h5>
+                                <Link
+                                  to={route.courseDetails.replace(":id", course.id)}
+                                  className="btn btn-dark btn-sm d-inline-flex align-items-center"
+                                >
+                                  Get Course
+                                  <i className="fs-8 fas fa-angle-right ms-2" />
+                                </Link>
+                              </div>
+                            </div>
                           </div>
                         </div>
                       </div>
+                    ))
+                  ) : (
+                    <div className="col-12 text-center">
+                      <p>No courses found.</p>
                     </div>
-                  </div>
-                  <div className="col-12">
-                    <div className="courses-list-item">
-                      <div className="d-md-flex align-items-center">
-                        <div className="position-relative overflow-hidden rounded-3 card-image">
-                          <Link to={route.courseDetails}>
-                            <ImageWithBasePath
-                              className="img-fluid rounded-3"
-                              src="./assets/img/course/course-02.jpg"
-                              alt="img"
-                            />
-                          </Link>
-                          <div className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-2" key={2} onClick={() => handleItemClick(1)}>
-                            <Link to="#" className={`like ${selectedItems[2]? 'selected':''}`}>
-                              <i className="isax isax-heart" />
-                            </Link>
-                          </div>
-                        </div>
-                        <div className="course-list-contents w-100 ps-0 ps-md-3 pt-4 pt-md-0">
-                          <div className="d-flex flex-wrap align-items-center justify-content-between">
-                            <div className="d-flex align-items-center">
-                              <div className="avatar avatar-sm rounded-circle">
-                                <Link to="#">
-                                  <ImageWithBasePath
-                                    className="img-fluid rounded-circle"
-                                    src="./assets/img/avatar/avatar2.jpg"
-                                    alt="img"
-                                  />
-                                </Link>
-                              </div>
-                              <p className="ms-2">
-                                <Link to={route.instructorDetails}>Ana Reyes</Link>
-                              </p>
-                            </div>
-                            <span>
-                              <Link to="#" className="tag-btn">
-                                Wordpress
-                              </Link>
-                            </span>
-                          </div>
-                          <h4 className="mt-3 mb-2">
-                            <Link to={route.courseDetails}>
-                              Wordpress for Beginners - Master Wordpress Quickly
-                            </Link>
-                          </h4>
-                          <div className="d-flex align-items-center">
-                            <p className="d-flex align-items-center mb-0">
-                              <i className="fa-solid fa-star text-warning me-2" />
-                              4.4 (160 Reviews)
-                            </p>
-                            <span className="dot" />
-                            <p>Advanced</p>
-                          </div>
-                          <div className="d-flex justify-content-between mt-3 align-items-center">
-                            <h5 className="text-secondary">$140</h5>
-                            <Link
-                              to={route.courseDetails}
-                              className="btn btn-dark btn-sm d-inline-flex align-items-center"
-                            >
-                              Get Course
-                              <i className="fs-8 fas fa-angle-right ms-2" />
-                            </Link>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="col-12">
-                    <div className="courses-list-item">
-                      <div className="d-md-flex align-items-center">
-                        <div className="position-relative overflow-hidden rounded-3 card-image">
-                          <Link to={route.courseDetails}>
-                            <ImageWithBasePath
-                              className="img-fluid rounded-3"
-                              src="./assets/img/course/course-03.jpg"
-                              alt="img"
-                            />
-                          </Link>
-                          <div className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-2" key={3} onClick={() => handleItemClick(1)}>
-                            <Link to="#" className={`like ${selectedItems[3]? 'selected':''}`}>
-                              <i className="isax isax-heart" />
-                            </Link>
-                          </div>
-                        </div>
-                        <div className="course-list-contents w-100 ps-0 ps-md-3 pt-4 pt-md-0">
-                          <div className="d-flex flex-wrap align-items-center justify-content-between">
-                            <div className="d-flex align-items-center">
-                              <div className="avatar avatar-sm rounded-circle">
-                                <Link to="#">
-                                  <ImageWithBasePath
-                                    className="img-fluid rounded-circle"
-                                    src="./assets/img/avatar/avatar3.jpg"
-                                    alt="img"
-                                  />
-                                </Link>
-                              </div>
-                              <p className="ms-2">
-                                <Link to={route.instructorDetails}>Andrew Pirtle</Link>
-                              </p>
-                            </div>
-                            <span>
-                              <Link to="#" className="tag-btn">
-                                Design
-                              </Link>
-                            </span>
-                          </div>
-                          <h4 className="mt-3 mb-2">
-                            <Link to={route.courseDetails}>
-                              Sketch from A to Z (2024): Become an app designer
-                            </Link>
-                          </h4>
-                          <div className="d-flex align-items-center">
-                            <p className="d-flex align-items-center mb-0">
-                              <i className="fa-solid fa-star text-warning me-2" />
-                              4.6 (170 Reviews)
-                            </p>
-                            <span className="dot" />
-                            <p>Basic</p>
-                          </div>
-                          <div className="d-flex justify-content-between mt-3 align-items-center">
-                            <h5 className="text-secondary">$160</h5>
-                            <Link
-                              to={route.courseDetails}
-                              className="btn btn-dark btn-sm d-inline-flex align-items-center"
-                            >
-                              Get Course
-                              <i className="fs-8 fas fa-angle-right ms-2" />
-                            </Link>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="col-12">
-                    <div className="courses-list-item">
-                      <div className="d-md-flex align-items-center">
-                        <div className="position-relative overflow-hidden rounded-3 card-image">
-                          <Link to={route.courseDetails}>
-                            <ImageWithBasePath
-                              className="img-fluid rounded-3"
-                              src="./assets/img/course/course-04.jpg"
-                              alt="img"
-                            />
-                          </Link>
-                          <div className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-2" key={4} onClick={() => handleItemClick(1)}>
-                            <Link to="#" className={`like ${selectedItems[4]? 'selected':''}`}>
-                              <i className="isax isax-heart" />
-                            </Link>
-                          </div>
-                        </div>
-                        <div className="course-list-contents w-100 ps-0 ps-md-3 pt-4 pt-md-0">
-                          <div className="d-flex flex-wrap align-items-center justify-content-between">
-                            <div className="d-flex align-items-center">
-                              <div className="avatar avatar-sm rounded-circle">
-                                <Link to="#">
-                                  <ImageWithBasePath
-                                    className="img-fluid rounded-circle"
-                                    src="./assets/img/avatar/avatar4.jpg"
-                                    alt="img"
-                                  />
-                                </Link>
-                              </div>
-                              <p className="ms-2">
-                                <Link to={route.instructorDetails}>Christy Garner</Link>
-                              </p>
-                            </div>
-                            <span>
-                              <Link to="#" className="tag-btn">
-                                Programming
-                              </Link>
-                            </span>
-                          </div>
-                          <h4 className="mt-3 mb-2">
-                            <Link to={route.courseDetails}>
-                              Build Responsive Real World Websites with Crash Course
-                            </Link>
-                          </h4>
-                          <div className="d-flex align-items-center">
-                            <p className="d-flex align-items-center mb-0">
-                              <i className="fa-solid fa-star text-warning me-2" />
-                              4.2 (220 Reviews)
-                            </p>
-                            <span className="dot" />
-                            <p>Advanced</p>
-                          </div>
-                          <div className="d-flex justify-content-between mt-3 align-items-center">
-                            <h5 className="text-secondary">$200</h5>
-                            <Link
-                              to={route.courseDetails}
-                              className="btn btn-dark btn-sm d-inline-flex align-items-center"
-                            >
-                              Get Course
-                              <i className="fs-8 fas fa-angle-right ms-2" />
-                            </Link>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="col-12">
-                    <div className="courses-list-item">
-                      <div className="d-md-flex align-items-center">
-                        <div className="position-relative overflow-hidden rounded-3 card-image">
-                          <Link to={route.courseDetails}>
-                            <ImageWithBasePath
-                              className="img-fluid rounded-3"
-                              src="./assets/img/course/course-05.jpg"
-                              alt="img"
-                            />
-                          </Link>
-                          <div className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-2" key={5} onClick={() => handleItemClick(1)}>
-                            <Link to="#" className={`like ${selectedItems[5]? 'selected':''}`}>
-                              <i className="isax isax-heart" />
-                            </Link>
-                          </div>
-                        </div>
-                        <div className="course-list-contents w-100 ps-0 ps-md-3 pt-4 pt-md-0">
-                          <div className="d-flex flex-wrap align-items-center justify-content-between">
-                            <div className="d-flex align-items-center">
-                              <div className="avatar avatar-sm rounded-circle">
-                                <Link to="#">
-                                  <ImageWithBasePath
-                                    className="img-fluid rounded-circle"
-                                    src="./assets/img/avatar/avatar5.jpg"
-                                    alt="img"
-                                  />
-                                </Link>
-                              </div>
-                              <p className="ms-2">
-                                <Link to={route.instructorDetails}>Justin Gregory</Link>
-                              </p>
-                            </div>
-                            <span>
-                              <Link to="#" className="tag-btn">
-                                Programming
-                              </Link>
-                            </span>
-                          </div>
-                          <h4 className="mt-3 mb-2">
-                            <Link to={route.courseDetails}>
-                              Learn JavaScript and Express to become a Expert
-                            </Link>
-                          </h4>
-                          <div className="d-flex align-items-center">
-                            <p className="d-flex align-items-center mb-0">
-                              <i className="fa-solid fa-star text-warning me-2" />
-                              4.4 (180 Reviews)
-                            </p>
-                            <span className="dot" />
-                            <p>Intermediate</p>
-                          </div>
-                          <div className="d-flex justify-content-between mt-3 align-items-center">
-                            <h5 className="text-secondary">$130</h5>
-                            <Link
-                              to={route.courseDetails}
-                              className="btn btn-dark btn-sm d-inline-flex align-items-center"
-                            >
-                              Get Course
-                              <i className="fs-8 fas fa-angle-right ms-2" />
-                            </Link>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="col-12">
-                    <div className="courses-list-item">
-                      <div className="d-md-flex align-items-center">
-                        <div className="position-relative overflow-hidden rounded-3 card-image">
-                          <Link to={route.courseDetails}>
-                            <ImageWithBasePath
-                              className="img-fluid rounded-3"
-                              src="./assets/img/course/course-06.jpg"
-                              alt="img"
-                            />
-                          </Link>
-                          <div className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-2" key={6} onClick={() => handleItemClick(1)}>
-                            <Link to="#" className={`like ${selectedItems[6]? 'selected':''}`}>
-                              <i className="isax isax-heart" />
-                            </Link>
-                          </div>
-                        </div>
-                        <div className="course-list-contents w-100 ps-0 ps-md-3 pt-4 pt-md-0">
-                          <div className="d-flex flex-wrap align-items-center justify-content-between">
-                            <div className="d-flex align-items-center">
-                              <div className="avatar avatar-sm rounded-circle">
-                                <Link to="#">
-                                  <ImageWithBasePath
-                                    className="img-fluid rounded-circle"
-                                    src="./assets/img/avatar/avatar6.jpg"
-                                    alt="img"
-                                  />
-                                </Link>
-                              </div>
-                              <p className="ms-2">
-                                <Link to={route.instructorDetails}>Carolyn Hines</Link>
-                              </p>
-                            </div>
-                            <span>
-                              <Link to="#" className="tag-btn">
-                                Programming
-                              </Link>
-                            </span>
-                          </div>
-                          <h4 className="mt-3 mb-2">
-                            <Link to={route.courseDetails}>
-                              Introduction to Python Programming
-                            </Link>
-                          </h4>
-                          <div className="d-flex align-items-center">
-                            <p className="d-flex align-items-center mb-0">
-                              <i className="fa-solid fa-star text-warning me-2" />
-                              4.7 (130 Reviews)
-                            </p>
-                            <span className="dot" />
-                            <p>Expert</p>
-                          </div>
-                          <div className="d-flex justify-content-between mt-3 align-items-center">
-                            <h5 className="text-secondary">$150</h5>
-                            <Link
-                              to={route.courseDetails}
-                              className="btn btn-dark btn-sm d-inline-flex align-items-center"
-                            >
-                              Get Course
-                              <i className="fs-8 fas fa-angle-right ms-2" />
-                            </Link>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                  )}
                 </div>
+
                 {/* /pagination */}
                 <div className="row align-items-center">
                   <div className="col-md-2">
-                    <p className="pagination-text">Page 1 of 2</p>
+                    <p className="pagination-text">
+                      Page {currentPage} of {totalPages}
+                    </p>
                   </div>
                   <div className="col-md-10">
                     <ul className="pagination lms-page justify-content-center justify-content-md-end mt-2 mt-md-0">
-                      <li className="page-item prev">
+                      <li className={`page-item prev ${currentPage === 1 ? 'disabled' : ''}`}>
                         <Link
                           className="page-link"
                           to="#"
-                          tabIndex={-1}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            if (currentPage > 1) handlePageChange(currentPage - 1);
+                          }}
                         >
                           <i className="fas fa-angle-left" />
                         </Link>
                       </li>
-                      <li className="page-item first-page active">
-                        <Link className="page-link" to="#">
-                          1
-                        </Link>
-                      </li>
-                      <li className="page-item">
-                        <Link className="page-link" to="#">
-                          2
-                        </Link>
-                      </li>
-                      <li className="page-item">
-                        <Link className="page-link" to="#">
-                          3
-                        </Link>
-                      </li>
-                      <li className="page-item next">
-                        <Link className="page-link" to="#">
+
+                      {[...Array(totalPages)].map((_, i) => (
+                        <li
+                          key={i}
+                          className={`page-item ${currentPage === i + 1 ? 'active' : ''}`}
+                        >
+                          <Link
+                            className="page-link"
+                            to="#"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              handlePageChange(i + 1);
+                            }}
+                          >
+                            {i + 1}
+                          </Link>
+                        </li>
+                      ))}
+
+                      <li className={`page-item next ${currentPage === totalPages ? 'disabled' : ''}`}>
+                        <Link
+                          className="page-link"
+                          to="#"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            if (currentPage < totalPages) handlePageChange(currentPage + 1);
+                          }}
+                        >
                           <i className="fas fa-angle-right" />
                         </Link>
                       </li>
                     </ul>
                   </div>
                 </div>
+
                 {/* /pagination */}
               </div>
             </div>

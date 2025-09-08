@@ -3,8 +3,9 @@ import { Link, useNavigate } from "react-router-dom";
 import Slider from "react-slick";
 import { all_routes } from "../../router/all_routes";
 import ImageWithBasePath from "../../../core/common/imageWithBasePath";
-import { loginWithGoogle } from "../../../services/auth/authService";
-import { Alert } from "react-bootstrap";
+import { loginWithEmail, loginWithGoogle, loginWithMicrosoft, loginWithFacebook } from "../../../services/auth/authService";
+import { useAuth } from '../../../context/AuthContext';
+import { Alert, Image } from "react-bootstrap";
 type PasswordField = "password" | "confirmPassword";
 
 type GoogleUser = {
@@ -12,7 +13,7 @@ type GoogleUser = {
     email: string;
     name: string;
     picture: string;
-    roles: { name: string }[];
+    subscription_plans: { name: string }[];
   };
 };
 
@@ -32,6 +33,11 @@ const Login = () => {
   });
   const [isChecked, setIsChecked] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+
+
 
   const togglePasswordVisibility = (field: PasswordField) => {
     setPasswordVisibility((prevState) => ({
@@ -42,11 +48,40 @@ const Login = () => {
 
   const route = all_routes;
   const navigate = useNavigate();
-  const handleSubmit = (event: React.FormEvent) => {
-      event.preventDefault(); 
-      const Path = route.homeone; 
-      navigate(Path);
-    };
+
+
+
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setError("");
+    setIsSubmitting(true);
+    try {
+      const { token, user } = await loginWithEmail(email, password) as { token: string, user: GoogleUser };
+      const rolesArray = user?.data?.subscription_plans ?? [];
+      const roleNames = rolesArray.map((r: any) => (r.name || '').toLowerCase());
+
+      // Check for subscription intent
+      if (localStorage.getItem('intentToSubscribe') === 'true') {
+        localStorage.removeItem('intentToSubscribe');
+        navigate(route.pricingPlan);
+        return;
+      }
+
+      console.log("User roles:", roleNames);
+      if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
+        navigate(route.studentDashboard);
+      } else {
+        navigate(route.about_us);
+      }
+    } catch (err: any) {
+      // Always show error message, never navigate away
+      setError(err?.message || "Login failed. Please check your credentials.");
+      // Optionally, scroll to error message for visibility
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   const googleAuthHandler = async () => {
   // if (!isChecked) return; // Prevent sign-in if not accepted
@@ -55,14 +90,21 @@ const Login = () => {
     const { token, user } = await loginWithGoogle() as { token: string, user: GoogleUser };
     // console.log("Google Sign-In Success", user);
 
-    const rolesArray = user?.data?.roles ?? [];
-    const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
+    const rolesArray = user?.data?.subscription_plans ?? [];
+    const roleNames = rolesArray.map((r: any) => (r.name || '').toLowerCase());
     console.log("User roles:", roleNames);
 
-    if (roleNames.includes('learner')) {
-      navigate(route.studentDashboard)
+    // Check for subscription intent
+    if (localStorage.getItem('intentToSubscribe') === 'true') {
+      localStorage.removeItem('intentToSubscribe');
+      navigate(route.pricingPlan);
+      return;
+    }
+
+    if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
+      navigate(route.studentDashboard);
     } else {
-      navigate(route.homethree);
+      navigate(route.about_us);
     }
   } catch (error: any) {
     // Alert.name = "Google Sign-In Error";
@@ -71,6 +113,58 @@ const Login = () => {
     setIsSubmitting(false);
   }
 };
+
+  const facebookAuthHandler = async () => {
+    try {
+      setIsSubmitting(true);
+      if (!loginWithFacebook) return;
+      const { token, user } = await loginWithFacebook();
+      const rolesArray = user?.data?.subscription_plans ?? [];
+      const roleNames = rolesArray.map((r: any) => (r.name || '').toLowerCase());
+      // Check for subscription intent
+      if (localStorage.getItem('intentToSubscribe') === 'true') {
+        localStorage.removeItem('intentToSubscribe');
+        navigate(route.pricingPlan);
+        return;
+      }
+      if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
+        navigate(route.studentDashboard);
+      } else {
+        navigate(route.about_us);
+      }
+    } catch (error: any) {
+      // Handle error if needed
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+
+  const microsoftAuthHandler = async () => {
+    try {
+      setIsSubmitting(true);
+      const { token, user } = await loginWithMicrosoft() as { token: string, user: GoogleUser };
+      const rolesArray = user?.data?.subscription_plans ?? [];
+      const roleNames = rolesArray.map((r: any) => (r.name || '').toLowerCase());
+      console.log("User roles:", roleNames);
+      // Check for subscription intent
+      if (localStorage.getItem('intentToSubscribe') === 'true') {
+        localStorage.removeItem('intentToSubscribe');
+        navigate(route.pricingPlan);
+        return;
+      }
+      if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
+        navigate(route.studentDashboard);
+      } else {
+        navigate(route.about_us);
+      }
+    } catch (error: any) {
+      // Handle error if needed
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
     <>
       {/* Main Wrapper */}
@@ -78,78 +172,30 @@ const Login = () => {
         <div className="login-content">
           <div className="row">
             {/* Login Banner */}
-            <div className="col-md-6 login-bg d-none d-lg-flex">
-              <Slider {...loginSLider} className="login-carousel">
-                <div>
+            <div className="col-md-6 d-none d-lg-flex">
+              <div className="login-carousel">
                   <div className="login-carousel-section mb-3">
-                    <div className="login-banner">
-                      <ImageWithBasePath
-                        src="assets/img/auth/auth-1.svg"
-                        className="img-fluid"
+                    <div className="login-banner position-relative" style={{ width: '50vw', maxWidth: '50vw', height: '100vh', margin: 0, overflow: 'hidden' }}>
+                      <Image
+                        src="assets/img/auth/auth-1.png"
                         alt="Logo"
+                        className="border-rounded login-banner-image"
+                        style={{ width: '70%', maxWidth: '100vw', objectFit: 'contain', zIndex: 1 }}
                       />
-                    </div>
-                    <div className="mentor-course text-center">
-                      <h3 className="mb-2">
-                        Welcome to <br />
-                        Dreams<span className="text-secondary">LMS</span>{" "}
-                        Courses.
-                      </h3>
-                      <p>
-                        Platform designed to help organizations, educators, and
-                        learners manage, deliver, and track learning and
-                        training activities.
-                      </p>
+                      <div className="login-banner-text position-absolute text-center" style={{ top: '10%', left: 0, width: '100%', height: '100%', zIndex: 2, color: '#fff', padding: '16px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                        <div style={{ maxWidth: '70%', margin: '0 auto' }}>
+                          <h3 className="mb-2 text-light">
+                            Empower your journey - Learn <br /> or Teach with Ease 
+                            {/* Dreams<span className="text-secondary">LMS</span> Courses. */}
+                          </h3>
+                          <p className="text-light">
+                            Platform designed to help organizations, educators, and learners manage, deliver, and track learning and training activities.
+                          </p>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
-                <div>
-                  <div className="login-carousel-section mb-3">
-                    <div className="login-banner">
-                      <ImageWithBasePath
-                        src="assets/img/auth/auth-1.svg"
-                        className="img-fluid"
-                        alt="Logo"
-                      />
-                    </div>
-                    <div className="mentor-course text-center">
-                      <h3 className="mb-2">
-                        Welcome to <br />
-                        Dreams<span className="text-secondary">LMS</span>{" "}
-                        Courses.
-                      </h3>
-                      <p>
-                        Platform designed to help organizations, educators, and
-                        learners manage, deliver, and track learning and
-                        training activities.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div>
-                  <div className="login-carousel-section mb-3">
-                    <div className="login-banner">
-                      <ImageWithBasePath
-                        src="assets/img/auth/auth-1.svg"
-                        className="img-fluid"
-                        alt="Logo"
-                      />
-                    </div>
-                    <div className="mentor-course text-center">
-                      <h3 className="mb-2">
-                        Welcome to <br />
-                        Dreams<span className="text-secondary">LMS</span>{" "}
-                        Courses.
-                      </h3>
-                      <p>
-                        Platform designed to help organizations, educators, and
-                        learners manage, deliver, and track learning and
-                        training activities.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </Slider>
             </div>
             {/* /Login Banner */}
             <div className="col-md-6 login-wrap-bg">
@@ -158,12 +204,13 @@ const Login = () => {
                 <div className="loginbox">
                   <div className="w-100">
                     <div className="d-flex align-items-center justify-content-between login-header">
-                      <ImageWithBasePath
-                        src="assets/img/logo.svg"
+                      <Image
+                        src="assets/img/logo.png"
                         className="img-fluid"
                         alt="Logo"
+                        style={{ width: '10%' }}
                       />
-                      <Link to={route.homeone} className="link-1">
+                      <Link to={route.homethree} className="link-1">
                         Back to Home
                       </Link>
                     </div>
@@ -179,6 +226,9 @@ const Login = () => {
                           <input
                             type="email"
                             className="form-control form-control-lg"
+                            value={email}
+                            onChange={e => setEmail(e.target.value)}
+                            required
                           />
                           <span>
                             <i className="isax isax-sms input-icon text-gray-7 fs-14" />
@@ -195,6 +245,9 @@ const Login = () => {
                               passwordVisibility.password ? "text" : "password"
                             }
                             className="form-control form-control-lg pass-input"
+                            value={password}
+                            onChange={e => setPassword(e.target.value)}
+                            required
                           />
                           <span
                             className={`isax toggle-passwords fs-14 ${
@@ -227,12 +280,18 @@ const Login = () => {
                           </Link>
                         </div>
                       </div>
+                      {error && (
+                        <div className="alert alert-danger" role="alert">
+                          {error}
+                        </div>
+                      )}
                       <div className="d-grid">
                         <button
                           className="btn btn-secondary btn-lg"
                           type="submit"
+                          disabled={isSubmitting}
                         >
-                          Login <i className="isax isax-arrow-right-3 ms-1" />
+                          {isSubmitting ? "Logging in..." : (<><span>Login</span> <i className="isax isax-arrow-right-3 ms-1" /></>)}
                         </button>
                       </div>
                     </form>
@@ -242,7 +301,7 @@ const Login = () => {
                     <div className="d-flex align-items-center justify-content-center mb-3">
                       <button
                         type="button"
-                        className="btn btn-light me-2"
+                        className="btn btn-light me-2 d-flex align-items-center justify-content-center"
                         onClick={googleAuthHandler}
                         // disabled={isSubmitting}
                       >
@@ -253,14 +312,33 @@ const Login = () => {
                         />
                         Google
                       </button>
-                      <Link to="#" className="btn btn-light">
+                      <button
+                        type="button"
+                        className="btn btn-light me-2 d-flex align-items-center justify-content-center"
+                        onClick={microsoftAuthHandler}
+                        // disabled={isSubmitting}
+                      >
+                        <Image
+                          src="assets/img/icons/microsoft.svg"
+                          alt="img"
+                          className="me-2"
+                          style={{ width: "32px", height: "32px" }}
+                        />
+                        <span className="d-flex align-items-center">Microsoft</span>
+                      </button>
+                      {/* <button
+                        type="button"
+                        className="btn btn-light me-2 d-flex align-items-center justify-content-center"
+                        onClick={facebookAuthHandler}
+                        // disabled={isSubmitting}
+                      >
                         <ImageWithBasePath
                           src="assets/img/icons/facebook.svg"
                           alt="img"
                           className="me-2"
                         />
                         Facebook
-                      </Link>
+                      </button> */}
                     </div>
                     <div className="fs-14 fw-normal d-flex align-items-center justify-content-center">
                       Don't you have an account?

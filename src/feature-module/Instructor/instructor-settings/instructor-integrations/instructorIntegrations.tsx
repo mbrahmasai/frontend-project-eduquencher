@@ -10,15 +10,15 @@ const InstructorIntegrations = () => {
 
   return (
     <>
-      <Breadcrumb title="Settings" />
+      {/* <Breadcrumb title="Settings" /> */}
       <div className="content">
         <div className="container">
-          <ProfileCard />
+          {/* <ProfileCard /> */}
           <div className="row">
             {/* Sidebar */}
-            <InstructorSidebar />
+            {/* <InstructorSidebar /> */}
             {/* /Sidebar */}
-            <div className="col-lg-9">
+            <div className="col-lg-12">
               <div className="mb-3">
                 <h5>Settings</h5>
               </div>

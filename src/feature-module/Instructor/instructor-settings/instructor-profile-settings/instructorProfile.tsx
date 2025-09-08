@@ -7,47 +7,170 @@ import InstructorSettingsLink from "../settings-link/instructorSettingsLink";
 import { Link } from "react-router-dom";
 import { all_routes } from "../../../router/all_routes";
 import { DatePicker } from "antd";
+import { useAuth } from "../../../../context/AuthContext";
+import apiService from "../../../../services/api/api.service";
+import { Image } from "react-bootstrap";
 
 const InstructorProfileSettings = () => {
   const route = all_routes;
+  const { idToken, apiUser } = useAuth();
+  
   const getModalContainer = () => {
     const modalElement = document.getElementById("add_assignment");
     return modalElement ? modalElement : document.body; // Fallback to document.body if modalElement is null
   };
 
+  // Split display_name into first and last name
+  const displayName = apiUser?.data?.display_name || '';
+  const [firstName, lastName] = React.useMemo(() => {
+    if (!displayName) return ['', ''];
+    const idx = displayName.indexOf(' ');
+    if (idx === -1) return [displayName, ''];
+    return [displayName.slice(0, idx), displayName.slice(idx + 1)];
+  }, [displayName]);
+
+  const [formState, setFormState] = React.useState({
+    displayName: displayName,
+    phoneNumber: apiUser?.data?.phone_number || '',
+  });
+  const [modalOpen, setModalOpen] = React.useState(false);
+  const [modalMessage, setModalMessage] = React.useState('');
+  const [modalType, setModalType] = React.useState<'success' | 'error'>('success');
+
+  const handleChange = (e: any) => {
+    const { name, value } = e.target;
+    setFormState(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e: any) => {
+    e.preventDefault();
+    const payload: any = {};
+    if (formState.displayName) payload.displayName = formState.displayName;
+    if (formState.phoneNumber) payload.phoneNumber = formState.phoneNumber;
+    if (typeof idToken === 'string' && idToken) {
+      try {
+        await apiService.updateProfile(payload, idToken);
+        setModalMessage('Profile updated successfully!');
+        setModalType('success');
+        setModalOpen(true);
+      } catch (err) {
+        setModalMessage('Failed to update profile.');
+        setModalType('error');
+        setModalOpen(true);
+      }
+    } else {
+      setModalMessage('No valid token found.');
+      setModalType('error');
+      setModalOpen(true);
+    }
+  };
+
+  // S3 Profile Photo Upload
+  const [uploading, setUploading] = React.useState(false);
+  const [photoUrl, setPhotoUrl] = React.useState(apiUser?.data?.photo_url || "assets/img/user/user-01.jpg");
+
+  const handleProfilePhotoChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !idToken) return;
+    setUploading(true);
+    try {
+      // 1. Prepare FormData for direct upload
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('uploadType', 'profile-pictures');
+      formData.append('isPublic', 'true');
+      formData.append('generateThumbnail', 'true');
+      // formData.append('metadata', JSON.stringify({ description: 'Instructor profile photo' }));
+
+      // Log FormData body before API call
+      console.log('FormData body before upload:');
+      Array.from(formData.entries()).forEach(([key, value]) => {
+        if (value instanceof File) {
+          console.log(key, `File: ${value.name}, size: ${value.size}`);
+        } else {
+          console.log(key, value);
+        }
+      });
+
+      // 2. Direct upload to backend
+      const uploadRes = await apiService.processUpload(formData, idToken) as unknown as { fileUrl?: string; url?: string; photoUrl?: string };
+
+      console.log('upload response:', uploadRes);
+      // 3. Get the public photo URL from response (assume uploadRes.fileUrl or similar)
+      const newPhotoUrl = uploadRes?.fileUrl || uploadRes?.url || uploadRes?.photoUrl || '';
+      if (newPhotoUrl) {
+        setPhotoUrl(newPhotoUrl);
+        await apiService.updateProfile({ photoURL: newPhotoUrl }, idToken);
+        setModalMessage('Profile photo updated successfully!');
+        setModalType('success');
+        setModalOpen(true);
+      } else {
+        throw new Error('No photo URL returned from upload');
+      }
+    } catch (err) {
+      setModalMessage('Failed to upload profile photo.');
+      setModalType('error');
+      setModalOpen(true);
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  // Custom feedback modal
+  const FeedbackModal = ({ open, message, type, onClose }: { open: boolean; message: string; type: 'success' | 'error'; onClose: () => void }) => (
+    <div className={`modal fade${open ? ' show d-block' : ''}`} tabIndex={-1} style={{ background: open ? 'rgba(0,0,0,0.3)' : 'none' }}>
+      <div className="modal-dialog modal-dialog-centered">
+        <div className="modal-content">
+          <div className="modal-body text-center custom-modal-body">
+            <span className={`avatar avatar-lg rounded-circle mb-2 ${type === 'success' ? 'bg-success-transparent' : 'bg-danger-transparent'}`}> 
+              <i className={`isax ${type === 'success' ? 'isax-tick-circle text-success' : 'isax-close-circle text-danger'} fs-24`} />
+            </span>
+            <div>
+              <h4 className="mb-2">{type === 'success' ? 'Success' : 'Error'}</h4>
+              <p className="mb-3">{message}</p>
+              <button className="btn btn-secondary rounded-pill" onClick={onClose}>
+                OK
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
   return (
     <>
-      <Breadcrumb title="My Profile" />
+      {/* <Breadcrumb title="My Profile" /> */}
       <div className="content">
         <div className="container">
-          <ProfileCard />
+          {/* <ProfileCard /> */}
           <div className="row">
             {/* Sidebar */}
-            <InstructorSidebar />
+            {/* <InstructorSidebar /> */}
             {/* /Sidebar */}
-            <div className="col-lg-9">
+            <div className="col-lg-12">
               <div className="mb-3">
                 <h5>Settings</h5>
               </div>
               <InstructorSettingsLink />
-              <form>
+              <form onSubmit={handleSubmit}>
                 <div className="card">
                   <div className="card-body">
                     <div className="profile-upload-group">
                       <div className="d-flex align-items-center">
-                        <Link
-                          to={route.studentProfile}
+                        <div
+                          // to={route.studentProfile}
                           className="avatar flex-shrink-0 avatar-xxxl avatar-rounded border me-3"
                         >
-                          <ImageWithBasePath
-                            src="assets/img/user/user-01.jpg"
+                          <Image
+                            src={apiUser?.data?.photo_url}
                             alt="Img"
                             className="img-fluid"
                           />
-                        </Link>
+                        </div>
                         <div className="profile-upload-head">
                           <h6>
-                            <Link to={route.studentProfile}>Your Avatar</Link>
+                            <Link to={route.studentProfile}>{apiUser?.data.display_name}</Link>
                           </h6>
                           <p className="fs-14 mb-0">
                             PNG or JPG no bigger than 800px width and height
@@ -55,7 +178,7 @@ const InstructorProfileSettings = () => {
                           <div className="new-employee-field">
                             <div className="d-flex align-items-center mt-2">
                               <div className="image-upload position-relative mb-0 me-2">
-                                <input type="file" />
+                                <input type="file" accept="image/*" onChange={handleProfilePhotoChange} disabled={uploading} />
                                 <Link
                                   to="#"
                                   className="btn bg-gray-100 btn-sm rounded-pill image-uploads"
@@ -85,36 +208,44 @@ const InstructorProfileSettings = () => {
                         <div className="col-md-6">
                           <div className="mb-3">
                             <label className="form-label">
-                              First Name <span className="text-danger"> *</span>
+                              First Name 
+                              {/* <span className="text-danger"> *</span> */}
                             </label>
                             <input
                               type="text"
                               className="form-control"
-                              defaultValue="Eugene"
+                              value={firstName}
+                              disabled
                             />
                           </div>
                         </div>
                         <div className="col-md-6">
                           <div className="mb-3">
                             <label className="form-label">
-                              Last Name <span className="text-danger"> *</span>
+                              Last Name 
+                              {/* <span className="text-danger"> *</span> */}
                             </label>
                             <input
                               type="text"
                               className="form-control"
-                              defaultValue="Andre"
+                              value={lastName}
+                              disabled
                             />
                           </div>
                         </div>
                         <div className="col-md-6">
                           <div className="mb-3">
                             <label className="form-label">
-                              User Name <span className="text-danger"> *</span>
+                              User Name 
+                              {/* <span className="text-danger"> *</span> */}
                             </label>
                             <input
                               type="text"
                               className="form-control"
-                              defaultValue="instructordemo"
+                              name="displayName"
+                              value={formState.displayName}
+                              onChange={handleChange}
+                              placeholder={apiUser?.data?.display_name}
                             />
                           </div>
                         </div>
@@ -122,30 +253,33 @@ const InstructorProfileSettings = () => {
                           <div className="mb-3">
                             <label className="form-label">
                               Phone Number{" "}
-                              <span className="text-danger"> *</span>
+                              {/* <span className="text-danger"> *</span> */}
                             </label>
                             <input
                               type="text"
                               className="form-control"
-                              defaultValue="90154-91036"
+                              name="phoneNumber"
+                              value={formState.phoneNumber}
+                              onChange={handleChange}
+                              placeholder={apiUser?.data?.phone_number}
                             />
                           </div>
                         </div>
                         <div className="col-md-12">
                           <div className="mb-4">
                             <label className="form-label">
-                              Bio <span className="text-danger"> *</span>
+                              Bio 
+                              {/* <span className="text-danger"> *</span> */}
                             </label>
                             <textarea
                               rows={4}
                               className="form-control"
-                              defaultValue={
-                                "I am a web developer with a vast array of knowledge in many different front end and back end languages, responsive frameworks, databases, and best code practices."
-                              }
+                              defaultValue={apiUser?.data?.bio || ""}
+                              // disabled
                             />
                           </div>
                         </div>
-                        <div className="mt-3 mb-3">
+                        {/* <div className="mt-3 mb-3">
                           <h5 className="mb-1 fs-18">Educational Details</h5>
                           <p>Edit your Educational information</p>
                         </div>
@@ -314,7 +448,7 @@ const InstructorProfileSettings = () => {
                           >
                             <i className="isax isax-add me-1" /> Add New
                           </Link>
-                        </div>
+                        </div> */}
                         <div className="col-md-12">
                           <button
                             className="btn btn-secondary rounded-pill"
@@ -325,6 +459,23 @@ const InstructorProfileSettings = () => {
                         </div>
                       </div>
                     </div>
+                  </div>
+                </div>
+                <div className="card mb-4">
+                  <div className="card-body">
+                    <h5 className="fs-18 mb-3">Cancel Subscription</h5>
+                    <h6 className="mb-1">
+                      Are you sure you want to cancel your subscription?
+                    </h6>
+                    <p className="mb-3">
+                      Refers to the action of cancelling a user's current subscription.
+                    </p>
+                    <Link
+                      to={all_routes.support}
+                      className="btn btn-secondary"
+                    >
+                      contact us
+                    </Link>
                   </div>
                 </div>
                 <div className="card mb-0">
@@ -339,16 +490,15 @@ const InstructorProfileSettings = () => {
                       platform.
                     </p>
                     <Link
-                      to="#"
+                      to={all_routes.support}
                       className="btn btn-secondary"
-                      data-bs-toggle="modal"
-                      data-bs-target="#delete_account"
                     >
-                      Delete Account
+                      contact us
                     </Link>
                   </div>
                 </div>
               </form>
+              <FeedbackModal open={modalOpen} message={modalMessage} type={modalType} onClose={() => setModalOpen(false)} />
             </div>
           </div>
         </div>

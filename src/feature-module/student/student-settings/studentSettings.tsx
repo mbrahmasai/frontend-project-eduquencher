@@ -1,8 +1,8 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { all_routes } from "../../router/all_routes";
 import Breadcrumb from "../../../core/common/Breadcrumb/breadcrumb";
 import ProfileCard from "../common/profileCard";
-import StudentSidebar from "../common/studentSidebar";
+import StudentSidebar from "../common/CommonSidebar";
 import { Link } from "react-router-dom";
 import SettingsLinks from "./settingsLinks/settingsLinks";
 import ImageWithBasePath from "../../../core/common/imageWithBasePath";
@@ -10,8 +10,50 @@ import CustomSelect from "../../../core/common/commonSelect";
 import { Gender } from "../../../core/common/selectOption/json/selectOption";
 import { DatePicker } from "antd";
 import SettingsModal from "./settingsModal/settingsModal";
+import { useAuth } from "../../../context/AuthContext";
+import { apiService } from "../../../services/api/api.service";
 
 const StudentSettings = () => {
+  const { apiUser, idToken } = useAuth(); 
+  const [formState, setFormState] = React.useState({
+    displayName: apiUser?.data?.display_name || '',
+    phoneNumber: apiUser?.data?.phone_number || '',
+  });
+  // Modal state for feedback
+  const [modalOpen, setModalOpen] = React.useState(false);
+  const [modalMessage, setModalMessage] = React.useState('');
+  const [modalType, setModalType] = React.useState<'success' | 'error'>('success');
+
+  const handleChange = (e: any) => {
+    const { name, value } = e.target;
+    setFormState(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e: any) => {
+    e.preventDefault();
+
+    const payload: any = {};
+    if (formState.displayName) payload.displayName = formState.displayName;
+    if (formState.phoneNumber) payload.phoneNumber = formState.phoneNumber;
+    console.log('Profile update payload:', payload);
+    if (typeof idToken === 'string' && idToken) {
+      try {
+        await apiService.updateProfile(payload, idToken);
+        setModalMessage('Profile updated successfully!');
+        setModalType('success');
+        setModalOpen(true);
+      } catch (err) {
+        setModalMessage('Failed to update profile.');
+        setModalType('error');
+        setModalOpen(true);
+      }
+    } else {
+      setModalMessage('No valid token found.');
+      setModalType('error');
+      setModalOpen(true);
+    }
+  };
+
   const route = all_routes;
 
   const getModalContainer = () => {
@@ -19,37 +61,59 @@ const StudentSettings = () => {
     return modalElement ? modalElement : document.body; // Fallback to document.body if modalElement is null
   };
 
+  // Custom feedback modal (reusing SettingsModal structure)
+  const FeedbackModal = ({ open, message, type, onClose }: { open: boolean; message: string; type: 'success' | 'error'; onClose: () => void }) => (
+    <div className={`modal fade${open ? ' show d-block' : ''}`} tabIndex={-1} style={{ background: open ? 'rgba(0,0,0,0.3)' : 'none' }}>
+      <div className="modal-dialog modal-dialog-centered">
+        <div className="modal-content">
+          <div className="modal-body text-center custom-modal-body">
+            <span className={`avatar avatar-lg rounded-circle mb-2 ${type === 'success' ? 'bg-success-transparent' : 'bg-danger-transparent'}`}> 
+              <i className={`isax ${type === 'success' ? 'isax-tick-circle text-success' : 'isax-close-circle text-danger'} fs-24`} />
+            </span>
+            <div>
+              <h4 className="mb-2">{type === 'success' ? 'Success' : 'Error'}</h4>
+              <p className="mb-3">{message}</p>
+              <button className="btn btn-secondary rounded-pill" onClick={onClose}>
+                OK
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+  
   return (
     <>
-      <Breadcrumb title="Settings" />
+      {/* <Breadcrumb title="Settings" /> */}
       <div className="content">
         <div className="container">
           {/* profile box */}
-          <ProfileCard />
+          {/* <ProfileCard /> */}
           {/* profile box */}
           <div className="row">
             {/* sidebar */}
-            <StudentSidebar />
+            {/* <StudentSidebar /> */}
             {/* sidebar */}
-            <div className="col-lg-9">
+            <div className="col-lg-12">
               <div className="mb-3">
                 <h5>Settings</h5>
               </div>
               <SettingsLinks />
               <div className="card">
                 <div className="card-body">
-                  <form >
+                  <form onSubmit={handleSubmit}>
                     <div className="profile-upload-group">
                       <div className="d-flex align-items-center">
                         <Link
                           to={route.studentProfile}
                           className="avatar flex-shrink-0 avatar-xxxl avatar-rounded border me-3"
                         >
-                          <ImageWithBasePath
-                            src="assets/img/user/user-02.jpg"
-                            alt="Img"
-                            className="img-fluid"
-                          />
+                         <img 
+                          src={apiUser?.data?.photo_url || "assets/img/user/user-02.jpg"}
+                          alt="Profile"
+                          className="img-fluid"
+                        />
                         </Link>
                         <div className="profile-upload-head">
                           <h6>
@@ -96,7 +160,7 @@ const StudentSettings = () => {
                             <input
                               type="text"
                               className="form-control"
-                              defaultValue="Ronald"
+                              defaultValue={apiUser?.data?.first_name}
                             />
                           </div>
                         </div>
@@ -108,7 +172,7 @@ const StudentSettings = () => {
                             <input
                               type="text"
                               className="form-control"
-                              defaultValue="Richard"
+                              defaultValue={apiUser?.data?.last_name}
                             />
                           </div>
                         </div>
@@ -120,7 +184,10 @@ const StudentSettings = () => {
                             <input
                               type="text"
                               className="form-control"
-                              defaultValue="studentdemo"
+                              name="displayName"
+                              value={formState.displayName}
+                              onChange={handleChange}
+                              placeholder={apiUser?.data?.display_name}
                             />
                           </div>
                         </div>
@@ -133,7 +200,10 @@ const StudentSettings = () => {
                             <input
                               type="text"
                               className="form-control"
-                              defaultValue="90154-91036"
+                              name="phoneNumber"
+                              value={formState.phoneNumber}
+                              onChange={handleChange}
+                              placeholder={apiUser?.data?.phone_number}
                             />
                           </div>
                         </div>
@@ -219,6 +289,8 @@ const StudentSettings = () => {
         </div>
       </div>
       <SettingsModal />
+      {/* Feedback modal for profile update */}
+      <FeedbackModal open={modalOpen} message={modalMessage} type={modalType} onClose={() => setModalOpen(false)} />
     </>
   );
 };

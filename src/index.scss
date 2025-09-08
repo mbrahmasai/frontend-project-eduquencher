@@ -150,6 +150,7 @@
 .theiaStickySidebar {
   position: sticky;
   top: 0;
+  box-shadow: 0px 4px 4px 0px rgba(212, 212, 212, 0.2509803922);
 }
 //home Three
 .home-3 {
@@ -514,4 +515,62 @@
       }
     }
   }
+
+
+  .discount-input-group {
+    display: flex;
+    width: 100%;
+  }
+ 
+  .discount-input-group input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #ccc;
+    border-right: none;
+    padding: 8px 12px;
+    border-radius: 20px 0 0 20px;
+    outline: none;
+  }
+ 
+  .discount-input-group button {
+    flex-shrink: 0;
+    background-color: #4b2aad;
+    color: white;
+    border: 1px solid #4b2aad;
+    padding: 8px 16px;
+    border-radius: 0 20px 20px 0;
+    cursor: pointer;
+  }
+ 
+  .discount-input-group button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  
+}
+
+/* Custom slick slider arrows */
+.custom-slider-arrows .slick-prev:before,
+.custom-slider-arrows .slick-next:before {
+  color: #0c548c !important; /* Bootstrap pink or any visible color */
+  font-size: 32px;
+}
+
+/* Custom slick slider dots */
+.custom-slider-dots li button:before {
+  color: #0c548c !important; /* Bootstrap pink or any visible color */
+  font-size: 16px;
+}
+
+.custom-slider-dots li.slick-active button:before {
+  color: #198754 !important; /* Bootstrap green for active dot */
+}
+
+.container {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 5vw !important;
+  padding-right: 5vw !important;
 }

@@ -30,9 +30,9 @@ const AuthFeature = () => {
           <div className="container-fuild">
             <Outlet />
           </div>
-          <div className="coprright-footer">
-            <p className="fs-14">Copyright &copy; 2025. All Rights Reserved, <Link to="#" className="text-primary fw-medium">DreamsTour</Link></p>
-          </div>
+          {/* <div className="coprright-footer">
+            <p className="fs-14">Copyright &copy; 2025. All Rights Reserved, <Link to="#" className="text-primary fw-medium">EduQuencher</Link></p>
+          </div> */}
         </div>}
 
     </>

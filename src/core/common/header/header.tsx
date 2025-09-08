@@ -8,6 +8,9 @@ import { useDispatch, useSelector } from "react-redux";
 import { logout } from "../../../services/auth/authService";
 import { useAuth } from "../../../context/AuthContext";
 import { Image } from "react-bootstrap";
+import BetaNotice from "../betaNotice/betaNotice";
+import Explore from "../../../feature-module/Main/megamenu/exploreheader";
+
 const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const [isMegaMenu, setIsMegaMenu] = useState(false);
@@ -112,7 +115,8 @@ const Header = () => {
   }
   return (
 <>
- 
+  {/* Beta Notice Ribbon */}
+  <BetaNotice />
   
   {/* /Header Topbar*/}
   {/* Header */}
@@ -126,25 +130,27 @@ const Header = () => {
               <i className="isax isax-menu"></i>
             </span>
           </Link>
-          <div className="navbar-logo">
-            <Link className="logo-white header-logo" to={all_routes.homeone}>
-            {location.pathname === '/index'  ?
+          <div className="navbar-logo d-flex align-items-center">
+            <Link className="logo-white header-logo" to={all_routes.homethree}>
+              {location.pathname === '/index'  ?
                 <ImageWithBasePath src="assets/img/logo-white.svg" className="logo" alt="Logo" /> :
                 <ImageWithBasePath src="assets/img/logo.png" className="logo" alt="Logo" />
               }
             </Link>
-            <Link className="logo-dark header-logo" to={all_routes.homeone}>
+            <Link className="logo-dark header-logo" to={all_routes.homethree}>
               <ImageWithBasePath
                 src="assets/img/logo-white.svg"
                 className="logo"
                 alt="Logo"
               />
             </Link>
+            <Explore />
           </div>
+
         </div>
         <div className={`main-menu-wrapper ${isMegaMenu ? 'active' : ''}`}>
           <div className="menu-header">
-            <Link to={all_routes.homeone} className="menu-logo">
+            <Link to={all_routes.homethree} className="menu-logo">
               <ImageWithBasePath src="assets/img/logo.svg" className="img-fluid" alt="Logo" />
             </Link>
             <Link
@@ -156,51 +162,16 @@ const Header = () => {
               <i className="fas fa-times" />
             </Link>
           </div>
+
+          {/* <Explore /> */}
+
+          
           <ul className={`main-nav ${isMegaMenu ? 'active' : ''}`}>
-            {header.map((mainMenus:any, mainIndex) => (
+            {header.map((mainMenus: any, mainIndex: number) => (
               <React.Fragment key={mainIndex}>
                 {mainMenus.separateRoute ? (
-                  <li
-                    key={mainIndex}
-                    className={
-                      `has-submenu megamenu ${location.pathname.includes('index')
-                        ? "active"
-                        : ""}`
-                    }
-                    onClick={()=>toggleSidebar(mainMenus.tittle)}
-                    onMouseOver={() => setIsMegaMenu(true)} onMouseLeave={() => setIsMegaMenu(false)}
-                  >
-                    <Link to='#'>{mainMenus.tittle}<i className={` ${basePath === 'instructor' || basePath === 'student' ? "isax isax-add" : "fas fa-chevron-down"}`} /></Link> 
-                    <ul className={`submenu mega-submenu ${subOpen === mainMenus.tittle ? "d-block" : ""}`} onMouseOver={() => setIsMegaMenu(true)} onMouseLeave={() => setIsMegaMenu(false)}>
-                <li>
-                  <div className="megamenu-wrapper">
-                    <div className="row">
-                    {mainMenus.menu.map((menu: any, idx: any) => (
-                        <div className="col-lg-2" key={idx}>
-                        <div className={`single-demo ${location.pathname === menu.route ? 'active' : ''}`}>
-                          <div className="demo-img">
-                            <Link to={menu.route} className="inner-demo-img">
-                              <ImageWithBasePath
-                                src={menu.img}
-                                className="img-fluid "
-                                alt="img"
-                              />
-                            </Link>
-                          </div>
-                          <div className="demo-info">
-                            <Link to={menu.route} className="inner-demo-img">
-                            {menu.menuValue}
-                            </Link>
-                          </div>
-                        </div>
-                      </div>
-                       ))}
-                      
-                      
-                    </div>
-                  </div>
-                </li>
-              </ul>
+                  <li key={mainIndex}>
+                    <Link to={mainMenus.route}>{mainMenus.tittle}</Link>
                   </li>
                 ) : (
                   <li
@@ -267,460 +238,28 @@ const Header = () => {
             ))}
            
           </ul>
-        </div>
-        {location.pathname === '/index' ?
-          <div className="header-btn d-flex align-items-center">
-          <div className="dropdown flag-dropdown icon-btn">
-            <Link
-              to="#"
-              className="d-inline-flex align-items-center"
-              data-bs-toggle="dropdown"
-              aria-expanded="false"
-            >
-              <ImageWithBasePath src="assets/img/flags/us-flag.svg" alt="flag" />
-            </Link>
-            <ul className="dropdown-menu p-2 mt-2">
-              <li>
-                <Link
-                  className="dropdown-item rounded d-flex align-items-center"
-                  to="#"
-                >
-                  <ImageWithBasePath src="assets/img/flags/us-flag.svg" className="me-2" alt="flag" />
-                  ENG
-                </Link>
-              </li>
-              <li>
-                <Link
-                  className="dropdown-item rounded d-flex align-items-center"
-                  to="#"
-                >
-                  <ImageWithBasePath
-                    src="assets/img/flags/arab-flag.svg"
-                    className="me-2"
-                    alt="flag"
-                  />
-                  ARA
-                </Link>
-              </li>
-              <li>
-                <Link
-                  className="dropdown-item rounded d-flex align-items-center"
-                  to="#"
-                >
-                  <ImageWithBasePath
-                    src="assets/img/flags/france-flag.svg"
-                    className="me-2"
-                    alt="flag"
-                  />
-                  FRE
-                </Link>
-              </li>
-            </ul>
-          </div>
-          <div className="dropdown icon-btn">
-            <Link
-              to="#"
-              data-bs-toggle="dropdown"
-              aria-expanded="false"
-            >
-              <i className="isax isax-dollar-circle4" />
-            </Link>
-            <ul className="dropdown-menu p-2 mt-2">
-              <li>
-                <Link className="dropdown-item rounded" to="#">
-                  USD
-                </Link>
-              </li>
-              <li>
-                <Link className="dropdown-item rounded" to="#">
-                  YEN
-                </Link>
-              </li>
-              <li>
-                <Link className="dropdown-item rounded" to="#">
-                  EURO
-                </Link>
-              </li>
-            </ul>
-          </div>
-          <DarkButton/>
-          <div className="icon-btn">
-            <Link to={all_routes.cart} className="position-relative">
-              <i className="isax isax-shopping-cart5" />
-              <span className="count-icon bg-success p-1 rounded-pill text-white fs-10 fw-bold">
-                1
-              </span>
-            </Link>
-          </div>
-          <Link
-            to={all_routes.login}
-            className="btn btn-primary d-inline-flex align-items-center me-2"
-          >
-            Sign In
-          </Link>
-          <Link to={all_routes.register} className="btn btn-secondary me-0">
-            Register
-          </Link>
-        </div>
-        
-          : location.pathname === '/index-3' ?
-          <div className="header-btn d-flex align-items-center">
-            <DarkButton/>
-            <div className="dropdown flag-dropdown me-3">
-              <Link
-                to="#"
-                className="dropdown-toggle d-inline-flex align-items-center"
-                data-bs-toggle="dropdown"
-                aria-expanded="false"
-              >
-                <ImageWithBasePath src="assets/img/flags/us-flag.svg" className="me-2" alt="flag" />
-                ENG
-              </Link>
-              <ul className="dropdown-menu p-2 mt-2">
-                <li>
-                  <Link
-                    className="dropdown-item rounded d-flex align-items-center"
-                    to="#"
-                  >
-                    <ImageWithBasePath src="assets/img/flags/us-flag.svg" className="me-2" alt="flag" />
-                    ENG
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    className="dropdown-item rounded d-flex align-items-center"
-                    to="#"
-                  >
-                    <ImageWithBasePath
-                      src="assets/img/flags/arab-flag.svg"
-                      className="me-2"
-                      alt="flag"
-                    />
-                    ARA
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    className="dropdown-item rounded d-flex align-items-center"
-                    to="#"
-                  >
-                    <ImageWithBasePath
-                      src="assets/img/flags/france-flag.svg"
-                      className="me-2"
-                      alt="flag"
-                    />
-                    FRE
-                  </Link>
-                </li>
-              </ul>
-            </div>
-            <div className="dropdown me-3">
-              <Link
-                to="#"
-                className="dropdown-toggle"
-                data-bs-toggle="dropdown"
-                aria-expanded="false"
-              >
-                USD
-              </Link>
-              <ul className="dropdown-menu p-2 mt-2" style={{}}>
-                <li>
-                  <Link className="dropdown-item rounded" to="#">
-                    USD
-                  </Link>
-                </li>
-                <li>
-                  <Link className="dropdown-item rounded" to="#">
-                    YEN
-                  </Link>
-                </li>
-                <li>
-                  <Link className="dropdown-item rounded" to="#">
-                    EURO
-                  </Link>
-                </li>
-              </ul>
-            </div>
+          <div className="mobile-auth-btns mt-3 d-flex gap-2 d-lg-none">
             <Link
               to={all_routes.login}
-              className="btn btn-primary d-inline-flex align-items-center me-2"
+              className="btn btn-light w-100"
+              onClick={onhandleCloseMenu}
             >
+              <i className="isax isax-lock-circle me-2" />
               Sign In
             </Link>
-            <Link to={all_routes.register} className="btn btn-secondary me-0">
-              Register
-            </Link>
-          </div>
-
-          : location.pathname === '/index-4' ?
-          <div className="header-btn d-flex align-items-center">
-          <DarkButton/>
-          <div className="dropdown flag-dropdown me-3">
             <Link
-              to="#"
-              className="dropdown-toggle d-inline-flex align-items-center"
-              data-bs-toggle="dropdown"
-              aria-expanded="false"
+              to={all_routes.register}
+              className="btn btn-secondary w-100"
+              onClick={onhandleCloseMenu}
             >
-              <ImageWithBasePath src="assets/img/flags/us-flag.svg" className="me-2" alt="flag" />
-              ENG
-            </Link>
-            <ul className="dropdown-menu p-2 mt-2">
-              <li>
-                <Link
-                  className="dropdown-item rounded d-flex align-items-center"
-                  to="#"
-                >
-                  <ImageWithBasePath src="assets/img/flags/us-flag.svg" className="me-2" alt="flag" />
-                  ENG
-                </Link>
-              </li>
-              <li>
-                <Link
-                  className="dropdown-item rounded d-flex align-items-center"
-                  to="#"
-                >
-                  <ImageWithBasePath
-                    src="assets/img/flags/arab-flag.svg"
-                    className="me-2"
-                    alt="flag"
-                  />
-                  ARA
-                </Link>
-              </li>
-              <li>
-                <Link
-                  className="dropdown-item rounded d-flex align-items-center"
-                  to="#"
-                >
-                  <ImageWithBasePath
-                    src="assets/img/flags/france-flag.svg"
-                    className="me-2"
-                    alt="flag"
-                  />
-                  FRE
-                </Link>
-              </li>
-            </ul>
-          </div>
-          <div className="dropdown me-3">
-            <Link
-              to="#"
-              className="dropdown-toggle"
-              data-bs-toggle="dropdown"
-              aria-expanded="false"
-            >
-              USD
-            </Link>
-            <ul className="dropdown-menu p-2 mt-2">
-              <li>
-                <Link className="dropdown-item rounded" to="#">
-                  USD
-                </Link>
-              </li>
-              <li>
-                <Link className="dropdown-item rounded" to="#">
-                  YEN
-                </Link>
-              </li>
-              <li>
-                <Link className="dropdown-item rounded" to="#">
-                  EURO
-                </Link>
-              </li>
-            </ul>
-          </div>
-          <Link
-            to={all_routes.login}
-            className="btn btn-primary d-inline-flex align-items-center me-2"
-          >
-            <i className="fa-solid fa-user me-2" />
-            Sign In
-          </Link>
-          <Link to={all_routes.register} className="btn btn-secondary me-0">
-            <i className="fa-solid fa-user me-2" />
-            Register
-          </Link>
-        </div>
-        
-          : location.pathname === '/index-5' ?
-          <div className="header-btn d-flex align-items-center">
-            <div className="dropdown flag-dropdown icon-btn">
-              <Link
-                to="#"
-                className="d-inline-flex align-items-center"
-                data-bs-toggle="dropdown"
-                aria-expanded="false"
-              >
-                <ImageWithBasePath src="assets/img/flags/us-flag.svg" alt="flag" />
-              </Link>
-              <ul className="dropdown-menu p-2 mt-2">
-                <li>
-                  <Link
-                    className="dropdown-item rounded d-flex align-items-center"
-                    to="#"
-                  >
-                    <ImageWithBasePath src="assets/img/flags/us-flag.svg" className="me-2" alt="flag" />
-                    ENG
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    className="dropdown-item rounded d-flex align-items-center"
-                    to="#"
-                  >
-                    <ImageWithBasePath
-                      src="assets/img/flags/arab-flag.svg"
-                      className="me-2"
-                      alt="flag"
-                    />
-                    ARA
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    className="dropdown-item rounded d-flex align-items-center"
-                    to="#"
-                  >
-                    <ImageWithBasePath
-                      src="assets/img/flags/france-flag.svg"
-                      className="me-2"
-                      alt="flag"
-                    />
-                    FRE
-                  </Link>
-                </li>
-              </ul>
-            </div>
-            <div className="dropdown icon-btn">
-              <Link
-                to="#"
-                data-bs-toggle="dropdown"
-                aria-expanded="false"
-              >
-                <i className="isax isax-dollar-circle4" />
-              </Link>
-              <ul className="dropdown-menu p-2 mt-2">
-                <li>
-                  <Link className="dropdown-item rounded" to="#">
-                    USD
-                  </Link>
-                </li>
-                <li>
-                  <Link className="dropdown-item rounded" to="#">
-                    YEN
-                  </Link>
-                </li>
-                <li>
-                  <Link className="dropdown-item rounded" to="#">
-                    EURO
-                  </Link>
-                </li>
-              </ul>
-            </div>
-            <DarkButton/>
-            <div className="icon-btn me-3">
-              <Link to={all_routes.cart} className="position-relative">
-                <i className="isax isax-shopping-cart5" />
-                <span className="count-icon bg-success p-1 rounded-pill text-white fs-10 fw-bold">
-                  1
-                </span>
-              </Link>
-            </div>
-            <Link
-              to={all_routes.login}
-              className="btn btn-primary d-inline-flex align-items-center me-2"
-            >
-              <i className="isax isax-user me-2" />
-              Sign In
-            </Link>
-            <Link to={all_routes.register} className="btn btn-secondary me-0">
               <i className="isax isax-user-edit me-2" />
               Register
             </Link>
           </div>
+        </div>
 
-          : location.pathname === '/index-6' ?
-          <div className="header-btn d-flex align-items-center">
-            <div className="icon-btn me-2">
-              <Link
-                to="#"
-                className="bg-white dropdown-toggle"
-                data-bs-toggle="dropdown"
-                aria-expanded="false"
-              >
-                <ImageWithBasePath
-                  className="rounded-pill"
-                  src="assets/img/flags/us-flag.svg"
-                  alt="flag"
-                />
-              </Link>
-              <ul className="dropdown-menu p-2 mt-2">
-                <li className="mb-2">
-                  <Link
-                    className="dropdown-item w-100 rounded d-flex align-items-center"
-                    to="#"
-                  >
-                    <ImageWithBasePath src="assets/img/flags/us-flag.svg" className="me-2" alt="flag" />
-                    ENG
-                  </Link>
-                </li>
-                <li className="mb-2">
-                  <Link
-                    className="dropdown-item w-100 rounded d-flex align-items-center"
-                    to="#"
-                  >
-                    <ImageWithBasePath
-                      src="assets/img/flags/arab-flag.svg"
-                      className="me-2"
-                      alt="flag"
-                    />
-                    ARA
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    className="dropdown-item w-100 rounded d-flex align-items-center"
-                    to="#"
-                  >
-                    <ImageWithBasePath
-                      src="assets/img/flags/france-flag.svg"
-                      className="me-2"
-                      alt="flag"
-                    />
-                    FRE
-                  </Link>
-                </li>
-              </ul>
-            </div>
-            <div className="icon-btn me-2">
-              <Link to="#" className="bg-white text-primary">
-                <i className="isax isax-dollar-circle4" />
-              </Link>
-            </div>
-            <DarkButton/>
-            <div className="icon-btn me-3">
-              <Link to="#" className="bg-white text-primary position-relative">
-                <i className="isax isax-shopping-cart5" />
-                <span className="count-icon bg-success p-2 rounded-pill text-white fs-10 fw-bold">
-                  1
-                </span>
-              </Link>
-            </div>
-            <div>
-              <Link
-                to={all_routes.login}
-                className="btn btn-primary d-inline-flex align-items-center me-2 px-3"
-              >
-                Sign In
-              </Link>
-            </div>
-            <Link to={all_routes.register} className="btn btn-secondary me-0 px-3">
-              Register
-            </Link>
-          </div>
-
-          :  location.pathname.includes('instructor') ?
+        {   
+          location.pathname.includes('instructor') ?
           <div className="header-btn d-flex align-items-center">
             <DarkButton/>
             <div className="icon-btn me-3">
@@ -738,7 +277,7 @@ const Header = () => {
                 data-bs-toggle="dropdown"
               >
                 <span className="avatar">
-                  <ImageWithBasePath
+                  <Image
                     src={apiUser?.data?.photo_url || "assets/img/user/user-02.jpg"}
                     alt="Img"
                     className="img-fluid rounded-circle"
@@ -748,8 +287,8 @@ const Header = () => {
               <div className="dropdown-menu dropdown-menu-end">
                 <div className="profile-header d-flex align-items-center">
                   <div className="avatar">
-                    <ImageWithBasePath
-                      src="assets/img/user/user-01.jpg"
+                    <Image
+                      src={apiUser?.data?.photo_url || "assets/img/user/user-01.jpg"}
                       alt="Img"
                       className="img-fluid rounded-circle"
                     />
@@ -1034,15 +573,16 @@ const Header = () => {
           </div>
           </>
           }
-          <DarkButton/>
-          <div className="icon-btn me-3">
+          {/* <DarkButton/> */}
+          {/* <div className="icon-btn me-3">
             <Link to={all_routes.cart} className="position-relative">
               <i className="isax isax-shopping-cart5" />
               <span className="count-icon bg-success p-1 rounded-pill text-white fs-10 fw-bold">
                 1
               </span>
             </Link>
-          </div>
+          </div> */}
+          {/* <Explore /> */}
           <Link
             to={all_routes.login}
             className="btn btn-light d-inline-flex align-items-center me-2"

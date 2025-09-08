@@ -9,7 +9,7 @@ const Becomeinstructor = () => {
         <>
             {/* Become An Instructor */}
             <div className="section become-instructors aos" data-aos="fade-up">
-                <ImageWithBasePath
+                {/* <ImageWithBasePath
                     src="assets/img/bg/bg-5.png"
                     alt=""
                     className="img-fluid become-instructors-bg1"
@@ -18,8 +18,8 @@ const Becomeinstructor = () => {
                     src="assets/img/bg/bg-6.png"
                     alt=""
                     className="img-fluid become-instructors-bg2"
-                />
-                <div className="container">
+                /> */}
+                {/* <div className="container">
                     <div className="row row-gap-3">
                         <div className="col-md-6 d-flex">
                             <div className="student-mentor d-flex flex-fill">
@@ -82,7 +82,7 @@ const Becomeinstructor = () => {
                             </div>
                         </div>
                     </div>
-                </div>
+                </div> */}
             </div>
             {/* /Become An Instructor */}
         </>

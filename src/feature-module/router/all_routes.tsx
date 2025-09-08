@@ -1,5 +1,12 @@
+import { get } from "http";
+import BlogCreateForm from "../blog/blog-create/BlogCreateForm";
+import { message } from "antd";
+import explore from "../Main/Explore";
+import CreateTutorProfile from "../Main/Tutor/createtutorprofile";
+import CreateGroupSession from "../Main/Explore/Groupsessions/CreateGroupSession";
 
 export const all_routes = {
+
    
    
    
@@ -13,6 +20,9 @@ export const all_routes = {
 
     // API Testing
     apiDemo: "/api-demo",
+
+    // buildpages
+    getAccessToken: "/get-access-token",
 
     //Course Modules
     courseGrid:"/course/course-grid",
@@ -28,6 +38,11 @@ export const all_routes = {
     courseCheckout:"/course/checkout",
     addNewCourse:"/course/add-course",
 
+    //Session Modules
+    CreateGroupSession: "/tutor/create-groupsession",
+  groupSession: "/session/group-session",
+  sessionDetails: "/session/details",
+  sessionConfirmation: "/session/confirmation",
 
     //Instructor Modules
     instructorDashboard:'/instructor/instructor-dashboard',
@@ -58,12 +73,12 @@ export const all_routes = {
     instructorChat:'/instructor/instructor-withdraw',
     instructorReferral:'/instructor/instructor-withdraw',
     instructorQA:'/instructor/instructor-quiz-questions',
-    instructorsettings:'/instructor/instructor-settings',
+    instructorsettings:'/settings',
 
 
 
 
-    studentDashboard:'/student/student-dashboard',
+    studentDashboard:'/dashboard',
     studentProfile:'/student/student-profile',
     studentsGrid:'/instructor/students',
     studentsDetails:'/instructor/students-details',
@@ -76,14 +91,16 @@ export const all_routes = {
     studentWishlist:'/student/student-wishlist',
     studentQuiz:'/student/student-quiz',
     studentQuizQuestion:'/student/student-quiz-questions',
-    studentReferral:'/student/student-referral',
+    studentReferral:'/referrals',
     studentTickets:'/student/student-tickets',
-    studentSettings:'/student/student-settings',
+    studentSettings:'/student/settings',
     studentChangePassword:'/student/student-change-password',
     studentSocialProfile:'/student/student-social-profile',
     studentLinkedAccounts:'/student/student-linked-accounts',
     studentNotification:'/student/student-notifications',
     studentBillingAddress:'/student/student-billing-address',
+
+    studentexploretutors: '/student/explore/instructors',
 
     cart:'/cart',
     login:'/login',
@@ -103,10 +120,10 @@ export const all_routes = {
     Error500: "/pages/error-500",
     underconstruction: "/pages/under-construction",
     comingSoon: "/pages/coming-soon",
-    becomeAnInstructor: "/pages/become-an-instructor",
+    becomeAnInstructor: "/Become-an-Instructor",
     instructorList:'/pages/instructor-list',
-    instructorGrid:'/pages/instructor-grid',
-    instructorDetails:'/pages/instructor-details',
+    instructorGrid:'/explore/tutors',
+    instructorDetails:'/pages/instructor-details/:id',
     notification:'/pages/notifications',
     testimonials:'/pages/testimonials',
     
@@ -118,9 +135,88 @@ export const all_routes = {
     blogDetails: "/blog/blog-details",
     blogCarousal: "/blog/blog-carousal",
     blogMasonry: "/blog/blog-masonry",
-    blogLeftSidebar: "/blog/blog-left-sidebar",
+    blogLeftSidebar: "/blog",
     blogRightSidebar: "/blog/blog-right-sidebar",
     blogDetailsLeftSidebar: "/blog/blog-details-left-sidebar",
     blogDetailsRightSidebar: "/blog/blog-details-right-sidebar",
+    blogCreateForm: "/blog/blog-create-form",
+
+
+    createForum:'/create-forum',
+    forumLeftSidebar: "/forum",
+    forumDetails: "/forum/forum-details",
+
+    // Main app pages
+    message : "/messages",
+  
+    explore : "/explore",
+    requestTutor: "/request-tutor",
+    dashboardSettings: "/dashboard/settings",
+    questionnaire: "/questionnaire",
+    microsoftCourses: "/explore/microsoft-courses",
+    mainCourseDetails: "/main/course-details",
+    talentlms: "/talentlms",
+    calendar: "/calendar",
+    eventDetails: "/event/:id",
+
+    // careers
+    careers: "/careers",
+
+    // Group sessions
+    // groupSession: "/session/group-session",
+    // sessionDetails: "/session/details",
+
+    // Tutor
+    CreateTutorProfile: "/tutor/create-profile",
+    createtutoravailability: "/tutor/create-availability",
+
+    // staticblogs
+    staticBlogDetail: "/blog/static-blog-detail",
+    staticBlogDetail2: "/blog/static-blog-detail-2",
+
+    // payment
+    createPayment: "/payment",
+    paymentSuccess: "/payment/success",
+    paymentFailure: "/payment/failure",
+
+    // checkout
+    checkout: "/checkout",
+    stripeCheckout: "/checkout/stripe",
+    stripeCheckoutForm: "/checkout/stripe-form",
+
+    // zoom
+    videoplayer: "/session",
+
+    // my tutor data
+    getallmytutorprofiles: '/my/tutor/profiles',
+    getmytutorbookings: '/tutor/bookings',
+    getmytutorsessions: '/my/tutor/sessions',
+    getmytutoravailability: '/my/tutor/availability',
+
+    // my learner data
+    getmylearnerbookings: '/my/learner/bookings',
+
+    // professional
+    professionalDashboard: "/professional/dashboard",
+    yoodliPaymentPage: "/professional/yoodli-ai/payment",
+
+    // support
+    support: "/support",
+
+    // Transactions
+    transactions: '/transactions',
+
+
+    tutordashboard: '/tutor/dashboard',
+
+    suggestedtutors: '/suggested-tutors',
+
+    browsetutor: '/browse-tutors',
+
+    myrecordings: '/files',
+
+    talentlmscourses: '/explore/talent-lms-courses',
+
+    demo:'/demo'
 
 };

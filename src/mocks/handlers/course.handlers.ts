@@ -1,5 +1,10 @@
-// Mock course handlers
-import { http, HttpResponse } from 'msw';
+// Mock course handlers (MSW DISABLED)
+// import { http, HttpResponse } from 'msw';
+
+// MSW handlers are disabled - keeping for reference only
+export const courseHandlers: any[] = [];
+
+/*
 import { delay } from '../data/common/delay.utils';
 
 // Simple mock course data
@@ -56,5 +61,6 @@ export const courseHandlers = [
     });
   }),
 ];
+*/
 
 export {}; // Ensure this is treated as a module

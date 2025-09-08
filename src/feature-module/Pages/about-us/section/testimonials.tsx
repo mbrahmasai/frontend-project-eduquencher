@@ -3,6 +3,7 @@ import ImageWithBasePath from "../../../../core/common/imageWithBasePath";
 import { Link } from "react-router-dom";
 import { all_routes } from "../../../router/all_routes";
 import Slider from "react-slick";
+import Browsetutor from "../../../Main/components/Browsetutor";
 
 const Testimonials = () => {
   const route = all_routes;
@@ -41,8 +42,9 @@ const Testimonials = () => {
             <h2>Top Class &amp; Professional Instructors</h2>
             <p>Words from Those Who’ve Experienced Real Growth.</p>
           </div>
-          <Slider {...testimonialsSlider} className="testimonials-slider lazy mt-4">
-            <div>
+          {/* <Slider {...testimonialsSlider} className="testimonials-slider lazy mt-4"> */}
+            {/* <Browsetutor /> */}
+            {/* <div>
               <div className="testimonials-item rounded-3 bg-white">
                 <div className="position-relative d-inline-flex mb-2">
                   <div className="avatar rounded-circle avatar-xxl border border-white border-3">
@@ -57,9 +59,9 @@ const Testimonials = () => {
                   <i className="isax isax-quote-up5 bg-secondary quote rounded-pill fs-16 p-1" />
                 </div>
                 <h6 className="mb-1">
-                  <Link to={route.instructorDetails}>Brenda Slaton</Link>
+                  <Link to={route.instructorDetails}>Joshua Cesario</Link>
                 </h6>
-                <p className="fs-14 mb-3">Designer</p>
+                <p className="fs-14 mb-3">Math & Science</p>
                 <p className="mb-3 text-truncate line-clamb-2">
                   This mentor helped me understand concepts that I had been
                   struggling with for weeks.
@@ -72,8 +74,8 @@ const Testimonials = () => {
                   <i className="fa-solid fa-star text-warning" />
                 </div>
               </div>
-            </div>
-            <div>
+            </div> */}
+            {/* <div>
               <div className="testimonials-item rounded-3 bg-white">
                 <div className="position-relative d-inline-flex mb-2">
                   <div className="avatar rounded-circle avatar-xxl border border-white border-3">
@@ -88,9 +90,9 @@ const Testimonials = () => {
                   <i className="isax isax-quote-up5 bg-secondary quote rounded-pill fs-16 p-1" />
                 </div>
                 <h6 className="mb-1">
-                  <Link to={route.instructorDetails}>Adrian Dennis</Link>
+                  <Link to={route.instructorDetails}>Keache Liburd</Link>
                 </h6>
-                <p className="fs-14 mb-3">Developer</p>
+                <p className="fs-14 mb-3">Chemistry, Math and English language arts</p>
                 <p className="mb-3 text-truncate line-clamb-2">
                   I’ve learned so much from my mentor’s personal experience.
                 </p>
@@ -118,9 +120,9 @@ const Testimonials = () => {
                   <i className="isax isax-quote-up5 bg-secondary quote rounded-pill fs-16 p-1" />
                 </div>
                 <h6 className="mb-1">
-                  <Link to={route.instructorDetails}>Adrian Coztanza</Link>
+                  <Link to={route.instructorDetails}>Samuel Beckett</Link>
                 </h6>
-                <p className="fs-14 mb-3">Architect</p>
+                <p className="fs-14 mb-3">SAT/ACT for biology</p>
                 <p className="mb-3 text-truncate line-clamb-2">
                   The advice was useful, but I wish my mentor had been more
                   available for follow-up discussions.
@@ -164,8 +166,8 @@ const Testimonials = () => {
                   <i className="fa-solid fa-star text-warning" />
                 </div>
               </div>
-            </div>
-          </Slider>
+            </div> */}
+          {/* </Slider> */}
         </div>
       </section>
       {/* testimonials */}

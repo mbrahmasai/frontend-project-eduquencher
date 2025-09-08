@@ -15,13 +15,13 @@ const InstructorSettingsLink = () => {
             Profile
           </Link>
         </li>
-        <li>
+        {/* <li>
           <Link to={route.instructorChangePassword} className={`${location.pathname === '/instructor/instructor-change-password' ? 'active' : ''}`}>Security</Link>
-        </li>
+        </li> */}
         <li>
           <Link to={route.instructorPlan} className={`${location.pathname === '/instructor/instructor-plans' ? 'active' : ''}`}>Plans</Link>
         </li>
-        <li>
+        {/* <li>
           <Link to={route.instructorSocialProfiles} className={`${location.pathname === '/instructor/instructor-social-profiles' ? 'active' : ''}`}>Social Profiles</Link>
         </li>
         <li>
@@ -35,7 +35,7 @@ const InstructorSettingsLink = () => {
         </li>
         <li>
           <Link to={route.instructorWithdraw} className={`${location.pathname === '/instructor/instructor-withdraw' ? 'active' : ''}`}>Withdraw</Link>
-        </li>
+        </li> */}
       </ul>
     </>
   );

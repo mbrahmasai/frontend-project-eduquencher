@@ -3,74 +3,88 @@ import Breadcrumb from "../../../../core/common/Breadcrumb/breadcrumb";
 import ProfileCard from "../../common/profileCard";
 import InstructorSidebar from "../../common/instructorSidebar";
 import InstructorSettingsLink from "../settings-link/instructorSettingsLink";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import ImageWithBasePath from "../../../../core/common/imageWithBasePath";
 import CustomSelect from "../../../../core/common/commonSelect";
 import {
   Payment_Method,
 } from "../../../../core/common/selectOption/json/selectOption";
 import { DatePicker } from "antd";
+import { useAuth } from "../../../../context/AuthContext";
+import { all_routes } from "../../../router/all_routes";
 
 const InstructorPlanSettings = () => {
+  const {apiUser} = useAuth();
+  const navigate = useNavigate();
   const getModalContainer = () => {
     const modalElement = document.getElementById("add_assignment");
     return modalElement ? modalElement : document.body; // Fallback to document.body if modalElement is null
   };
   return (
     <>
-      <Breadcrumb title="Settings" />
+      {/* <Breadcrumb title="Settings" /> */}
 
       <div className="content">
         <div className="container">
-          <ProfileCard />
+          {/* <ProfileCard /> */}
           <div className="row">
             {/* Sidebar */}
-            <InstructorSidebar />
+            {/* <InstructorSidebar /> */}
             {/* /Sidebar */}
-            <div className="col-lg-9">
+            <div className="col-lg-12">
               <div className="mb-3">
                 <h5>Settings</h5>
               </div>
               <InstructorSettingsLink />
               <div className="row">
-                <div className="col-xl-5">
+                <div className="col-lg-12">
                   <div className="card mb-3">
                     <div className="card-body">
-                      <div className="d-flex justify-content-between align-items-center border-bottom pb-3">
-                        <h5 className="fs-18">Active Plan</h5>
-                        <Link to="#" className="btn download-btn fs-12">
-                          Download PDF
-                        </Link>
+                      <div className="d-flex align-items-center border-bottom pb-3">
+                        <h5 className="fs-18">Active Plans</h5>
+                        {/* <Link to="#" className="btn download-btn fs-12">Download PDF</Link> */}
                       </div>
-                      <div className="d-flex align-items-center justify-content-between border-bottom mb-3 py-4">
-                        <div>
-                          <h6 className="mb-1">Standard Plan</h6>
-                          <span className="fs-14">
-                            Valid till:&nbsp;May 2025 - Jun 2025
-                          </span>
-                        </div>
-                        <h4>$199</h4>
-                      </div>
-                      <div className="justify-content-end d-flex row-gap-2 flex-wrap">
-                        <button
-                          className="btn bg-gray-100 rounded-pill me-1 fs-12"
-                          type="button"
-                        >
-                          Cancel Subscription
-                        </button>
-                        <button
-                          className="btn btn-secondary rounded-pill fs-12"
-                          data-bs-toggle="modal"
-                          data-bs-target="#pricing-plan"
-                          type="submit"
-                        >
-                          Update Plan
-                        </button>
-                      </div>
+                      {/* Filter out 'User' plan and display remaining plans */}
+                      {apiUser?.data.subscription_plans && apiUser.data.subscription_plans.filter((plan: any) => plan.name !== 'User').length > 0 ? (
+                        apiUser.data.subscription_plans.filter((plan: any) => plan.name !== 'User').map((plan: any) => (
+                          <div key={plan.id} className="d-flex align-items-center justify-content-between border-bottom mb-3 py-4 col-lg-12">
+                            <div>
+                              <h6 className="mb-1 fw-bold text-primary">{plan.name}</h6>
+                              <span className="fs-14 text-muted">
+                                {plan.status === 'trialing' ? (
+                                  <>Trial ends: {plan.trial_end ? new Date(plan.trial_end).toLocaleDateString() : 'N/A'}</>
+                                ) : (
+                                  <>Valid till: {plan.current_period_start ? new Date(plan.current_period_start).toLocaleDateString() : 'N/A'} - {plan.current_period_end ? new Date(plan.current_period_end).toLocaleDateString() : 'N/A'}</>
+                                )}
+                              </span>
+                              <div className="mt-2">
+                                <span className="badge bg-success text-uppercase me-2">{plan.status}</span>
+                                <span className="fw-bold fs-3 text-dark">{plan.currency}{plan.price}</span>
+                                <span className="ms-2 text-muted">/ {plan.billing_interval}</span>
+                              </div>
+                              {plan.features_text && (
+                                <ul className="mt-2 ps-3">
+                                  {plan.features_text.split('|').map((feature: string, idx: number) => (
+                                    <li key={idx} className="text-secondary mb-1">
+                                      <i className="fa fa-check-circle text-success me-2" />{feature}
+                                    </li>
+                                  ))}
+                                </ul>
+                              )}
+                            </div>
+                            <div className="d-flex flex-column gap-2 align-items-end">
+                              <button onClick={() => navigate(all_routes.support)} className="btn bg-gray-100 rounded-pill me-1 fs-12" type="button">Cancel Subscription</button>
+                              {/* <button onClick={() => navigate(all_routes.pricingPlan)} className="btn btn-secondary rounded-pill fs-12" data-bs-toggle="modal" data-bs-target="#pricing-plan" type="submit">Update Plan</button> */}
+                            </div>
+                          </div>
+                        ))
+                      ) : (
+                        <div className="text-muted py-4">No active plans found.</div>
+                      )}
                     </div>
                   </div>
                 </div>
-                <div className="col-xl-7">
+                {/* <div className="col-xl-7">
                   <div className="card saved-card-items p-0 mb-3">
                     <div className="card-body">
                       <div className="d-flex flex-wrap gap-2 justify-content-between align-items-center border-bottom mb-3 pb-3">
@@ -170,9 +184,9 @@ const InstructorPlanSettings = () => {
                       </div>
                     </div>
                   </div>
-                </div>
+                </div> */}
               </div>
-              <div className="d-flex flex-wrap gap-2 align-items-center justify-content-between p-3">
+              {/* <div className="d-flex flex-wrap gap-2 align-items-center justify-content-between p-3">
                 <h5 className="fs-18">Transaction History</h5>
                 <div className="dropdown">
                   <Link
@@ -528,7 +542,7 @@ const InstructorPlanSettings = () => {
                     </tr>
                   </tbody>
                 </table>
-              </div>
+              </div> */}
             </div>
           </div>
         </div>

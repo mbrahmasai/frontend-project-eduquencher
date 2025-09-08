@@ -1,327 +1,192 @@
-import React from "react";
+// import React from "react";
 import Breadcrumb from "../../../core/common/Breadcrumb/breadcrumb";
-import { Link } from "react-router-dom";
+// import { Link } from "react-router-dom";
 import { all_routes } from "../../router/all_routes";
-import ImageWithBasePath from "../../../core/common/imageWithBasePath";
-import StudentSidebar from "../common/studentSidebar";
+// import ImageWithBasePath from "../../../core/common/imageWithBasePath";
+import StudentSidebar from "../common/CommonSidebar";
 import Table from "../../../core/common/dataTable/index";
 import { StudentRefferalData } from "../../../core/common/data/json/studentRefferalData";
 
-const StudentRefferal = () => {
-  const route = all_routes;
 
-  const data = StudentRefferalData;
-  const columns = [
-    {
-      title: "Refferd ID",
-      dataIndex: "Referred_ID",
-      render: (text: string) => (
-        <Link to="#" className="text-primary">
-          {text}
-        </Link>
-      ),
-      sorter: (a: any, b: any) => a.Referred_ID.length - b.Referred_ID.length,
-    },
+import React, { useEffect, useState } from 'react';
+import { Link } from "react-router-dom";
+import ImageWithBasePath from "../../../core/common/imageWithBasePath";
+import { useAuth } from '../../../context/AuthContext';
+import { apiService } from '../../../services/api/api.service';
 
-    {
-      title: "Referrals",
-      dataIndex: "Referrals",
-      render: (text: string, rendor: any) => (
-        <div className="d-flex align-items-center">
-          <Link
-            to={route.instructorDetails}
-            className="avatar avatar-md avatar-rounded flex-shrink-0 me-2"
-          >
-            <ImageWithBasePath src={`assets/img/user/${rendor.image}`} alt="" />
-          </Link>
-          <Link to={route.instructorDetails}>
-            <p className="fs-14">{text}</p>
-          </Link>
-        </div>
-      ),
-      sorter: (a: any, b: any) => a.Referrals.length - b.Referrals.length,
-    },
-    {
-      title: "URL",
-      dataIndex: "URL",
-      sorter: (a: any, b: any) => a.URL.length - b.URL.length,
-    },
-    {
-      title: "",
-      dataIndex: "FIELD4",
-      render: (text: string) => (
-        <Link to="#" className="action-icon">
-          <i className="isax isax-document-copy4" />
-        </Link>
-      ),
-      sorter: (a: any, b: any) => a.FIELD4.length - b.FIELD4.length,
-    },
-    {
-      title: "Visits",
-      dataIndex: "Visits",
-      sorter: (a: any, b: any) => a.Visits.length - b.Visits.length,
-    },
-    {
-      title: "Total Earned",
-      dataIndex: "Total_Earned",
-      sorter: (a: any, b: any) => a.Total_Earned.length - b.Total_Earned.length,
-    },
-  ];
+const StudentReferral: React.FC = () => {
+  const { idToken } = useAuth();
+  const [referralInfo, setReferralInfo] = useState<any>(null);
+  const [referralCode, setReferralCode] = useState('');
+  const [applyResult, setApplyResult] = useState<any>(null);
+  const [leaderboard, setLeaderboard] = useState<any[]>([]);
+  const [creditsHistory, setCreditsHistory] = useState<any[]>([]);
+  const [expiringCredits, setExpiringCredits] = useState<any[]>([]);
+  const [spendResult, setSpendResult] = useState<any>(null);
+  const [trackResult, setTrackResult] = useState<any>(null);
+  const [checkResult, setCheckResult] = useState<any>(null);
+  const [shortUrl, setShortUrl] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!idToken) return;
+    setLoading(true);
+    setError(null);
+    Promise.all([
+      apiService.getReferralInfo(idToken),
+      apiService.getReferralLeaderboard(10, idToken),
+      apiService.getReferralCreditsHistory(20, 0, idToken),
+      apiService.getReferralExpiringCredits(30, idToken)
+    ])
+      .then(([info, leaderboardRes, creditsRes, expiringRes]) => {
+        setReferralInfo(info);
+        setLeaderboard(leaderboardRes?.data || leaderboardRes || []);
+        setCreditsHistory(creditsRes?.data || creditsRes || []);
+        setExpiringCredits(expiringRes?.data || expiringRes || []);
+      })
+      .catch(err => setError('Failed to load referral data'))
+      .finally(() => setLoading(false));
+  }, [idToken]);
+
+  const handleApplyReferral = async () => {
+    if (!referralCode) return;
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await apiService.applyReferralCode(referralCode, idToken || '');
+      setApplyResult(res);
+    } catch (err) {
+      setError('Failed to apply referral code');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleGenerateShortUrl = async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await apiService.generateReferralUrl('short_url', window.location.origin, idToken || '');
+      setShortUrl(res?.short_url || '');
+    } catch (err) {
+      setError('Failed to generate referral URL');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleSpendCredits = async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await apiService.spendReferralCredits(10, 'session_booking', 'demo-source-id', 'Demo spend credits', idToken || '');
+      setSpendResult(res);
+    } catch (err) {
+      setError('Failed to spend credits');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleTrackClick = async () => {
+    if (!referralCode) return;
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await apiService.trackReferralClick(referralCode, idToken || '');
+      setTrackResult(res);
+    } catch (err) {
+      setError('Failed to track referral click');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleCheckCode = async () => {
+    if (!referralCode) return;
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await apiService.checkReferralCode(referralCode, idToken || '');
+      setCheckResult(res);
+    } catch (err) {
+      setError('Failed to check referral code');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
-    <>
-      <Breadcrumb title="Referrals" />
-
-      <div className="content">
-        <div className="container">
-          {/* profile box */}
-          <div className="profile-card overflow-hidden bg-blue-gradient2 mb-5 p-5">
-            <div className="profile-card-bg">
-              <ImageWithBasePath
-                src="assets/img/bg/card-bg-01.png"
-                className="profile-card-bg-1"
-                alt=""
-              />
-            </div>
-            <div className="row align-items-center row-gap-3">
-              <div className="col-lg-6">
-                <div className="d-flex align-items-center">
-                  <span className="avatar avatar-xxl avatar-rounded me-3 border border-white border-2 position-relative">
-                    <ImageWithBasePath
-                      src="assets/img/user/user-02.jpg"
-                      alt=""
-                    />
-                    <span className="verify-tick">
-                      <i className="isax isax-verify5" />
-                    </span>
-                  </span>
-                  <div>
-                    <h5 className="mb-1 text-white d-inline-flex align-items-center">
-                      Ronald Richard
-                      <Link
-                        to={route.instructorProfile}
-                        className="link-light fs-16 ms-2"
-                      >
-                        <i className="isax isax-edit-2" />
-                      </Link>
-                    </h5>
-                    <p className="text-light">Student</p>
-                  </div>
-                </div>
-              </div>
-              <div className="col-lg-6">
-                <div className="d-flex align-items-center justify-content-lg-end flex-wrap gap-2">
-                  <Link
-                    to={route.becomeAnInstructor}
-                    className="btn btn-white rounded-pill me-3"
-                  >
-                    Become an Instructor
-                  </Link>
-                  <Link
-                    to={route.instructorDashboard}
-                    className="btn btn-secondary rounded-pill"
-                  >
-                    Instructor Dashboard
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-          {/* profile box */}
-          <div className="row">
-            {/* sidebar */}
-            <StudentSidebar />
-            {/* sidebar */}
-            <div className="col-lg-9">
-              <div className="page-title d-flex align-items-center justify-content-between">
-                <h5>Referrals</h5>
-              </div>
-              <div className="row">
-                <div className="col-xl-4 col-md-6">
-                  <div className="student-info bg-skyblue-transparent referral-card border-0">
-                    <div className="d-flex align-items-center">
-                      <div className="referral-icon bg-skyblue me-3">
-                        <ImageWithBasePath
-                          src="assets/img/icon/dollar-circle.svg"
-                          alt=""
-                        />
-                      </div>
-                      <div>
-                        <h6 className="mb-1 text-gray-5 fw-normal">
-                          Net Earnings
-                        </h6>
-                        <span className="fs-20 fw-semibold mb-1 d-block text-skyblue">
-                          $12,000
-                        </span>
-                        <p className="fs-13">Earning this month</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="col-xl-4 col-md-6">
-                  <div className="student-info border-0 bg-secondary-transparent referral-card">
-                    <div className="d-flex align-items-center">
-                      <div className="referral-icon bg-secondary me-3">
-                        <ImageWithBasePath
-                          src="assets/img/icon/wallet.svg"
-                          alt=""
-                        />
-                      </div>
-                      <div>
-                        <h6 className="mb-1 text-gray-5 fw-normal">Balance</h6>
-                        <span className="fs-20 fw-semibold mb-1 d-block text-secondary">
-                          $15,000
-                        </span>
-                        <p className="fs-13">In the Wallet</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="col-xl-4 col-md-6">
-                  <div className="student-info border-0 bg-info-transparent referral-card">
-                    <div className="d-flex align-items-center">
-                      <div className="referral-icon bg-info me-3">
-                        <ImageWithBasePath
-                          src="assets/img/icon/wallet.svg"
-                          alt=""
-                        />
-                      </div>
-                      <div>
-                        <h6 className="mb-1 text-gray-5 fw-normal">
-                          No of Referrals
-                        </h6>
-                        <span className="fs-20 fw-semibold mb-1 d-block text-info">
-                          10
-                        </span>
-                        <p className="fs-13">In this month</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="row">
-                <div className="col-xl-6 d-flex">
-                  <div className="card flex-fill">
-                    <div className="card-body">
-                      <h5 className="mb-3 fs-18">Your Referral Link</h5>
-                      <p className="mb-2">
-                        You can earn easily money by copy and share
-                      </p>
-                      <div className="mb-3">
-                        <input
-                          type="text"
-                          className="form-control"
-                          defaultValue="https://dreamslmscourse.com/refer/?refid=345re667877k9"
-                        />
-                      </div>
-                      <Link to="#" className="btn btn-secondary rounded-pill">
-                        Copy link
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-                <div className="col-xl-6 d-flex">
-                  <div className="card flex-fill">
-                    <div className="card-body">
-                      <h5 className="mb-3 fs-18">Withdraw Money</h5>
-                      <ul className="mb-4">
-                        <li className="mb-2">
-                          Withdraw securely to your bank account.
-                        </li>
-                        <li>Commision is $25 per transaction under $10,000</li>
-                      </ul>
-                      <Link
-                        to="#"
-                        className="btn btn-secondary rounded-pill"
-                        data-bs-toggle="modal"
-                        data-bs-target="#withdraw_request"
-                      >
-                        Withdraw Money
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <Table dataSource={data} columns={columns} Search={true} />
-            </div>
-          </div>
+    <div className="container py-4">
+      <h2 className="mb-4">Referral Dashboard</h2>
+      {error && <div className="alert alert-danger">{error}</div>}
+      {loading && <div className="text-center my-3"><span className="spinner-border" /></div>}
+      <div className="mb-3 d-flex align-items-center flex-wrap gap-2">
+        <button className="btn btn-primary" onClick={handleGenerateShortUrl} disabled={loading}>Generate Referral URL</button>
+        {shortUrl && <span className="ms-2">Short URL: <a href={shortUrl} target="_blank" rel="noopener noreferrer">{shortUrl}</a></span>}
+      </div>
+      {/* <div className="mb-3 d-flex align-items-center flex-wrap gap-2">
+        <input
+          type="text"
+          className="form-control w-auto"
+          placeholder="Enter referral code"
+          value={referralCode}
+          onChange={e => setReferralCode(e.target.value)}
+          disabled={loading}
+        />
+        <button className="btn btn-success" onClick={handleApplyReferral} disabled={loading}>Apply Code</button>
+        <button className="btn btn-info" onClick={handleTrackClick} disabled={loading}>Track Click</button>
+        <button className="btn btn-secondary" onClick={handleCheckCode} disabled={loading}>Check Code</button>
+      </div> */}
+      {applyResult && <div className="alert alert-success">Applied: {JSON.stringify(applyResult)}</div>}
+      {trackResult && <div className="alert alert-info">Track Result: {JSON.stringify(trackResult)}</div>}
+      {checkResult && <div className="alert alert-warning">Check Result: {JSON.stringify(checkResult)}</div>}
+      {/* <div className="mb-3">
+        <button className="btn btn-warning" onClick={handleSpendCredits} disabled={loading}>Spend 10 Credits</button>
+        {spendResult && <div className="alert alert-warning mt-2">Spend Result: {JSON.stringify(spendResult)}</div>}
+      </div> */}
+      <div className="row">
+        <div className="col-md-6">
+          <h4>Referral Info</h4>
+          <pre className="bg-light p-2 rounded small">{JSON.stringify(referralInfo, null, 2)}</pre>
+        </div>
+        <div className="col-md-6">
+          <h4>Leaderboard</h4>
+          <ul className="list-group">
+            {leaderboard.map((item, idx) => (
+              <li key={idx} className="list-group-item">
+                {item.name || item.user || 'User'}: <strong>{item.credits || item.score || 0}</strong>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-      <>
-        {/* View Invoice */}
-        <div className="modal fade" id="withdraw_request">
-          <div className="modal-dialog modal-dialog-centered">
-            <div className="modal-content">
-              <div className="modal-header">
-                <h5>Withdrawal Request</h5>
-                <button
-                  type="button"
-                  className="btn-close custom-btn-close"
-                  data-bs-dismiss="modal"
-                  aria-label="Close"
-                >
-                  <i className="isax isax-close-circle5" />
-                </button>
-              </div>
-              <form >
-                <div className="modal-body">
-                  <div className="card withdraw-item">
-                    <div className="card-body">
-                      <div className="row">
-                        <div className="col-lg-6">
-                          <div>
-                            <p className="mb-1">Withdrawal Balance</p>
-                            <h6>$15000</h6>
-                          </div>
-                        </div>
-                        <div className="col-lg-6">
-                          <div>
-                            <p className="mb-1">Selected </p>
-                            <h6>PayPal</h6>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="mb-3">
-                    <label className="form-label">
-                      Amount <span className="text-danger"> *</span>
-                    </label>
-                    <input
-                      type="text"
-                      className="form-control"
-                      placeholder="$"
-                    />
-                    <p className="d-flex align-items-center pt-1">
-                      <i className="isax isax-info-circle me-1" />
-                      Minimum withdraw amount is $50
-                    </p>
-                  </div>
-                </div>
-                <div className="modal-footer">
-                  <Link
-                    to="#"
-                    className="btn bg-gray-100 rounded-pill me-2"
-                    data-bs-dismiss="modal"
-                  >
-                    Cancel
-                  </Link>
-                  <button
-                    className="btn btn-secondary rounded-pill"
-                    type="button"
-                    data-bs-dismiss="modal"
-                  >
-                    Submit
-                  </button>
-                </div>
-              </form>
-            </div>
-          </div>
+      <div className="row mt-4">
+        <div className="col-md-6">
+          <h4>Credits History</h4>
+          <ul className="list-group">
+            {creditsHistory.map((item, idx) => (
+              <li key={idx} className="list-group-item">
+                {item.amount} - {item.purpose} ({item.date})
+              </li>
+            ))}
+          </ul>
         </div>
-        {/* /View Invoice */}
-      </>
-    </>
+        <div className="col-md-6">
+          <h4>Expiring Credits</h4>
+          <ul className="list-group">
+            {expiringCredits.map((item, idx) => (
+              <li key={idx} className="list-group-item">
+                {item.amount} expires on {item.expiry_date}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
   );
 };
 
-export default StudentRefferal;
+export default StudentReferral;
+             

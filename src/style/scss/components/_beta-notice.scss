@@ -1,0 +1,113 @@
+// Beta Notice Ribbon Styles
+.beta-notice-ribbon {
+  background: linear-gradient(135deg, $primary, $primary-200);
+  color: white;
+  font-size: 14px;
+  position: relative;
+  z-index: 1050;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  
+  .beta-notice-text {
+    font-weight: 500;
+    
+    strong {
+      font-weight: 700;
+    }
+  }
+  
+  .beta-notice-close {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    font-size: 12px;
+    
+    &:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+    }
+    
+    &:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3);
+    }
+  }
+  
+  // Responsive design
+  @media (max-width: 768px) {
+    font-size: 12px;
+    
+    .beta-notice-text {
+      line-height: 1.4;
+    }
+    
+    .container {
+      padding-left: 15px;
+      padding-right: 15px;
+    }
+    
+    .d-flex {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 10px;
+    }
+  }
+  
+  @media (max-width: 576px) {
+    font-size: 11px;
+    
+    .beta-notice-text {
+      flex: 1;
+      padding-right: 10px;
+    }
+    
+    .beta-notice-close {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+  }
+}
+
+// Animation for smooth appearance
+.beta-notice-ribbon {
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+// Adjust header positioning when beta notice is present
+body:has(.beta-notice-ribbon) {
+  header {
+    &.fixed {
+      top: 44px; // Adjust based on beta notice height
+      
+      @media (max-width: 768px) {
+        top: 48px; // Slightly more space on mobile
+      }
+    }
+  }
+}
+
+// Alternative approach for browsers that don't support :has()
+.beta-notice-active {
+  header {
+    &.fixed {
+      top: 44px;
+      
+      @media (max-width: 768px) {
+        top: 48px;
+      }
+    }
+  }
+}

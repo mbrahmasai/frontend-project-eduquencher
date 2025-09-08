@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import Breadcrumb from "../../../core/common/Breadcrumb/breadcrumb";
 import ImageWithBasePath from "../../../core/common/imageWithBasePath";
 import { Link } from "react-router-dom";
-import StudentSidebar from "../common/studentSidebar";
+import StudentSidebar from "../common/CommonSidebar";
 import { all_routes } from "../../router/all_routes";
 
 
@@ -22,12 +22,12 @@ const StudentCourse = () => {
 
   return (
     <>
-      <Breadcrumb title="Enrolled Courses" />
+      {/* <Breadcrumb title="Enrolled Courses" /> */}
 
       <div className="content">
         <div className="container">
           {/* profile box */}
-          <div className="profile-card overflow-hidden bg-blue-gradient2 mb-5 p-5">
+          {/* <div className="profile-card overflow-hidden bg-blue-gradient2 mb-5 p-5">
             <div className="profile-card-bg">
               <ImageWithBasePath
                 src="assets/img/bg/card-bg-01.png"
@@ -78,11 +78,11 @@ const StudentCourse = () => {
                 </div>
               </div>
             </div>
-          </div>
+          </div> */}
           {/* profile box */}
           <div className="row">
             {/* sidebar */}
-            <StudentSidebar />
+            {/* <StudentSidebar /> */}
             {/* sidebar */}
             <div className="col-lg-9">
               <div className="page-title d-flex flex-wrap gap-3 align-items-center justify-content-between">

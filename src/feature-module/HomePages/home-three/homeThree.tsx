@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import Footer from './footer'
 import Banner from './section/banner'
 import Topcategories from './section/top-categories'
@@ -10,22 +10,39 @@ import Knowledge from './section/knowledge'
 import Testimonial from './section/testimonial'
 import Becomeinstructor from './section/become-instructor'
 import Latestblog from './section/latest-blog'
-
-
+import Master from './section/master'
+import { useLocation } from 'react-router-dom'
+import Browsetutor from '../../Main/components/Browsetutor'
+import TalentlmsCoursesComponent from '../../Main/components/TalentlmstrendingCoursesComponent'
+import TalentlmstrendingCoursesComponent from '../../Main/components/TalentlmstrendingCoursesComponent'
 const HomeThree = () => {
+  const location = useLocation()
+  
+    useEffect(() => {
+      if (location.hash) {
+        const element = document.querySelector(location.hash)
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }
+      }
+    }, [location])
   return (
     <>
       <Banner />
-      <Topcategories />
-      <Feature />
-      <Masterskill />
-      <Trendingcourse />
-      <Leadingcompany />
-      <Knowledge />
-      <Testimonial />
-      <Becomeinstructor />
+      <Master />
+      {/* <Topcategories /> */}
+      {/* <Feature /> */}
+      {/* <Masterskill /> */}
+      {/* <Trendingcourse /> */}
+      <TalentlmstrendingCoursesComponent />
+      <Browsetutor title="Featured Tutors" />
+
+      {/* <Leadingcompany /> */}
+      {/* <Knowledge /> */}
+      {/* <Testimonial /> */}
+      {/* <Becomeinstructor /> */}
       <Latestblog />
-      <Footer />
+      {/* <Footer /> */}
     </>
   )
 }

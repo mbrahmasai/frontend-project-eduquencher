@@ -4,6 +4,9 @@ import { useState } from "react";
 import ImageWithBasePath from "../../../core/common/imageWithBasePath";
 import Slider from "react-slick";
 import { all_routes } from "../../router/all_routes";
+import { useAuth } from '../../../context/AuthContext';
+import { registerWithEmail, loginWithFacebook, loginWithGoogle, loginWithMicrosoft } from "../../../services/auth/authService";
+import { Image } from "react-bootstrap";
 
 const hasNumber = (value: string): boolean => {
   return /[0-9]/.test(value);
@@ -32,16 +35,123 @@ const Register: React.FC = () => {
   const [validationError, setValidationError] = useState<number>(0);
   const [strength, setStrength] = useState<string>("");
   const [eyeConfirmPassword, setEyeConfirmPassword] = useState<boolean>(true);
+  const [email, setEmail] = useState<string>("");
+  const [fullName, setFullName] = useState<string>("");
+  const [error, setError] = useState<string>("");
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const [verificationSent, setVerificationSent] = useState("");
+
+
 
   const route = all_routes;
   const navigate = useNavigate();
-  const handleSubmit = (event: React.FormEvent) => {
-      event.preventDefault(); 
-      const Path = route.login; 
-      navigate(Path);
-    };
+  const { sendVerificationEmail } = useAuth();
+
+
+
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setError("");
+    setVerificationSent("");
+    if (!email || !password || !confirmPassword) {
+      setError("Please fill all required fields.");
+      return;
+    }
+    if (password !== confirmPassword) {
+      setError("Passwords do not match.");
+      return;
+    }
+    setIsSubmitting(true);
+    try {
+      const { token, user } = await registerWithEmail(email, password);
+      // Automatically send verification email
+      await sendVerificationEmail();
+      setVerificationSent("Verification email sent! Please check your inbox.");
+      // Block navigation until verified
+      // if (user 
+      //   && user.emailVerified === false
+      // ) {
+      //   setError("Please verify your email to access your account. Check your inbox for a verification link.");
+      //   setIsSubmitting(false);
+      //   return;
+      // }
+      const rolesArray = user?.data?.subscription_plans ?? [];
+      const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
+      if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
+        navigate(route.studentDashboard);
+      } else {
+        navigate(route.about_us);
+      }
+    } catch (err: any) {
+      // Firebase and many backends return a specific error code for existing email
+      if (err?.code === 'auth/email-already-in-use' || /email.*exist/i.test(err?.message)) {
+        setError("This email is already registered. Please try to login instead.");
+      } else {
+        setError(err?.message || "Registration failed. Please try again.");
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  // Removed manual send verification handler, now sent automatically after registration
   const onEyeClick = () => {
     setEye((prev) => !prev);
+  };
+
+
+    const facebookAuthHandler = async () => {
+    try {
+      setIsSubmitting(true);
+      const { token, user } = await loginWithFacebook();
+      const rolesArray = user?.data?.subscription_plans ?? [];
+      const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
+      if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
+        navigate(route.studentDashboard);
+      } else {
+        navigate(route.about_us);
+      }
+    } catch (error: any) {
+      setError(error?.message || "Facebook registration failed.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const googleAuthHandler = async () => {
+    try {
+      setIsSubmitting(true);
+      const { token, user } = await loginWithGoogle();
+      const rolesArray = user?.data?.subscription_plans ?? [];
+      const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
+      if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
+        navigate(route.studentDashboard);
+      } else {
+        navigate(route.about_us);
+      }
+    } catch (error: any) {
+      setError(error?.message || "Google registration failed.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const microsoftAuthHandler = async () => {
+    try {
+      setIsSubmitting(true);
+      const { token, user } = await loginWithMicrosoft();
+      const rolesArray = user?.data?.subscription_plans ?? [];
+      const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
+      if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
+        navigate(route.studentDashboard);
+      } else {
+        navigate(route.about_us);
+      }
+    } catch (error: any) {
+      setError(error?.message || "Microsoft registration failed.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handlePasswordChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -173,78 +283,29 @@ const Register: React.FC = () => {
         <div className="login-content">
           <div className="row">
             {/* Login Banner */}
-            <div className="col-md-6 login-bg d-none d-lg-flex">
-              <Slider {...loginSLider} className="login-carousel">
-                <div>
+            <div className="col-md-6 d-none d-lg-flex">
+              <div className="login-carousel">
                   <div className="login-carousel-section mb-3">
-                    <div className="login-banner">
-                      <ImageWithBasePath
-                        src="assets/img/auth/auth-1.svg"
-                        className="img-fluid"
+                    <div className="login-banner position-relative" style={{ width: '50vw', maxWidth: '50vw', height: '100vh', margin: 0, overflow: 'hidden' }}>
+                      <img
+                        src="assets/img/auth/auth-1.png"
                         alt="Logo"
+                        className="border-rounded login-banner-image"
+                        style={{ width: '70%', maxWidth: '100vw', objectFit: 'contain', zIndex: 1 }}
                       />
-                    </div>
-                    <div className="mentor-course text-center">
-                      <h3 className="mb-2">
-                        Welcome to <br />
-                        Dreams<span className="text-secondary">LMS</span>{" "}
-                        Courses.
-                      </h3>
-                      <p>
-                        Platform designed to help organizations, educators, and
-                        learners manage, deliver, and track learning and
-                        training activities.
-                      </p>
+                      <div className="login-banner-text position-absolute text-center" style={{ top: '10%', left: 0, width: '100%', height: '100%', zIndex: 2, color: '#fff', padding: '16px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                        <div style={{ maxWidth: '70%', margin: '0 auto' }}>
+                          <h3 className="mb-2 text-light">
+                            Empower your journey - Learn <br /> or Teach with Ease 
+                          </h3>
+                          <p className="text-light">
+                            Platform designed to help organizations, educators, and learners manage, deliver, and track learning and training activities.
+                          </p>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
-                <div>
-                  <div className="login-carousel-section mb-3">
-                    <div className="login-banner">
-                      <ImageWithBasePath
-                        src="assets/img/auth/auth-1.svg"
-                        className="img-fluid"
-                        alt="Logo"
-                      />
-                    </div>
-                    <div className="mentor-course text-center">
-                      <h3 className="mb-2">
-                        Welcome to <br />
-                        Dreams<span className="text-secondary">LMS</span>{" "}
-                        Courses.
-                      </h3>
-                      <p>
-                        Platform designed to help organizations, educators, and
-                        learners manage, deliver, and track learning and
-                        training activities.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div>
-                  <div className="login-carousel-section mb-3">
-                    <div className="login-banner">
-                      <ImageWithBasePath
-                        src="assets/img/auth/auth-1.svg"
-                        className="img-fluid"
-                        alt="Logo"
-                      />
-                    </div>
-                    <div className="mentor-course text-center">
-                      <h3 className="mb-2">
-                        Welcome to <br />
-                        Dreams<span className="text-secondary">LMS</span>{" "}
-                        Courses.
-                      </h3>
-                      <p>
-                        Platform designed to help organizations, educators, and
-                        learners manage, deliver, and track learning and
-                        training activities.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </Slider>
             </div>
             {/* /Login Banner */}
             <div className="col-md-6 login-wrap-bg">
@@ -253,12 +314,13 @@ const Register: React.FC = () => {
                 <div className="loginbox">
                   <div className="w-100">
                     <div className="d-flex align-items-center justify-content-between login-header">
-                      <ImageWithBasePath
-                        src="assets/img/logo.svg"
+                      <Image
+                        src="assets/img/logo.png"
                         className="img-fluid"
                         alt="Logo"
+                        style={{ width: '10%' }}
                       />
-                      <Link to={route.homeone} className="link-1">
+                      <Link to={route.homethree} className="link-1">
                         Back to Home
                       </Link>
                     </div>
@@ -272,6 +334,8 @@ const Register: React.FC = () => {
                           <input
                             type="text"
                             className="form-control form-control-lg"
+                            value={fullName}
+                            onChange={e => setFullName(e.target.value)}
                           />
                           <span>
                             <i className="isax isax-user input-icon text-gray-7 fs-14" />
@@ -286,6 +350,9 @@ const Register: React.FC = () => {
                           <input
                             type="email"
                             className="form-control form-control-lg"
+                            value={email}
+                            onChange={e => setEmail(e.target.value)}
+                            required
                           />
                           <span>
                             <i className="isax isax-sms input-icon text-gray-7 fs-14" />
@@ -300,7 +367,9 @@ const Register: React.FC = () => {
                           <input
                             className="form-control pass-input"
                             type={eye ? "password" : "text"}
+                            value={password}
                             onChange={handlePasswordChange}
+                            required
                           />
                           <span
                             onClick={onEyeClick}
@@ -342,6 +411,7 @@ const Register: React.FC = () => {
                             className="pass-inputa form-control form-control-lg"
                             value={confirmPassword}
                             onChange={(e) => setConfirmPassword(e.target.value)}
+                            required
                           />
                           <span
                             className={`isax toggle-passworda ${
@@ -383,35 +453,71 @@ const Register: React.FC = () => {
                           </label>
                         </div>
                       </div>
+                      {error && (
+                        <div className="alert alert-danger" role="alert">
+                          {error}
+                        </div>
+                      )}
+                      {verificationSent && (
+                        <div className="alert alert-success" role="alert">
+                          {verificationSent}
+                        </div>
+                      )}
                       <div className="d-grid">
                         <button
                           className="btn btn-secondary btn-lg"
                           type="submit"
+                          disabled={isSubmitting}
                         >
-                          Sign Up <i className="isax isax-arrow-right-3 ms-1" />
+                          {isSubmitting ? "Signing up..." : (<><span>Sign Up</span> <i className="isax isax-arrow-right-3 ms-1" /></>)}
                         </button>
                       </div>
+                      {/* Removed manual send verification button, now sent automatically after registration */}
                     </form>
                     <div className="d-flex align-items-center justify-content-center or fs-14 mb-3">
                       Or
                     </div>
                     <div className="d-flex align-items-center justify-content-center mb-3">
-                      <Link to="#" className="btn btn-light me-2">
+                      <button
+                        type="button"
+                        className="btn btn-light me-2 d-flex align-items-center justify-content-center"
+                        onClick={googleAuthHandler}
+                        // disabled={isSubmitting}
+                      >
                         <ImageWithBasePath
                           src="assets/img/icons/google.svg"
                           alt="img"
                           className="me-2"
                         />
                         Google
-                      </Link>
-                      <Link to="#" className="btn btn-light">
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-light me-2 d-flex align-items-center justify-content-center"
+                        onClick={microsoftAuthHandler}
+                        // disabled={isSubmitting}
+                      >
+                        <Image
+                          src="assets/img/icons/microsoft.svg"
+                          alt="img"
+                          className="me-2"
+                          style={{ width: "32px", height: "32px" }}
+                        />
+                        Microsoft
+                      </button>
+                      {/* <button
+                        type="button"
+                        className="btn btn-light me-2 d-flex align-items-center justify-content-center"
+                        onClick={facebookAuthHandler}
+                        // disabled={isSubmitting}
+                      >
                         <ImageWithBasePath
                           src="assets/img/icons/facebook.svg"
                           alt="img"
                           className="me-2"
                         />
                         Facebook
-                      </Link>
+                      </button> */}
                     </div>
                     <div className="fs-14 fw-normal d-flex align-items-center justify-content-center">
                       Already you have an account?

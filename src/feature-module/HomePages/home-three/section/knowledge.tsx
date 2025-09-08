@@ -10,7 +10,7 @@ const Knowledge = () => {
             {/* Share Knowledge */}
             <div className="section share-knowledge">
                 <div className="home-three-sec-bg">
-                    <ImageWithBasePath
+                    {/* <ImageWithBasePath
                         src="assets/img/bg/bg-3.png"
                         alt="img"
                         className="img-fluid sec-bg-01"
@@ -19,10 +19,10 @@ const Knowledge = () => {
                         src="assets/img/bg/bg-4.png"
                         alt="img"
                         className="img-fluid sec-bg-02"
-                    />
+                    /> */}
                 </div>
                 <div className="container">
-                    <div className="row align-items-center row-gap-4">
+                    <div className="row align-items-center row-gap-4 mt-5">
                         <div className="col-md-6">
                             <div className="knowledge-img aos" data-aos="fade-up">
                                 <ImageWithBasePath

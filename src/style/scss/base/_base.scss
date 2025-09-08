@@ -10,10 +10,20 @@ body {
 		font-size: $font-size-14;
 	}
 }
+.img-fluid-radius-left {
+	border-radius: 15px 0px 0px 15px;
+	max-width: 100%;
+    height: auto;
+}
 ::selection {
   background: $primary;
   color: $white;
   text-shadow: none;
+}
+.logo
+{
+	width: 4.5rem;
+	height: 4.5rem;
 }
 img {
 	max-width: 100%;
@@ -104,4 +114,5 @@ ul {
 	      	}
 	  	}
 	}
+
 }

@@ -46,7 +46,7 @@ const Testimonial = () => {
     return (
         <>
             {/* Say testimonial Four */}
-            <div className="testimonial-four">
+            {/* <div className="testimonial-four">
                 <div className="review">
                     <div className="container">
                         <div className="section-header text-center aos" data-aos="fade-up">
@@ -170,7 +170,7 @@ const Testimonial = () => {
                         </Slider>
                     </div>
                 </div>
-            </div>
+            </div> */}
 
             {/* /Say testimonial Four */}
         </>

@@ -5,10 +5,13 @@ import CustomSelect from '../../../../core/common/commonSelect'
 import CountUp from 'react-countup'
 import { all_routes } from '../../../router/all_routes'
 import { useNavigate } from 'react-router-dom'
+import { Link } from "react-router-dom";
+import { useAuth } from '../../../../context/AuthContext'
 
 const Banner = () => {
     const route = all_routes
     const navigate = useNavigate();
+    const {user} = useAuth();
     const handleSubmit = (event: React.FormEvent) => {
         event.preventDefault(); 
         const Path = route.courseList; 
@@ -17,35 +20,56 @@ const Banner = () => {
     return (
         <>
             {/* Home Banner */}
-            <section className="banner-section-three d-flex align-items-center">
-                <ImageWithBasePath
+            <section className="banner-section-three px-0" style={{ width: '100%', backgroundColor: '#f8f9fa' }}>
+                {/* className="master-skills-sec pt-5" */}
+                {/* <ImageWithBasePath
                     src="assets/img/bg/bg-3.png"
-                    alt="img"
+                    alt="img"       
                     className="img-fluid banner-bg-01"
                 />
                 <ImageWithBasePath
                     src="assets/img/bg/bg-4.png"
                     alt="img"
                     className="img-fluid banner-bg-02"
-                />
+                /> */}
                 <div className="container">
                     <div className="row align-items-center">
                         <div className="col-lg-6">
                             <div className="home-slide-face aos" data-aos="fade-up">
                                 <div className="home-slide-text ">
-                                    <span className="fw-bold text-uppercase">
-                                        The Leader in Online Learning
+                                    <span className="fw-bold text-uppercase ">
+                                      <h1 className="text-secondary">EduQuencher</h1>
                                     </span>
                                     <h1 className="mt-4">
-                                        Engaging &amp; Accessible{" "}
-                                        <span className="text-secondary">Online Courses</span> For All
+                                        Quenching  Your {" "}
+                                        <span className="text-secondary">Thirst for </span> Knowledge 
                                     </h1>
                                     <p className="mt-4">
-                                        Our specialized online courses are designed to bring the
-                                        classroom experience to you, no matter where you are.
+                                        EduQuencher is your all-in-one online learning platform. Whether you're a student looking for academic support, a professional focused on upskilling, or a parent searching for an affordable family plan, EduQuencher gives you the tools to learn, teach, and grow on your own terms.
                                     </p>
+                                    <div className="d-flex gap-3 my-5">
+                                        {!user?
+                                            <Link
+                                                to={{
+                                                    pathname: all_routes.register,
+                                                }}
+                                                className="btn btn-secondary btn-xl"
+                                            >
+                                               Sign Up for Free
+                                            </Link>
+                                            : null}
+                                            <Link
+                                                to={{
+                                                    pathname: all_routes.pricingPlan,
+                                                }}
+                                                className="btn bg-primary btn-xl"
+                                            >
+                                                Start Learning Now
+                                            </Link>
+                                        </div>
                                 </div>
-                                <div className="banner-content">
+
+                                {/* <div className="banner-content">
                                     <form onSubmit={handleSubmit} className="form">
                                         <div className="form-inner">
                                             <div className="input-group">
@@ -86,12 +110,14 @@ const Banner = () => {
                                             <i className="fas fa-star filled" />
                                         </div>
                                     </div>
-                                </div>
+                                </div> */}
+
+
                             </div>
                         </div>
                         <div className="col-lg-6 d-flex align-items-center">
                             <div className="banner-image aos" data-aos="fade-up">
-                                <ImageWithBasePath src="assets/img/hero/hero-2.png" alt="Img" />
+                                <ImageWithBasePath src="assets_new/images/Home/hero-2.jpg" alt="Img" />
                             </div>
                         </div>
                     </div>
@@ -110,7 +136,7 @@ const Banner = () => {
                                     </div>
                                     <div className="expert-content">
                                         <h4>
-                                            <span className="counterup"><CountUp end={10}/>10</span>K
+                                            <span className="counterup"><CountUp end={700}/></span>+
                                         </h4>
                                         <p>Online Courses</p>
                                     </div>
@@ -123,7 +149,7 @@ const Banner = () => {
                                     </div>
                                     <div className="expert-content">
                                         <h4>
-                                            <span className="counterup"><CountUp end={200}/></span>K
+                                            <span className="counterup"><CountUp end={30}/></span>
                                         </h4>
                                         <p>Expert Tutors</p>
                                     </div>
@@ -136,7 +162,7 @@ const Banner = () => {
                                     </div>
                                     <div className="expert-content">
                                         <h4>
-                                            <span className="counterup"><CountUp end={6} /></span>K
+                                            <span className="counterup"><CountUp end={6} /></span>
                                         </h4>
                                         <p>Ceritified Courses</p>
                                     </div>
@@ -149,8 +175,9 @@ const Banner = () => {
                                     </div>
                                     <div className="expert-content">
                                         <h4>
-                                            <span className="counterup"><CountUp end={60} /></span>K
+                                            <span className="counterup"><CountUp end={2000} /></span>
                                         </h4>
+                                        <p>(Targeted)</p>
                                         <p>Online Students</p>
                                     </div>
                                 </div>

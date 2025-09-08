@@ -18,7 +18,7 @@ const Feature = () => {
             {/* Feature Course */}
             <div className="section new-course">
                 <div className="home-three-sec-bg">
-                    <ImageWithBasePath
+                    {/* <ImageWithBasePath
                         src="assets/img/bg/bg-3.png"
                         alt="img"
                         className="img-fluid sec-bg-01"
@@ -27,11 +27,11 @@ const Feature = () => {
                         src="assets/img/bg/bg-4.png"
                         alt="img"
                         className="img-fluid sec-bg-02"
-                    />
+                    /> */}
                 </div>
                 <div className="container">
                     <div
-                        className="d-flex align-items-center justify-content-between flex-wrap gap-3 aos"
+                        className="d-flex align-items-center justify-content-between flex-wrap gap-3 aos mt-5"
                         data-aos="fade-up"
                     >
                         <div className="section-header">

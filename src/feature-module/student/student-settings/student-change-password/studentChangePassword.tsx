@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import Breadcrumb from "../../../../core/common/Breadcrumb/breadcrumb";
 import SettingsLinks from "../settingsLinks/settingsLinks";
 import ProfileCard from "../../common/profileCard";
-import StudentSidebar from "../../common/studentSidebar";
+import StudentSidebar from "../../common/CommonSidebar";
 import ImageWithBasePath from "../../../../core/common/imageWithBasePath";
 import { Link } from "react-router-dom";
 
@@ -160,17 +160,17 @@ const StudentChangePassword = () => {
 
   return (
     <>
-      <Breadcrumb title="Settings" />
+      {/* <Breadcrumb title="Settings" /> */}
       <div className="content">
         <div className="container">
           {/* profile box */}
-          <ProfileCard />
+          {/* <ProfileCard /> */}
           {/* profile box */}
           <div className="row">
             {/* sidebar */}
-            <StudentSidebar />
+            {/* <StudentSidebar /> */}
             {/* sidebar */}
-            <div className="col-lg-9">
+            <div className="col-lg-12">
               <div className="mb-3">
                 <h5>Settings</h5>
               </div>
