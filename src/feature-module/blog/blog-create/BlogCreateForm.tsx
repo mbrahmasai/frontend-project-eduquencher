@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { useAuth } from '../../../context/AuthContext';
 import apiService from '../../../services/api/api.service';
+import { all_routes } from '../../router/all_routes';
+import { useNavigate } from 'react-router-dom';
 
 const initialBlogData: {
   title: string;
@@ -46,7 +48,8 @@ const BlogCreateForm = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
-
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const navigate = useNavigate();
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target;
@@ -70,7 +73,6 @@ const BlogCreateForm = () => {
       setBlogData((prev) => ({ ...prev, [name]: value }));
     }
   };
-
   const handleTagIdsChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setBlogData((prev) => ({ ...prev, tag_ids: e.target.value ? e.target.value.split(',').map((id) => id.trim()) : [] }));
   };
@@ -84,6 +86,7 @@ const BlogCreateForm = () => {
       await apiService.createBlog(blogData, idToken || '');
       setSuccess('Blog created successfully!');
       setBlogData(initialBlogData);
+      setShowSuccessModal(true);
     } catch (err) {
       setError('Failed to create blog.');
     } finally {
@@ -92,92 +95,135 @@ const BlogCreateForm = () => {
   };
 
   return (
-    <div className="container py-4">
-      <h2>Create Blog</h2>
-      <form onSubmit={handleSubmit}>
-        <div className="mb-3">
-          <label>Title</label>
-          <input name="title" value={blogData.title} onChange={handleChange} className="form-control" required />
+    <div className="container py-5">
+      <div className="row justify-content-center">
+        <div className="col-lg-12">
+          <div className="card" style={{ maxWidth: '1100px', margin: '0 auto' }}>
+            <div className="card-body p-5">
+              <h2 className="text-center mb-4 text-primary fw-bold">Create Blog</h2>
+              <form onSubmit={handleSubmit}>
+                <div className="row g-4">
+                  <div className="col-md-6">
+                    <label>Title<span className='text-danger'>*</span></label>
+                    <input name="title" value={blogData.title} onChange={handleChange} className="form-control" required />
+                  </div>
+                  <div className="col-md-6">
+                    <label>Slug<span className='text-danger'>*</span></label>
+                    <input name="slug" value={blogData.slug} onChange={handleChange} className="form-control" required />
+                  </div>
+
+                  <div className="col-md-6">
+                    <label>Category ID<span className='text-danger'>*</span></label>
+                    <input name="category_id" value={blogData.category_id} onChange={handleChange} className="form-control" required />
+                  </div>
+                  <div className="col-md-6">
+                    <label>Tag IDs (comma separated)</label>
+                    <input name="tag_ids" value={blogData.tag_ids.join(',')} onChange={handleTagIdsChange} className="form-control" />
+                  </div>
+
+                  <div className="col-md-6">
+                    <label>Publish Type</label>
+                    <input name="publish_type" value={blogData.publish_type} onChange={handleChange} className="form-control" />
+                  </div>
+                  <div className="col-md-6">
+                    <label>Status</label>
+                    <select name="status" value={blogData.status} onChange={handleChange} className="form-control">
+                      <option value="draft">Draft</option>
+                      <option value="published">Published</option>
+                    </select>
+                  </div>
+
+                  <div className="col-md-6">
+                    <label>Cover Image URL</label>
+                    <input name="cover_image_url" value={blogData.cover_image_url} onChange={handleChange} className="form-control" />
+                  </div>
+                  <div className="col-md-6">
+                    <label>Published At</label>
+                    <input name="published_at" type="datetime-local" value={blogData.published_at} onChange={handleChange} className="form-control" />
+                  </div>
+
+                  <div className="col-md-6 d-flex align-items-center mt-2">
+                    <input name="is_featured" type="checkbox" checked={blogData.is_featured} onChange={handleChange} className="form-check-input me-2" />
+                    <label className="form-check-label">Featured</label>
+                  </div>
+                  <div className="col-md-6 d-flex align-items-center mt-2">
+                    <input name="is_public" type="checkbox" checked={blogData.is_public} onChange={handleChange} className="form-check-input me-2" />
+                    <label className="form-check-label">Public</label>
+                  </div>
+
+                  <div className="col-12">
+                    <label>Summary<span className='text-danger'>*</span></label>
+                    <textarea name="summary" value={blogData.summary} onChange={handleChange} className="form-control" required rows={2} />
+                  </div>
+                  <div className="col-12">
+                    <label>Content<span className='text-danger'>*</span></label>
+                    <textarea name="content" value={blogData.content} onChange={handleChange} className="form-control" required rows={4} />
+                  </div>
+                  <div className="col-12">
+                    <label>SEO Description</label>
+                    <textarea name="seo_description" value={blogData.seo_description} onChange={handleChange} className="form-control" rows={2} />
+                  </div>
+
+                  <div className="col-md-6">
+                    <label>SEO Title</label>
+                    <input name="seo_title" value={blogData.seo_title} onChange={handleChange} className="form-control" />
+                  </div>
+                  <div className="col-md-6">
+                    <label>SEO Keywords</label>
+                    <input name="seo_keywords" value={blogData.seo_keywords} onChange={handleChange} className="form-control" />
+                  </div>
+
+                  <div className="col-md-6">
+                    <label>Meta Author</label>
+                    <input name="meta_tags.author" value={blogData.meta_tags.author} onChange={handleChange} className="form-control" />
+                  </div>
+                  <div className="col-md-6">
+                    <label>Meta Difficulty</label>
+                    <input name="meta_tags.difficulty" value={blogData.meta_tags.difficulty} onChange={handleChange} className="form-control" />
+                  </div>
+
+                  <div className="col-md-6">
+                    <label>Rich Content Read Time</label>
+                    <input name="rich_content.readTime" value={blogData.rich_content.readTime} onChange={handleChange} className="form-control" />
+                  </div>
+                  <div className="col-md-6">
+                    <label>Rich Content Code Examples</label>
+                    <input name="rich_content.codeExamples" type="number" value={blogData.rich_content.codeExamples} onChange={handleChange} className="form-control" />
+                  </div>
+
+                  <div className="col-12 d-grid mt-4">
+                    <button type="submit" className="btn btn-primary btn-lg" disabled={loading}>
+                      {loading ? 'Creating...' : 'Create Blog'}
+                    </button>
+                  </div>
+                  {error && <div className="rounded px-3 py-2 mt-3 bg-warning text-dark">{error}</div>}
+                  {success && <div className="rounded px-3 py-2 mt-3 bg-success text-white">{success}</div>}
+                </div>
+              </form>
+            </div>
+          </div>
         </div>
-        <div className="mb-3">
-          <label>Slug</label>
-          <input name="slug" value={blogData.slug} onChange={handleChange} className="form-control" required />
+      </div>
+      {showSuccessModal && (
+        <div className="modal fade show" style={{ display: 'block', background: 'rgba(0,0,0,0.3)' }} tabIndex={-1}>
+          <div className="modal-dialog modal-dialog-centered">
+            <div className="modal-content">
+              <div className="modal-header">
+                <h5 className="modal-title">Blog Created Successfully!</h5>
+                <button type="button" className="btn-close" onClick={() => setShowSuccessModal(false)}></button>
+              </div>
+              <div className="modal-body">
+                <p>Your blog post has been created.</p>
+              </div>
+              <div className="modal-footer">
+                <button type="button" className="btn bg-primary" onClick={() => { setShowSuccessModal(false); navigate(all_routes.blogLeftSidebar); }}>
+                  Go to Blog Posts
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
-        <div className="mb-3">
-          <label>Summary</label>
-          <textarea name="summary" value={blogData.summary} onChange={handleChange} className="form-control" required />
-        </div>
-        <div className="mb-3">
-          <label>Content</label>
-          <textarea name="content" value={blogData.content} onChange={handleChange} className="form-control" required />
-        </div>
-        <div className="mb-3">
-          <label>Category ID</label>
-          <input name="category_id" value={blogData.category_id} onChange={handleChange} className="form-control" required />
-        </div>
-        <div className="mb-3">
-          <label>Tag IDs (comma separated)</label>
-          <input name="tag_ids" value={blogData.tag_ids.join(',')} onChange={handleTagIdsChange} className="form-control" />
-        </div>
-        <div className="mb-3">
-          <label>Cover Image URL</label>
-          <input name="cover_image_url" value={blogData.cover_image_url} onChange={handleChange} className="form-control" />
-        </div>
-        <div className="mb-3">
-          <label>Published At</label>
-          <input name="published_at" type="datetime-local" value={blogData.published_at} onChange={handleChange} className="form-control" />
-        </div>
-        <div className="mb-3">
-          <label>Status</label>
-          <select name="status" value={blogData.status} onChange={handleChange} className="form-control">
-            <option value="draft">Draft</option>
-            <option value="published">Published</option>
-          </select>
-        </div>
-        <div className="mb-3">
-          <label>Publish Type</label>
-          <input name="publish_type" value={blogData.publish_type} onChange={handleChange} className="form-control" />
-        </div>
-        <div className="mb-3">
-          <label>SEO Title</label>
-          <input name="seo_title" value={blogData.seo_title} onChange={handleChange} className="form-control" />
-        </div>
-        <div className="mb-3">
-          <label>SEO Description</label>
-          <textarea name="seo_description" value={blogData.seo_description} onChange={handleChange} className="form-control" />
-        </div>
-        <div className="mb-3">
-          <label>SEO Keywords</label>
-          <input name="seo_keywords" value={blogData.seo_keywords} onChange={handleChange} className="form-control" />
-        </div>
-        <div className="mb-3">
-          <label>Meta Author</label>
-          <input name="meta_tags.author" value={blogData.meta_tags.author} onChange={handleChange} className="form-control" />
-        </div>
-        <div className="mb-3">
-          <label>Meta Difficulty</label>
-          <input name="meta_tags.difficulty" value={blogData.meta_tags.difficulty} onChange={handleChange} className="form-control" />
-        </div>
-        <div className="mb-3">
-          <label>Rich Content Read Time</label>
-          <input name="rich_content.readTime" value={blogData.rich_content.readTime} onChange={handleChange} className="form-control" />
-        </div>
-        <div className="mb-3">
-          <label>Rich Content Code Examples</label>
-          <input name="rich_content.codeExamples" type="number" value={blogData.rich_content.codeExamples} onChange={handleChange} className="form-control" />
-        </div>
-        <div className="form-check mb-3">
-          <input name="is_featured" type="checkbox" checked={blogData.is_featured} onChange={handleChange} className="form-check-input" />
-          <label className="form-check-label">Featured</label>
-        </div>
-        <div className="form-check mb-3">
-          <input name="is_public" type="checkbox" checked={blogData.is_public} onChange={handleChange} className="form-check-input" />
-          <label className="form-check-label">Public</label>
-        </div>
-        <button type="submit" className="btn btn-primary" disabled={loading}>Create Blog</button>
-        {error && <div className="text-danger mt-2">{error}</div>}
-        {success && <div className="text-success mt-2">{success}</div>}
-      </form>
+      )}
     </div>
   );
 };
