@@ -274,7 +274,7 @@ function Exploreheader() {
                     style={{ padding: '12px 20px', cursor: 'pointer', background: hoveredSubSection === sub ? '#f1ecff' : undefined }}
                     onMouseEnter={() => setHoveredSubSection(sub)}
                     onClick={() => {
-                      navigate(`/browse-tutors?subject=${encodeURIComponent(hoveredStaticSubject)}`);
+                      navigate(`${all_routes.TutorQuestionnairesProfilePage}?subject=${encodeURIComponent(hoveredStaticSubject)}`);
                       setShowDropdown(false);
                     }}
                   >
