@@ -8,51 +8,7 @@ import { all_routes } from '../../../router/all_routes'
 import { useLocation } from "react-router-dom";
 import apiService from '../../../../services/api/api.service'
 import { useAuth } from '../../../../context/AuthContext'
-import StripePaymentPage from '../../../Payments/StripePaymentPage';
-
-const stripeKey: string | undefined = process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY;
-
-export interface TutorInfo {
-  id: string;
-  name: string | null;
-  photoUrl: string | null;
-}
-
-export interface TutorReviews {
-  average_rating: number;
-  total_reviews: number;
-}
-
-export interface Session {
-  sessionId: string;
-  title: string;
-  description: string;
-  session_type: string;
-  subject: string;
-  topic: string;
-  scheduled_at: string;
-  duration_minutes: number;
-  max_participants: number;
-  min_participants: number;
-  price_per_participant: string;
-  difficulty_level: string;
-  class_level: string;
-  cover_image_url: string;
-  prerequisites: string;
-  learning_objectives: string[];
-  currency: string;
-  tutorId: string;
-  tutorName: string | null;
-  tutorPhotoUrl: string | null;
-  booked_participants: number;
-  remaining_slots: number;
-  current_participants: number;
-  available_spots: number;
-  is_full: boolean;
-  can_book: boolean;
-  tutor: TutorInfo;
-  tutorReviews: TutorReviews;
-}
+import { Session } from './GroupSession';
 
 const SessionDetails = () => {
     const { idToken } = useAuth();
@@ -74,13 +30,13 @@ const SessionDetails = () => {
     const navigate = useNavigate();
 
   useEffect(() => {
-    if (session?.tutor?.id && idToken) {
-        fetchTutorProfile(session.tutor.id, idToken);
+    if (session?.tutorId && idToken) {
+        fetchTutorProfile(session.tutorId, idToken);
     }
     if (session?.sessionId && idToken) { 
         fetchGroupSessionCost(session.sessionId, null, idToken);
     }
-    }, [session?.tutor?.id, session?.sessionId, idToken]);
+    }, [session?.tutorId, session?.sessionId, idToken]);
 
   const fetchTutorProfile = async (tutorId: string, token: string) => {
     try {
@@ -246,6 +202,18 @@ const onPaymentSuccess = async () => {
   }
 };
 
+function formatDuration(minutes: number): string {
+  const hours = Math.floor(minutes / 60);
+  const mins = minutes % 60;
+
+  let parts: string[] = [];
+  if (hours > 0) parts.push(`${hours} hr${hours > 1 ? "s" : ""}`);
+  if (mins > 0) parts.push(`${mins} min${mins > 1 ? "s" : ""}`);
+
+  return parts.join(" ");
+}
+
+
     const handleOpenModal = () => setShowModal(true);
     const handleCloseModal = () => setShowModal(false);
 
@@ -253,8 +221,6 @@ const onPaymentSuccess = async () => {
 
     return (
         <>
-            <Breadcrumb title='Session Details' />
-
             <>
                 {/* Session detail */}
                 <section className="course-details-two">
@@ -263,7 +229,7 @@ const onPaymentSuccess = async () => {
                             <div className="col-12">
                                 <div className="card bg-light">
                                     <div className="card-body d-lg-flex align-items-center">
-                                        <div className="position-relative">
+                                        {/* <div className="position-relative">
                                             <Link
                                                 to="#"
                                                 id="openVideoBtn"
@@ -286,28 +252,20 @@ const onPaymentSuccess = async () => {
                                                 </span>
                                                 <VideoModal show={showModal} handleClose={handleCloseModal} videoUrl={videoUrl} />
                                             </div>
-                                        </div>
+                                        </div> */}
                                         <div className="w-100 ps-lg-4">
-                                            <h3 className="mb-2">{session?.title || 'Untitled Course'}</h3>
-                                            <p className="fs-14 mb-3">
-                                                {session?.description || 'This is a sample course description. It provides an overview of the course content and objectives.'}
+                                            <h3 className="mb-2 ms-1">{session?.title || 'Untitled Course'}</h3>
+                                            <p className="fs-14 mb-3 ms-1">
+                                                {session?.description || 'No description available.'}
                                             </p>
                                             <div className="d-flex align-items-center gap-2 gap-sm-3 gap-xl-4 flex-wrap my-3 my-sm-0">
-                                                <p className="fw-medium d-flex align-items-center mb-0">
-                                                    <ImageWithBasePath
-                                                        className="me-2"
-                                                        src="./assets/img/icons/book.svg"
-                                                        alt="img"
-                                                    />
-                                                    12+ Lesson
-                                                </p>
                                                 <p className="fw-medium d-flex align-items-center mb-0">
                                                     <ImageWithBasePath
                                                         className="me-2"
                                                         src="./assets/img/icons/timer-start.svg"
                                                         alt="img"
                                                     />
-                                                    {session?.duration_minutes || '10 hours'}
+                                                    {(session?.duration_minutes) ? formatDuration(session?.duration_minutes) : "No Time"}
                                                 </p>
                                                 <p className="fw-medium d-flex align-items-center mb-0">
                                                     <ImageWithBasePath
@@ -318,28 +276,28 @@ const onPaymentSuccess = async () => {
                                                     {(session?.current_participants ?? 0)} students enrolled
                                                 </p>
                                                 <span className="badge badge-sm rounded-pill bg-warning fs-12">
-                                                    {session?.subject || 'Web Development'}
+                                                    {session?.subject || 'No Subject'}
                                                 </span>
                                             </div>
                                             <div className="d-sm-flex align-items-center justify-content-sm-between mt-3">
-                                                <div className="d-flex align-items-center">
+                                                <div className="d-flex align-items-center justify-content-start">
                                                     <div className="avatar avatar-lg">
-                                                        <ImageWithBasePath
-                                                            className="rounded-circle"
-                                                            src="./assets/img/avatar/avatar10.jpg"
+                                                        <img
+                                                            src={session?.tutorPhotoUrl || ""}
                                                             alt="img"
+                                                            className="img-fluid avatar avatar-lg rounded-circle"
                                                         />
                                                     </div>
                                                     <div className="ms-2">
                                                         <h5 className="fs-18 fw-semibold">
-                                                            <Link to={route.instructorDetails}>{session?.tutor?.name || 'Instructor'}</Link>
+                                                            <Link to={route.instructorDetails}>{session?.tutorName || 'Instructor'}</Link>
                                                         </h5>
                                                         <p className="fs-14">Instructor</p>
                                                     </div>
                                                 </div>
                                                 <div className="d-flex mt-sm-0 mt-2 align-items-center">
                                                     {[...Array(5)].map((_, index) => {
-                                                        const rating = session?.tutorReviews?.average_rating ?? 0;
+                                                        const rating = parseFloat(session?.tutorRating ?? '0') || 0;
                                                         let starClass = "fa-regular fa-star"; // empty star
 
                                                         if (rating >= index + 1) {
@@ -356,7 +314,7 @@ const onPaymentSuccess = async () => {
                                                         );
                                                     })}
                                                     <p className=" fs-14">
-                                                        <span className="text-gray-9">{(session?.tutorReviews?.average_rating ?? 0).toFixed(1)}</span> ({session?.tutorReviews?.total_reviews}){" "}
+                                                        <span className="text-gray-9">{(Number(session?.tutorRating) ?? 0).toFixed(1)}</span> ({session?.tutorTotalReviews}){" "}
                                                     </p>
                                                 </div>
                                             </div>
@@ -367,13 +325,13 @@ const onPaymentSuccess = async () => {
                         </div>
                         <div className="row mt-4">
                             <div className="col-lg-8">
-                                <div>
+                                {/* <div>
                                     <ImageWithBasePath
                                         src="assets/img/course/course-details-two-2.jpg"
                                         alt="img"
                                         className="img-fluid mb-4"
                                     />
-                                </div>
+                                </div> */}
                                 <div className="course-page-content pt-0">
                                     <div className="card mb-4">
                                         <div className="card-body">
@@ -398,7 +356,7 @@ const onPaymentSuccess = async () => {
                                             </ul>
                                         </div>
                                     </div>
-                                    <div className="card mb-4">
+                                    {/* <div className="card mb-4">
                                         <div className="card-body">
                                             <div className="d-flex justify-content-between flex-wrap">
                                                 <h5 className="subs-title mb-2 mb-sm-3">Course Content</h5>
@@ -858,29 +816,29 @@ const onPaymentSuccess = async () => {
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
+                                    </div> */}
                                     <div className="card mb-4">
                                         <div className="card-body">
                                             <h5 className="subs-title mb-4">About the instructor</h5>
                                             <div className="d-flex align-items-center justify-content-between mt-4 gap-2 flex-wrap">
                                                 <div className="d-flex align-items-center">
                                                     <div className="avatar avatar-lg">
-                                                        <ImageWithBasePath
-                                                            className="rounded-circle"
-                                                            src="./assets/img/avatar/avatar10.jpg"
+                                                        <img
+                                                            src={session?.tutorPhotoUrl || ""}
                                                             alt="img"
+                                                            className="img-fluid avatar avatar-sm rounded-circle"
                                                         />
                                                     </div>
                                                     <div className="ms-2">
                                                         <Link to={route.instructorDetails} className="name-link">
-                                                            {session?.tutor?.name || 'Instructor Name'}
+                                                            {session?.tutorName || 'Instructor Name'}
                                                         </Link>
                                                         <p className="mb-0 fs-14">{tutorProfile?.title || 'No Title'}</p>
                                                     </div>
                                                 </div>
                                                 <div className="d-flex align-items-center">
                                                     {[...Array(5)].map((_, index) => {
-                                                        const rating = session?.tutorReviews?.average_rating ?? 0;
+                                                        const rating = parseFloat(session?.tutorRating ?? '0') ?? 0;
                                                         let starClass = "fa-regular fa-star"; // empty star
 
                                                         if (rating >= index + 1) {
@@ -896,7 +854,7 @@ const onPaymentSuccess = async () => {
                                                         />
                                                         );
                                                     })}
-                                                    <p className="mb-0 fs-14 ms-1">{(session?.tutorReviews?.average_rating || 0).toFixed(1)}</p>
+                                                    <p className="mb-0 fs-14 ms-1">{Number(session?.tutorRating || 0).toFixed(1)}</p>
                                                 </div>
                                             </div>
                                             <div className="course-info align-items-center d-flex gap-2 gap-xl-3 mt-3 mb-3 flex-wrap">
@@ -948,7 +906,7 @@ const onPaymentSuccess = async () => {
                                             </ol>
                                         </div>
                                     </div>
-                                    <div className="card">
+                                    {/* <div className="card">
                                         <div className="card-body">
                                             <h5 className="subs-title mb-3">Post A comment</h5>
                                             <form className="course-details-form">
@@ -985,7 +943,7 @@ const onPaymentSuccess = async () => {
                                                 </div>
                                             </form>
                                         </div>
-                                    </div>
+                                    </div> */}
                                 </div>
                             </div>
                             <div className="col-lg-4">
@@ -1058,7 +1016,7 @@ const onPaymentSuccess = async () => {
                                             </div>
                                         </div>
                                     </div>
-                                    <div className="card mb-4">
+                                    {/* <div className="card mb-4">
                                         <div className="card-body">
                                             <h5 className="subs-title mb-4">Includes</h5>
                                             <p className="mb-3">
@@ -1110,60 +1068,50 @@ const onPaymentSuccess = async () => {
                                                 Certificate of Completion
                                             </p>
                                         </div>
-                                    </div>
+                                    </div> */}
                                     <div className="card">
                                         <div className="card-body cou-features">
                                             <h5 className="subs-title">Course Features</h5>
                                             <ul>
                                                 <li>
-                                                    <p className="mb-0">
+                                                    <div className="d-flex align-items-center">
                                                         <ImageWithBasePath
                                                             className="me-2"
                                                             src="./assets/img/icons/people2.svg"
                                                             alt="img"
                                                         />
-                                                        Enrolled: {(session?.current_participants ?? 0)} students
-                                                    </p>
+                                                        Min Participants: {(session?.min_participants ?? 0)}
+                                                    </div>
                                                 </li>
                                                 <li>
-                                                    <p className="mb-0">
+                                                    <div className="d-flex align-items-center">
+                                                        <ImageWithBasePath
+                                                            className="me-2"
+                                                            src="./assets/img/icons/people2.svg"
+                                                            alt="img"
+                                                        />
+                                                        Max Participants: {(session?.max_participants ?? 0)}
+                                                    </div>
+                                                </li>
+                                                <li>
+                                                    <div className="d-flex align-items-center">
                                                         <ImageWithBasePath
                                                             className="me-2"
                                                             src="./assets/img/icons/timer-start3.svg"
                                                             alt="img"
                                                         />
-                                                        Duration: {session?.duration_minutes || 0} minutes
-                                                    </p>
+                                                        Duration: {formatDuration(session?.duration_minutes || 0)}
+                                                    </div>
                                                 </li>
                                                 <li>
-                                                    <p className="mb-0">
-                                                        <ImageWithBasePath
-                                                            className="me-2"
-                                                            src="./assets/img/icons/note.svg"
-                                                            alt="img"
-                                                        />
-                                                        Chapters: 15
-                                                    </p>
-                                                </li>
-                                                <li>
-                                                    <p className="mb-0">
-                                                        <ImageWithBasePath
-                                                            className="me-2"
-                                                            src="./assets/img/icons/play3.svg"
-                                                            alt="img"
-                                                        />
-                                                        Video: 12 hours
-                                                    </p>
-                                                </li>
-                                                <li>
-                                                    <p className="mb-0">
+                                                    <div className="d-flex align-items-center">
                                                         <ImageWithBasePath
                                                             className="me-2"
                                                             src="./assets/img/icons/chart.svg"
                                                             alt="img"
                                                         />
                                                         Level: {session?.difficulty_level || 'Beginner'}
-                                                    </p>
+                                                    </div>
                                                 </li>
                                             </ul>
                                         </div>

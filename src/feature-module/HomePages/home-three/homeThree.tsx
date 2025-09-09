@@ -15,6 +15,7 @@ import { useLocation } from 'react-router-dom'
 import Browsetutor from '../../Main/components/Browsetutor'
 import TalentlmsCoursesComponent from '../../Main/components/TalentlmstrendingCoursesComponent'
 import TalentlmstrendingCoursesComponent from '../../Main/components/TalentlmstrendingCoursesComponent'
+import TutorQuestionnaireProfiles from '../../Main/components/TutorQuestionnaireProfiles'
 const HomeThree = () => {
   const location = useLocation()
   
@@ -35,7 +36,8 @@ const HomeThree = () => {
       {/* <Masterskill /> */}
       {/* <Trendingcourse /> */}
       <TalentlmstrendingCoursesComponent />
-      <Browsetutor title="Featured Tutors" />
+      <TutorQuestionnaireProfiles title = "Featured Tutors"/>
+      {/* <Browsetutor title="Featured Tutors" /> */}
 
       {/* <Leadingcompany /> */}
       {/* <Knowledge /> */}

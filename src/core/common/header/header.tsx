@@ -144,7 +144,9 @@ const Header = () => {
                 alt="Logo"
               />
             </Link>
-            <Explore />
+            <div style={{ marginLeft: '2rem' }}>
+              <Explore />
+            </div>
           </div>
 
         </div>

@@ -124,17 +124,19 @@ function Exploreheader() {
   });
 
   return (
-    <div style={{ position: 'relative', display: 'inline-block' }}>
+    <div
+      style={{ position: 'relative', display: 'inline-block' }}
+      onMouseLeave={() => closeAll()} 
+      onMouseEnter={clearDropdownTimer}
+    >
       <button
         ref={buttonRef}
         onMouseEnter={() => { clearDropdownTimer(); setShowDropdown(true); }}
-        onMouseLeave={() => { dropdownCloseTimeout.current = setTimeout(() => closeAll(), 1000); }}
         style={{ padding: '8px 16px', borderRadius: 6, background: '#fff', border: '1px solid #ddd', cursor: 'pointer' }}
       >
         Explore <span style={{ marginLeft: 6 }}>▼</span>
       </button>
 
-     
       {showDropdown && (
         <div
           ref={panel1Ref}
@@ -272,7 +274,7 @@ function Exploreheader() {
                     style={{ padding: '12px 20px', cursor: 'pointer', background: hoveredSubSection === sub ? '#f1ecff' : undefined }}
                     onMouseEnter={() => setHoveredSubSection(sub)}
                     onClick={() => {
-                      navigate(`/browse-tutors?subject=${encodeURIComponent(sub)}`);
+                      navigate(`${all_routes.TutorQuestionnairesProfilePage}?subject=${encodeURIComponent(hoveredStaticSubject)}`);
                       setShowDropdown(false);
                     }}
                   >
