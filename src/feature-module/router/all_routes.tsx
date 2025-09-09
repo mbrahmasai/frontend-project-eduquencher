@@ -122,8 +122,7 @@ export const all_routes = {
     comingSoon: "/pages/coming-soon",
     becomeAnInstructor: "/Become-an-Instructor",
     instructorList:'/pages/instructor-list',
-    instructorGrid:'/explore/tutors',
-    instructorDetails:'/pages/instructor-details/:id',
+
     notification:'/pages/notifications',
     testimonials:'/pages/testimonials',
     
@@ -140,6 +139,11 @@ export const all_routes = {
     blogDetailsLeftSidebar: "/blog/blog-details-left-sidebar",
     blogDetailsRightSidebar: "/blog/blog-details-right-sidebar",
     blogCreateForm: "/blog/blog-create-form",
+
+    // Instructor Details with dynamic id
+    instructorGrid:'/explore/tutors',
+    instructorDetails:'/pages/instructor-details/:id',
+    tutorDetails:'/tutor-details/:id',
 
 
     createForum:'/create-forum',

@@ -111,8 +111,8 @@ const TalentlmstrendingCoursesComponent: React.FC = () => {
                 {/* <p className="mb-1"><b>Category:</b> {course.category || course.category_id || '-'}</p> */}
                 {/* <p className="mb-1"><b>Level:</b> {course.level || '-'}</p> */}
                 <p className="mb-1"><b>Price:</b> ${course.price || '-'}</p>
-                <p className="mb-1"><b>Certification:</b> {course.certification || '-'}</p>
-                <p className="mb-1"><b>Duration:</b> {course.certification_duration || '-'}</p>
+                <p className="mb-1"><b>Certification:</b> {course.certification ? 'Yes' : 'No'}</p>
+                {/* <p className="mb-1"><b>Duration:</b> {course.certification_duration || '-'}</p> */}
                 {/* <p className="mb-1"><b>Code:</b> {course.code || '-'}</p> */}
                 {/* <p className="mb-1"><b>Provider:</b> {course.lms_provider || '-'}</p> */}
                 <p className="mb-1"><b>Description:</b> {

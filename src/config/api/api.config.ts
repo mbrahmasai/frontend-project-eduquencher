@@ -149,6 +149,8 @@ export interface ApiEndpoints {
   };
   tutors: {
     getProfiles: string;
+    getquestionnaireprofiles: string;
+    getquestionnaireprofilebyid: string;
   };
   navigation: {
     sidenavigation: string;
@@ -477,6 +479,8 @@ export const API_ENDPOINTS: ApiEndpoints = {
 
   tutors: {
     getProfiles: '/user/explore/tutors/profiles', // GET
+    getquestionnaireprofiles: '/user/explore/tutors/questionnaire-profiles', // GET
+    getquestionnaireprofilebyid: '/user/explore/tutors/questionnaire-profiles/:id', // GET
   },
 
   navigation: {
@@ -575,6 +579,8 @@ export const API_ENDPOINTS: ApiEndpoints = {
   browsetutoravailability: {
     getAvailableTutors: '/user/explore/tutors/availability', // GET
   }
+
+
 };
 
 // Utility function to replace path parameters

@@ -8,17 +8,6 @@ import { useAuth } from "../../../../context/AuthContext";
 import { format, addMinutes, isTomorrow } from "date-fns";
 import { toZonedTime } from "date-fns-tz";
 
-export interface TutorInfo {
-  id: string;
-  name: string | null;
-  photoUrl: string | null;
-}
-
-export interface TutorReviews {
-  average_rating: number;
-  total_reviews: number;
-}
-
 export interface Session {
   sessionId: string;
   title: string;
@@ -33,21 +22,24 @@ export interface Session {
   price_per_participant: string;
   difficulty_level: string;
   class_level: string;
-  cover_image_url: string;
+  cover_image_url: string | null;
   prerequisites: string;
   learning_objectives: string[];
   currency: string;
+
   tutorId: string;
   tutorName: string | null;
   tutorPhotoUrl: string | null;
+  tutorRating: string;
+  tutorTotalReviews: number;
+  tutorExperience: number;
+
   booked_participants: number;
   remaining_slots: number;
   current_participants: number;
   available_spots: number;
   is_full: boolean;
   can_book: boolean;
-  tutor: TutorInfo;
-  tutorReviews: TutorReviews;
 }
 
 const GroupSession = () => {
@@ -120,7 +112,9 @@ const GroupSession = () => {
       break;
 
     case "Top Rated":
-      filtered.sort((a, b) => (b.tutorReviews?.average_rating ?? 0) - (a.tutorReviews?.average_rating ?? 0));
+      filtered.sort(
+        (a, b) => (parseFloat(b.tutorRating) || 0) - (parseFloat(a.tutorRating) || 0)
+      );
       break;
 
     case "Free Courses":
@@ -162,23 +156,7 @@ const GroupSession = () => {
     );
     if (res?.data) {
       console.log("Fetched sessions:", res.data);
-      const enrichedSessions: Session[] = await Promise.all(
-        res.data.map(async (session: Session) => {
-          const tutorId = session.tutor.id;
-
-          const reviewsResult = await apiService.getTutorReviewsById(tutorId, token);
-
-          const tutorReviews =
-            reviewsResult?.data?.overall_stats ?? [];
-
-          return {
-            ...session,
-            tutorReviews,
-          };
-        })
-      );
-
-      setSessions(enrichedSessions);
+      setSessions(res.data);
       setMeta((prev) => ({
         ...prev,
         total: res.meta.total,
@@ -370,7 +348,7 @@ const GroupSession = () => {
                 ) : 
                 (
                   <div className="row">
-                    {filteredSessions.map((session: any, index) => (
+                    {filteredSessions.map((session: Session, index) => (
                       <div className="col-xl-4 col-md-4 mb-4">
                         <div className="h-100 d-flex flex-column course-item-two course-item mx-0">
                           <div className="course-img">
@@ -410,7 +388,7 @@ const GroupSession = () => {
                                   className="avatar avatar-sm"
                                 >
                                   <img
-                                    src={session.tutorProfile?.photo_url || ""}
+                                    src={session.tutorPhotoUrl || ""}
                                     alt="img"
                                     className="img-fluid avatar avatar-sm rounded-circle"
                                   />
@@ -421,7 +399,7 @@ const GroupSession = () => {
                                       to={all_routes.instructorDetails}
                                       className="link-default fs-14"
                                     >
-                                      {session.tutorProfile?.display_name || session.tutorProfile?.email || "Instructor"}
+                                      {session.tutorName || "Instructor"}
                                     </Link>
                                   </div>
                                   <div className="badge badge-light rounded-pill bg-light d-inline-flex align-items-center fs-13 fw-medium mb-0">
@@ -444,7 +422,7 @@ const GroupSession = () => {
                               style={{ whiteSpace: "normal", wordBreak: "break-word", overflowWrap: "anywhere" }}> 
                               <span className="d-flex align-items-center">
                                 <i className="fa-solid fa-star text-warning me-2" />
-                                {session.tutorReviews?.average_rating || 0} ({session.tutorReviews?.total_reviews || 0}{" "}
+                                {session.tutorRating || 0} ({session.tutorTotalReviews || 0}{" "}
                                 Reviews)
                               </span>
                               <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#FF4667", margin: "0 8px", display: "inline-block" }} />
