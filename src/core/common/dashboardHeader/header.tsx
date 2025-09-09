@@ -142,8 +142,10 @@ const DashboardHeader = () => {
                 alt="Logo"
               />
             </Link>
-            <Explore />
-            
+            <div style={{ marginLeft: '2rem' }}>
+              <Explore />
+            </div>
+
           </div>
         </div>
         <div className={`main-menu-wrapper ${isMegaMenu ? 'active' : ''}`}>
