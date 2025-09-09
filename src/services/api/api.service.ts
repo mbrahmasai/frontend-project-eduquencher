@@ -840,8 +840,13 @@ class ApiService {
     return this.request(API_ENDPOINTS.tutors.getProfiles);
   }
 
-  async gettutorquestionnaireprofiles() {
-    return this.request(API_ENDPOINTS.tutors.getquestionnaireprofiles);
+  async gettutorquestionnaireprofiles(params?: Record<string, any>) {
+    let endpoint = API_ENDPOINTS.tutors.getquestionnaireprofiles;
+    if (params) {
+      const query = new URLSearchParams(params).toString();
+      endpoint += `?${query}`;
+    }
+    return this.request(endpoint);
   }
 
   async gettutorquestionnaireprofilebyid(id: string) {
