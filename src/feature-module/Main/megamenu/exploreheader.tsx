@@ -75,7 +75,7 @@ function Exploreheader() {
   useEffect(() => {
     if (!showDropdown || !buttonRef.current) return;
     const b = buttonRef.current.getBoundingClientRect();
-    setPanelTop(Math.round(b.bottom + 8));
+    setPanelTop(Math.round(b.bottom));
     setPanel1Left(Math.round(b.left));
   }, [showDropdown]);
 
@@ -274,7 +274,7 @@ function Exploreheader() {
                     style={{ padding: '12px 20px', cursor: 'pointer', background: hoveredSubSection === sub ? '#f1ecff' : undefined }}
                     onMouseEnter={() => setHoveredSubSection(sub)}
                     onClick={() => {
-                      navigate(`${all_routes.TutorQuestionnairesProfilePage}?subject=${encodeURIComponent(hoveredStaticSubject)}`);
+                      navigate(`${all_routes.tutorsquestionnaireprofiles}?subject=${encodeURIComponent(hoveredStaticSubject)}`);
                       setShowDropdown(false);
                     }}
                   >

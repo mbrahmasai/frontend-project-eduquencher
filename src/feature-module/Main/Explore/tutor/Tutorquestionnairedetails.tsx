@@ -30,6 +30,18 @@ interface DetailedAnswer {
 }
 
 const TutorQuestionnaireDetailPage: React.FC = () => {
+  // Helper to get Yes/No for certifications
+  function getCertificationsYesNo() {
+    // Find the section and question for certifications
+    for (const section of sections) {
+      for (const q of section.questions) {
+        if (q.question_text.toLowerCase().includes('certification')) {
+          return q.answer_info && q.answer_info.answer_text ? 'Yes' : 'No';
+        }
+      }
+    }
+    return 'No';
+  }
   // Define which sections and questions to show, their order, and alternate display names
   const sectionOrder = [
     'Your Teaching Expertise',
@@ -44,8 +56,8 @@ const TutorQuestionnaireDetailPage: React.FC = () => {
   const questionOrder: Record<string, string[]> = {
     'Your Teaching Expertise': [
        'Email', 'Subject Interests', 'Teaching Experience', 'Qualifications', 
-       'Previous Tutoring Rating', 'Brief Biography', 'Teaching Certification', 'Alma Mater(Institution Graduated From)'],
-    'Upload Your Documents': ['Certifications', 'Expected Pricing'],
+       'Previous Tutoring Rating', 'Brief Biography', 'Alma Mater(Institution Graduated From)'],
+    'Upload Your Documents': [ 'Expected Pricing'],
     'Experience': ['Years of Experience'],
   };
   const questionDisplayNames: Record<string, string> = {
@@ -268,10 +280,15 @@ const TutorQuestionnaireDetailPage: React.FC = () => {
                 <h3 className="mb-1">{user_info?.display_name || 'Anonymous Tutor'}</h3>
                 {/* <div className="text-muted mb-1">{user_info?.email}</div> */}
                 <div className="small text-secondary">Joined: {user_info?.created_at ? new Date(user_info.created_at).toLocaleDateString() : '-'}</div>
+                {/* Certifications Yes/No summary */}
+              <div className="mb-3">
+                <b>Certifications:</b> {getCertificationsYesNo()}
+              </div>
               </div>
             </div>
 
             <div>
+
               {sectionOrder
                 .map(sectionTitle => {
                   const section = sections.find(s => s.section_info.section_title === sectionTitle);
@@ -307,11 +324,16 @@ const TutorQuestionnaireDetailPage: React.FC = () => {
                 })}
             </div>
             <div className="text-center">
-              <h3>Profiles by subject</h3>
+              <h3 className='mb-4'>My Profiles</h3>
+              <div className='border-bottom mb-4'></div>
               <div className="row">
+                {tutorProfiles.length === 0 && (
+                        <div className="text-muted"><b>No Available Slots? No Worries!</b>
+                          It looks like this tutor doesn’t have any open slots at the moment — but we’ve got you covered</div>
+                )}
                 {tutorProfiles.map((profile: any) => (
                   <div key={profile.profile_id} className="col-md-4 mb-4">
-                    <div className="card h-100" style={{ minHeight: 370, display: 'flex', flexDirection: 'column' }}>
+                    <div className="card h-100" style={{ minHeight: 120, display: 'flex', flexDirection: 'column' }}>
                       <div className="card-body d-flex flex-column" style={{ flex: 1 }}>
                         <h5 className="card-title">{profile.display_name || 'Anonymous Tutor'}</h5>
                         <p className="card-text mb-1"><b>Title:</b> {profile.title || '-'}</p>
@@ -334,164 +356,165 @@ const TutorQuestionnaireDetailPage: React.FC = () => {
                             View Profile
                           </button>
                         </div>
-      {/* Modal for tutor details, availability, cost breakdown, booking */}
-  {showSubscriptionModal && <SubscriptionModal />}
-  {showModal && selectedProfile && (
-        <div className="modal fade show" style={{ display: 'block', background: 'rgba(0,0,0,0.3)' }} tabIndex={-1}>
-          <div className="modal-dialog modal-lg modal-dialog-centered">
-            <div className="modal-content">
-              <div className="modal-header">
-                <h5 className="modal-title">{selectedProfile.display_name || 'Tutor Profile'}</h5>
-                <button type="button" className="btn-close" onClick={() => setShowModal(false)}></button>
-              </div>
-              <div className="modal-body">
-                <div className="row">
-                  <div className="col-md-5 border-end text-left">
-                    <img
-                      src={selectedProfile.photo_url || '/assets/img/user/user.png'}
-                      alt={selectedProfile.display_name || 'Tutor'}
-                      className="rounded mb-3"
-                      style={{ width: 120, height: 120, objectFit: 'cover', border: '2px solid #eee' }}
-                    />
-                    <div className="mb-2"><b>Title:</b> {selectedProfile.title || '-'}</div>
-                    <div className="mb-2"><b>Specialization:</b> {Array.isArray(selectedProfile.specialization) ? selectedProfile.specialization.join(', ') : '-'}</div>
-                    <div className="mb-2"><b>Education:</b> {Array.isArray(selectedProfile.education) ? selectedProfile.education.join(', ') : '-'}</div>
-                    <div className="mb-2"><b>Experience:</b> {selectedProfile.experience_years || '-'} years</div>
-                    <div className="mb-2"><b>Hourly Rate:</b> {selectedProfile.hourly_rate || '-'} {selectedProfile.currency || ''}</div>
-                  </div>
-                  <div className="col-md-7">
-                    <h6>Availability</h6>
-                    <div className="d-flex align-items-center mb-2">
-                      <button className="btn btn-outline-secondary btn-sm me-2" onClick={() => {
-                        if (modalMonth === 0) {
-                          setModalMonth(11); setModalYear(modalYear - 1);
-                        } else {
-                          setModalMonth(modalMonth - 1);
-                        }
-                      }}>Prev</button>
-                      <span className="fw-bold">{new Date(modalYear, modalMonth).toLocaleString('default', { month: 'long', year: 'numeric' })}</span>
-                      <button className="btn btn-outline-secondary btn-sm ms-2" onClick={() => {
-                        if (modalMonth === 11) {
-                          setModalMonth(0); setModalYear(modalYear + 1);
-                        } else {
-                          setModalMonth(modalMonth + 1);
-                        }
-                      }}>Next</button>
-                    </div>
-                    {modalLoading ? (
-                      <div>Loading availability...</div>
-                    ) : modalError ? (
-                      <div className="text-danger">{modalError}</div>
-                    ) : modalAvailability.length > 0 ? (
-                      <div className="mb-3">
-                        {modalAvailability.map((slot: any, idx: number) => {
-                          const start = new Date(slot.start_time);
-                          const end = new Date(slot.end_time);
-                          const dateLabel = start.toISOString().slice(0, 10);
-                          const startTime = `${start.getUTCHours().toString().padStart(2, '0')}:${start.getUTCMinutes().toString().padStart(2, '0')}`;
-                          const endTime = `${end.getUTCHours().toString().padStart(2, '0')}:${end.getUTCMinutes().toString().padStart(2, '0')}`;
-                          const isSelected = modalSelectedSlotIdx === idx;
-                          return (
-                            <button
-                              key={idx}
-                              type="button"
-                              className="w-100 mb-2"
-                              style={{
-                                minWidth: 120,
-                                minHeight: 40,
-                                display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-                                background: isSelected ? '#e3f0ff' : '#f7f7f7',
-                                border: isSelected ? '2px solid #1976d2' : '1.5px solid #e0e0e0',
-                                fontWeight: 500, fontSize: '1.05rem', borderRadius: '6px', cursor: 'pointer',
-                                outline: isSelected ? '2px solid #1976d2' : 'none', boxShadow: isSelected ? '0 0 0 2px #b3d0f7' : 'none',
-                                transition: 'all 0.15s', marginBottom: 0, marginTop: 0,
-                              }}
-                              onClick={() => handleSlotSelect(idx)}
-                            >
-                              <span style={{ fontSize: '1rem', color: '#222', fontWeight: 700, marginBottom: 2 }}>{dateLabel} | {startTime} - {endTime}</span>
-                              <span style={{ fontSize: '0.95rem', color: '#555', fontWeight: 600, marginTop: 4 }}>
-                                Price: {slot.price_override ? `${slot.price_override}` : `${selectedProfile.hourly_rate}`}
-                              </span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    ) : (
-                      <div className="text-muted">No slots available</div>
-                    )}
-                    {/* Cost breakdown */}
-                    {modalSelectedSlotIdx !== null && (
-                      <div className="card mt-3">
-                        <div className="card-body">
-                          <h6 className="fw-bold mb-2">Cost Breakdown</h6>
-                          {modalCostLoading ? (
-                            <div>Loading...</div>
-                          ) : modalCostError ? (
-                            <div className="text-danger">{modalCostError}</div>
-                          ) : modalCostDetails ? (
-                            <>
-                              <div className="d-flex justify-content-between mb-1">
-                                <span>Base Price</span>
-                                <span>${modalCostDetails.cost_breakdown.session_fee}</span>
-                              </div>
-                              <div className="d-flex justify-content-between mb-1">
-                                <span>Discount</span>
-                                <span>- ${modalCostDetails.cost_breakdown.discount_amount}</span>
-                              </div>
-                              <div className="d-flex justify-content-between mb-1">
-                                <span>Total Tax amount</span>
-                                <span>${modalCostDetails.cost_breakdown.tax_amount}</span>
-                              </div>
-                              <div className="d-flex justify-content-between mb-1">
-                                <span>Platform Fee</span>
-                                <span>${modalCostDetails.cost_breakdown.platform_fee}</span>
-                              </div>
-                              <hr className="my-2" />
-                              <div className="d-flex justify-content-between fw-bold">
-                                <span>Total</span>
-                                <span>${modalCostDetails.cost_breakdown.total_amount}</span>
-                              </div>
-                            </>
-                          ) : (
-                            <div>Select a slot to see cost breakdown.</div>
-                          )}
-                          <div className="mt-2">
-                            <input
-                              type="text"
-                              className="form-control mb-2"
-                              placeholder="Coupon code"
-                              value={modalCoupon}
-                              onChange={e => setModalCoupon(e.target.value)}
-                            />
-                            <input
-                              type="number"
-                              className="form-control mb-2"
-                              placeholder="Credits to use"
-                              min={0}
-                              value={modalCredits}
-                              onChange={e => setModalCredits(Number(e.target.value))}
-                            />
-                            <textarea
-                              className="form-control mb-2"
-                              rows={2}
-                              placeholder="Notes for tutor"
-                              value={modalNotes}
-                              onChange={e => setModalNotes(e.target.value)}
-                            />
-                            <button className="btn btn-primary w-100" onClick={handleBookSlot} disabled={modalCostLoading || modalSelectedSlotIdx === null}>
-                              Book Slot
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+                              {/* Modal for tutor details, availability, cost breakdown, booking */}
+                          {showSubscriptionModal && <SubscriptionModal />}
+                          {showModal && selectedProfile && (
+                                <div className="modal fade show" style={{ display: 'block', background: 'rgba(0,0,0,0.3)' }} tabIndex={-1}>
+                                  <div className="modal-dialog modal-lg modal-dialog-centered">
+                                    <div className="modal-content">
+                                      <div className="modal-header">
+                                        <h5 className="modal-title">{selectedProfile.display_name || 'Tutor Profile'}</h5>
+                                        <button type="button" className="btn-close" onClick={() => setShowModal(false)}></button>
+                                      </div>
+                                      <div className="modal-body">
+                                        <div className="row">
+                                          <div className="col-md-5 border-end text-left">
+                                            <img
+                                              src={selectedProfile.photo_url || '/assets/img/user/user.png'}
+                                              alt={selectedProfile.display_name || 'Tutor'}
+                                              className="rounded mb-3"
+                                              style={{ width: 120, height: 120, objectFit: 'cover', border: '2px solid #eee' }}
+                                            />
+                                            <div className="mb-2"><b>Title:</b> {selectedProfile.title || '-'}</div>
+                                            <div className="mb-2"><b>Specialization:</b> {Array.isArray(selectedProfile.specialization) ? selectedProfile.specialization.join(', ') : '-'}</div>
+                                            <div className="mb-2"><b>Education:</b> {Array.isArray(selectedProfile.education) ? selectedProfile.education.join(', ') : '-'}</div>
+                                            <div className="mb-2"><b>Experience:</b> {selectedProfile.experience_years || '-'} years</div>
+                                            <div className="mb-2"><b>Hourly Rate:</b> {selectedProfile.hourly_rate || '-'} {selectedProfile.currency || ''}</div>
+                                          </div>
+                                          <div className="col-md-7">
+                                            <h6>Availability</h6>
+                                            <div className="d-flex align-items-center mb-2">
+                                              <button className="btn btn-outline-secondary btn-sm me-2" onClick={() => {
+                                                if (modalMonth === 0) {
+                                                  setModalMonth(11); setModalYear(modalYear - 1);
+                                                } else {
+                                                  setModalMonth(modalMonth - 1);
+                                                }
+                                              }}>Prev</button>
+                                              <span className="fw-bold">{new Date(modalYear, modalMonth).toLocaleString('default', { month: 'long', year: 'numeric' })}</span>
+                                              <button className="btn btn-outline-secondary btn-sm ms-2" onClick={() => {
+                                                if (modalMonth === 11) {
+                                                  setModalMonth(0); setModalYear(modalYear + 1);
+                                                } else {
+                                                  setModalMonth(modalMonth + 1);
+                                                }
+                                              }}>Next</button>
+                                            </div>
+                                            {modalLoading ? (
+                                              <div>Loading availability...</div>
+                                            ) : modalError ? (
+                                              <div className="text-danger">{modalError}</div>
+                                            ) : modalAvailability.length > 0 ? (
+                                              <div className="mb-3">
+                                                {modalAvailability.map((slot: any, idx: number) => {
+                                                  const start = new Date(slot.start_time);
+                                                  const end = new Date(slot.end_time);
+                                                  const dateLabel = start.toISOString().slice(0, 10);
+                                                  const startTime = `${start.getUTCHours().toString().padStart(2, '0')}:${start.getUTCMinutes().toString().padStart(2, '0')}`;
+                                                  const endTime = `${end.getUTCHours().toString().padStart(2, '0')}:${end.getUTCMinutes().toString().padStart(2, '0')}`;
+                                                  const isSelected = modalSelectedSlotIdx === idx;
+                                                  return (
+                                                    <button
+                                                      key={idx}
+                                                      type="button"
+                                                      className="w-100 mb-2"
+                                                      style={{
+                                                        minWidth: 120,
+                                                        minHeight: 40,
+                                                        display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+                                                        background: isSelected ? '#e3f0ff' : '#f7f7f7',
+                                                        border: isSelected ? '2px solid #1976d2' : '1.5px solid #e0e0e0',
+                                                        fontWeight: 500, fontSize: '1.05rem', borderRadius: '6px', cursor: 'pointer',
+                                                        outline: isSelected ? '2px solid #1976d2' : 'none', boxShadow: isSelected ? '0 0 0 2px #b3d0f7' : 'none',
+                                                        transition: 'all 0.15s', marginBottom: 0, marginTop: 0,
+                                                      }}
+                                                      onClick={() => handleSlotSelect(idx)}
+                                                    >
+                                                      <span style={{ fontSize: '1rem', color: '#222', fontWeight: 700, marginBottom: 2 }}>{dateLabel} | {startTime} - {endTime}</span>
+                                                      <span style={{ fontSize: '0.95rem', color: '#555', fontWeight: 600, marginTop: 4 }}>
+                                                        Price: {slot.price_override ? `${slot.price_override}` : `${selectedProfile.hourly_rate}`}
+                                                      </span>
+                                                    </button>
+                                                  );
+                                                })}
+                                              </div>
+                                            ) : (
+                                              <div className="text-muted"><b>No Available Slots? No Worries!</b>
+                                                It looks like this tutor doesn’t have any open slots at the moment — but we’ve got you covered</div>
+                                            )}
+                                            {/* Cost breakdown */}
+                                            {modalSelectedSlotIdx !== null && (
+                                              <div className="card mt-3">
+                                                <div className="card-body">
+                                                  <h6 className="fw-bold mb-2">Cost Breakdown</h6>
+                                                  {modalCostLoading ? (
+                                                    <div>Loading...</div>
+                                                  ) : modalCostError ? (
+                                                    <div className="text-danger">{modalCostError}</div>
+                                                  ) : modalCostDetails ? (
+                                                    <>
+                                                      <div className="d-flex justify-content-between mb-1">
+                                                        <span>Base Price</span>
+                                                        <span>${modalCostDetails.cost_breakdown.session_fee}</span>
+                                                      </div>
+                                                      <div className="d-flex justify-content-between mb-1">
+                                                        <span>Discount</span>
+                                                        <span>- ${modalCostDetails.cost_breakdown.discount_amount}</span>
+                                                      </div>
+                                                      <div className="d-flex justify-content-between mb-1">
+                                                        <span>Total Tax amount</span>
+                                                        <span>${modalCostDetails.cost_breakdown.tax_amount}</span>
+                                                      </div>
+                                                      <div className="d-flex justify-content-between mb-1">
+                                                        <span>Platform Fee</span>
+                                                        <span>${modalCostDetails.cost_breakdown.platform_fee}</span>
+                                                      </div>
+                                                      <hr className="my-2" />
+                                                      <div className="d-flex justify-content-between fw-bold">
+                                                        <span>Total</span>
+                                                        <span>${modalCostDetails.cost_breakdown.total_amount}</span>
+                                                      </div>
+                                                    </>
+                                                  ) : (
+                                                    <div>Select a slot to see cost breakdown.</div>
+                                                  )}
+                                                  <div className="mt-2">
+                                                    <input
+                                                      type="text"
+                                                      className="form-control mb-2"
+                                                      placeholder="Coupon code"
+                                                      value={modalCoupon}
+                                                      onChange={e => setModalCoupon(e.target.value)}
+                                                    />
+                                                    <input
+                                                      type="number"
+                                                      className="form-control mb-2"
+                                                      placeholder="Credits to use"
+                                                      min={0}
+                                                      value={modalCredits}
+                                                      onChange={e => setModalCredits(Number(e.target.value))}
+                                                    />
+                                                    <textarea
+                                                      className="form-control mb-2"
+                                                      rows={2}
+                                                      placeholder="Notes for tutor"
+                                                      value={modalNotes}
+                                                      onChange={e => setModalNotes(e.target.value)}
+                                                    />
+                                                    <button className="btn btn-primary w-100" onClick={handleBookSlot} disabled={modalCostLoading || modalSelectedSlotIdx === null}>
+                                                      Book Slot
+                                                    </button>
+                                                  </div>
+                                                </div>
+                                              </div>
+                                            )}
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              )}
                       </div>
                     </div>
                   </div>

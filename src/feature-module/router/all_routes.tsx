@@ -111,7 +111,7 @@ export const all_routes = {
     lockscreen:'/lock-screen',
     privacyPolicy: "/pages/privacy-policy",
     termsConditions: "/terms-conditions",
-    contactUs: "pages/contact-us",
+    contactUs: "/pages/contact-us",
     about_us: "/pages/about-us",
     invoices: "/pages/invoices",
     FAQ: "/pages/faq",
@@ -221,6 +221,8 @@ export const all_routes = {
 
     talentlmscourses: '/explore/talent-lms-courses',
 
-    demo:'/demo'
+    demo:'/demo',
+
+    tutorsquestionnaireprofiles: '/tutor/profiles',
 
 };

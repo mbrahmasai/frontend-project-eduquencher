@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { apiService } from '../../../services/api/api.service';
+import { apiService } from '../../../../services/api/api.service';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { all_routes } from '../../router/all_routes';
+import { all_routes } from '../../../router/all_routes';
 
 interface TutorQuestionnaireProfilesProps {
   title?: string;
@@ -119,7 +119,12 @@ const TutorQuestionnaireProfilesPages: React.FC<TutorQuestionnaireProfilesProps>
             ))}
           </div>
         ) : (
+          <>
           <div className="alert alert-info">No tutor profiles found for this subject.</div>
+          <div className="btn btn-secondary mt-3" onClick={() => navigate(all_routes.contactUs)}>
+            Contact US for more tutors
+          </div>
+          </>
         )
       )}
     </div>
