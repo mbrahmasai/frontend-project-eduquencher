@@ -1,10 +1,15 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { all_routes } from '../../../router/all_routes'
 import PaymentHistory from '../../../Payments/Paymenthistory'
 import FeatureTutor from '../../../Main/FeatureTutor'
+import { useAuth } from '../../../../context/AuthContext'
+import { addMonths, format } from 'date-fns'
+import apiService from '../../../../services/api/api.service'
 
 const TutorDashboard = () => {
+  const { idToken } = useAuth();
+  const [upcomingSession, setUpcomingSession] = useState<any>(null);
   const [selectedItems, setSelectedItems] = useState(Array(4).fill(false));
   const handleItemClick = (index: number) => {
     setSelectedItems((prevSelectedItems) => {
@@ -13,6 +18,41 @@ const TutorDashboard = () => {
       return updatedSelectedItems;
     });
   };
+
+  useEffect(() => {
+    async function fetchUpcomingSession() {
+      const today = new Date();
+      const start_date = today.toISOString().split("T")[0];
+      const end_date = addMonths(today, 2).toISOString().split("T")[0];
+
+      try {
+        const response = await apiService.getCalendarEvents(
+          { start_date, end_date, view: "month" },
+          idToken || ""
+        );
+
+        const apiEvents = response?.data?.events || [];
+
+        const mapped = apiEvents.map((ev: any) => ({
+          ...ev,
+          startDate: ev.start ? new Date(ev.start) : null,
+          endDate: ev.end ? new Date(ev.end) : null,
+        })).filter((ev: any) => ev.startDate && ev.endDate);
+
+        const upcoming = mapped
+          .filter((ev: any) => ev.startDate > today)
+          .sort((a: any, b: any) => a.startDate.getTime() - b.startDate.getTime())[0];
+
+        setUpcomingSession(upcoming || null);
+      } catch (err) {
+        console.error("Error fetching upcoming session:", err);
+        setUpcomingSession(null);
+      }
+    }
+
+    fetchUpcomingSession();
+  }, [idToken]);
+
   return (
     <>
       {/* <Breadcrumb title='Dashboard'/> */}
@@ -99,13 +139,13 @@ const TutorDashboard = () => {
                         <p className="mb-1 text-white">Choose Format</p>
                         <Link
                           to={all_routes.CreateGroupSession}
-                          className="btn bg-secondary btn-sm rounded-pill"
+                          className="btn btn-primary btn-sm rounded-pill"
                         >
                           GROUP
                         </Link>
                         <Link
                           to={all_routes.createtutoravailability}
-                          className="btn bg-secondary btn-sm rounded-pill"
+                          className="btn btn-primary btn-sm rounded-pill ms-1"
                         >
                           1:1
                         </Link>
@@ -113,18 +153,33 @@ const TutorDashboard = () => {
                     </Link>
                   </div>
                   <div className="card text-white h-100 flex-fill bg-secondary">
-                    <div className="card-body">
+                    <div className="card-body d-flex flex-column">
                       <h6 className="mb-3 fw-bold text-white">My Sessions</h6>
-                      <p className="mb-1 text-white">React 1:1 with Sarah Chen</p>
-                      <p className="mb-2 text-white">Today 3:00 PM</p>
-                      <p className="mb-1 text-white">UI/UX Live Classes</p>
-                      <p className="mb-2 text-white">Tomorrow, 2:00 PM</p>
-                      <Link
-                        to={all_routes.getmytutorsessions}
-                        className="btn btn-secondary btn-sm rounded-pill"
-                      >
-                        Join
-                      </Link>
+
+                      {upcomingSession ? (
+                        <>
+                          <p className="mb-1 text-white fw-semibold">
+                            {upcomingSession.title || "Untitled Session"}
+                          </p>
+                          <p className="mb-2 text-white">
+                            {format(upcomingSession.startDate, "MMM d, eee, h:mm a")}
+                          </p>
+                          <p className="mb-1 text-white">
+                            {upcomingSession.session_details?.subject || "No subject"}
+                          </p>
+                          <p className="mb-2 text-white">
+                            {upcomingSession.session_format || ""}
+                          </p>
+                          <Link
+                            to={all_routes.getmytutorsessions}
+                            className="btn btn-primary btn-sm rounded-pill mt-auto"
+                          >
+                            Join
+                          </Link>
+                        </>
+                      ) : (
+                        <p className="text-white">No upcoming sessions</p>
+                      )}
                     </div>
                   </div>
                   <div className="card text-white h-100 flex-fill bg-secondary">
