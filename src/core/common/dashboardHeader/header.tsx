@@ -388,28 +388,38 @@ const DashboardHeader = () => {
                         .filter((roleObj: any) => roleObj?.name?.toLowerCase() !== 'user')
                         .map((roleObj: any) => {
                           const roleName = roleObj?.name || '';
+                          const isActive = activeRole === roleName;
+
                           return (
-                            <li key={roleObj.id || roleName}>
-                              <button
-                                className={`dropdown-item d-inline-flex align-items-center rounded fw-medium${activeRole === roleName ? ' active' : ''}`}
-                                style={{ width: '100%', textAlign: 'left' }}
-                                onClick={() => {
-                                  setActiveRole(roleName);
-                                  localStorage.setItem('activeRole', roleName);
-                                  if (roleName.toLowerCase() === 'learner') {
-                                    navigate(all_routes.studentDashboard);
-                                  } else if (roleName.toLowerCase() === 'tutor') {
-                                    navigate(all_routes.tutordashboard);
-                                  } else if (roleName.toLowerCase() === 'professional') {
-                                    navigate(all_routes.professionalDashboard);
-                                  } else {
-                                    navigate(all_routes.homethree); // fallback
-                                  }
-                                }}
-                              >
-                                <i className="isax isax-refresh me-2" />
-                                Switch to {roleName.charAt(0).toUpperCase() + roleName.slice(1)} Dashboard
-                              </button>
+                            <li key={roleObj.id || roleName} className="px-1 py-1">
+                              <div className="form-check form-switch d-flex align-items-center">
+                                <input
+                                  className="form-check-input"
+                                  type="checkbox"
+                                  role="switch"
+                                  id={`switch-${roleName}`}
+                                  checked={isActive}
+                                  onChange={() => {
+                                    setActiveRole(roleName);
+                                    localStorage.setItem('activeRole', roleName);
+                                    if (roleName.toLowerCase() === 'learner') {
+                                      navigate(all_routes.studentDashboard);
+                                    } else if (roleName.toLowerCase() === 'tutor') {
+                                      navigate(all_routes.tutordashboard);
+                                    } else if (roleName.toLowerCase() === 'professional') {
+                                      navigate(all_routes.professionalDashboard);
+                                    } else {
+                                      navigate(all_routes.homethree); // fallback
+                                    }
+                                  }}
+                                />
+                                <label
+                                  className="form-check-label ms-2"
+                                  htmlFor={`switch-${roleName}`}
+                                >
+                                  {roleName.charAt(0).toUpperCase() + roleName.slice(1)}
+                                </label>
+                              </div>
                             </li>
                           );
                         })}

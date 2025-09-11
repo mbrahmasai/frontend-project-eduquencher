@@ -3,7 +3,7 @@ import Breadcrumb from '../../../core/common/Breadcrumb/breadcrumb'
 import ProfileCard from '../common/profileCard'
 import StudentSidebar from '../common/CommonSidebar'
 import CircleProgress from '../../Instructor/instructor-dashboard/circleProgress'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import ImageWithBasePath from '../../../core/common/imageWithBasePath'
 import { all_routes } from '../../router/all_routes'
 import PaymentHistory from '../../Payments/Paymenthistory'
@@ -11,13 +11,15 @@ import FeatureTutor from '../../Main/FeatureTutor'
 import BrowseTutors from '../../Main/browsetutors'
 import Browsetutor from '../../Main/components/Browsetutor'
 import { useAuth } from '../../../context/AuthContext'
-import { addMonths, format } from 'date-fns'
+import { addMonths, differenceInMinutes, format } from 'date-fns'
 import apiService from '../../../services/api/api.service'
 
 const StudentDashboard = () => {
-  const { idToken } = useAuth();
+  const { idToken, apiUser, activeRole } = useAuth();
+  const navigate = useNavigate();
   const [upcomingSession, setUpcomingSession] = useState<any>(null);
   const [upcomingGroup, setUpcomingGroup] = useState<any>(null);
+  const [interests, setInterests] = useState<string[]>([]);
   const [selectedItems, setSelectedItems] = useState(Array(4).fill(false));
   const handleItemClick = (index: number) => {
     setSelectedItems((prevSelectedItems) => {
@@ -64,6 +66,63 @@ const StudentDashboard = () => {
   
       fetchUpcomingSession();
     }, [idToken]);
+
+    useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const templateRes = await apiService.getQuestionnaireTemplates(idToken!);
+        const learnerTemplate = templateRes.templates.find(
+          (t: any) => t.type.toLowerCase() === "learner"
+        );
+        if (!learnerTemplate) return;
+
+        const startRes = await apiService.startQuestionnaireTemplate(
+          learnerTemplate.id,
+          idToken!
+        );
+
+        const progressRes = await apiService.getQuestionnaireProgress(
+          startRes.id,
+          idToken!
+        );
+
+        const preferences = progressRes.sections.find(
+          (s: any) => s.section.step_key === "preferences"
+        );
+
+        if (preferences) {
+          const subjectQ = preferences.questions.find(
+            (q: any) => q.text === "Subject Interests"
+          );
+          if (subjectQ?.saved_answer?.answer_text) {
+            setInterests(
+              subjectQ.saved_answer.answer_text
+                .split(",")
+                .map((s: string) => s.trim())
+            );
+          }
+        }
+      } catch (err) {
+        console.error("Error loading learner profile:", err);
+      }
+    };
+
+    if (idToken) fetchData();
+  }, [idToken]);
+
+  const handleJoin = (session: any) => {
+    if (!session?.session_details?.zoom_join_url) return;
+
+    const params = new URLSearchParams({
+      sessionName: session.session_details?.zoom_meeting_id || "",
+      userName: apiUser?.data.display_name || "",
+      isHost: (activeRole === "Tutor" || activeRole === "instructor") ? "1" : "0",
+      bookingId: session.id,
+      tutorId: session.tutor_id || "",
+    });
+
+    navigate(`/session?${params.toString()}`);
+  };
 
   return (
     <>
@@ -157,14 +216,17 @@ const StudentDashboard = () => {
                             {format(upcomingGroup.startDate, "MMM d, eee, h:mm a")}
                           </p>
                           <p className="mb-1 text-white">
-                            {upcomingSession.session_details?.subject || "No subject"}
+                            {upcomingGroup.session_details?.subject || "No subject"}
                           </p>
-                          <Link
-                            to={all_routes.groupSession}
-                            className="btn btn-primary btn-sm rounded-pill mt-auto"
-                          >
-                            Join
-                          </Link>
+                          {upcomingGroup.session_details?.zoom_join_url && (
+                            <button
+                              onClick={() => handleJoin(upcomingGroup)}
+                              className="btn btn-primary btn-sm rounded-pill mt-auto"
+                              disabled={differenceInMinutes(new Date(upcomingGroup.startDate), new Date()) > 5}
+                            >
+                              Join Session
+                            </button>
+                          )}
                         </>
                       ) : (
                         <p className="text-white">No upcoming group sessions</p>
@@ -186,12 +248,15 @@ const StudentDashboard = () => {
                           <p className="mb-2 text-white">
                             {upcomingSession.session_format === "group" ? "Group Session" : "1:1 Session"}
                           </p>
-                          <Link
-                            to={all_routes.getmylearnerbookings}
-                            className="btn btn-primary btn-sm rounded-pill mt-auto"
-                          >
-                            Join
-                          </Link>
+                          {upcomingSession.session_details?.zoom_join_url && (
+                            <button
+                              onClick={() => handleJoin(upcomingSession)}
+                              className="btn btn-primary btn-sm rounded-pill mt-auto"
+                              disabled={differenceInMinutes(new Date(upcomingSession.startDate), new Date()) > 5}
+                            >
+                              Join Session
+                            </button>
+                          )}
                         </>
                       ) : (
                         <p className="mb-0 text-white">No upcoming sessions</p>
@@ -203,11 +268,29 @@ const StudentDashboard = () => {
                   <div className="card text-white h-100 w-100 bg-secondary">
                     <div className="card-body d-flex flex-column h-100">
                       <h6 className="mb-2 fw-bold text-white">Book a Tutor</h6>
+
+                      {interests.length > 0 && (
+                        <>
+                          <p className="mt-2 mb-1 fw-bold text-white">Your Subject Preferences</p>
+                          <ul className="text-white mb-3">
+                            {interests.map((item, idx) => {
+                              const formatted =
+                                item.charAt(0).toUpperCase() + item.slice(1).toLowerCase();
+                              return <li key={idx}>{formatted}</li>;
+                            })}
+                          </ul>
+                        </>
+                      )}
+
+                      {interests.length === 0 && (
+                        <p className="text-white mb-3">No preference</p>
+                      )}
+
                       <Link
                         to={all_routes.instructorGrid}
-                          className="btn btn-primary btn-sm rounded-pill mt-auto"
+                        className="btn btn-primary btn-sm rounded-pill mt-auto"
                       >
-                        Book a Tutor
+                        Explore more and book a tutor
                       </Link>
                     </div>
                   </div>
