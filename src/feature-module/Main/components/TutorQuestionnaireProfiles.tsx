@@ -1,5 +1,3 @@
-
-
 import React, { useEffect, useState } from 'react';
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
@@ -8,13 +6,10 @@ import { apiService } from '../../../services/api/api.service';
 import { useNavigate } from 'react-router-dom';
 import { all_routes } from '../../router/all_routes';
 
-
 interface TutorQuestionnaireProfilesProps {
   title?: string;
 }
 interface TutorProfile {
-
-
   user_id: string;
   email: string;
   first_name: string | null;
@@ -44,53 +39,59 @@ interface TutorProfile {
   };
 }
 
+const CARD_HEIGHT = 430;
 
 const TutorQuestionnaireProfiles: React.FC<TutorQuestionnaireProfilesProps> = ({ title = "Tutor Questionnaire Profiles" }) => {
   const [profiles, setProfiles] = useState<TutorProfile[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [offset, setOffset] = useState(0);
-  const [total, setTotal] = useState<number | null>(null);
-  const limit = 20; // You can adjust this page size
   const navigate = useNavigate();
 
-    // You can adjust these params as needed, e.g. from props, state, or UI controls
-    const params = {
-      status: 'completed',
-      limit: String(limit),
-      offset: String(offset),
-      // template_type: 'tutor',
-    };
-
+  useEffect(() => {
     const fetchProfiles = async () => {
       setLoading(true);
       setError('');
       try {
-        const res = await apiService.gettutorquestionnaireprofiles(params);
+        const res = await apiService.gettutorquestionnaireprofiles();
         setProfiles(res.profiles || []);
-        if (typeof res.total === 'number') setTotal(res.total);
       } catch (err) {
         setError('Failed to load tutor profiles');
       } finally {
         setLoading(false);
       }
     };
+    fetchProfiles();
+  }, []);
 
-    useEffect(() => {
-      fetchProfiles();
-    }, [offset]);
+ 
 
-    
+  const sliderSettings = {
+    dots: true,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 3,
+    slidesToScroll: 1,
+    arrows: true,
+    centerMode: true,
+    swipeToSlide: true,
+    focusOnSelect: true,
+    responsive: [
+      { breakpoint: 992, settings: { slidesToShow: 2, centerMode: false } },
+      { breakpoint: 576, settings: { slidesToShow: 1, centerMode: false } }
+    ]
+  };
+
   const sliderArrowStyle = `
     .custom-slider-arrows .slick-prev {
-      left: -60px !important;
+      left: -40px !important;
       z-index: 2;
     }
     .custom-slider-arrows .slick-next {
-      right: -60px !important;
+      right: -40px !important;
       z-index: 2;
     }
   `;
+
   return (
     <div className="container py-4">
       <style>{sliderArrowStyle}</style>
@@ -104,28 +105,24 @@ const TutorQuestionnaireProfiles: React.FC<TutorQuestionnaireProfilesProps> = ({
         <div className="alert alert-danger">{error}</div>
       ) : (
         profiles.length > 0 ? (
-          <>
-            <div style={{ padding: 100}}>
-              <Slider
-                dots={true}
-                infinite={true}
-                speed={500}
-                slidesToShow={3}
-                slidesToScroll={1}
-                responsive={[
-                  { breakpoint: 992, settings: { slidesToShow: 2 } },
-                  { breakpoint: 576, settings: { slidesToShow: 1 } }
-                ]}
-                dotsClass='slick-dots custom-slider-dots'
-                className='custom-slider-arrows'
-                arrows={true}
-                centerMode={true}
-              >
-                {profiles.map((profile) => (
-                  <div key={profile.user_id}>
+          <div style={{ padding: '0 10px' }}>
+            <Slider {...sliderSettings} className="custom-slider-arrows">
+              {profiles.map((profile) => {
+                return (
+                  <div key={profile.user_id} className="p-2" style={{ display: 'flex', justifyContent: 'center' }}>
                     <div
                       className="card h-100 shadow-sm"
-                      style={{ minHeight: 370, display: 'flex', flexDirection: 'column', maxHeight: 450, cursor: 'pointer' }}
+                      style={{
+                        minHeight: CARD_HEIGHT,
+                        maxHeight: CARD_HEIGHT,
+                        height: CARD_HEIGHT,
+                        width: '100%',
+                        maxWidth: 400,
+                        margin: '0 auto',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        cursor: 'pointer'
+                      }}
                       onClick={() => navigate(all_routes.tutorDetails.replace(':id', profile.user_id))}
                       title="View Details"
                     >
@@ -133,45 +130,52 @@ const TutorQuestionnaireProfiles: React.FC<TutorQuestionnaireProfilesProps> = ({
                         src={profile.photo_url || 'assets/img/user/user.png'}
                         alt={profile.display_name}
                         className="card-img-top"
-                        style={{ objectFit: 'contain', maxHeight: 180 }}
+                        style={{ objectFit: 'contain', height: 180 }}
                       />
-                      <div className="card-body d-flex flex-column" style={{ flex: 1 }}>
-                        <h5 className="mb-2">{profile.display_name || 'Anonymous'}</h5>
-                        <p className="mb-1"><b>Education:</b> {profile.extracted_info.education || '-'}</p>
-                        <p className="mb-1"><b>Graduation:</b> {profile.extracted_info.graduation || '-'}</p>
+                      <div className="card-body d-flex flex-column flex-grow-1 justify-content-between">
+                        <h5 className="mb-2 text-primary" style={{ cursor: 'pointer', textDecoration: 'underline' }}>
+                          {profile.display_name || 'Anonymous'}
+                        </h5>
+
+                        <p className="mb-1">
+                          <b>Education:</b>{" "}
+                          {profile.extracted_info.education
+                            ? profile.extracted_info.education.length > 40
+                              ? profile.extracted_info.education.substring(0, 40) + "... (more)"
+                              : profile.extracted_info.education
+                            : "-"}
+                        </p>
+                        <p className="mb-1">
+                          <b>Graduation:</b>{" "}
+                          {profile.extracted_info.graduation
+                            ? profile.extracted_info.graduation.length > 30
+                              ? profile.extracted_info.graduation.substring(0, 30) + "... (more)"
+                              : profile.extracted_info.graduation
+                            : "-"}
+                        </p>
                         <p className="mb-1"><b>Experience Years:</b> {profile.extracted_info.experience_years || '-'}</p>
-                        <p className="mb-1"><b>Reviews Experience:</b> {profile.extracted_info.reviews_experience || '-'}</p>
-                        <p className="mb-1"><b>Subjects to Teach:</b> {profile.extracted_info.subjects_to_teach?.join(', ') || '-'}</p>
+                        <p className="mb-1"><b>Reviews:</b> {profile.extracted_info.reviews_experience || '-'}</p>
+                        <p className="mb-1">
+                          <b>Subjects to Teach:</b>{" "}
+                          {profile.extracted_info.subjects_to_teach?.length
+                            ? profile.extracted_info.subjects_to_teach.join(", ").length > 30
+                              ? profile.extracted_info.subjects_to_teach.join(", ").substring(0, 30) + "... (more)"
+                              : profile.extracted_info.subjects_to_teach.join(", ")
+                            : "-"}
+                        </p>
                       </div>
                     </div>
                   </div>
-                ))}
-              </Slider>
-            </div>
-            {/* <div className="d-flex justify-content-center align-items-center mt-4 gap-3">
-              <button className="btn btn-outline-primary" disabled={offset === 0} onClick={() => setOffset(Math.max(0, offset - limit))}>
-                Previous
-              </button>
-              <span>
-                Page {Math.floor(offset / limit) + 1}
-                {total ? ` / ${Math.ceil(total / limit)}` : ''}
-              </span>
-              <button
-                className="btn btn-outline-primary"
-                disabled={profiles.length < limit || (total !== null && offset + limit >= total)}
-                onClick={() => setOffset(offset + limit)}
-              >
-                Next
-              </button>
-            </div> */}
-          </>
+                );
+              })}
+            </Slider>
+          </div>
         ) : (
           <div className="alert alert-info">No tutor profiles found.</div>
         )
       )}
     </div>
   );
-
 };
 
 export default TutorQuestionnaireProfiles;

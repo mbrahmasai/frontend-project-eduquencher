@@ -65,14 +65,14 @@ const TutorQuestionnaireProfilesPages: React.FC<TutorQuestionnaireProfilesProps>
   const completedProfiles = profiles.filter(
     (profile) => profile.questionnaire_status && profile.questionnaire_status.toLowerCase() === 'completed'
   );
-  
+
   const filteredProfiles = selectedSubject
     ? completedProfiles.filter(profile =>
-        Array.isArray(profile.extracted_info.subjects_to_teach) &&
-        profile.extracted_info.subjects_to_teach.some(
-          subject => subject.toLowerCase().includes(selectedSubject.toLowerCase())
-        )
+      Array.isArray(profile.extracted_info.subjects_to_teach) &&
+      profile.extracted_info.subjects_to_teach.some(
+        subject => subject.toLowerCase().includes(selectedSubject.toLowerCase())
       )
+    )
     : completedProfiles;
 
   return (
@@ -96,7 +96,7 @@ const TutorQuestionnaireProfilesPages: React.FC<TutorQuestionnaireProfilesProps>
                   title="View Details"
                 >
                   <img
-                    src={profile.photo_url || 'assets/img/user/user.png'}
+                    src={profile.photo_url || '/assets/img/user/user.png'}
                     alt={profile.display_name}
                     className="card-img-top"
                     style={{ objectFit: 'contain', maxHeight: 180 }}
@@ -111,7 +111,8 @@ const TutorQuestionnaireProfilesPages: React.FC<TutorQuestionnaireProfilesProps>
                     </h5>
                     <p className="mb-1"><b>Education:</b> {profile.extracted_info.education || '-'}</p>
                     <p className="mb-1"><b>Graduation:</b> {profile.extracted_info.graduation || '-'}</p>
-                    <p className="mb-1"><b>Reviews Experience:</b> {profile.extracted_info.reviews_experience || '-'}</p>
+                    <p className="mb-1"><b>Experience Years:</b> {profile.extracted_info.experience_years || '-'}</p>
+                    <p className="mb-1"><b>Reviews:</b> {profile.extracted_info.reviews_experience || '-'}</p>
                     <p className="mb-1"><b>Subjects to Teach:</b> {profile.extracted_info.subjects_to_teach?.join(', ') || '-'}</p>
                   </div>
                 </div>
@@ -120,10 +121,10 @@ const TutorQuestionnaireProfilesPages: React.FC<TutorQuestionnaireProfilesProps>
           </div>
         ) : (
           <>
-          <div className="alert alert-info">No tutor profiles found for this subject.</div>
-          <div className="btn btn-secondary mt-3" onClick={() => navigate(all_routes.contactUs)}>
-            Contact US for more tutors
-          </div>
+            <div className="alert alert-info">No tutor profiles found for this subject.</div>
+            <div className="btn btn-secondary mt-3" onClick={() => navigate(all_routes.contactUs)}>
+              Contact US for more tutors
+            </div>
           </>
         )
       )}
