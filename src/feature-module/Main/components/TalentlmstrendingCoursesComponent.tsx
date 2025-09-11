@@ -68,10 +68,10 @@ const TalentlmstrendingCoursesComponent: React.FC = () => {
                 <button type="button" className="btn-close" onClick={() => setShowAccessModal(false)}></button>
               </div>
               <div className="modal-body">
-                <p>You need to buy a professional subscription to access these courses.</p>
+                <p>You need to buy a <b>Professional Subscription</b> to access these courses.</p>
               </div>
-              <div className="modal-footer">
-                <button type="button" className="btn btn-primary" onClick={() => { setShowAccessModal(false); navigate(all_routes.pricingPlan); }}>View Subscription Plans</button>
+              <div className="modal-footer gap-4">
+                <button type="button" className="btn bg-primary" onClick={() => { setShowAccessModal(false); navigate(all_routes.pricingPlan); }}>View Subscription Plans</button>
                 <button type="button" className="btn btn-secondary" onClick={() => setShowAccessModal(false)}>Close</button>
               </div>
             </div>
