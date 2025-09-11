@@ -194,15 +194,43 @@ const TutorQuestionnaireDetailPage: React.FC = () => {
 
   // Book slot handler
   const handleBookSlot = async () => {
-    if (modalSelectedSlotIdx === null) return;
+    if (modalSelectedSlotIdx === null) {
+      setModalCostError('Please select a slot first.');
+      return;
+    }
     setModalCostError("");
+    const selectedSlot = modalAvailability[modalSelectedSlotIdx];
     try {
-      // Simulate booking API call
-      // const res = await apiService.createOneOnOneSessionPaymentIntent(...)
-      setShowModal(false);
-      alert("Slot booked! (simulate navigation to payment)");
+      // 1. Call backend to create PaymentIntent for this booking
+      const res = await apiService.createOneOnOneSessionPaymentIntent({
+        availabilitySlotId: selectedSlot.id || selectedSlot.availability_slot_id || selectedSlot.slotId,
+        tutorProfileId: selectedProfile?.profile_id || selectedProfile?.id,
+        startTime: selectedSlot.start_time,
+        endTime: selectedSlot.end_time,
+        subject: selectedSlot.subject || "anonymous",
+        notes: modalNotes || "Need help",
+        amount: modalCostDetails?.cost_breakdown?.total_amount || selectedSlot.price_override || selectedProfile?.hourly_rate,
+        selectedDuration: selectedSlot.duration || 60,
+      }, idToken || '');
+
+      if (res?.success && res.data?.client_secret) {
+        // 2. Redirect to StripePaymentPage with clientSecret
+        navigate(all_routes.stripeCheckout, {
+          state: {
+            clientSecret: res.data.client_secret,
+            costDetails: modalCostDetails,
+            totalAmount: res.data.total_amount,
+            currency: res.data.currency,
+            paymentIntentId: res.data.payment_intent_id,
+            metadata: res.data.metadata,
+            paymentType: '1on1'
+          }
+        });
+      } else {
+        setModalCostError('Could not initiate payment.');
+      }
     } catch (err) {
-      setModalCostError("Could not book slot");
+      setModalCostError('Could not initiate payment.');
     }
   };
 
