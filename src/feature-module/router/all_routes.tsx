@@ -222,6 +222,7 @@ export const all_routes = {
     talentlmscourses: '/explore/talent-lms-courses',
 
     demo:'/demo',
+    successpage:'/success',
 
     tutorsquestionnaireprofiles: '/tutor/profiles',
 

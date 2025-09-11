@@ -144,6 +144,7 @@ import TalentlmsCourses from "../Main/Explore/professionalCourses/TalentLMScours
 import Demo from "../Main/demo";
 import TutorQuestionnaireDetailPage from "../Main/Explore/tutor/Tutorquestionnairedetails";
 import TutorQuestionnaireProfilesPages from "../Main/Explore/tutor/TutorQuestionnariesProfilePage";
+import Successpage from "../Main/Successpage";
 
 const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY!);
 
@@ -155,6 +156,11 @@ export const publicRoutes = [
     {
     path: routes.login,
     element: <Login />,
+    route: Route,
+  },
+   {
+    path: routes.successpage,
+    element: <Successpage />,
     route: Route,
   },
   {
@@ -1010,7 +1016,13 @@ export const privateRoutes = [
     element: <Demo />,
     route: Route,
   },
-    {
+  {
+    path: routes.successpage,
+    element: <Successpage />,
+    route: Route,
+  },
+
+  {
     path: routes.tutorDetails,
     element: <TutorQuestionnaireDetailPage />,
     route: Route,
