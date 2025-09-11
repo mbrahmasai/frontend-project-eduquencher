@@ -26,6 +26,7 @@ const staticAcademicSubjects: { subject: string; subSections: string[] }[] = [
   { subject: 'Career & Technical Education (CTE)', subSections: ['Business', 'Marketing', 'Culinary Arts', 'Engineering', 'Agriculture'] },
   { subject: 'Life Skills', subSections: ['Financial Literacy', 'Study Skills', 'Time Management', 'College & Career Prep'] },
   { subject: 'Advanced & Specialized Courses (Grades 9–12)', subSections: ['Calculus', 'Psychology', 'Biology'] },
+  { subject: 'Test Prep', subSections: ['SAT', 'ACT', 'PSAT', 'PreACT'] },
 ];
 
 function Exploreheader() {
