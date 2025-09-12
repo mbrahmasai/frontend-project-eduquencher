@@ -25,6 +25,8 @@ interface AuthContextType {
   activeRole: string;
   setActiveRole: (role: string) => void;
   setRoles: (roles: string[]) => void;
+  justRegistered: boolean;
+  setJustRegistered: (val: boolean) => void;
 }
  
 const AuthContext = createContext<AuthContextType>({
@@ -44,10 +46,12 @@ const AuthContext = createContext<AuthContextType>({
   registerWithEmail: async () => {},
   forgotPassword: async () => {},
   sendVerificationEmail: async () => {},
-
+  justRegistered: false,
+  setJustRegistered: () => {},
 });
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [justRegistered, setJustRegistered] = useState(false);
 
   const [user, setUser] = useState<User | null>(null);
   const [apiUser, setApiUser] = useState<any>(null); // <-- Add this
@@ -153,8 +157,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const registerWithEmail = async (email: string, password: string) => {
     try {
       const { token, user } = await serviceRegisterWithEmail(email, password);
+      setJustRegistered(true);
+      console.log("User just registered, justRegistered set to", justRegistered);
       setIdToken(token);
       setApiUser(user);
+      
       console.log('User registered:', user);
     } catch (err: any) {
       switch (err?.code) {
@@ -228,6 +235,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       registerWithEmail,
       forgotPassword,
       sendVerificationEmail,
+      justRegistered,
+      setJustRegistered,
     }}>
       {children}
     </AuthContext.Provider>

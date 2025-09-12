@@ -45,7 +45,7 @@ const Register: React.FC = () => {
 
   const route = all_routes;
   const navigate = useNavigate();
-  const { sendVerificationEmail } = useAuth();
+  const { sendVerificationEmail, setJustRegistered } = useAuth();
 
 
 
@@ -64,24 +64,10 @@ const Register: React.FC = () => {
     setIsSubmitting(true);
     try {
       const { token, user } = await registerWithEmail(email, password);
-      // Automatically send verification email
+      setJustRegistered(true); // Set flag BEFORE navigation or any state change
       await sendVerificationEmail();
       setVerificationSent("Verification email sent! Please check your inbox.");
-      // Block navigation until verified
-      // if (user 
-      //   && user.emailVerified === false
-      // ) {
-      //   setError("Please verify your email to access your account. Check your inbox for a verification link.");
-      //   setIsSubmitting(false);
-      //   return;
-      // }
-      const rolesArray = user?.data?.subscription_plans ?? [];
-      const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
-      if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
-        navigate(route.studentDashboard);
-      } else {
-        navigate(route.about_us);
-      }
+      navigate('/pages/about-us');
     } catch (err: any) {
       // Firebase and many backends return a specific error code for existing email
       if (err?.code === 'auth/email-already-in-use' || /email.*exist/i.test(err?.message)) {
@@ -437,6 +423,7 @@ const Register: React.FC = () => {
                             type="checkbox"
                             defaultValue=""
                             id="flexCheckDefault"
+                            required
                           />
                           <label
                             className="form-check-label mb-0 d-inline-flex remember-me fs-14"

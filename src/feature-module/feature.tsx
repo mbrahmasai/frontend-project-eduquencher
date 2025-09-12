@@ -6,6 +6,7 @@ import Footer from "../feature-module/HomePages/home-three/footer";
 import CommonSidebar from "./student/common/CommonSidebar";
 import ProfileCard from "./student/common/profileCard";
 import { useAuth } from "../context/AuthContext";
+import Successpage from "./Main/Successpage";
 import DashboardHeader from "../core/common/dashboardHeader/header";
 import QuestionnaireForm from "../feature-module/Main/Quesstionnaires/Questionnaire";
 import apiService from "../services/api/api.service";
@@ -17,7 +18,7 @@ const Feature = () => {
 
   const location = useLocation();
   const navigate = useNavigate();
-  const { user, apiUser, activeRole, setActiveRole, idToken } = useAuth();
+  const { user, apiUser, activeRole, setActiveRole, idToken, justRegistered } = useAuth();
   const [showSidebar, setShowSidebar] = useState(false);
   const [showProfileCard, setShowProfileCard] = useState(false);
   const [showQuestionnaire, setShowQuestionnaire] = useState(false);
@@ -31,7 +32,7 @@ const Feature = () => {
 
   const isSessionRoute = location.pathname === '/session';
 
-  console.log("User in Feature:", apiUser, "Active Role:", activeRole);
+  console.log("User in Feature:", apiUser, "Active Role:", activeRole, "justRegistered:", justRegistered);
 
   // Use activeRole directly for UI logic
 
@@ -268,6 +269,10 @@ const Feature = () => {
   };
 
   // Removed verification warning from feature page. Only show on login screen after failed login.
+
+  if (justRegistered) {
+    return <Successpage />;
+  }
 
   return (
     <div className="main-wrapper">
