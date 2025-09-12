@@ -221,7 +221,7 @@ const StudentDashboard = () => {
                           {upcomingGroup.session_details?.zoom_join_url && (
                             <button
                               onClick={() => handleJoin(upcomingGroup)}
-                              className="btn btn-primary btn-sm rounded-pill mt-auto"
+                              className="btn btn-white btn-sm rounded-pill mt-auto"
                               disabled={differenceInMinutes(new Date(upcomingGroup.startDate), new Date()) > 5}
                             >
                               Join Session
@@ -251,7 +251,7 @@ const StudentDashboard = () => {
                           {upcomingSession.session_details?.zoom_join_url && (
                             <button
                               onClick={() => handleJoin(upcomingSession)}
-                              className="btn btn-primary btn-sm rounded-pill mt-auto"
+                              className="btn btn-white btn-sm rounded-pill mt-auto"
                               disabled={differenceInMinutes(new Date(upcomingSession.startDate), new Date()) > 5}
                             >
                               Join Session
@@ -288,9 +288,9 @@ const StudentDashboard = () => {
 
                       <Link
                         to={all_routes.instructorGrid}
-                        className="btn btn-primary btn-sm rounded-pill mt-auto"
+                        className="btn btn-white btn-sm rounded-pill mt-auto"
                       >
-                        Explore more and book a tutor
+                        Explore more
                       </Link>
                     </div>
                   </div>

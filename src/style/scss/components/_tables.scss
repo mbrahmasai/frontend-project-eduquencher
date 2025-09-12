@@ -90,9 +90,9 @@ caption {
     th {
     font-weight: $font-weight-semibold;
     border-color: $default-border;
-    background: $gray-200;
+    background: $secondary;
     font-size: $font-size-14;
-    color: $gray-900;
+    color: $white;
     }
   }
   &.table-sm > :not(caption) > * > * {

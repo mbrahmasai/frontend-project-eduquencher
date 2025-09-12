@@ -154,13 +154,13 @@ const TutorDashboard = () => {
                         <p className="mb-1 text-white">Choose Format</p>
                         <Link
                           to={all_routes.CreateGroupSession}
-                          className="btn btn-primary btn-sm rounded-pill"
+                          className="btn btn-white btn-sm rounded-pill"
                         >
                           GROUP
                         </Link>
                         <Link
                           to={all_routes.createtutoravailability}
-                          className="btn btn-primary btn-sm rounded-pill ms-1"
+                          className="btn btn-white btn-sm rounded-pill ms-1"
                         >
                           1:1
                         </Link>
@@ -188,7 +188,7 @@ const TutorDashboard = () => {
                           {upcomingSession.session_details?.zoom_join_url && (
                             <button
                               onClick={() => handleJoin(upcomingSession)}
-                              className="btn btn-primary btn-sm rounded-pill mt-auto"
+                              className="btn btn-white btn-sm rounded-pill mt-auto"
                               disabled={differenceInMinutes(new Date(upcomingSession.startDate), new Date()) > 5}
                             >
                               Join Session
