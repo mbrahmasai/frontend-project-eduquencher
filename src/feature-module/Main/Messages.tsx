@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react'
-import Breadcrumb from '../../core/common/Breadcrumb/breadcrumb'
+import React, { useEffect, useState, useRef } from 'react'
 
+import Breadcrumb from '../../core/common/Breadcrumb/breadcrumb'
 import ImageWithBasePath from '../../core/common/imageWithBasePath'
 import { Link } from 'react-router-dom'
 import { all_routes } from '../router/all_routes'
@@ -15,100 +15,261 @@ const Message = () => {
   const [tutors, setTutors] = useState<any[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [searchResults, setSearchResults] = useState<any[]>([]);
+  // Chat API extra features state (for dev tools)
+  const [wsHealth, setWsHealth] = useState<any>(null);
+  const [apiHealth, setApiHealth] = useState<any>(null);
+  const [onlineUsers, setOnlineUsers] = useState<any[]>([]); // global
+  const [chatOnlineUsers, setChatOnlineUsers] = useState<any[]>([]); // for current chat
+  const [userOnlineStatus, setUserOnlineStatus] = useState<any>(null); // for chat partner
+  const [userStatusMsg, setUserStatusMsg] = useState('');
+  const [systemMsgResult, setSystemMsgResult] = useState<any>(null);
+  const [bookingMsgResult, setBookingMsgResult] = useState<any>(null);
+  const [paymentMsgResult, setPaymentMsgResult] = useState<any>(null);
+  const [websocketStats, setWebsocketStats] = useState<any>(null);
+  const [showDevTools, setShowDevTools] = useState(false);
+  // Message type and meta
+  const [messageType, setMessageType] = useState<'text'|'booking'|'payment'|'system'>('text');
+  const [metaInput, setMetaInput] = useState('');
+  // Self online status and user status dropdown
+  const [selfOnlineStatus, setSelfOnlineStatus] = useState<any>(null);
+  const [selfStatus, setSelfStatus] = useState('online');
+
   const { idToken, apiUser } = useAuth();
-  // console.log('+++', idToken)
-  // let idToken = 'eyJhbGciOiJSUzI1NiIsImtpZCI6Ijk1MWRkZTkzMmViYWNkODhhZmIwMDM3YmZlZDhmNjJiMDdmMDg2NmIiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoidmluYXkgYmFuZGFyYXB1IiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0xnMmRkcFdxQk1pUFpwcFhqUFNwbkZkX0QxaVpBSnVmRkdtU3V3clhvcm15eEVPdz1zOTYtYyIsImlzcyI6Imh0dHBzOi8vc2VjdXJldG9rZW4uZ29vZ2xlLmNvbS9lZHVxdWVuY2hlci1kZXYiLCJhdWQiOiJlZHVxdWVuY2hlci1kZXYiLCJhdXRoX3RpbWUiOjE3NTM2Njg0MzUsInVzZXJfaWQiOiI1M3FZYWd6c1pqUld6cFdvTVBSQ3E5blMzMG8yIiwic3ViIjoiNTNxWWFnenNaalJXenBXb01QUkNxOW5TMzBvMiIsImlhdCI6MTc1Mzg4NjEzNCwiZXhwIjoxNzUzODg5NzM0LCJlbWFpbCI6ImJhbmRhcmFwdXZpbmF5QGdtYWlsLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjp0cnVlLCJmaXJlYmFzZSI6eyJpZGVudGl0aWVzIjp7Imdvb2dsZS5jb20iOlsiMTEzMzYyNTAxNTUzNTA0MzQ0NjkyIl0sImVtYWlsIjpbImJhbmRhcmFwdXZpbmF5QGdtYWlsLmNvbSJdfSwic2lnbl9pbl9wcm92aWRlciI6Imdvb2dsZS5jb20ifX0.GPCym58HFz6VVGfAb_sqOVAW4jKvWkXriG2fajmBJwZ4_m_rbcwrXgm_PBBFhU5xu9c0zPgKK75roBc9lHCzdc-TAgl3evGxwlUL2YtJFr2an444LDfv5G3PzCCfn3V_f8BYVjaMa7KeNPyppj059nujiWjtABmhQP8ZZi_87Vp-UFS_wUWdy5HQTNmZJ3b_i-XtjGy7AMXE2gfsU5I7Lthf-peAy7cTmFSJqTD6m_JHIyq46DDhEYO8ZoP3w1jzH4KKj1-pQrmigdZ64wJYCjXRHElV-r4s79e6CfDwl9P1NyLZUHuk-sLfnkZHG_N-JROrsrp3hTnXchsDAK_ybw';
   const [activeChatId, setActiveChatId] = useState<string | null>(null);
   const [chatMessages, setChatMessages] = useState<any[]>([]);
   const [loadingChat, setLoadingChat] = useState(false);
   const [messageInput, setMessageInput] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [total, setTotal] = useState<number | null>(null);
+  const limit = 20;
+  const [offset, setOffset] = useState(0);
+    // --- WebSocket Integration State ---
+  const wsRef = useRef<WebSocket|null>(null);
+  const [wsConnected, setWsConnected] = useState(false);
+  const [wsError, setWsError] = useState<string|null>(null);
+  const [isTyping, setIsTyping] = useState(false);
+  const typingTimeoutRef = useRef<any>(null);
 
+  // Health check functions
+  const checkWsHealth = async () => {
+    try {
+      const res = await apiService.chatWsHealthCheck();
+      setWsHealth(res);
+    } catch (err) { setWsHealth('Error'); }
+  };
+  const checkApiHealth = async () => {
+    try {
+      const res = await apiService.chatApiHealthCheck();
+      setApiHealth(res);
+    } catch (err) { setApiHealth('Error'); }
+  };
+  // Online users
+  const fetchAllOnlineUsers = async () => {
+    try {
+      const res = await apiService.getAllOnlineUsers(idToken ?? undefined);
+      setOnlineUsers(res.data || res);
+    } catch (err) { setOnlineUsers([]); }
+  };
+  // Fetch online users in chat by chatId
+  const fetchChatOnlineUsersById = async (chatId: string) => {
+    try {
+      const res = await apiService.getOnlineUsersInChat(chatId, idToken ?? undefined);
+      setChatOnlineUsers(res.data || res);
+    } catch (err) { setChatOnlineUsers([]); }
+  };
+  // User online status (for chat partner)
+  const fetchUserOnlineStatus = async (userId: string) => {
+    try {
+      const res = await apiService.getUserOnlineStatus(userId, idToken || '');
+      setUserOnlineStatus(res.data || res);
+    } catch (err) { setUserOnlineStatus('Error'); }
+  };
+  // Self online status
+  const fetchSelfOnlineStatus = async () => {
+    if (!apiUser?.data.id) return;
+    try {
+      const res = await apiService.getUserOnlineStatus(apiUser.data.id, idToken || '');
+      console.log('Auth token', idToken);
+      console.log('Fetched self online status:', res);
+      setSelfOnlineStatus(res.data || res);
+    } catch (err) { setSelfOnlineStatus('Error'); }
+  };
+  // Set user status
+  const handleSetUserStatus = async (status: string, msg = '') => {
+    try {
+      const res = await apiService.setUserStatus(apiUser?.data.id, status, msg, idToken || '');
+      console.log('Set status response:', res);
+      setUserStatusMsg('Status updated');
+      setSelfStatus(res.data.status);
+      fetchSelfOnlineStatus();
+    } catch (err) { setUserStatusMsg('Error'); }
+  };
+  // Websocket stats
+  const fetchWebsocketStats = async () => {
+    try {
+      const res = await apiService.getWebsocketStats(idToken || '');
+    
+      setWebsocketStats(res.data || res);
+    } catch (err) { setWebsocketStats('Error'); }
+  };
+  // Send system message
+  const handleSendSystemMessage = async () => {
+    if (!activeChatId) return;
+    try {
+      const res = await apiService.sendSystemMessage(activeChatId, 'System message from UI', { foo: 'bar' }, idToken || '');
+      setSystemMsgResult(res);
+    } catch (err) { setSystemMsgResult('Error'); }
+  };
+  // Send booking message
+  const handleSendBookingMessage = async () => {
+    if (!activeChatId) return;
+    try {
+      const res = await apiService.sendBookingMessage(activeChatId, apiUser?.data.id, 'Booking message from UI', { bookingId: 'demo123' }, idToken || '');
+      setBookingMsgResult(res);
+    } catch (err) { setBookingMsgResult('Error'); }
+  };
+  // Send payment message
+  const handleSendPaymentMessage = async () => {
+    if (!activeChatId) return;
+    try {
+      const res = await apiService.sendPaymentMessage(activeChatId, apiUser?.data.id, 'Payment message from UI', { paymentId: 'paydemo123' }, idToken || '');
+      setPaymentMsgResult(res);
+    } catch (err) { setPaymentMsgResult('Error'); }
+  };
+
+  // Developer Tools Panel (collapsible)
+  const DevToolsPanel = () => (
+    <div className="mb-3">
+      {/* <button className="btn btn-link p-0 mb-2" style={{fontSize:'0.95em'}} onClick={() => setShowDevTools(v => !v)}>
+        {showDevTools ? 'Hide' : 'Show'} Developer Tools
+      </button> */}
+      {showDevTools && (
+        <div className="card card-body bg-light border mb-2">
+          <div className="mb-2">
+            <button className="btn btn-sm btn-outline-primary me-2 mb-1" onClick={checkWsHealth}>WS Health</button>
+            <button className="btn btn-sm btn-outline-primary me-2 mb-1" onClick={checkApiHealth}>API Health</button>
+            <button className="btn btn-sm btn-outline-primary me-2 mb-1" onClick={fetchAllOnlineUsers}>All Online Users</button>
+            <button className="btn btn-sm btn-outline-primary me-2 mb-1" onClick={() => activeChatId && fetchChatOnlineUsersById(activeChatId)}>Chat Online Users</button>
+            <button className="btn btn-sm btn-outline-primary me-2 mb-1" onClick={() => fetchUserOnlineStatus(apiUser?.data.id)}>My Online Status</button>
+            <button className="btn btn-sm btn-outline-primary me-2 mb-1" onClick={() => handleSetUserStatus('online')}>Set Online</button>
+            <button className="btn btn-sm btn-outline-primary me-2 mb-1" onClick={() => handleSetUserStatus('away')}>Set Away</button>
+            <button className="btn btn-sm btn-outline-primary me-2 mb-1" onClick={fetchWebsocketStats}>Websocket Stats</button>
+            <button className="btn btn-sm btn-outline-success me-2 mb-1" onClick={handleSendSystemMessage}>Send System Msg</button>
+            <button className="btn btn-sm btn-outline-success me-2 mb-1" onClick={handleSendBookingMessage}>Send Booking Msg</button>
+            <button className="btn btn-sm btn-outline-success me-2 mb-1" onClick={handleSendPaymentMessage}>Send Payment Msg</button>
+          </div>
+          <div style={{fontSize:'0.9em'}}>
+            {wsHealth && <div>WS Health: {JSON.stringify(wsHealth)}</div>}
+            {apiHealth && <div>API Health: {JSON.stringify(apiHealth)}</div>}
+            {onlineUsers && onlineUsers.length > 0 && <div>Online Users: {JSON.stringify(onlineUsers)}</div>}
+            {chatOnlineUsers && chatOnlineUsers.length > 0 && <div>Chat Online Users: {JSON.stringify(chatOnlineUsers)}</div>}
+            {userOnlineStatus && <div>User Online Status: {JSON.stringify(userOnlineStatus)}</div>}
+            {userStatusMsg && <div>Status Msg: {userStatusMsg}</div>}
+            {websocketStats && <div>Websocket Stats: {JSON.stringify(websocketStats)}</div>}
+            {systemMsgResult && <div>System Msg Result: {JSON.stringify(systemMsgResult)}</div>}
+            {bookingMsgResult && <div>Booking Msg Result: {JSON.stringify(bookingMsgResult)}</div>}
+            {paymentMsgResult && <div>Payment Msg Result: {JSON.stringify(paymentMsgResult)}</div>}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+
+  // Send message: try websocket, fallback to REST
   const handleSendMessage = async () => {
-    if (!messageInput.trim() || !activeChatId || !apiUser?.id) return;
-    try {
-      await apiService.sendTextMessage(activeChatId, apiUser.id, messageInput.trim(), 'text', idToken||'');
-      // Optionally, fetch messages again or optimistically add to chatMessages
-      const response = await apiService.getChatMessagesRest(activeChatId, 50, 0, idToken||'');
-      setChatMessages(response.data || []);
-      setMessageInput('');
-    } catch (error) {
-      console.error('Error sending message:', error);
-    }
-  };
-  // console.log('chat messages', chatMessages);
-
-
-
-  useEffect(() => {
-    fetchMessages();
-    fetchTutors();
-  }, [idToken]);
-
-  useEffect(() => {
-    if (searchTerm.trim() === '') {
-      setSearchResults([]);
-    } else {
-      const filtered = tutors.filter((tutor: any) =>
-        tutor.title?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        tutor.email?.toLowerCase().includes(searchTerm.toLowerCase())
-      );
-      setSearchResults(filtered);
-    }
-  }, [searchTerm, tutors]);
-
-  const fetchMessages = async () => {
-    try {
-      if (!idToken || !apiUser?.id) {
-        console.error('No idToken or user ID available for fetching messages.');
-        return;
+    if (!messageInput.trim() || !activeChatId || !apiUser?.data.id) return;
+    const tempId = `temp_${Date.now()}`;
+    const payload = {
+      type: 'send_message',
+      message: messageInput.trim(),
+      message_type: messageType,
+      tempId,
+      ...(metaInput && messageType !== 'text' ? { meta: (() => { try { return JSON.parse(metaInput); } catch { return metaInput; } })() } : {})
+    };
+    if (wsRef.current && wsConnected) {
+      try {
+        wsRef.current.send(JSON.stringify(payload));
+        setMessageInput('');
+        setMetaInput('');
+        setMessageType('text');
+      } catch (e) {
+        setWsError('WebSocket send failed, using REST');
+        await sendMessageRestFallback();
       }
-      const response = await apiService.listUserChats(apiUser.id, 'learner', idToken);
-      setMessages(response.data);
-      console.log('Fetched messages:', response.data);
-    } catch (error) {
-      console.error('Error fetching messages:', error);
+    } else {
+      await sendMessageRestFallback();
     }
   };
 
-  // Fetch all tutors for search
-  const fetchTutors = async () => {
+  // REST fallback for sending message
+  const sendMessageRestFallback = async () => {
     try {
-      const response = await apiService.browseTutors({}, idToken || '');
-      console.log('Fetched tutors:', response.data);
-      setTutors(response.data || []);
+      await apiService.sendTextMessage(
+        activeChatId || '',
+        messageType === 'system' ? 'system' : apiUser.data.id,
+        messageInput.trim(),
+        messageType,
+        idToken||''
+      );
+      const response = await apiService.getChatMessagesRest(activeChatId || '', 50, 0, idToken||'');
+      const msgs = response.data || [];
+      const uniqueMsgs = Array.isArray(msgs) ? Object.values(msgs.reduce((acc, m) => { acc[m.id] = m; return acc; }, {})) : msgs;
+      setChatMessages(uniqueMsgs);
+      setMessageInput('');
+      setMetaInput('');
+      setMessageType('text');
     } catch (error) {
-      console.error('Error fetching tutors:', error);
+      setWsError('REST send failed');
     }
   };
 
-  // Handle chat click: only start chat if no existing chatId, otherwise just load messages
+  // Typing indicator logic
+  const handleTyping = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setMessageInput(e.target.value);
+    if (wsRef.current && wsConnected) {
+      try {
+        wsRef.current.send(JSON.stringify({ type: 'typing', isTyping: true }));
+        if (typingTimeoutRef.current) clearTimeout(typingTimeoutRef.current);
+        typingTimeoutRef.current = setTimeout(() => {
+          wsRef.current && wsRef.current.send(JSON.stringify({ type: 'typing', isTyping: false }));
+        }, 2000);
+      } catch {}
+    }
+  };
+
+  // Mark message as read/delivered
+  const markMessageStatus = (messageId: string, status: 'mark_read'|'mark_delivered') => {
+    if (wsRef.current && wsConnected) {
+      wsRef.current.send(JSON.stringify({ type: status, messageId }));
+    }
+  };
+
+  // Handle chat click: open chat, connect websocket, fallback to REST if needed
   const handleChatClick = async (chat: any) => {
     setLoadingChat(true);
     try {
-      // If chat.id exists, just load messages for that chat
-      if (chat.id) {
-        setActiveChatId(chat.id);
-        const response = await apiService.getChatMessagesRest(chat.id, 50, 0, idToken||'');
-        setChatMessages(response.data || []);
-      } else {
-        // No existing chat, so start a new one
-        console.log('chat:', chat);
-        const learner_id = apiUser?.id || '';
-        const tutor_id = chat.tutor_id || chat.id;
-
-        console.log('Starting chat between learner and tutor:', { learner_id, tutor_id });
+      let chatId = chat.id;
+      let partnerId = chat.tutor?.user_id || chat.tutor_id || chat.id;
+      if (!chatId) {
+        const learner_id = apiUser?.data.id || '';
+        const tutor_id = chat.tutor.user_id || chat.id;
         const startResponse = await apiService.createOrFindChat(learner_id, tutor_id, idToken||'');
-        console.log('Start chat response:', startResponse);
-        const chatId = startResponse.data?.id;
-        if (chatId) {
-          setActiveChatId(chatId);
-          const response = await apiService.getChatMessagesRest(chatId, 50, 0, idToken||'');
-          setChatMessages(response.data || []);
-        } else {
-          setActiveChatId(null);
-          setChatMessages([]);
-          console.error('No valid chatId returned from startChat');
-        }
+        chatId = startResponse.data?.id;
+      }
+      if (chatId) {
+        setActiveChatId(chatId);
+        connectWebSocket(chatId);
+        fetchChatOnlineUsersById(chatId);
+        if (partnerId && partnerId !== apiUser?.data.id) fetchUserOnlineStatus(partnerId);
+        const response = await apiService.getChatMessagesRest(chatId || '', 50, 0, idToken || '');
+      const msgs = response.data || [];
+      const uniqueMsgs = Array.isArray(msgs) ? Object.values(msgs.reduce((acc, m) => { acc[m.id] = m; return acc; }, {})) : msgs;
+      setChatMessages(uniqueMsgs);
+      } else {
+        setActiveChatId(null);
+        setChatMessages([]);
+        console.error('No valid chatId returned from startChat');
       }
     } catch (error) {
       console.error('Error starting or loading chat:', error);
@@ -118,411 +279,418 @@ const Message = () => {
     }
   };
 
+  // WebSocket connect/disconnect logic
+  const connectWebSocket = (chatId: string) => {
+    // Cleanup previous
+    if (wsRef.current) {
+      wsRef.current.close();
+      wsRef.current = null;
+    }
+    setWsConnected(false);
+    setWsError(null);
+    setChatMessages([]);
+    if (!apiUser?.data.id) return;
+    const wsUrl = `ws://eduquencher.net:8080/user/ws/chats/${chatId}?userId=${apiUser.data.id}`;
+    try {
+      const ws = new window.WebSocket(wsUrl);
+      wsRef.current = ws;
+      ws.onopen = () => {
+        setWsConnected(true);
+        setWsError(null);
+        // Optionally, fetch messages via REST for initial load
+        apiService.getChatMessagesRest(chatId, 50, 0, idToken||'').then(response => {
+          const msgs = response.data || [];
+          const uniqueMsgs = Array.isArray(msgs) ? Object.values(msgs.reduce((acc, m) => { acc[m.id] = m; return acc; }, {})) : msgs;
+          setChatMessages(uniqueMsgs);
+        });
+      };
+      ws.onmessage = (event) => {
+        try {
+          const data = JSON.parse(event.data);
+          if (data.type === 'message') {
+            setChatMessages(prev => {
+              // Deduplicate by id
+              const all = [...prev, data.message];
+              const unique = Object.values(all.reduce((acc, m) => { acc[m.id] = m; return acc; }, {}));
+              return unique;
+            });
+          } else if (data.type === 'typing') {
+            setIsTyping(!!data.isTyping);
+            if (data.isTyping && typingTimeoutRef.current) clearTimeout(typingTimeoutRef.current);
+            if (data.isTyping) {
+              typingTimeoutRef.current = setTimeout(() => setIsTyping(false), 3000);
+            }
+          } else if (data.type === 'mark_read' || data.type === 'mark_delivered') {
+            // Optionally update message status in UI
+          }
+        } catch (e) { /* ignore */ }
+      };
+      ws.onerror = (e) => {
+        setWsError('WebSocket error');
+        setWsConnected(false);
+      };
+      ws.onclose = () => {
+        setWsConnected(false);
+      };
+    } catch (e) {
+      setWsError('WebSocket connection failed');
+      setWsConnected(false);
+    }
+  };
+
+  // Cleanup websocket on unmount or chat change
+  useEffect(() => {
+    return () => {
+      if (wsRef.current) {
+        wsRef.current.close();
+        wsRef.current = null;
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    fetchMessages();
+    fetchTutors();
+    fetchAllOnlineUsers();
+    fetchSelfOnlineStatus();
+  }, [idToken]);
+
+  useEffect(() => {
+    if (searchTerm.trim() === '') {
+      setSearchResults([]);
+    } else {
+      const filtered = tutors.filter((tutor: any) =>
+        tutor.display_name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        tutor.email?.toLowerCase().includes(searchTerm.toLowerCase())
+      );
+      setSearchResults(filtered);
+    }
+  }, [searchTerm, tutors]);
+
+  const fetchMessages = async () => {
+    try {
+      if (!idToken || !apiUser?.data.id) {
+        console.error('No idToken or user ID available for fetching messages.');
+        return;
+      }
+      const response = await apiService.listUserChats(apiUser.data.id, 'learner', idToken);
+      setMessages(response.data);
+    } catch (error) {
+      console.error('Error fetching messages:', error);
+    }
+  };
+
+  const params = {
+    status: 'completed',
+    limit: String(limit),
+    offset: String(offset),
+  };
+
+  // Fetch all tutors for search
+  const fetchTutors = async () => {
+    setLoading(true);
+    setError('');
+    try {
+      const res = await apiService.gettutorquestionnaireprofiles(params);
+      setTutors(res.profiles || []);
+      if (typeof res.total === 'number') setTotal(res.total);
+    } catch (err) {
+      setError('Failed to load tutor profiles');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
-    <>
-      {/* <Breadcrumb title='Messages' /> */}
-      <div className="content">
-        <div className="container">
-          {/* <ProfileCard /> */}
-          <div className="row h-full">
-            {/* <InstructorSidebar /> */}
-            <div className="col-lg-12">
-              <div className="instructor-message">
-                <h5 className="page-title">Messages</h5>
-                <div className="row">
-                  {/* Chat User List */}
-                  <div className="col-lg-5">
-                    <div className="chat-cont-left">
-                      <div className="chat-card  mb-0 flex-fill">
-                        <div className="chat-header">
-                          <div className="input-icon">
-                            <span className="input-icon-addon">
-                              <i className="isax isax-search-normal-1 fs-14" />
-                            </span>
-                            <input
-                              type="text"
-                              className="form-control form-control-md"
-                              placeholder="Search tutors..."
-                              value={searchTerm}
-                              onChange={e => setSearchTerm(e.target.value)}
-                            />
-                          </div>
+    <div className="modern-chat-app" style={{background: 'linear-gradient(120deg, #f8fafc 0%, #e0e7ef 100%)', minHeight: '100vh'}}>
+      <div className="container-fluid px-0" style={{maxWidth: 1400}}>
+        <div className="row justify-content-center g-4">
+          {/* Sidebar */}
+          <div className="col-12 col-md-4 col-lg-4">
+            <div className="card shadow-lg border-0 rounded-4 p-0 bg-white h-100" style={{minHeight: 600}}>
+              <div className="card-body pb-0">
+                <div className="d-flex align-items-center justify-content-between mb-3">
+                  <h4 className="fw-bold mb-0" style={{letterSpacing: 0.5}}>Chats</h4>
+                  <span className="badge rounded-pill bg-success px-3 py-2" style={{fontSize: '0.95em'}}>
+                    <i className="fa-solid fa-circle me-1" style={{fontSize:'0.7em'}} /> {onlineUsers.length} online
+                  </span>
+                </div>
+                <div className="d-flex align-items-center mb-3">
+                  <select className="form-select form-select-sm w-auto me-2 rounded-pill" value={selfStatus} onChange={e => handleSetUserStatus(e.target.value)}>
+                    <option value="online">Online</option>
+                    <option value="away">Away</option>
+                    <option value="busy">Busy</option>
+                    <option value="offline">Offline</option>
+                  </select>
+                  {selfOnlineStatus && typeof selfOnlineStatus === 'object' && (
+                    <span className="badge rounded-pill ms-2" style={{background:selfOnlineStatus.status==='online'?'#28a745':'#adb5bd',color:'#fff',fontSize:'0.8em'}}>
+                      {selfOnlineStatus.status==='online' ? 'Online' : selfOnlineStatus.status==='away' ? 'Away' : selfOnlineStatus.status==='busy' ? 'Busy' : 'Offline'}
+                    </span>
+                  )}
+                </div>
+                <div className="input-group mb-3">
+                  <span className="input-group-text bg-white border-end-0 rounded-start-pill"><i className="fa fa-search text-muted" /></span>
+                  <input
+                    type="text"
+                    className="form-control border-start-0 rounded-end-pill"
+                    placeholder="Search tutors..."
+                    value={searchTerm}
+                    onChange={e => setSearchTerm(e.target.value)}
+                  />
+                </div>
+              </div>
+              <div className="list-group list-group-flush chat-list-scroll" style={{maxHeight: 480, overflowY: 'auto'}}>
+                {searchTerm.trim() !== '' ? (
+                  searchResults.length > 0 ? (
+                    searchResults.map((tutor: any) => (
+                      <div
+                        key={tutor.id}
+                        className="list-group-item list-group-item-action border-0 d-flex align-items-center gap-3 py-3 px-4 bg-transparent hover-bg-light"
+                        style={{cursor: 'pointer', borderRadius: 16, transition: 'background 0.2s'}}
+                        onClick={() => handleChatClick({
+                          id: null,
+                          learner_id: apiUser?.data?.id,
+                          tutor_id: tutor.user_id,
+                          tutor: tutor
+                        })}
+                      >
+                        <div className="position-relative">
+                          <img src={tutor.photo || 'assets/img/user/user-02.jpg'} alt="User" className="rounded-circle shadow-sm" width={48} height={48} />
+                          <span className="position-absolute bottom-0 end-0 translate-middle p-1 bg-success border border-light rounded-circle" style={{width:12, height:12}}></span>
                         </div>
-                        <div className="chat-body chat-users-list chat-scroll">
-                          {searchTerm.trim() !== '' ? (
-                            searchResults.length > 0 ? (
-                              searchResults.map((tutor: any) => (
-                                <div
-                                  key={tutor.id}
-                                  className="d-flex justify-content-between align-items-center chat-member"
-                                  style={{ cursor: 'pointer' }}
-                                  onClick={() => handleChatClick({
-                                    id: null,
-                                    learner_id: apiUser?.data?.id,
-                                    tutor_id: tutor.id,
-                                    tutor: tutor
-                                  })}
-                                >
-                                  <div className="d-flex align-items-center">
-                                    <div className="avatar avatar-lg online avatar-rounded flex-shrink-0 me-2">
-                                      <ImageWithBasePath src={tutor.photo || 'assets/img/user/user-02.jpg'} alt="User Image" />
-                                    </div>
-                                    <div>
-                                      <h6 className="fs-16 fw-medium mb-1 d-flex align-items-center">
-                                        {tutor.name || "Tutor"}
-                                      </h6>
-                                      <p>{tutor.email}</p>
-                                    </div>
-                                  </div>
-                                </div>
-                              ))
-                            ) : (
-                              <div className="text-center w-100 py-4">No tutors found.</div>
-                            )
-                          ) : (
-                            messages && messages.length > 0 ? (
-                              messages.map((msg: any) => (
-                                <div
-                                  key={msg.id}
-                                  className="d-flex justify-content-between align-items-center chat-member"
-                                  style={{ cursor: 'pointer' }}
-                                  onClick={() => handleChatClick(msg)}
-                                >
-                                  <div className="d-flex align-items-center">
-                                    <div className="avatar avatar-lg online avatar-rounded flex-shrink-0 me-2">
-                                      <ImageWithBasePath src={msg.tutor.photo} alt="User Image" />
-                                    </div>
-                                    <div>
-                                      <h6 className="fs-16 fw-medium mb-1 d-flex align-items-center">
-                                        {msg.tutor.name || "Tutor"}
-                                        <span className="msg-count badge badge-secondary d-flex align-items-center justify-content-center rounded-circle ms-2">
-                                          {msg.unread_count || 0}
-                                        </span>
-                                      </h6>
-                                      <p>{msg.last_message_at ? new Date(msg.last_message_at).toLocaleString() : "Just Now"}</p>
-                                    </div>
-                                  </div>
-                                  <div className="flex-grow-1">
-                                    <div className="text-end">
-                                      <div className="d-flex align-items-center justify-content-end">
-                                        <i className="fa-solid fa-check" />
-                                      </div>
-                                    </div>
-                                  </div>
-                                </div>
-                              ))
-                            ) : (
-                              <div className="text-center w-100 py-4">No messages found.</div>
-                            )
+                        <div className="flex-grow-1">
+                          <div className="fw-semibold">{tutor.display_name || "Tutor"}</div>
+                          <div className="text-muted small">{tutor.email}</div>
+                        </div>
+                      </div>
+                    ))
+                  ) : (
+                    <div className="text-center w-100 py-4 text-muted">No tutors found.</div>
+                  )
+                ) : (
+                  messages && messages.length > 0 ? (
+                    messages.map((msg: any, idx: number) => (
+                      <div
+                        key={`${msg.id}-${idx}`}
+                        className={`list-group-item list-group-item-action border-0 d-flex align-items-center gap-3 py-3 px-4 bg-transparent hover-bg-light${activeChatId === msg.id ? ' active-chat' : ''}`}
+                        style={{cursor: 'pointer', borderRadius: 16, transition: 'background 0.2s'}}
+                        onClick={() => handleChatClick(msg)}
+                      >
+                        <div className="position-relative">
+                          <img src={msg.tutor.photo} alt="User" className="rounded-circle shadow-sm" width={48} height={48} />
+                          <span className="position-absolute bottom-0 end-0 translate-middle p-1 bg-success border border-light rounded-circle" style={{width:12, height:12}}></span>
+                        </div>
+                        <div className="flex-grow-1">
+                          <div className="fw-semibold d-flex align-items-center">
+                            {msg.tutor.name || "Tutor"}
+                            {msg.unread_count > 0 && (
+                              <span className="badge bg-danger ms-2 rounded-circle" style={{fontSize:'0.8em', minWidth:22}}>{msg.unread_count}</span>
+                            )}
+                          </div>
+                          <div className="text-muted small">{msg.last_message_at ? new Date(msg.last_message_at).toLocaleString() : "Just Now"}</div>
+                        </div>
+                      </div>
+                    ))
+                  ) : (
+                    <div className="text-center w-100 py-4 text-muted">No messages found.</div>
+                  )
+                )}
+              </div>
+            </div>
+          </div>
+          {/* Chat Window */}
+          <div className="col-12 col-md-8 col-lg-6">
+            <div className="card shadow-lg border-0 rounded-4 p-0 bg-glass position-relative" style={{minHeight: 600, backdropFilter: 'blur(8px)', background: 'rgba(255,255,255,0.85)'}}>
+              {loadingChat ? (
+                <div className="d-flex flex-column align-items-center justify-content-center py-5" style={{minHeight:'40vh'}}>
+                  <div className="spinner-border text-primary mb-3" role="status" />
+                  <div>Loading chat...</div>
+                </div>
+              ) : activeChatId ? (
+                <>
+                  <div className="border-0 p-0 position-relative rounded-top-4" style={{background:'#f4f7fb', borderBottom:'1px solid #e5e5e5'}}>
+                    <div className="d-flex align-items-center gap-3 px-4 py-3">
+                      <button className="btn btn-light btn-sm rounded-circle shadow-sm me-2" onClick={() => setActiveChatId(null)}><i className="fas fa-chevron-left" /></button>
+                      <div className="position-relative">
+                        <img src={(messages.find((msg: any) => msg.id === activeChatId)?.tutor?.photo) || 'assets/img/user/user-02.jpg'} alt="User" className="rounded-circle shadow-sm" width={48} height={48} />
+                        <span className="position-absolute bottom-0 end-0 translate-middle p-1 bg-success border border-light rounded-circle" style={{width:12, height:12}}></span>
+                      </div>
+                      <div className="flex-grow-1">
+                        <div className="fw-bold fs-10">
+                          {(messages.find((msg: any) => msg.id === activeChatId)?.tutor?.name) || 'Tutor'}
+                          {userOnlineStatus && typeof userOnlineStatus === 'object' && (
+                            <span className="badge rounded-pill ms-2" style={{background:userOnlineStatus.status==='online'?'#28a745':'#adb5bd',color:'#fff',fontSize:'0.8em'}}>
+                              {userOnlineStatus.status==='online' ? 'Online' : userOnlineStatus.status==='away' ? 'Away' : 'Offline'}
+                            </span>
                           )}
+                        </div>
+                        {userOnlineStatus && userOnlineStatus.last_seen && (
+                          <div className="text-muted small">Last seen: {new Date(userOnlineStatus.last_seen).toLocaleString()}</div>
+                        )}
+                      </div>
+                      <div className="d-flex align-items-center gap-2 position-relative">
+                        {/* <span className="text-primary small p-4"><i className="fa-solid fa-users me-1" />In chat: {chatOnlineUsers.length}</span> */}
+                        <div className="dropdown">
+                          <button className="btn btn-light btn-sm rounded-circle shadow-sm" type="button" id="chatDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i className="fa-solid fa-ellipsis-vertical" />
+                          </button>
+                          <ul className="dropdown-menu dropdown-menu-end p-2" aria-labelledby="chatDropdown" style={{minWidth:220}}>
+                            <li>
+                              <Link to='#' className="dropdown-item">
+                                <i className="isax isax-close-circle me-2" /> Close Chat
+                              </Link>
+                            </li>
+                            <li>
+                              <Link to="#" className="dropdown-item">
+                                <i className="fa-solid fa-volume-xmark me-2" /> Mute Notification
+                              </Link>
+                            </li>
+                            <li>
+                              <Link to="#" className="dropdown-item">
+                                <i className="isax isax-clock me-2" /> Disappearing Message
+                              </Link>
+                            </li>
+                            <li>
+                              <Link to="#" className="dropdown-item">
+                                <i className="isax isax-refresh me-2" /> Clear Message
+                              </Link>
+                            </li>
+                            <li>
+                              <Link to="#" className="dropdown-item">
+                                <i className="isax isax-trash me-2" /> Delete Chat
+                              </Link>
+                            </li>
+                            <li>
+                              <Link to="#" className="dropdown-item">
+                                <i className="fa-regular fa-thumbs-down me-2" /> Report
+                              </Link>
+                            </li>
+                            <li>
+                              <Link to="#" className="dropdown-item">
+                                <i className="fa-solid fa-ban me-2" /> Block
+                              </Link>
+                            </li>
+                          </ul>
                         </div>
                       </div>
                     </div>
                   </div>
-                  {/* Chat User List */}
-                  {/* Chat Content */}
-                  <div className="col-lg-7 chat-cont-right chat-window-long">
-                    {/* Chat History */}
-                    <div className="chat-two-card chat-window mb-0 shadow-none flex-fill">
+                  <div className="chat-messages px-4 py-4" style={{background:'#f7f8fa', minHeight:'40vh', maxHeight:'45vh', overflowY:'auto'}}>
+                    <ul className="list-unstyled p-0 m-0">
                       {loadingChat ? (
-                        <div className="text-center py-5">Loading chat...</div>
-                      ) : activeChatId ? (
-                        <>
-                          <div className="border-0 p-0 position-relative">
-                            <div className="msg_head">
-                              <div className="d-flex bd-highlight align-items-center">
-                                <Link
-                                  id="back_user_list"
-                                  to="#"
-                                  className="back-user-list"
-                                  onClick={() => setActiveChatId(null)}
-                                >
-                                  <i className="fas fa-chevron-left" />
-                                </Link>
-                                <div className="avatar avatar-lg avatar-rounded flex-shrink-0 me-2">
-                                  {(() => {
-                                    const activeChat = messages.find((msg: any) => msg.id === activeChatId);
-                                    const photo = activeChat?.tutor?.photo || 'assets/img/user/user-02.jpg';
-                                    return (
-                                      <ImageWithBasePath src={photo} alt="User" />
-                                      
-                                    )
-                                  })()}
-                                </div>
-                                <div>
-                                  <h6 className="fs-16 mb-1">
-                                    {/* Display tutor name if available */}
-                                    {(() => {
-                                      const activeChat = messages.find((msg: any) => {
-                                        // If chat.id is string, compare directly
-                                        return msg.id === activeChatId;
-                                      });
-                                      return activeChat?.tutor?.name || 'Tutor';
-                                    })()}
-                                  </h6>
-                                </div>
-                                <div className="d-flex align-items-center send-action">
-                                  <Link
-                                    to="#"
-                                    className="btn chat-search-btn send-action-btn"
-                                    data-bs-toggle="tooltip"
-                                    data-bs-placement="bottom"
-                                    aria-label="Search"
-                                    data-bs-original-title="Search"
-                                    onClick={() => setShowSearch(!showSearch)}
-                                  >
-                                    <i className="isax isax-search-normal-14" />
-                                  </Link>
-                                  <Link
-                                    className="btn no-bg send-action-btn rounded-circle"
-                                    to="#"
-                                    data-bs-toggle="dropdown"
-                                    aria-expanded="false"
-                                  >
-                                    <i className="text-gray-5 fa-solid fa-ellipsis-vertical fs-18" />
-                                  </Link>
-                                  <ul className="dropdown-menu dropdown-menu-end p-3">
-                                    <li>
-                                      <Link to={all_routes.homeone} className="dropdown-item">
-                                        <i className="isax isax-close-circle me-2" />
-                                        Close Chat
-                                      </Link>
-                                    </li>
-                                    <li>
-                                      <Link to="#" className="dropdown-item">
-                                        <i className="fa-solid fa-volume-xmark me-2" />
-                                        Mute Notification
-                                      </Link>
-                                    </li>
-                                    <li>
-                                      <Link to="#" className="dropdown-item">
-                                        <i className="isax isax-clock me-2" />
-                                        Disappearing Message
-                                      </Link>
-                                    </li>
-                                    <li>
-                                      <Link to="#" className="dropdown-item">
-                                        <i className="isax isax-refresh me-2" />
-                                        Clear Message
-                                      </Link>
-                                    </li>
-                                    <li>
-                                      <Link to="#" className="dropdown-item">
-                                        <i className="isax isax-trash me-2" />
-                                        Delete Chat
-                                      </Link>
-                                    </li>
-                                    <li>
-                                      <Link to="#" className="dropdown-item">
-                                        <i className="fa-regular fa-thumbs-down me-2" />
-                                        Report
-                                      </Link>
-                                    </li>
-                                    <li>
-                                      <Link to="#" className="dropdown-item">
-                                        <i className="fa-solid fa-ban me-2" />
-                                        Block
-                                      </Link>
-                                    </li>
-                                  </ul>
-                                </div>
+                        <li className="text-center py-4">Loading messages...</li>
+                      ) : chatMessages.length > 0 ? (
+                        chatMessages.map((message: any, idx: number) => (
+                          <li key={message.id || idx} className={message.sender === 'me' ? 'd-flex justify-content-end mb-3' : 'd-flex justify-content-start mb-3'}>
+                            <div className={message.sender === 'me' ? 'chat-bubble chat-bubble-me shadow-sm' : 'chat-bubble chat-bubble-them shadow-sm'}>
+                              <div className="small text-muted mb-1" style={{fontSize:'0.85em'}}>
+                                {message.sender === 'me' ? 'You' : (messages.find((msg: any) => msg.id === activeChatId)?.tutor?.name || 'Tutor')}
+                                <span className="ms-2">{message.created_at ? new Date(message.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true }) : ''}</span>
                               </div>
+                              <div>{message.message}</div>
                             </div>
-                          </div>
-                          {/* ...existing code for chat search... */}
-                          <div className="msg_card_body chat-scroll">
-                            <ul className="list-unstyled p-0">
-                              {chatMessages.length > 0 ? (
-                                chatMessages.map((message: any, idx: number) => (
-                                  <li key={message.id || idx} className={message.sender === 'me' ? 'sent-message-group' : 'media received'}>
-                                    {message.sender !== 'me' ? (
-                                      <ul>
-                                        <li className="media sent d-flex align-items-end">
-                                          <div className="media-body flex-grow-1">
-                                            <div className="msg-box">
-                                              <div className="d-flex align-items-end justify-content-end mb-1">
-                                                <div className="avatar avatar-md avatar-rounded flex-shrink-0 ms-2">
-                                                  <ImageWithBasePath src="assets/img/user/user-01.jpg" alt="User Image " />
-                                                </div>
-                                                <div className="position-relative">
-                                                  <div className="d-flex align-items-center justify-content-end mb-1">
-                                                    <div className="d-flex align-items-center">
-                                                      <i className="fa-solid fa-check-double me-2 text-success fs-12" />
-                                                      <p className="mb-0">{message.created_at ? new Date(message.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true }) : ''}</p>
-                                                      <i className="fa-solid fa-circle text-gray-1 fs-7 mx-1" />
-                                                    </div>
-                                                    <h6 className="fs-14 fw-normal d-flex align-items-center">You</h6>
-                                                  </div>
-                                                  <div>
-                                                    <div className="sent-message">
-                                                      <p>{message.message}</p>
-                                                    </div>
-                                                  </div>
-                                                </div>
-                                              </div>
-                                            </div>
-                                          </div>
-                                        </li>
-                                      </ul>
-                                    ) : (
-                                      <div className="d-flex align-items-end mb-1">
-                                        <div className="avatar avatar-md avatar-rounded flex-shrink-0 me-2">
-                                          <ImageWithBasePath src="assets/img/user/user-02.jpg" alt="User Image " />
-                                        </div>
-                                        <div className="media-body flex-grow-1">
-                                          <div className="d-flex align-items-center mb-1">
-                                            <h6 className="fs-14 fw-normal d-flex align-items-center">{message.chat_id}</h6>
-                                            <div className="d-flex align-items-center">
-                                              <i className="fa-solid fa-circle text-gray-1 fs-7 mx-1" />
-                                              <p>{message.created_at ? new Date(message.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true }) : ''}</p>
-                                            </div>
-                                          </div>
-                                          <div className="msg-box">
-                                            <div className="position-relative">
-                                              <div className="d-flex align-items-center ">
-                                                <div className="received-message me-2">
-                                                  <p>{message.message}</p>
-                                                </div>
-                                              </div>
-                                            </div>
-                                          </div>
-                                        </div>
-                                      </div>
-                                    )}
-                                  </li>
-                                ))
-                              ) : (
-                                <li className="text-center py-4">No messages found.</li>
-                              )}
-                            </ul>
-                          </div>
-                          <div className="chat-footer border-0 pt-0">
-                            <div className="d-flex align-items-center">
-                              <div className="d-flex align-items-center chat-input-icons">
-                                <Link
-                                  className="btn no-bg"
-                                  to="#"
-                                  data-bs-toggle="dropdown"
-                                >
-                                  <i className="text-gray-5 fa-solid fa-ellipsis-vertical" />
-                                </Link>
-                                <div className="dropdown-menu dropdown-menu-end p-3">
-                                  <Link to="#" className="dropdown-item">
-                                    <i className="isax isax-camera me-2" />
-                                    Camera
-                                  </Link>
-                                  <Link to="#" className="dropdown-item">
-                                    <i className="isax isax-gallery me-2" />
-                                    Gallery
-                                  </Link>
-                                  <Link to="#" className="dropdown-item">
-                                    <i className="isax isax-audio-square me-2" />
-                                    Audio
-                                  </Link>
-                                  <Link to="#" className="dropdown-item">
-                                    <i className="isax isax-location me-2" />
-                                    Location
-                                  </Link>
-                                  <Link to="#" className="dropdown-item">
-                                    <i className="isax isax-user-cirlce-add me-2" />
-                                    Contact
-                                  </Link>
-                                </div>
-                                <div className="form-item emoj-action-foot">
-                                  <Link to="javascrip:void(0);" className="action-circle">
-                                    <i className="text-gray-5  fa-regular fa-face-smile" />
-                                  </Link>
-                                  <div className="emoj-group-list-foot down-emoji-circle">
-                                    <ul>
-                                      <li>
-                                        <Link to="#">
-                                          <ImageWithBasePath
-                                            src="assets/img/icons/emonji-02.svg"
-                                            alt="Icon"
-                                          />
-                                        </Link>
-                                      </li>
-                                      <li>
-                                        <Link to="#">
-                                          <ImageWithBasePath
-                                            src="assets/img/icons/emonji-05.svg"
-                                            alt="Icon"
-                                          />
-                                        </Link>
-                                      </li>
-                                      <li>
-                                        <Link to="#">
-                                          <ImageWithBasePath
-                                            src="assets/img/icons/emonji-06.svg"
-                                            alt="Icon"
-                                          />
-                                        </Link>
-                                      </li>
-                                      <li>
-                                        <Link to="#">
-                                          <ImageWithBasePath
-                                            src="assets/img/icons/emonji-07.svg"
-                                            alt="Icon"
-                                          />
-                                        </Link>
-                                      </li>
-                                      <li>
-                                        <Link to="#">
-                                          <ImageWithBasePath
-                                            src="assets/img/icons/emonji-08.svg"
-                                            alt="Icon"
-                                          />
-                                        </Link>
-                                      </li>
-                                      <li className="add-emoj">
-                                        <Link to="#">
-                                          <i className="isax isax-add" />
-                                        </Link>
-                                      </li>
-                                    </ul>
-                                  </div>
-                                </div>
-                                <Link to="#">
-                                  <i className="isax isax-microphone-2 text-gray-5" />
-                                </Link>
-                              </div>
-                              <div className="chat-input me-2">
-                                <input
-                                  className="form-control"
-                                  placeholder="Type your message here..."
-                                  value={messageInput}
-                                  onChange={e => setMessageInput(e.target.value)}
-                                  onKeyDown={e => {
-                                    if (e.key === 'Enter') handleSendMessage();
-                                  }}
-                                />
-                              </div>
-                              <div>
-                                <button className="btn btn-secondary btn_send" onClick={handleSendMessage}>
-                                  <i
-                                    className="isax isax-send-1 text-white"
-                                    aria-hidden="true"
-                                  />
-                                </button>
-                              </div>
-                            </div>
-                          </div>
-                        </>
+                          </li>
+                        ))
                       ) : (
-                        <div className="text-center py-5">Select a chat to view messages.</div>
+                        <li className="text-center py-4 text-muted">No messages found.</li>
+                      )}
+                    </ul>
+                  </div>
+                  <div className="chat-footer border-0 pt-0 px-4 pb-4 bg-white rounded-bottom-4" style={{borderTop:'1px solid #e5e5e5'}}>
+                    <div className="d-flex align-items-center gap-2 mb-2">
+                      <label className="me-2 mb-0" style={{fontSize:'0.95em'}}>Type:</label>
+                      <select className="form-select form-select-sm w-auto me-2 rounded-pill" value={messageType} onChange={e => setMessageType(e.target.value as any)}>
+                        <option value="text">Text</option>
+                        <option value="booking">Booking</option>
+                        <option value="payment">Payment</option>
+                        <option value="system">System</option>
+                      </select>
+                      {(messageType !== 'text') && (
+                        <input
+                          className="form-control form-control-sm w-50 me-2 rounded-pill"
+                          placeholder="Meta (JSON)"
+                          value={metaInput}
+                          onChange={e => setMetaInput(e.target.value)}
+                        />
                       )}
                     </div>
+                    <div className="d-flex align-items-center gap-2">
+                      <input
+                        className="form-control flex-grow-1 rounded-pill shadow-sm"
+                        placeholder="Type your message here..."
+                        value={messageInput}
+                        onChange={handleTyping}
+                        onKeyDown={e => {
+                          if (e.key === 'Enter') handleSendMessage();
+                        }}
+                        style={{border:'1px solid #d1d5db', paddingLeft:'16px'}}
+                      />
+                      <button className="btn btn-primary rounded-circle px-3 py-2 shadow-sm" style={{fontSize:'1.2em'}} onClick={handleSendMessage}>
+                        <i className="isax isax-send-1 text-white" aria-hidden="true" />
+                      </button>
+                      {/* {wsError && <span className="text-danger ms-2 small">{wsError}</span>} */}
+                    </div>
                   </div>
-                  {/* /Chat Content */}
+                  {isTyping && <div className="text-muted small mt-2">Partner is typing...</div>}
+                </>
+              ) : (
+                <div className="d-flex flex-column align-items-center justify-content-center py-5" style={{minHeight:'40vh'}}>
+                  <i className="fa-regular fa-comments fa-3x text-muted mb-3" />
+                  <div className="text-muted">Select a chat to view messages.</div>
                 </div>
-              </div>
+              )}
             </div>
-
+          </div>
+        </div>
+        {/* Optionally, add DevToolsPanel below for debugging */}
+        <div className="row justify-content-center mt-4">
+          <div className="col-12 col-md-10 col-lg-8">
+            <DevToolsPanel />
           </div>
         </div>
       </div>
-    </>
-  )
+      {/* Modern chat bubble styles */}
+      <style>{`
+        .chat-bubble {
+          max-width: 70%;
+          padding: 14px 20px;
+          border-radius: 1.5rem;
+          font-size: 1.05em;
+          background: #fff;
+          margin-bottom: 2px;
+          word-break: break-word;
+        }
+        .chat-bubble-me {
+          background: linear-gradient(120deg, #4f8cff 0%, #6fd6ff 100%);
+          color: #fff;
+          align-self: flex-end;
+        }
+        .chat-bubble-them {
+          background: #f1f3f7;
+          color: #222;
+          align-self: flex-start;
+        }
+        .hover-bg-light:hover, .active-chat {
+          background: #eaf2ff !important;
+        }
+        .bg-glass {
+          background: rgba(255,255,255,0.85) !important;
+          backdrop-filter: blur(8px);
+        }
+        .chat-list-scroll {
+          scrollbar-width: thin;
+          scrollbar-color: #b3c6e0 #f8fafc;
+        }
+        .chat-list-scroll::-webkit-scrollbar {
+          width: 8px;
+        }
+        .chat-list-scroll::-webkit-scrollbar-thumb {
+          background: #b3c6e0;
+          border-radius: 8px;
+        }
+      `}</style>
+    </div>
+  );
 }
 
 export default Message
