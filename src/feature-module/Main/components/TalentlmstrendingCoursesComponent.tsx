@@ -7,23 +7,56 @@ import { useAuth } from '../../../context/AuthContext';
 import { useNavigate } from 'react-router';
 import { all_routes } from '../../router/all_routes';
 
-const TalentlmstrendingCoursesComponent: React.FC = () => {
+type TalentlmstrendingCoursesProps = {
+  categoriesname: string;
+};
+
+const TalentlmstrendingCoursesComponent: React.FC<TalentlmstrendingCoursesProps> = ({ categoriesname }) => {
   const [showAccessModal, setShowAccessModal] = useState(false);
   const [selectedCourse, setSelectedCourse] = useState<any | null>(null);
+  const [categories , setcategories] = useState<any[]>([]);
   const { user, idToken, apiUser } = useAuth();
   const [courses, setCourses] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const navigate = useNavigate();
 
+  // Fetch categories from API
   useEffect(() => {
-    const fetchCourses = async () => {
+    const fetchcategories = async () => {
+      try {
+        const res = await apiService.getLandingCategories(idToken || '');
+        setcategories(res.data || []);
+        console.log('Fetched categories:', res.data);
+      } catch (error) {
+        console.error('Error fetching categories:', error);
+      }
+    };
+    fetchcategories();
+  }, [idToken]);
+
+
+  // Fetch courses for all children IDs of the selected parent category
+  useEffect(() => {
+    const fetchCoursesForCategory = async () => {
       setLoading(true);
       setError('');
       try {
-        const res = await apiService.getLandingCourses(idToken || '', { categoryId: 'f3cc3ceb-67b4-4f62-9896-8c88e5e14229' });
-        console.log('Fetched courses:', res.data);
-        setCourses(res.data || []);
+        const parent = categories.find(cat => cat.title?.toLowerCase() === categoriesname?.toLowerCase());
+        let childrenIds: string[] = [];
+        if (parent && Array.isArray(parent.children) && parent.children.length > 0) {
+          childrenIds = parent.children.map((child: any) => child.id);
+        } else if (parent) {
+          childrenIds = [parent.id];
+        }
+        let allCourses: any[] = [];
+        for (const catId of childrenIds) {
+          const res = await apiService.getLandingCourses(idToken || '', { categoryId: catId });
+          if (Array.isArray(res.data)) {
+            allCourses = allCourses.concat(res.data);
+          }
+        }
+        setCourses(allCourses);
       } catch (err) {
         setError('Failed to load courses');
         setCourses([]);
@@ -31,8 +64,10 @@ const TalentlmstrendingCoursesComponent: React.FC = () => {
         setLoading(false);
       }
     };
-    fetchCourses();
-  }, [idToken]);
+    if (categoriesname && categories.length > 0) {
+      fetchCoursesForCategory();
+    }
+  }, [idToken, categoriesname, categories]);
 
   const handleclick = () => {
     if ((apiUser) && selectedCourse) {
@@ -108,13 +143,32 @@ const TalentlmstrendingCoursesComponent: React.FC = () => {
               />
               <div className="card-body d-flex flex-column">
                 <h5 className="mb-2">{course.title || 'Untitled'}</h5>
-                {/* <p className="mb-1"><b>Category:</b> {course.category || course.category_id || '-'}</p> */}
-                {/* <p className="mb-1"><b>Level:</b> {course.level || '-'}</p> */}
-                <p className="mb-1"><b>Price:</b> ${course.price || '-'}</p>
-                <p className="mb-1"><b>Certification:</b> {course.certification ? 'Yes' : 'No'}</p>
-                {/* <p className="mb-1"><b>Duration:</b> {course.certification_duration || '-'}</p> */}
-                {/* <p className="mb-1"><b>Code:</b> {course.code || '-'}</p> */}
-                {/* <p className="mb-1"><b>Provider:</b> {course.lms_provider || '-'}</p> */}
+                <p className="mb-1"><b>Category:</b> {
+                  (() => {
+                    // Find subcategory name by course.category_id
+                    let subCatName = '-';
+                    for (const parent of categories) {
+                      if (Array.isArray(parent.children)) {
+                        const sub = parent.children.find((child: any) => child.id === course.category_id);
+                        if (sub) {
+                          subCatName = sub.title;
+                          break;
+                        }
+                      }
+                      if (parent.id === course.category_id) {
+                        subCatName = parent.title;
+                        break;
+                      }
+                    }
+                    return subCatName;
+                  })()
+                }</p>
+                {/* <p className="mb-1"><b>Level:</b> {course.level || '-'} </p> */}
+                <p className="mb-1"><b>Price:</b> ${course.price || '-'} </p>
+                <p className="mb-1"><b>Certification:</b> {course.certification ? 'Yes' : 'No'} </p>
+                {/* <p className="mb-1"><b>Duration:</b> {course.certification_duration || '-'} </p> */}
+                {/* <p className="mb-1"><b>Code:</b> {course.code || '-'} </p> */}
+                {/* <p className="mb-1"><b>Provider:</b> {course.lms_provider || '-'} </p> */}
                 <p className="mb-1"><b>Description:</b> {
                   course.description
                     ? (() => {
