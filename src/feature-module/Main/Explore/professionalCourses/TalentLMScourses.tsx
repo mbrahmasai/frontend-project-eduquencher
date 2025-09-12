@@ -13,12 +13,25 @@ const TalentlmsCourses: React.FC = () => {
   const [courses, setCourses] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [categories, setCategories] = useState<any[]>([]);
   const location = useLocation();
     const navigate = useNavigate();
   
   const searchParams = new URLSearchParams(location.search);
   const categoryId = searchParams.get('categoryId') || undefined;
   console.log('Category ID:', categoryId);
+
+  useEffect(() => {
+    const fetchCategories = async () => {
+      try {
+        const res = await apiService.getLandingCategories(idToken || '');
+        setCategories(res.data || []);
+      } catch (error) {
+        console.error('Error fetching categories:', error);
+      }
+    };
+    fetchCategories();
+  }, [idToken]);
 
   useEffect(() => {
     const fetchCourses = async () => {
@@ -90,7 +103,30 @@ const TalentlmsCourses: React.FC = () => {
                 </div>
               </div>
             )}
-      <h2 className="mb-4">Professional Courses</h2>
+      <h2 className="mb-4">Professional Courses
+        {(() => {
+          if (categoryId && categories.length > 0) {
+            let catName = '';
+            for (const parent of categories) {
+              if (Array.isArray(parent.children)) {
+                const sub = parent.children.find((child: any) => child.id === categoryId);
+                if (sub) {
+                  catName = sub.title;
+                  break;
+                }
+              }
+              if (parent.id === categoryId) {
+                catName = parent.title;
+                break;
+              }
+            }
+            if (catName) {
+                return <span className="ms-2 text-primary" style={{ fontSize: '1.2rem', fontWeight: 'normal' }}>({catName})</span>;
+            }
+          }
+          return null;
+        })()}
+      </h2>
       {loading ? (
         <div className="text-center py-5">
           <span className="spinner-border" role="status" aria-hidden="true"></span>
