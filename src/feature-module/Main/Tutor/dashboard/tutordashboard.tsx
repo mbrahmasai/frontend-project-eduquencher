@@ -1,14 +1,15 @@
 import React, { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { all_routes } from '../../../router/all_routes'
 import PaymentHistory from '../../../Payments/Paymenthistory'
 import FeatureTutor from '../../../Main/FeatureTutor'
 import { useAuth } from '../../../../context/AuthContext'
-import { addMonths, format } from 'date-fns'
+import { addMonths, differenceInMinutes, format } from 'date-fns'
 import apiService from '../../../../services/api/api.service'
 
 const TutorDashboard = () => {
-  const { idToken } = useAuth();
+  const { idToken, apiUser, activeRole } = useAuth();
+  const navigate = useNavigate();
   const [upcomingSession, setUpcomingSession] = useState<any>(null);
   const [selectedItems, setSelectedItems] = useState(Array(4).fill(false));
   const handleItemClick = (index: number) => {
@@ -52,6 +53,20 @@ const TutorDashboard = () => {
 
     fetchUpcomingSession();
   }, [idToken]);
+
+  const handleJoin = (session: any) => {
+    if (!session?.session_details?.zoom_join_url) return;
+
+    const params = new URLSearchParams({
+      sessionName: session.session_details?.zoom_meeting_id || "",
+      userName: apiUser?.data.display_name || "",
+      isHost: (activeRole === "Tutor" || activeRole === "instructor") ? "1" : "0",
+      bookingId: session.id,
+      tutorId: session.tutor_id || "",
+    });
+
+    navigate(`/session?${params.toString()}`);
+  };
 
   return (
     <>
@@ -168,14 +183,17 @@ const TutorDashboard = () => {
                             {upcomingSession.session_details?.subject || "No subject"}
                           </p>
                           <p className="mb-2 text-white">
-                            {upcomingSession.session_format || ""}
+                            {upcomingSession.session_format === "group" ? "Group Session" : "1:1 Session"}
                           </p>
-                          <Link
-                            to={all_routes.getmytutorsessions}
-                            className="btn btn-primary btn-sm rounded-pill mt-auto"
-                          >
-                            Join
-                          </Link>
+                          {upcomingSession.session_details?.zoom_join_url && (
+                            <button
+                              onClick={() => handleJoin(upcomingSession)}
+                              className="btn btn-primary btn-sm rounded-pill mt-auto"
+                              disabled={differenceInMinutes(new Date(upcomingSession.startDate), new Date()) > 5}
+                            >
+                              Join Session
+                            </button>
+                          )}
                         </>
                       ) : (
                         <p className="text-white">No upcoming sessions</p>
