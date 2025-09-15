@@ -255,6 +255,7 @@ const Message = () => {
         const learner_id = apiUser?.data.id || '';
         const tutor_id = chat.tutor.user_id || chat.id;
         const startResponse = await apiService.createOrFindChat(learner_id, tutor_id, idToken||'');
+        console.log('Create or find chat response:', startResponse);
         chatId = startResponse.data?.id;
       }
       if (chatId) {

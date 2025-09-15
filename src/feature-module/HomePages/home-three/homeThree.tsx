@@ -36,7 +36,7 @@ const HomeThree = () => {
       {/* <Masterskill /> */}
       {/* <Trendingcourse /> */}
       {/* <TalentlmstrendingCoursesComponent categoriesname="Human Resource" /> */}
-      <TalentlmstrendingCoursesComponent categoriesname="Leadership" />
+      <TalentlmstrendingCoursesComponent categoriesname="Premium Courses" />
       <TutorQuestionnaireProfiles title="Featured Tutors" />
       {/* <Browsetutor title="Featured Tutors" /> */}
 
