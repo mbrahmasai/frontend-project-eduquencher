@@ -231,6 +231,7 @@ const Feature = () => {
   };
 
   useEffect(() => {
+    if (justRegistered) return; 
     if (activeRole) {
       // Map role to dashboard route
       let dashboardRoute = '/pages/about-us';

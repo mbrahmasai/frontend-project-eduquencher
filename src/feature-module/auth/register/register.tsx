@@ -67,7 +67,7 @@ const Register: React.FC = () => {
       setJustRegistered(true); // Set flag BEFORE navigation or any state change
       await sendVerificationEmail();
       setVerificationSent("Verification email sent! Please check your inbox.");
-      navigate('/pages/about-us');
+      navigate(all_routes.successpage);
     } catch (err: any) {
       // Firebase and many backends return a specific error code for existing email
       if (err?.code === 'auth/email-already-in-use' || /email.*exist/i.test(err?.message)) {
