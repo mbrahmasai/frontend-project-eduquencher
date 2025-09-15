@@ -134,7 +134,7 @@ const TalentlmstrendingCoursesComponent: React.FC<TalentlmstrendingCoursesProps>
         >
           {courses.map((course, idx) => (
             <div key={idx}>
-            <div className="card h-100 shadow-sm">
+            <div className="card h-100 shadow-sm" style={{ minHeight: '540px', maxHeight: '540px', display: 'flex', flexDirection: 'column' }}>
               <img
                 src={course.big_avatar}
                 alt={course.title}
