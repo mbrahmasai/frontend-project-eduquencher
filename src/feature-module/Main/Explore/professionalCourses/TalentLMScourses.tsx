@@ -148,7 +148,7 @@ const TalentlmsCourses: React.FC = () => {
                 <div className="card-body d-flex flex-column">
                   <h5 className="mb-2">{course.title || 'Untitled'}</h5>
                   {/* <p className="mb-1"><b>Category:</b> {course.category || '-'}</p> */}
-                  <p className="mb-1"><b>Price:</b> {course.price || '-'}</p>
+                  <p className="mb-1"><b>Price:</b> ${course.price || '-'}</p>
                 <p className="mb-1"><b>Certification:</b> {course.certification ? 'Yes' : 'No'}</p>
 
                   <p className="mb-1"><b>Description:</b> {
