@@ -14,7 +14,7 @@ type TalentlmstrendingCoursesProps = {
 const TalentlmstrendingCoursesComponent: React.FC<TalentlmstrendingCoursesProps> = ({ categoriesname }) => {
   const [showAccessModal, setShowAccessModal] = useState(false);
   const [selectedCourse, setSelectedCourse] = useState<any | null>(null);
-  const [categories , setcategories] = useState<any[]>([]);
+  const [categories, setcategories] = useState<any[]>([]);
   const { user, idToken, apiUser } = useAuth();
   const [courses, setCourses] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -56,6 +56,7 @@ const TalentlmstrendingCoursesComponent: React.FC<TalentlmstrendingCoursesProps>
             allCourses = allCourses.concat(res.data);
           }
         }
+        console.log('new fetch courses:', allCourses);
         setCourses(allCourses);
       } catch (err) {
         setError('Failed to load courses');
@@ -72,11 +73,11 @@ const TalentlmstrendingCoursesComponent: React.FC<TalentlmstrendingCoursesProps>
   const handleclick = () => {
     if ((apiUser) && selectedCourse) {
       // Check for active professional subscription
-        const hasProfessional = Array.isArray(apiUser?.data.subscription_plans)
-          ? apiUser.data.subscription_plans.some(
-              (plan: { name: string; is_active: boolean }) => plan.name === "Professional" && plan.is_active === true
-            )
-          : false;
+      const hasProfessional = Array.isArray(apiUser?.data.subscription_plans)
+        ? apiUser.data.subscription_plans.some(
+          (plan: { name: string; is_active: boolean }) => plan.name === "Professional" && plan.is_active === true
+        )
+        : false;
       console.log('has professional:', hasProfessional);
       if (hasProfessional) {
         window.open(`https://eduquencher.talentlms.com/index`, '_blank');
@@ -87,7 +88,7 @@ const TalentlmstrendingCoursesComponent: React.FC<TalentlmstrendingCoursesProps>
     } else {
       setSelectedCourse(null);
       setShowAccessModal(true);
-        // navigate(all_routes.login);
+      // navigate(all_routes.login);
     }
   };
 
@@ -134,52 +135,54 @@ const TalentlmstrendingCoursesComponent: React.FC<TalentlmstrendingCoursesProps>
         >
           {courses.map((course, idx) => (
             <div key={idx}>
-            <div className="card h-100 shadow-sm" style={{ minHeight: '540px', maxHeight: '540px', display: 'flex', flexDirection: 'column' }}>
-              <img
-                src={course.big_avatar}
-                alt={course.title}
-                className="card-img-top"
-                style={{ objectFit: 'cover' }}
-              />
-              <div className="card-body d-flex flex-column">
-                <h5 className="mb-2">{course.title || 'Untitled'}</h5>
-                <p className="mb-1"><b>Category:</b> {
-                  (() => {
-                    // Find subcategory name by course.category_id
-                    let subCatName = '-';
-                    for (const parent of categories) {
-                      if (Array.isArray(parent.children)) {
-                        const sub = parent.children.find((child: any) => child.id === course.category_id);
-                        if (sub) {
-                          subCatName = sub.title;
+              <div className="card h-100 shadow-sm" style={{ minHeight: '540px', maxHeight: '540px', display: 'flex', flexDirection: 'column' }}>
+                <img
+                  src={course.big_avatar && course.big_avatar.includes('unknown_small.png')
+                    ? 'https://d3j0t7vrtr92dk.cloudfront.net/eduquencher/1755116203_fulllogo_transparent.png'
+                    : course.big_avatar}
+                  alt={course.title}
+                  className="card-img-top"
+                  style={{ objectFit: 'cover' }}
+                />
+                <div className="card-body d-flex flex-column">
+                  <h5 className="mb-2">{course.title || 'Untitled'}</h5>
+                  <p className="mb-1"><b>Category:</b> {
+                    (() => {
+                      // Find subcategory name by course.category_id
+                      let subCatName = '-';
+                      for (const parent of categories) {
+                        if (Array.isArray(parent.children)) {
+                          const sub = parent.children.find((child: any) => child.id === course.category_id);
+                          if (sub) {
+                            subCatName = sub.title;
+                            break;
+                          }
+                        }
+                        if (parent.id === course.category_id) {
+                          subCatName = parent.title;
                           break;
                         }
                       }
-                      if (parent.id === course.category_id) {
-                        subCatName = parent.title;
-                        break;
-                      }
-                    }
-                    return subCatName;
-                  })()
-                }</p>
-                {/* <p className="mb-1"><b>Level:</b> {course.level || '-'} </p> */}
-                <p className="mb-1"><b>Price:</b> ${course.price || '-'} </p>
-                <p className="mb-1"><b>Certification:</b> {course.certification ? 'Yes' : 'No'} </p>
-                {/* <p className="mb-1"><b>Duration:</b> {course.certification_duration || '-'} </p> */}
-                {/* <p className="mb-1"><b>Code:</b> {course.code || '-'} </p> */}
-                {/* <p className="mb-1"><b>Provider:</b> {course.lms_provider || '-'} </p> */}
-                <p className="mb-1"><b>Description:</b> {
-                  course.description
-                    ? (() => {
+                      return subCatName;
+                    })()
+                  }</p>
+                  {/* <p className="mb-1"><b>Level:</b> {course.level || '-'} </p> */}
+                  <p className="mb-1"><b>Price:</b> ${course.price || '-'} </p>
+                  <p className="mb-1"><b>Certification:</b> {course.certification ? 'Yes' : 'No'} </p>
+                  {/* <p className="mb-1"><b>Duration:</b> {course.certification_duration || '-'} </p> */}
+                  {/* <p className="mb-1"><b>Code:</b> {course.code || '-'} </p> */}
+                  {/* <p className="mb-1"><b>Provider:</b> {course.lms_provider || '-'} </p> */}
+                  <p className="mb-1"><b>Description:</b> {
+                    course.description
+                      ? (() => {
                         const text = course.description.replace(/<[^>]+>/g, '').replace(/\r?\n/g, ' ');
-                        return text.length > 80 ? text.slice(0, 80) + '...' : text || '-';
+                        return text.length > 70 ? text.slice(0, 70) + '...' : text || '-';
                       })()
-                    : '-'
-                }</p>
-                <button className="btn btn-secondary mt-auto" onClick={() => setSelectedCourse(course)}>View Details</button>
+                      : '-'
+                  }</p>
+                  <button className="btn btn-secondary mt-auto" onClick={() => setSelectedCourse(course)}>View Details</button>
+                </div>
               </div>
-            </div>
             </div>
           ))}
         </Slider>
@@ -187,36 +190,38 @@ const TalentlmstrendingCoursesComponent: React.FC<TalentlmstrendingCoursesProps>
         <div className="alert alert-info">No courses found.</div>
       )}
       {/* Modal for full details */}
-        {selectedCourse && (
-          <div className="modal fade show" style={{ display: 'block', background: 'rgba(0,0,0,0.3)' }} tabIndex={-1}>
-            <div className="modal-dialog modal-lg modal-dialog-centered">
-              <div className="modal-content">
-                <div className="modal-header flex-column align-items-start">
-                  {selectedCourse.thumbnail_url || selectedCourse.big_avatar ? (
-                    <img
-                      src={selectedCourse.big_avatar}
-                      alt={selectedCourse.title}
-                      style={{ width: '100%',  objectFit: 'cover', borderRadius: 8, marginBottom: 12 }}
-                    />
-                  ) : null}
-                  <h5 className="modal-title">{selectedCourse.title || 'Course Details'}</h5>
-                  <button type="button" className="btn-close position-absolute end-0 top-0 m-3" onClick={() => setSelectedCourse(null)}></button>
-                </div>
-                <div className="modal-body">
-                  {/* <p><b>Category:</b> {selectedCourse.category || '-'}</p> */}
-                  {/* <p><b>Level:</b> {selectedCourse.level || '-'}</p> */}
-                  <p><b>Price:</b> {selectedCourse.price || '-'}</p>
+      {selectedCourse && (
+        <div className="modal fade show" style={{ display: 'block', background: 'rgba(0,0,0,0.3)' }} tabIndex={-1}>
+          <div className="modal-dialog modal-lg modal-dialog-centered">
+            <div className="modal-content">
+              <div className="modal-header flex-column align-items-start">
+                {selectedCourse.thumbnail_url || selectedCourse.big_avatar ? (
+                  <img
+                    src={selectedCourse.big_avatar && selectedCourse.big_avatar.includes('unknown_small.png')
+                      ? '/assets/img/1755116203_fulllogo_transparent.png'
+                      : selectedCourse.big_avatar}
+                    alt={selectedCourse.title}
+                    style={{ width: '100%', objectFit: 'cover', borderRadius: 8, marginBottom: 12 }}
+                  />
+                ) : null}
+                <h5 className="modal-title">{selectedCourse.title || 'Course Details'}</h5>
+                <button type="button" className="btn-close position-absolute end-0 top-0 m-3" onClick={() => setSelectedCourse(null)}></button>
+              </div>
+              <div className="modal-body">
+                {/* <p><b>Category:</b> {selectedCourse.category || '-'}</p> */}
+                {/* <p><b>Level:</b> {selectedCourse.level || '-'}</p> */}
+                <p><b>Price:</b> {selectedCourse.price || '-'}</p>
 
-                  <div><b>Description:</b> {selectedCourse.description ? <span dangerouslySetInnerHTML={{ __html: selectedCourse.description }} /> : '-'}</div>
-                  {/* Add more fields as needed */}
-                </div>
+                <div><b>Description:</b> {selectedCourse.description ? <span dangerouslySetInnerHTML={{ __html: selectedCourse.description }} /> : '-'}</div>
+                {/* Add more fields as needed */}
+              </div>
               <div className="modal-footer">
-                  <button type="button" className="btn bg-secondary text-white" onClick={() => handleclick()}>Go to course</button>
-                </div>
+                <button type="button" className="btn bg-secondary text-white" onClick={() => handleclick()}>Go to course</button>
               </div>
             </div>
           </div>
-        )}
+        </div>
+      )}
     </div>
   );
 };
