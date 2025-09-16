@@ -209,8 +209,11 @@ class ApiService {
     
     // Only set Content-Type to application/json if not sending FormData
     const isFormData = options.body instanceof FormData;
-    if (!isFormData) {
+    if (!isFormData && options.body !== undefined) {
       defaultHeaders['Content-Type'] = 'application/json';
+    } else {
+      // Remove Content-Type if no body or FormData
+      delete defaultHeaders['Content-Type'];
     }
 
     // Log request info
