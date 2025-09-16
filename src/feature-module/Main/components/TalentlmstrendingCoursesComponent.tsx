@@ -134,8 +134,8 @@ const TalentlmstrendingCoursesComponent: React.FC<TalentlmstrendingCoursesProps>
           className='custom-slider-arrows'
         >
           {courses.map((course, idx) => (
-            <div key={idx}>
-              <div className="card h-100 shadow-sm" style={{ minHeight: '540px', maxHeight: '540px', display: 'flex', flexDirection: 'column' }}>
+            <div key={idx} style={{ display: 'flex', alignItems: 'stretch', height: '100%' }}>
+              <div className="card shadow-sm d-flex flex-column" style={{ height: '75vh', minHeight: '320px', width: '100%', overflow: 'hidden' }}>
                 <img
                   src={course.big_avatar && course.big_avatar.includes('unknown_small.png')
                     ? 'https://d3j0t7vrtr92dk.cloudfront.net/eduquencher/1755116203_fulllogo_transparent.png'
@@ -144,7 +144,7 @@ const TalentlmstrendingCoursesComponent: React.FC<TalentlmstrendingCoursesProps>
                   className="card-img-top"
                   style={{ objectFit: 'cover' }}
                 />
-                <div className="card-body d-flex flex-column">
+                <div className="card-body d-flex flex-column justify-content-between" style={{ flex: 1, height: '100%' }}>
                   <h5 className="mb-2">{course.title || 'Untitled'}</h5>
                   <p className="mb-1"><b>Category:</b> {
                     (() => {
