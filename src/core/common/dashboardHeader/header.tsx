@@ -85,6 +85,11 @@ const DashboardHeader = () => {
 
   const handleLogout = async () => {
     await logout();
+        // Remove specific localStorage items
+  localStorage.removeItem('activeRole');
+  localStorage.removeItem('betaNoticeHidden');
+  localStorage.removeItem('questionnaireCompleted_learner');
+  localStorage.removeItem('questionnaireCompleted_tutor');
     navigate(all_routes.homethree);
     console.log("User logged out");
   };  
