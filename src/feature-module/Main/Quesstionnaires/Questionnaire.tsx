@@ -315,15 +315,16 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onCompl
     setCurrentStep(currentStep - 1);
   };
 
-  // const allowedTypes = [
-  //   'image/png',
-  //   'image/jpeg',
-  //   'application/pdf',
-  //   'application/msword',
-  //   'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-  //   'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-  //   'application/doc'
-  // ];
+  const allowedTypes = [
+  'image/png',
+  'image/jpeg',
+  'application/pdf',
+  'application/msword',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document', // .docx
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  'application/doc',
+  'application/docx'
+  ];
 
   const [modalOpen, setModalOpen] = React.useState(false);
   const [modalMessage, setModalMessage] = React.useState('');
@@ -336,12 +337,12 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onCompl
     questionId: string | number,
     file: File
   ) => {
-    // if (!allowedTypes.includes(file.type)) {
-    //   setModalMessage('This file type is not allowed. Please upload a PNG, JPG, DOC or PDF.');
-    //   setModalType('error');
-    //   setModalOpen(true);
-    //   return;
-    // }
+    if (!allowedTypes.includes(file.type)) {
+      setModalMessage('This file type is not allowed. Please upload a PNG, JPG, DOC or PDF.');
+      setModalType('error');
+      setModalOpen(true);
+      return;
+    }
     setUploadingFileIdx(`${sectionIdx}-${questionId}`);
     try {
       const formData = new FormData();
