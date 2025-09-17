@@ -111,6 +111,9 @@ const shouldTriggerMaintenance = (error: any): boolean => {
 class ApiService {
 
 
+
+
+
   // =============================
   // Tutor Job Postings APIs
   // =============================
@@ -1453,6 +1456,17 @@ async processUpload(formData: FormData, token: string) {
       body: JSON.stringify(body),
     }, token);
   }
+
+    async uploadFilesWithType(formData: FormData, uploadType: string, token: string) {
+    const endpoint = API_ENDPOINTS.s3.fileupload(uploadType);
+    return this.request(endpoint, {
+      method: 'POST',
+      body: formData,
+    }, token);
+  }
+
+
+
 
   async deleteFile(fileKey: string, token: string) {
     const endpoint = API_ENDPOINTS.s3.deleteFile.replace(':fileKey', fileKey);

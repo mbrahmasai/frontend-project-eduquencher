@@ -346,19 +346,20 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onCompl
     try {
       const formData = new FormData();
       formData.append('file', file);
-      formData.append('uploadType', 'questionnaire-file');
-      formData.append('isPublic', 'true');
-      formData.append('generateThumbnail', 'false');
-      formData.append('metadata', JSON.stringify({ description: 'Questionnaire file upload' }));
-      const uploadRes = await apiService.processUpload(formData, idToken || "");
+      // Only file is sent in formData; uploadType is passed as argument
+      const uploadRes = await apiService.uploadFilesWithType(formData, 'admin-documents', idToken || "");
       handleInputChange(sectionIdx, questionId, uploadRes.fileUrl || uploadRes.fileKey);
       setUploadedFiles(prev => ({
         ...prev,
         [`${sectionIdx}-${questionId}`]: {
           url: uploadRes.fileUrl || uploadRes.fileKey,
-          name: file.name,
+          name: uploadRes.fileName || file.name,
           type: file.type,
-          size: file.size
+          size: uploadRes.size || file.size,
+          fileKey: uploadRes.fileKey,
+          fileId: uploadRes.fileId,
+          uploadType: uploadRes.uploadType,
+          message: uploadRes.message
         }
       }));
     } catch (err) {
