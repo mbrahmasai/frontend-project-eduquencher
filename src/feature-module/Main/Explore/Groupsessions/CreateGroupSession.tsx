@@ -55,7 +55,7 @@ export default function CreateGroupSession() {
     tutor_profile_id: '',
     meeting_platform: 'zoom',
     meeting_url: '',
-    meeting_id: '',
+    meeting_id: generateMeetingId(),
     meeting_password: ''
   });
   const [profiles, setProfiles] = useState<TutorProfile[]>([]);
@@ -64,6 +64,10 @@ export default function CreateGroupSession() {
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
   const { idToken } = useAuth();
   const navigate = useNavigate();
+
+  function generateMeetingId() {
+    return Math.random().toString().slice(2, 12);
+  }
 
   useEffect(() => {
     async function fetchProfiles() {
@@ -287,6 +291,23 @@ export default function CreateGroupSession() {
                     )}
                   </div>
 
+                  {/* Description */}
+                  <div className="col-12">
+                    <label className="fw-semibold mb-2 d-flex align-items-center"><FaClipboardList className="me-2 text-primary" />Description <span style={{ color: 'red' }}>*</span></label>
+                    <textarea
+                      name="description"
+                      value={form.description}
+                      placeholder="Enter session description"
+                      onChange={handleChange}
+                      className="form-control "
+                    />
+                    {errors.description && (
+                      <div className="rounded px-2 py-1 mt-1 bg-warning text-dark align-items-center" style={{ fontSize: 12, gap: 8 }}>
+                        <span><strong>Error:</strong> {errors.description}</span>
+                      </div>
+                    )}
+                  </div>
+
                   {/* Topic */}
                   <div className="col-md-6">
                     <label className="fw-semibold mb-2 d-flex align-items-center"><FaLayerGroup className="me-2 text-primary" />Topic <span style={{ color: 'red' }}>*</span></label>
@@ -474,7 +495,7 @@ export default function CreateGroupSession() {
                   </div>
 
                   {/* Meeting ID */}
-                  <div className="col-md-6">
+                  {/* <div className="col-md-6">
                     <label className="fw-semibold mb-2 d-flex align-items-center"><FaIdBadge className="me-2 text-primary" />Meeting ID <span style={{ color: 'red' }}>*</span></label>
                     <input
                       type="text"
@@ -489,10 +510,10 @@ export default function CreateGroupSession() {
                         <span><strong>Error:</strong> {errors.meeting_id}</span>
                       </div>
                     )}
-                  </div>
+                  </div> */}
 
                   {/* Meeting Password */}
-                  <div className="col-md-6">
+                  {/* <div className="col-md-6">
                     <label className="fw-semibold mb-2 d-flex align-items-center"><FaLock className="me-2 text-primary" />Meeting Password <span style={{ color: 'red' }}>*</span></label>
                     <input
                       type="text"
@@ -507,7 +528,7 @@ export default function CreateGroupSession() {
                         <span><strong>Error:</strong> {errors.meeting_password}</span>
                       </div>
                     )}
-                  </div>
+                  </div> */}
 
                   {/* Is Public */}
                   <div className="col-12 d-flex align-items-center">
