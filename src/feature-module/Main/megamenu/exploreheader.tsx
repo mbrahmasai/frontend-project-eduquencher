@@ -85,6 +85,7 @@ function Exploreheader() {
     const r1 = panel1Ref.current.getBoundingClientRect();
     setPanel2Left(Math.round(r1.right));
   }, [showStaticAcademic, showCategories, panelHeightPx]);
+  
 
   useEffect(() => {
     if (!panel2Ref.current) return;
@@ -120,20 +121,35 @@ function Exploreheader() {
     borderRadius: 8,
     boxShadow: '0 8px 24px rgba(0,0,0,0.08)',
     overflowY: 'auto',
-    zIndex: 1000,
+    zIndex: 1200,
     ...extra,
   });
 
   return (
     <div
-      style={{ position: 'relative', display: 'inline-block' }}
+      style={{
+        position: 'relative',
+        display: 'inline-block',
+        width: '100%',
+        background: '#fff', // Always solid background, not transparent  ,before scroll also make solid backgroud
+        boxShadow: '0 2px 12px rgba(0,0,0,0.08)', // Subtle shadow
+        zIndex: 1100, // Above modals
+        borderBottom: '1px solid #e0e0e0',
+        transition: 'background 0.2s, box-shadow 0.2s'
+      }}
       onMouseLeave={() => closeAll()} 
       onMouseEnter={clearDropdownTimer}
     >
       <button
         ref={buttonRef}
         onMouseEnter={() => { clearDropdownTimer(); setShowDropdown(true); }}
-        style={{ padding: '8px 16px', borderRadius: 6, background: '#fff', border: '1px solid #ddd', cursor: 'pointer' }}
+        style={{
+          padding: '8px 16px',
+          borderRadius: 6,
+          background: '#fff', // Always solid background for button
+          border: '1px solid #ddd',
+          cursor: 'pointer'
+        }}
       >
         Explore <span style={{ marginLeft: 6 }}>▼</span>
       </button>

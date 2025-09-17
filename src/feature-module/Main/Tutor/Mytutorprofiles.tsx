@@ -22,6 +22,9 @@ interface TutorProfile {
   created_at: string;
   updated_at: string;
   image?: string; // Added image property
+  teachingPhilosophy?: string;
+  languages?: string[];
+
   // Add other fields as needed
 }
 
@@ -59,7 +62,17 @@ const MyTutorProfiles: React.FC = () => {
     setEditModalVisible(true);
   };
 
-  const handleEditChange = (field: keyof TutorProfile, value: string) => {
+  const handleEditChange = (field: keyof TutorProfile, value: any) => {
+    // Handle fields that should be arrays (comma separated input)
+    if (field === 'specialization' || field === 'education' || field === 'certifications' || field === 'languages') {
+      if (typeof value === 'string') {
+        setEditForm(prev => ({
+          ...prev,
+          [field]: value.split(',').map((s: string) => s.trim()).filter(Boolean),
+        }));
+        return;
+      }
+    }
     setEditForm(prev => ({ ...prev, [field]: value }));
   };
 
@@ -207,26 +220,93 @@ const MyTutorProfiles: React.FC = () => {
               onCancel={() => setEditModalVisible(false)}
               okText="Update"
               className="template-modal"
+              style={{ zIndex : 1000}}
             >
+              {/* Title */}
+              <label htmlFor="edit-title" style={{ fontWeight: 500 , marginBottom: 4}}>Title</label>
               <Input
                 value={editForm.title}
                 onChange={e => handleEditChange('title', e.target.value)}
                 placeholder="Title"
-                style={{ marginBottom: 8 }}
+                style={{ marginBottom: 10 }}
                 className="template-input"
               />
+              {/* Bio */}
+              <label htmlFor="edit-bio" style={{ fontWeight: 500 , marginBottom: 4 }}>Bio</label>
               <Input
                 value={editForm.bio}
                 onChange={e => handleEditChange('bio', e.target.value)}
                 placeholder="Bio"
-                style={{ marginBottom: 8 }}
+                style={{ marginBottom: 10 }}
                 className="template-input"
               />
+              {/* Hourly Rate */}
+              <label htmlFor="edit-hourly-rate" style={{ fontWeight: 500 , marginBottom: 4 }}>Hourly Rate</label>
               <Input
                 value={editForm.hourly_rate}
                 onChange={e => handleEditChange('hourly_rate', e.target.value)}
                 placeholder="Hourly Rate"
-                style={{ marginBottom: 8 }}
+                style={{ marginBottom: 10 }}
+                className="template-input"
+              />
+              {/* Specialization */}
+              <label htmlFor="edit-specialization" style={{ fontWeight: 500 , marginBottom: 4 }}>Specialization</label>
+              <Input
+                id="edit-specialization"
+                value={editForm.specialization?.join(', ') || ''}
+                onChange={e => handleEditChange('specialization', e.target.value)}
+                placeholder="Specialization (comma separated)"
+                style={{ marginBottom: 10 }}
+                className="template-input"
+              />
+              {/* Years of Experience */}
+              <label htmlFor="edit-experience-years" style={{ fontWeight: 500 , marginBottom: 4 }}>Years of Experience</label>
+              <Input
+                id="edit-experience-years"
+                type="number"
+                value={editForm.experience_years}
+                onChange={e => handleEditChange('experience_years', Number(e.target.value))}
+                style={{ marginBottom: 10 }}
+                className="template-input"
+              />
+              {/* Education */}
+              <label htmlFor="edit-education" style={{ fontWeight: 500 , marginBottom: 4 }}>Education</label>
+              <Input
+                id="edit-education"
+                value={editForm.education?.join(', ') || ''}
+                onChange={e => handleEditChange('education', e.target.value)}
+                placeholder="Education (comma separated)"
+                style={{ marginBottom: 10 }}
+                className="template-input"
+              />
+              {/* Certifications */}
+              <label htmlFor="edit-certifications" style={{ fontWeight: 500 , marginBottom: 4 }}>Certifications</label>
+              <Input
+                id="edit-certifications"
+                value={editForm.certifications?.join(', ') || ''}
+                onChange={e => handleEditChange('certifications', e.target.value)}
+                placeholder="Certifications (comma separated)"
+                style={{ marginBottom: 10 }}
+                className="template-input"
+              />
+              {/* Teaching Philosophy */}
+              <label htmlFor="edit-teachingPhilosophy" style={{ fontWeight: 500 , marginBottom: 4 }}>Teaching Philosophy</label>
+              <Input
+                id="edit-teachingPhilosophy"
+                value={editForm.teachingPhilosophy || ''}
+                onChange={e => handleEditChange('teachingPhilosophy', e.target.value)}
+                placeholder="Teaching Philosophy"
+                style={{ marginBottom: 10 }}
+                className="template-input"
+              />
+              {/* Languages */}
+              <label htmlFor="edit-languages" style={{ fontWeight: 500 , marginBottom: 4 }}>Languages</label>
+              <Input
+                id="edit-languages"
+                value={editForm.languages?.join(', ') || ''}
+                onChange={e => handleEditChange('languages', e.target.value)}
+                placeholder="Languages (comma separated)"
+                style={{ marginBottom: 10 }}
                 className="template-input"
               />
               {/* Add more fields as needed */}
