@@ -84,6 +84,28 @@ const Demo = () => {
             </video>
           </div>
         </div>
+
+         <div style={{ marginBottom: '3.5rem' }}>
+          <h3 style={{ marginBottom: '1rem' }}>Quick Start Guide for Professionals</h3>
+          <div style={VIDEO_CONTAINER_STYLE}>
+            <video
+              controls
+              controlsList="nodownload"
+              style={{
+                width: '100%',
+                height: '100%',
+                borderRadius: 12,
+                background: '#fff',
+                objectFit: 'cover',
+                position: 'absolute',
+                inset: 0
+              }}
+            >
+              <source src="/video/NEW Eduquencher Professional Training 20250917.webm" type="video/webm" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        </div>
       </div>
     </div>
   );
