@@ -209,6 +209,7 @@ export interface ApiEndpoints {
     myFiles: string;
     downloadUrl: string;
     deleteFile: string;
+    fileupload: (uploadType: string) => string;
   };
   referrals: {
     info: string;
@@ -542,12 +543,13 @@ export const API_ENDPOINTS: ApiEndpoints = {
     yoodliConfirmPayment: '/user/professional/professional/yoodli/confirm-payment', // POST
   },
   s3: {
-    generatePresignedUrl: '/api/upload/presigned-url',
-    confirmUpload: '/api/upload/confirm-upload',
-    processUpload: '/api/upload/process-upload',
-    myFiles: '/api/upload/my-files',
-    downloadUrl: '/api/upload/download-url',
-    deleteFile: '/api/upload/delete/:fileKey',
+  generatePresignedUrl: '/api/upload/presigned-url',
+  confirmUpload: '/api/upload/confirm-upload',
+  processUpload: '/api/upload/process-upload',
+  myFiles: '/api/upload/my-files',
+  downloadUrl: '/api/upload/download-url',
+  deleteFile: '/api/upload/delete/:fileKey',
+  fileupload: (uploadType: string) => `/api/upload/files-upload?uploadType=${encodeURIComponent(uploadType)}`
   },
 
   referrals: {
