@@ -46,6 +46,7 @@ const Demo = () => {
           <div style={VIDEO_CONTAINER_STYLE}>
             <video
               controls
+              controlsList="nodownload"
               style={{
                 width: '100%',
                 height: '100%',
@@ -67,6 +68,7 @@ const Demo = () => {
           <div style={VIDEO_CONTAINER_STYLE}>
             <video
               controls
+              controlsList="nodownload"
               style={{
                 width: '100%',
                 height: '100%',
