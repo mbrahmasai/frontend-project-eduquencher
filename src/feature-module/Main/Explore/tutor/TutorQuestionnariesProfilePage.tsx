@@ -92,14 +92,14 @@ const TutorQuestionnaireProfilesPages: React.FC<TutorQuestionnaireProfilesProps>
               <div key={profile.user_id} className="col-12 col-sm-6 col-lg-4">
                 <div
                   className="card h-100 shadow-sm"
-                  style={{ minHeight: 370, display: 'flex', flexDirection: 'column', maxHeight: 450, cursor: 'pointer' }}
+                  style={{ height: 'clamp(240px, 38vh, 400px)', display: 'flex', flexDirection: 'column', cursor: 'pointer' }}
                   title="View Details"
                 >
                   <img
                     src={profile.photo_url || '/assets/img/user/user.png'}
                     alt={profile.display_name}
                     className="card-img-top"
-                    style={{ objectFit: 'contain', maxHeight: 180 }}
+                    style={{ objectFit: 'contain', maxHeight: '22vh' }}
                   />
                   <div className="card-body d-flex flex-column" style={{ flex: 1 }}>
                     <h5
@@ -113,7 +113,15 @@ const TutorQuestionnaireProfilesPages: React.FC<TutorQuestionnaireProfilesProps>
                     <p className="mb-1"><b>Graduation:</b> {profile.extracted_info.graduation || '-'}</p>
                     <p className="mb-1"><b>Experience Years:</b> {profile.extracted_info.experience_years || '-'}</p>
                     <p className="mb-1"><b>Reviews:</b> {profile.extracted_info.reviews_experience || '-'}</p>
-                    <p className="mb-1"><b>Subjects to Teach:</b> {profile.extracted_info.subjects_to_teach?.join(', ') || '-'}</p>
+                    {/* <p className="mb-1"><b>Subjects to Teach:</b> {profile.extracted_info.subjects_to_teach?.join(', ') || '-'}</p> */}
+                      <p className="mb-1">
+                          <b>Subjects to Teach:</b>{" "}
+                          {profile.extracted_info.subjects_to_teach?.length
+                            ? profile.extracted_info.subjects_to_teach.join(", ").length > 40
+                              ? profile.extracted_info.subjects_to_teach.join(", ").substring(0, 40) + "... (more)"
+                              : profile.extracted_info.subjects_to_teach.join(", ")
+                            : "-"}
+                        </p>
                   </div>
                 </div>
               </div>

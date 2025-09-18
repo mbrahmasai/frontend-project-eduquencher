@@ -180,11 +180,19 @@ const TalentlmsCourses: React.FC = () => {
             <div className="modal-content">
               <div className="modal-header flex-column align-items-start">
                 {selectedCourse.big_avatar ? (
-                  <img
-                    src={selectedCourse.big_avatar}
-                    alt={selectedCourse.title}
-                    style={{ width: '100%', objectFit: 'cover', borderRadius: 8, marginBottom: 12 }}
-                  />
+                  // <img
+                  //   src={selectedCourse.big_avatar}
+                  //   alt={selectedCourse.title}
+                  //   style={{ width: '100%', objectFit: 'cover', borderRadius: 8, marginBottom: 12 }}
+                  // />
+                   <img
+                  src={selectedCourse.big_avatar && selectedCourse.big_avatar.includes('unknown_small.png')
+                    ? 'https://d3j0t7vrtr92dk.cloudfront.net/eduquencher/1755116203_fulllogo_transparent.png'
+                    : selectedCourse.big_avatar}
+                  alt={selectedCourse.title}
+                  className="card-img-top"
+                  style={{ objectFit: 'contain' }}
+                />
                 ) : null}
                 <h5 className="modal-title">{selectedCourse.title || 'Course Details'}</h5>
                 <button type="button" className="btn-close position-absolute end-0 top-0 m-3" onClick={() => setSelectedCourse(null)}></button>
