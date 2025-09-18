@@ -13,7 +13,13 @@ function Successpage() {
     setLoading(true);
     setJustRegistered(false);
     // Simulate async or wait for navigation if needed
-    navigate('/pages/about-us');
+    if (localStorage.getItem('intentToSubscribe') === 'true') {
+      localStorage.removeItem('intentToSubscribe');
+      navigate(route.pricingPlan);
+      return;
+      }else{
+        navigate('/pages/about-us');
+      }
     setLoading(false);
   };
 
