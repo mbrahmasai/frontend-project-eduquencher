@@ -209,6 +209,7 @@ const Feature = () => {
               '/explore/tutors',
               '/messages',
               '/pages/instructor-details',
+               '/tutor-details', 
 
 
                ...commonRoutes],
