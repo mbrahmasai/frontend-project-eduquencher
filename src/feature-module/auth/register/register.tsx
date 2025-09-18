@@ -87,59 +87,94 @@ const Register: React.FC = () => {
 
 
     const facebookAuthHandler = async () => {
-    try {
-      setIsSubmitting(true);
-      const { token, user } = await loginWithFacebook();
-      const rolesArray = user?.data?.subscription_plans ?? [];
-      const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
-      if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
-        navigate(route.studentDashboard);
-      } else {
-        navigate(route.about_us);
-      }
-    } catch (error: any) {
-      setError(error?.message || "Facebook registration failed.");
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
+  try {
+    setIsSubmitting(true);
+    const { token, user } = await loginWithFacebook();
+    const rolesArray = user?.data?.subscription_plans ?? [];
+    const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
 
-  const googleAuthHandler = async () => {
-    try {
-      setIsSubmitting(true);
-      const { token, user } = await loginWithGoogle();
-      const rolesArray = user?.data?.subscription_plans ?? [];
-      const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
-      if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
-        navigate(route.studentDashboard);
-      } else {
-        navigate(route.about_us);
-      }
-    } catch (error: any) {
-      setError(error?.message || "Google registration failed.");
-    } finally {
-      setIsSubmitting(false);
+    //  Check intentToSubscribe first
+    if (localStorage.getItem('intentToSubscribe') === 'true') {
+      localStorage.removeItem('intentToSubscribe');
+      navigate(route.pricingPlan);
+      return;
     }
-  };
 
-  const microsoftAuthHandler = async () => {
-    try {
-      setIsSubmitting(true);
-      const { token, user } = await loginWithMicrosoft();
-      const rolesArray = user?.data?.subscription_plans ?? [];
-      const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
-      if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
-        navigate(route.studentDashboard);
-      } else {
-        navigate(route.about_us);
-      }
-    } catch (error: any) {
-      setError(error?.message || "Microsoft registration failed.");
-    } finally {
-      setIsSubmitting(false);
+    if (
+      roleNames.includes('learner') ||
+      roleNames.includes('tutor') ||
+      roleNames.includes('professional')
+    ) {
+      navigate(route.studentDashboard);
+    } else {
+      navigate('/pages/about-us');
     }
-  };
+  } catch (error: any) {
+    setError(error?.message || 'Facebook registration failed.');
+  } finally {
+    setIsSubmitting(false);
+  }
+};
 
+const googleAuthHandler = async () => {
+  try {
+    setIsSubmitting(true);
+    const { token, user } = await loginWithGoogle();
+    const rolesArray = user?.data?.subscription_plans ?? [];
+    const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
+
+    //  Check intentToSubscribe first
+    if (localStorage.getItem('intentToSubscribe') === 'true') {
+      localStorage.removeItem('intentToSubscribe');
+      navigate(route.pricingPlan);
+      return;
+    }
+
+    if (
+      roleNames.includes('learner') ||
+      roleNames.includes('tutor') ||
+      roleNames.includes('professional')
+    ) {
+      navigate(route.studentDashboard);
+    } else {
+      navigate('/pages/about-us');
+    }
+  } catch (error: any) {
+    setError(error?.message || 'Google registration failed.');
+  } finally {
+    setIsSubmitting(false);
+  }
+};
+
+const microsoftAuthHandler = async () => {
+  try {
+    setIsSubmitting(true);
+    const { token, user } = await loginWithMicrosoft();
+    const rolesArray = user?.data?.subscription_plans ?? [];
+    const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
+
+    //  Check intentToSubscribe first
+    if (localStorage.getItem('intentToSubscribe') === 'true') {
+      localStorage.removeItem('intentToSubscribe');
+      navigate(route.pricingPlan);
+      return;
+    }
+
+    if (
+      roleNames.includes('learner') ||
+      roleNames.includes('tutor') ||
+      roleNames.includes('professional')
+    ) {
+      navigate(route.studentDashboard);
+    } else {
+      navigate('/pages/about-us');
+    }
+  } catch (error: any) {
+    setError(error?.message || 'Microsoft registration failed.');
+  } finally {
+    setIsSubmitting(false);
+  }
+};
   const handlePasswordChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const newPassword = event.target.value;
     setPassword(newPassword);
