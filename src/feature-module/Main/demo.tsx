@@ -18,12 +18,12 @@ const Demo = () => {
   return (
     <div style={{ padding: '2rem', textAlign: 'center' }}>
       <h1>Demo Page</h1>
-      <p>
+      {/* <p>
         This page will soon feature a step-by-step tutorial and tool walkthrough for {activeRole.toLowerCase()}. Please check back shortly
-      </p>
+      </p> */}
       <div style={{ maxWidth: 700, margin: '2rem auto 0 auto' }} data-aos="fade-up">
        {/* Youtube Video */}
-        <div style={{ ...VIDEO_CONTAINER_STYLE, marginBottom: '2.5rem' }}>
+        {/* <div style={{ ...VIDEO_CONTAINER_STYLE, marginBottom: '2.5rem' }}>
           <iframe
             src="https://www.youtube.com/embed/BYrNFGd01VI?si=NwyT3JF9jiZMF7Yl"
             title="YouTube video player"
@@ -39,7 +39,7 @@ const Demo = () => {
               inset: 0
             }}
           ></iframe>
-        </div>
+        </div> */}
 
         <div style={{ marginBottom: '3.5rem' }}>
           <h3 style={{ marginBottom: '1rem' }}>Quick Start Guide for Academic Learners</h3>
@@ -106,7 +106,7 @@ const Demo = () => {
             </video>
           </div>
         </div>
-      </div>
+      </div>  
     </div>
   );
 };

@@ -154,7 +154,7 @@ const TutorQuestionnaireProfiles: React.FC<TutorQuestionnaireProfilesProps> = ({
                             : "-"}
                         </p>
                         <p className="mb-1"><b>Experience Years:</b> {profile.extracted_info.experience_years || '-'}</p>
-                        <p className="mb-1"><b>Reviews:</b> {profile.extracted_info.reviews_experience || '-'}</p>
+                        <p className="mb-1"><b>Ratings:</b> {profile.extracted_info.reviews_experience || '-'}</p>
                         <p className="mb-1">
                           <b>Subjects to Teach:</b>{" "}
                           {profile.extracted_info.subjects_to_teach?.length
