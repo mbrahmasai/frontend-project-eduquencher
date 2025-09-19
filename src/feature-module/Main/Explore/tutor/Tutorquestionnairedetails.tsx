@@ -248,30 +248,30 @@ const TutorQuestionnaireDetailPage: React.FC = () => {
       .finally(() => setLoading(false));
   }, [id]);
 
-  const fetchTutors = async () => {
-    try {
-      const tutorProfiles: any[] = [];
-      const profileRes = await apiService.getProfiles();
-      console.log('Profile Res:', profileRes);
-      if (profileRes?.data) {
-        if (Array.isArray(profileRes.data)) {
-          tutorProfiles.push(...profileRes.data);
-        } else {
-          tutorProfiles.push(profileRes.data);
-        }
-      }
-      // Filter by id from route params
-      const filteredProfiles = id ? tutorProfiles.filter(t => t.id === id) : tutorProfiles;
-      console.log('Filtered Profiles:', filteredProfiles);
-      setTutorProfiles(filteredProfiles);
-    } catch (err) {
-      console.error('Error fetching tutor profiles:', err);
-    }
-  };
+// Fetch tutor profiles based on user ID
+const fetchTutors = async () => {
+  try {
+    const profileRes = await apiService.getProfileId(id as string);
+    console.log("Profile Res:", profileRes);
+
+    // Normalize response to an array
+    const tutorProfiles = Array.isArray(profileRes?.data)
+      ? profileRes.data
+      : profileRes?.data
+        ? [profileRes.data]
+        : [];
+
+    setTutorProfiles(tutorProfiles);
+  } catch (err) {
+    console.error("Error fetching tutor profiles:", err);
+    setTutorProfiles([]); // Set empty array on error
+  }
+};
+
 
   useEffect(() => {
     fetchTutors();
-  }, []);
+  }, [id]);
 
   if (loading) {
     return (
@@ -366,8 +366,10 @@ const TutorQuestionnaireDetailPage: React.FC = () => {
                         <h5 className="card-title">{profile.display_name || 'Anonymous Tutor'}</h5>
                         <p className="card-text mb-1"><b>Title:</b> {profile.title || '-'}</p>
                         <p className="card-text mb-1"><b>Specialization:</b> {Array.isArray(profile.specialization) ? profile.specialization.join(', ') : '-'}</p>
-                        {/* <p className="card-text mb-1"><b>Education:</b> {Array.isArray(profile.education) ? profile.education.join(', ') : '-'}</p>
-                        <p className="card-text mb-1"><b>Experience:</b> {profile.experience_years || '-'} years</p> */}
+                        {/* <p className="card-text mb-1"><b>Education:</b> {Array.isArray(profile.education) ? profile.education.join(', ') : '-'}</p> */}
+                        <p className="card-text mb-1"><b>Experience:</b> {profile.experience_years || '-'} years</p> 
+                        <p className="card-text mb-3"><b>Hourly Rate:</b> {profile.hourly_rate || '-'} {profile.currency || ''}</p>           
+
                         <div className="mt-auto d-flex align-items-end">
                           <button
                             className="btn btn-primary w-100"
