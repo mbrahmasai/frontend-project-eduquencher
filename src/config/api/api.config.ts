@@ -479,6 +479,7 @@ export const API_ENDPOINTS: ApiEndpoints = {
   },
 
   tutors: {
+    getProfileId: '/user/explore/tutors/profile/:id', // GET
     getProfiles: '/user/explore/tutors/profiles', // GET
     getquestionnaireprofiles: '/user/explore/tutors/questionnaire-profiles', // GET
     getquestionnaireprofilebyid: '/user/explore/tutors/questionnaire-profiles/:id', // GET
