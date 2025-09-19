@@ -842,6 +842,12 @@ class ApiService {
     return this.request(API_ENDPOINTS.landing.getCategories);
   }
 
+  //getProfileId
+  async getProfileId(id: string) {
+    const endpoint = buildEndpoint(API_ENDPOINTS.tutors.getProfileId, { id });
+    return this.request(endpoint);
+  }
+
   async getProfiles() {
     return this.request(API_ENDPOINTS.tutors.getProfiles);
   }
