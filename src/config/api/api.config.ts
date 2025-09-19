@@ -148,6 +148,7 @@ export interface ApiEndpoints {
     getCategories: string;
   };
   tutors: {
+    getProfileId: string;
     getProfiles: string;
     getquestionnaireprofiles: string;
     getquestionnaireprofilebyid: string;
