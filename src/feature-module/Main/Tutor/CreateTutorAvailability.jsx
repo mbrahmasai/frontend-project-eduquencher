@@ -193,7 +193,7 @@ export default function CreateTutorAvailability() {
                   className="btn btn-primary"
                   onClick={() => {
                     setShowSuccessModal(false);
-                    navigate(all_routes.getmytutoravailability); 
+                    navigate(all_routes.getmytutoravailability);
                   }}
                 >
                   Go to Tutor Availabilities

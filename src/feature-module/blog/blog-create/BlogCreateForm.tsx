@@ -96,6 +96,17 @@ const BlogCreateForm = () => {
 
   return (
     <div className="container py-5">
+      <div className="mb-4 d-flex align-items-center">
+        <button
+          type="button"
+          className="btn btn-primary rounded-pill d-flex align-items-center"
+          style={{ minWidth: 100 }}
+          onClick={() => navigate(-1)}
+        >
+          <i className="isax isax-arrow-left-2 me-1" />
+          Back
+        </button>
+      </div>
       <div className="row justify-content-center">
         <div className="col-lg-12">
           <div className="card" style={{ maxWidth: '1100px', margin: '0 auto' }}>

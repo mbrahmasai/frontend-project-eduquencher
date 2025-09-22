@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { apiService } from '../../../services/api/api.service';
 import { useAuth } from '../../../context/AuthContext';
+import { useNavigate } from 'react-router-dom';
 
 const initialState: JobFormState = {
   title: '',
@@ -59,6 +60,7 @@ const JobCreateForm = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+   const navigate = useNavigate();
   
 
   useEffect(() => {
@@ -126,6 +128,17 @@ const JobCreateForm = () => {
   };
 
   return (
+    <div>
+       <div className="col-auto">
+            <button
+              className="btn bg-primary rounded-pill"
+              style={{ minWidth: 100 }}
+              onClick={() => navigate(-1)}
+            >
+              <i className="isax isax-arrow-left-2 me-1" />
+              Back
+            </button>
+          </div>
     <form onSubmit={handleSubmit} className="card p-4" style={{ maxWidth: 600, margin: '2rem auto' }}>
       <h3>Create Job Posting</h3>
       {error && <div className="alert alert-danger">{error}</div>}
@@ -224,6 +237,7 @@ const JobCreateForm = () => {
       </div>
       <button type="submit" className="btn btn-primary" disabled={loading}>{loading ? 'Submitting...' : 'Create Job'}</button>
     </form>
+    </div>
   );
 };
 
