@@ -202,7 +202,7 @@ const BlogCreateForm = () => {
                   </div>
 
                   <div className="col-12 d-grid mt-4">
-                    <button type="submit" className="btn btn-primary btn-lg" disabled={loading}>
+                    <button type="submit" className="btn bg-primary btn-lg" disabled={loading}>
                       {loading ? 'Creating...' : 'Create Blog'}
                     </button>
                   </div>
