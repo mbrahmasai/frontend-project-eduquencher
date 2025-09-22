@@ -98,8 +98,7 @@ const BlogCreateForm = () => {
     <div className="container py-5">
       <div className="mb-4 d-flex align-items-center">
         <button
-          type="button"
-          className="btn btn-primary rounded-pill d-flex align-items-center"
+          className="btn bg-primary rounded-pill"
           style={{ minWidth: 100 }}
           onClick={() => navigate(-1)}
         >
