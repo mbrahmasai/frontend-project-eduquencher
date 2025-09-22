@@ -50,13 +50,7 @@ const Master = () => {
                                         <p>
                                             Whether you're new to online education or looking for something more flexible, EduQuencher delivers value, quality, and convenience.
                                         </p>
-                                        <div className="d-flex gap-3">
-                                            {/* <Link
-                                                to={all_routes.courseList}
-                                                className="btn btn-secondary btn-xl"
-                                            >
-                                                Explore Skill-Based Courses
-                                            </Link> */}
+                                        <div className="d-flex gap-3 my-3">
                                             <Link
                                                 to={all_routes.pricingPlan}
                                                 className="btn btn-secondary btn-xl"
@@ -93,7 +87,7 @@ const Master = () => {
                                             <br />
                                             Start in one place and keep progressing.
                                         </p>
-                                        <div className="d-flex gap-3">
+                                        <div className="d-flex gap-3 my-3">
                                             <Link
                                                 to={{
                                                     pathname: all_routes.pricingPlan,

@@ -61,17 +61,17 @@ const Master = () => {
                     </p>
                   </div>
                   <div className="col-md-6 mt-4 justify-content-center" data-aos="fade-up">
-                        <div style={{position:'relative',width:'100%',paddingBottom:'56.25%',height:0}}>
-                          <iframe
-                            src="https://www.youtube.com/embed/BYrNFGd01VI?si=NwyT3JF9jiZMF7Yl"
-                            title="YouTube video player"
-                            frameBorder="0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            referrerPolicy="strict-origin-when-cross-origin"
-                            allowFullScreen
-                            style={{position:'absolute',top:0,left:0,width:'100%',height:'100%'}}
-                          ></iframe>
-                        </div>
+                    <div style={{ position: 'relative', width: '100%', paddingBottom: '56.25%', height: 0 }}>
+                      <iframe
+                        src="https://www.youtube.com/embed/BYrNFGd01VI?si=NwyT3JF9jiZMF7Yl"
+                        title="YouTube video player"
+                        frameBorder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        allowFullScreen
+                        style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
+                      ></iframe>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -107,7 +107,7 @@ const Master = () => {
                       src="/assets_new/images/aboutus/AboutUsImg1.png"
                       alt="Img"
                       className="img-fluid rounded-4 w-100"
-                      style={{maxHeight: '320px', objectFit: 'cover'}}
+                      style={{ maxHeight: '320px', objectFit: 'cover' }}
                     />
                   </div>
                 </div>
@@ -124,7 +124,7 @@ const Master = () => {
                       src="/assets_new/images/aboutus/AboutUsImg2.png"
                       alt="Img"
                       className="img-fluid rounded-4 w-100"
-                      style={{maxHeight: '320px', objectFit: 'cover'}}
+                      style={{ maxHeight: '320px', objectFit: 'cover' }}
                     />
                     {/* /> */}
                   </div>
@@ -153,7 +153,7 @@ const Master = () => {
                       src="/assets_new/images/aboutus/AboutUsImg3.png"
                       alt="Img"
                       className="img-fluid rounded-4 w-100"
-                      style={{maxHeight: '320px', objectFit: 'cover'}}
+                      style={{ maxHeight: '320px', objectFit: 'cover' }}
                     />
                   </div>
                 </div>
@@ -163,7 +163,7 @@ const Master = () => {
             <div className="skills-item bg-light rounded-4 p-5">
               <div className="skills-wrap">
                 <div className="row align-items-center justify-content-center">
-                  
+
                   {/* Master skills Image */}
                   <div className="col-md-6 d-flex justify-content-start align-items-center" data-aos="fade-up">
 
@@ -171,7 +171,7 @@ const Master = () => {
                       src="/assets_new/images/aboutus/AboutUsImg4.png"
                       alt="Img"
                       className="img-fluid rounded-4 w-100"
-                      style={{maxHeight: '320px', objectFit: 'cover'}}
+                      style={{ maxHeight: '320px', objectFit: 'cover' }}
                     />
                   </div>
                   <div className="col-md-6 d-flex flex-column justify-content-center" data-aos="fade-up">
@@ -291,10 +291,10 @@ const Master = () => {
                             <li>Career building studio (resume writing and interview tips) with personal coach</li>
                           </ul> */}
                           <ul className="mb-0 ps-3" style={{ listStyle: 'disc' }}>
-                                <li><h6>1:1 Coaching:</h6> for resume writing and interview preparation</li>
-                                <li><h6>Tailored Resume Templates:</h6> designed for specific roles and industries</li>
-                                <li><h6>Career Transition Guidance:</h6> with insights into evolving industry trends</li>
-                                <li><h6>End-to-End Support Programs:</h6> including personalized workshops and multi-week coaching to help you confidently navigate your job search</li>
+                            <li><h6>1:1 Coaching:</h6> for resume writing and interview preparation</li>
+                            <li><h6>Tailored Resume Templates:</h6> designed for specific roles and industries</li>
+                            <li><h6>Career Transition Guidance:</h6> with insights into evolving industry trends</li>
+                            <li><h6>End-to-End Support Programs:</h6> including personalized workshops and multi-week coaching to help you confidently navigate your job search</li>
 
                           </ul>
                         </div>
@@ -350,16 +350,16 @@ const Master = () => {
                     </div>
                     {/* End Table Section */}
 
-                    <div className="features-item bg-light rounded-4 p-5 mt-5">
+                    <div className="features-item bg-light rounded-4 p-3 p-md-5 mt-5">
                       <div className="features-wrap">
                         <div className="row">
                           <div className="col-12" data-aos="fade-up">
-                            <h2 className="mb-3">Features That Support You</h2>
-                            <p className="mb-5">
+                            <h2 className="mb-3 text-center text-md-start">Features That Support You</h2>
+                            <p className="mb-4 mb-md-5 text-center text-md-start">
                               EduQuencher is designed to make learning feel personal, productive, and community-driven.
                             </p>
 
-                            <div className="row row-cols-1 row-cols-md-2 row-cols-lg-2 g-4">
+                            <div className="row row-cols-1 row-cols-md-2 row-cols-lg-2 g-3 g-md-4">
                               {[
                                 {
                                   title: "Hybrid Learning Platform",
@@ -383,20 +383,25 @@ const Master = () => {
                                 }
                               ].map((item, index) => (
                                 <div className="col" key={index}>
-                                  <div className="p-4 h-100 bg-white border rounded-4 shadow-sm">
+                                  <div className="p-3 p-md-4 h-100 bg-white border rounded-4 shadow-sm">
                                     <div className="d-flex align-items-start mb-3">
-                                      <i className={`${item.icon} text-secondary fs-24 me-3`} />
+                                      {/* kept icon classes exactly as you had them for desktop; spacing adjusted for mobile with me-3 */}
+                                      <i className={`${item.icon} text-secondary fs-24 me-3`} aria-hidden="true" />
                                       <h5 className="mb-0">{item.title}</h5>
                                     </div>
-                                    <p className="mb-0 text-muted">{item.desc}</p>
+                                    <p className="mb-0 text-muted">
+                                      {item.desc}
+                                    </p>
                                   </div>
                                 </div>
                               ))}
                             </div>
+
                           </div>
                         </div>
                       </div>
                     </div>
+
 
                   </div>
                 </div>

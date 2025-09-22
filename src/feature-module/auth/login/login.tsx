@@ -38,7 +38,6 @@ const Login = () => {
   const [error, setError] = useState("");
 
 
-
   const togglePasswordVisibility = (field: PasswordField) => {
     setPasswordVisibility((prevState) => ({
       ...prevState,
@@ -84,35 +83,35 @@ const Login = () => {
   };
 
   const googleAuthHandler = async () => {
-  // if (!isChecked) return; // Prevent sign-in if not accepted
-  try {
-    setIsSubmitting(true);
-    const { token, user } = await loginWithGoogle() as { token: string, user: GoogleUser };
-    // console.log("Google Sign-In Success", user);
+    // if (!isChecked) return; // Prevent sign-in if not accepted
+    try {
+      setIsSubmitting(true);
+      const { token, user } = await loginWithGoogle() as { token: string, user: GoogleUser };
+      // console.log("Google Sign-In Success", user);
 
-    const rolesArray = user?.data?.subscription_plans ?? [];
-    const roleNames = rolesArray.map((r: any) => (r.name || '').toLowerCase());
-    console.log("User roles:", roleNames);
+      const rolesArray = user?.data?.subscription_plans ?? [];
+      const roleNames = rolesArray.map((r: any) => (r.name || '').toLowerCase());
+      console.log("User roles:", roleNames);
 
-    // Check for subscription intent
-    if (localStorage.getItem('intentToSubscribe') === 'true') {
-      localStorage.removeItem('intentToSubscribe');
-      navigate(route.pricingPlan);
-      return;
+      // Check for subscription intent
+      if (localStorage.getItem('intentToSubscribe') === 'true') {
+        localStorage.removeItem('intentToSubscribe');
+        navigate(route.pricingPlan);
+        return;
+      }
+
+      if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
+        navigate(route.studentDashboard);
+      } else {
+        navigate(route.about_us);
+      }
+    } catch (error: any) {
+      // Alert.name = "Google Sign-In Error";
+      // Alert.message = error.message || "An error occurred during Google sign-in.";
+    } finally {
+      setIsSubmitting(false);
     }
-
-    if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
-      navigate(route.studentDashboard);
-    } else {
-      navigate(route.about_us);
-    }
-  } catch (error: any) {
-    // Alert.name = "Google Sign-In Error";
-    // Alert.message = error.message || "An error occurred during Google sign-in.";
-  } finally {
-    setIsSubmitting(false);
-  }
-};
+  };
 
   const facebookAuthHandler = async () => {
     try {
@@ -172,36 +171,41 @@ const Login = () => {
         <div className="login-content">
           <div className="row">
             {/* Login Banner */}
+            {/* === KEEP ORIGINAL DESKTOP/LAPTOP MARKUP UNCHANGED === */}
             <div className="col-md-6 d-none d-lg-flex">
               <div className="login-carousel">
-                  <div className="login-carousel-section mb-3">
-                    <div className="login-banner position-relative" style={{ width: '50vw', maxWidth: '50vw', height: '100vh', margin: 0, overflow: 'hidden' }}>
-                      <Image
-                        src="assets/img/auth/auth-1.png"
-                        alt="Logo"
-                        className="border-rounded login-banner-image"
-                        style={{ width: '70%', maxWidth: '100vw', objectFit: 'contain', zIndex: 1 }}
-                      />
-                      <div className="login-banner-text position-absolute text-center" style={{ top: '10%', left: 0, width: '100%', height: '100%', zIndex: 2, color: '#fff', padding: '16px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                        <div style={{ maxWidth: '70%', margin: '0 auto' }}>
-                          <h3 className="mb-2 text-light">
-                            Empower your journey - Learn <br /> or Teach with Ease 
-                            {/* Dreams<span className="text-secondary">LMS</span> Courses. */}
-                          </h3>
-                          <p className="text-light">
-                            Platform designed to help organizations, educators, and learners manage, deliver, and track learning and training activities.
-                          </p>
-                        </div>
+                <div className="login-carousel-section mb-3">
+                  <div className="login-banner position-relative" style={{ width: '50vw', maxWidth: '50vw', height: '100vh', margin: 0, overflow: 'hidden' }}>
+                    {/* THIS IS THE ORIGINAL BANNER IMAGE - will be hidden automatically on mobile due to d-none d-lg-flex */}
+                    <Image
+                      src="assets/img/auth/auth-1.png"
+                      alt="Logo"
+                      className="border-rounded login-banner-image"
+                      style={{ width: '70%', maxWidth: '100vw', objectFit: 'contain', zIndex: 1 }}
+                    />
+                    <div className="login-banner-text position-absolute text-center" style={{ top: '10%', left: 0, width: '100%', height: '100%', zIndex: 2, color: '#fff', padding: '16px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                      <div style={{ maxWidth: '70%', margin: '0 auto' }}>
+                        <h3 className="mb-2 text-light">
+                          Empower your journey - Learn <br /> or Teach with Ease
+                          {/* Dreams<span className="text-secondary">LMS</span> Courses. */}
+                        </h3>
+                        <p className="text-light">
+                          Platform designed to help organizations, educators, and learners manage, deliver, and track learning and training activities.
+                        </p>
                       </div>
                     </div>
                   </div>
                 </div>
+              </div>
             </div>
             {/* /Login Banner */}
+
+            {/* Login Column - keep desktop classes but make it responsive on mobile */}
             <div className="col-md-6 login-wrap-bg">
               {/* Login */}
-              <div className="login-wrapper">
-                <div className="loginbox">
+              {/* Added small utility classes to center & padding on mobile only; desktop layout preserved */}
+              <div className="login-wrapper d-flex align-items-center justify-content-center" style={{ minHeight: '100vh' }}>
+                <div className="loginbox w-100" style={{ maxWidth: 520, padding: 20 }}>
                   <div className="w-100">
                     <div className="d-flex align-items-center justify-content-between login-header">
                       <Image
@@ -250,12 +254,12 @@ const Login = () => {
                             required
                           />
                           <span
-                            className={`isax toggle-passwords fs-14 ${
-                              passwordVisibility.password
+                            className={`isax toggle-passwords fs-14 ${passwordVisibility.password
                                 ? "isax-eye"
                                 : "isax-eye-slash"
-                            }`}
+                              }`}
                             onClick={() => togglePasswordVisibility("password")}
+                            style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }}
                           ></span>
                         </div>
                       </div>
@@ -298,12 +302,12 @@ const Login = () => {
                     <div className="d-flex align-items-center justify-content-center or fs-14 mb-3">
                       Or
                     </div>
-                    <div className="d-flex align-items-center justify-content-center mb-3">
+                    <div className="d-flex align-items-center justify-content-center mb-3 flex-wrap">
                       <button
                         type="button"
                         className="btn btn-light me-2 d-flex align-items-center justify-content-center"
                         onClick={googleAuthHandler}
-                        // disabled={isSubmitting}
+                      // disabled={isSubmitting}
                       >
                         <ImageWithBasePath
                           src="assets/img/icons/google.svg"
@@ -316,7 +320,7 @@ const Login = () => {
                         type="button"
                         className="btn btn-light me-2 d-flex align-items-center justify-content-center"
                         onClick={microsoftAuthHandler}
-                        // disabled={isSubmitting}
+                      // disabled={isSubmitting}
                       >
                         <Image
                           src="assets/img/icons/microsoft.svg"
@@ -354,7 +358,7 @@ const Login = () => {
             </div>
           </div>
         </div>
-      </div>
+      </div> 
       {/* /Main Wrapper */}
     </>
   );
