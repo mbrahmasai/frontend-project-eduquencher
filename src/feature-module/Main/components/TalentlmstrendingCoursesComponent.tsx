@@ -6,6 +6,7 @@ import { apiService } from '../../../services/api/api.service';
 import { useAuth } from '../../../context/AuthContext';
 import { useNavigate } from 'react-router';
 import { all_routes } from '../../router/all_routes';
+import TalentlmsViewDetailComponent from './TalentlmsViewDetailComponent';
 
 type TalentlmstrendingCoursesProps = {
   categoriesname: string;
@@ -189,38 +190,12 @@ const TalentlmstrendingCoursesComponent: React.FC<TalentlmstrendingCoursesProps>
       ) : (
         <div className="alert alert-info">No courses found.</div>
       )}
-      {/* Modal for full details */}
       {selectedCourse && (
-        <div className="modal fade show" style={{ display: 'block', background: 'rgba(0,0,0,0.3)' }} tabIndex={-1}>
-          <div className="modal-dialog modal-lg modal-dialog-centered">
-            <div className="modal-content">
-              <div className="modal-header flex-column align-items-start">
-                {selectedCourse.thumbnail_url || selectedCourse.big_avatar ? (
-                  <img
-                    src={selectedCourse.big_avatar && selectedCourse.big_avatar.includes('unknown_small.png')
-                      ? '/assets/img/1755116203_fulllogo_transparent.png'
-                      : selectedCourse.big_avatar}
-                    alt={selectedCourse.title}
-                    style={{ width: '100%', objectFit: 'cover', borderRadius: 8, marginBottom: 12 }}
-                  />
-                ) : null}
-                <h5 className="modal-title">{selectedCourse.title || 'Course Details'}</h5>
-                <button type="button" className="btn-close position-absolute end-0 top-0 m-3" onClick={() => setSelectedCourse(null)}></button>
-              </div>
-              <div className="modal-body">
-                {/* <p><b>Category:</b> {selectedCourse.category || '-'}</p> */}
-                {/* <p><b>Level:</b> {selectedCourse.level || '-'}</p> */}
-                <p><b>Price:</b> {selectedCourse.price || '-'}</p>
-
-                <div><b>Description:</b> {selectedCourse.description ? <span dangerouslySetInnerHTML={{ __html: selectedCourse.description }} /> : '-'}</div>
-                {/* Add more fields as needed */}
-              </div>
-              <div className="modal-footer">
-                <button type="button" className="btn bg-secondary text-white" onClick={() => handleclick()}>Go to course</button>
-              </div>
-            </div>
-          </div>
-        </div>
+        <TalentlmsViewDetailComponent
+          selectedCourse={selectedCourse}
+          setSelectedCourse={setSelectedCourse}
+          handleclick={handleclick}
+        />
       )}
     </div>
   );

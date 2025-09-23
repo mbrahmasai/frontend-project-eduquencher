@@ -335,7 +335,7 @@ const CreateTicket = () => {
                     <div className="d-grid">
                       <button
                         type="submit"
-                        className="btn btn-secondary btn-lg"
+                        className="btn bg-primary btn-lg"
                         disabled={submitting}
                       >
                         {submitting ? 'Submitting...' : 'Submit Ticket'}
