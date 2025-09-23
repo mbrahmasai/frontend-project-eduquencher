@@ -115,14 +115,20 @@ const HomeworkPlans = () => {
                 <h2 className="fw-bold py-2 text-white">Join the Early Access Program</h2>
                 <p className="text-white py-2">( First 100 subscribers get 50% off )</p>
               </div>
-
               <div>
-                <h2 className="main-title mb-5 mt-4 text-center">Choose The Right Plan</h2>
+                <h2 className="main-title mb-4 mt-4 text-center">Choose The Right Plan</h2>
               </div>
             </div>
           </div>
 
           {/* one-line cards */}
+          <div className="mb-2 text-bold text-center">
+          <p className="text-black py-2 fw-bold">We offer 4 tutoring rooms: Math, English, Science, SAT/ACT. 
+                  Each room accommodates 3 to 12 students. 
+                  Currently, sessions are available for high schoolers. 
+                  The sessions will be running from 4PM ET to 8PM ET Monday – Friday. 
+                  Contact us to inquire about other grade levels or for weekend slots</p>
+          </div>
           <div className="plans-row">
             {STATIC_PLANS.map((plan) => {
               const showFree = plan.subscription_type === "default";
