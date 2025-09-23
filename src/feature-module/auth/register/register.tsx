@@ -1,6 +1,5 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useState } from "react";
 import ImageWithBasePath from "../../../core/common/imageWithBasePath";
 import Slider from "react-slick";
 import { all_routes } from "../../router/all_routes";
@@ -25,7 +24,7 @@ const strengthColor = (count: number): string => {
   if (count < 2) return "weak";
   if (count < 3) return "strong";
   if (count < 4) return "heavy";
-  return "poor"; // Default return to ensure it's always a string
+  return "poor";
 };
 
 const Register: React.FC = () => {
@@ -41,13 +40,9 @@ const Register: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [verificationSent, setVerificationSent] = useState("");
 
-
-
   const route = all_routes;
   const navigate = useNavigate();
   const { sendVerificationEmail, setJustRegistered } = useAuth();
-
-
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -64,12 +59,11 @@ const Register: React.FC = () => {
     setIsSubmitting(true);
     try {
       const { token, user } = await registerWithEmail(email, password);
-      setJustRegistered(true); // Set flag BEFORE navigation or any state change
+      setJustRegistered(true);
       await sendVerificationEmail();
       setVerificationSent("Verification email sent! Please check your inbox.");
       navigate(all_routes.successpage);
     } catch (err: any) {
-      // Firebase and many backends return a specific error code for existing email
       if (err?.code === 'auth/email-already-in-use' || /email.*exist/i.test(err?.message)) {
         setError("This email is already registered. Please try to login instead.");
       } else {
@@ -80,101 +74,97 @@ const Register: React.FC = () => {
     }
   };
 
-  // Removed manual send verification handler, now sent automatically after registration
   const onEyeClick = () => {
     setEye((prev) => !prev);
   };
 
+  const facebookAuthHandler = async () => {
+    try {
+      setIsSubmitting(true);
+      const { token, user } = await loginWithFacebook();
+      const rolesArray = user?.data?.subscription_plans ?? [];
+      const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
 
-    const facebookAuthHandler = async () => {
-  try {
-    setIsSubmitting(true);
-    const { token, user } = await loginWithFacebook();
-    const rolesArray = user?.data?.subscription_plans ?? [];
-    const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
+      if (localStorage.getItem('intentToSubscribe') === 'true') {
+        localStorage.removeItem('intentToSubscribe');
+        navigate(route.pricingPlan);
+        return;
+      }
 
-    //  Check intentToSubscribe first
-    if (localStorage.getItem('intentToSubscribe') === 'true') {
-      localStorage.removeItem('intentToSubscribe');
-      navigate(route.pricingPlan);
-      return;
+      if (
+        roleNames.includes('learner') ||
+        roleNames.includes('tutor') ||
+        roleNames.includes('professional')
+      ) {
+        navigate(route.studentDashboard);
+      } else {
+        navigate('/pages/about-us');
+      }
+    } catch (error: any) {
+      setError(error?.message || 'Facebook registration failed.');
+    } finally {
+      setIsSubmitting(false);
     }
+  };
 
-    if (
-      roleNames.includes('learner') ||
-      roleNames.includes('tutor') ||
-      roleNames.includes('professional')
-    ) {
-      navigate(route.studentDashboard);
-    } else {
-      navigate('/pages/about-us');
+  const googleAuthHandler = async () => {
+    try {
+      setIsSubmitting(true);
+      const { token, user } = await loginWithGoogle();
+      const rolesArray = user?.data?.subscription_plans ?? [];
+      const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
+
+      if (localStorage.getItem('intentToSubscribe') === 'true') {
+        localStorage.removeItem('intentToSubscribe');
+        navigate(route.pricingPlan);
+        return;
+      }
+
+      if (
+        roleNames.includes('learner') ||
+        roleNames.includes('tutor') ||
+        roleNames.includes('professional')
+      ) {
+        navigate(route.studentDashboard);
+      } else {
+        navigate('/pages/about-us');
+      }
+    } catch (error: any) {
+      setError(error?.message || 'Google registration failed.');
+    } finally {
+      setIsSubmitting(false);
     }
-  } catch (error: any) {
-    setError(error?.message || 'Facebook registration failed.');
-  } finally {
-    setIsSubmitting(false);
-  }
-};
+  };
 
-const googleAuthHandler = async () => {
-  try {
-    setIsSubmitting(true);
-    const { token, user } = await loginWithGoogle();
-    const rolesArray = user?.data?.subscription_plans ?? [];
-    const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
+  const microsoftAuthHandler = async () => {
+    try {
+      setIsSubmitting(true);
+      const { token, user } = await loginWithMicrosoft();
+      const rolesArray = user?.data?.subscription_plans ?? [];
+      const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
 
-    //  Check intentToSubscribe first
-    if (localStorage.getItem('intentToSubscribe') === 'true') {
-      localStorage.removeItem('intentToSubscribe');
-      navigate(route.pricingPlan);
-      return;
+      if (localStorage.getItem('intentToSubscribe') === 'true') {
+        localStorage.removeItem('intentToSubscribe');
+        navigate(route.pricingPlan);
+        return;
+      }
+
+      if (
+        roleNames.includes('learner') ||
+        roleNames.includes('tutor') ||
+        roleNames.includes('professional')
+      ) {
+        navigate(route.studentDashboard);
+      } else {
+        navigate('/pages/about-us');
+      }
+    } catch (error: any) {
+      setError(error?.message || 'Microsoft registration failed.');
+    } finally {
+      setIsSubmitting(false);
     }
+  };
 
-    if (
-      roleNames.includes('learner') ||
-      roleNames.includes('tutor') ||
-      roleNames.includes('professional')
-    ) {
-      navigate(route.studentDashboard);
-    } else {
-      navigate('/pages/about-us');
-    }
-  } catch (error: any) {
-    setError(error?.message || 'Google registration failed.');
-  } finally {
-    setIsSubmitting(false);
-  }
-};
-
-const microsoftAuthHandler = async () => {
-  try {
-    setIsSubmitting(true);
-    const { token, user } = await loginWithMicrosoft();
-    const rolesArray = user?.data?.subscription_plans ?? [];
-    const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
-
-    //  Check intentToSubscribe first
-    if (localStorage.getItem('intentToSubscribe') === 'true') {
-      localStorage.removeItem('intentToSubscribe');
-      navigate(route.pricingPlan);
-      return;
-    }
-
-    if (
-      roleNames.includes('learner') ||
-      roleNames.includes('tutor') ||
-      roleNames.includes('professional')
-    ) {
-      navigate(route.studentDashboard);
-    } else {
-      navigate('/pages/about-us');
-    }
-  } catch (error: any) {
-    setError(error?.message || 'Microsoft registration failed.');
-  } finally {
-    setIsSubmitting(false);
-  }
-};
   const handlePasswordChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const newPassword = event.target.value;
     setPassword(newPassword);
@@ -201,7 +191,6 @@ const microsoftAuthHandler = async () => {
     slidesToShow: 1,
     slidesToScroll: 1,
     adaptiveHeight: true,
-    // autoplay: true, // Uncomment if needed
   };
 
   const messages = () => {
@@ -306,33 +295,31 @@ const microsoftAuthHandler = async () => {
             {/* Login Banner */}
             <div className="col-md-6 d-none d-lg-flex">
               <div className="login-carousel">
-                  <div className="login-carousel-section mb-3">
-                    <div className="login-banner position-relative" style={{ width: '50vw', maxWidth: '50vw', height: '100vh', margin: 0, overflow: 'hidden' }}>
-                      <img
-                        src="assets/img/auth/auth-1.png"
-                        alt="Logo"
-                        className="border-rounded login-banner-image"
-                        style={{ width: '70%', maxWidth: '100vw', objectFit: 'contain', zIndex: 1 }}
-                      />
-                      <div className="login-banner-text position-absolute text-center" style={{ top: '10%', left: 0, width: '100%', height: '100%', zIndex: 2, color: '#fff', padding: '16px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                        <div style={{ maxWidth: '70%', margin: '0 auto' }}>
-                          <h3 className="mb-2 text-light">
-                            Empower your journey - Learn <br /> or Teach with Ease 
-                          </h3>
-                          <p className="text-light">
-                            Platform designed to help organizations, educators, and learners manage, deliver, and track learning and training activities.
-                          </p>
-                        </div>
+                <div className="login-carousel-section mb-3">
+                  <div className="login-banner position-relative" style={{ width: '50vw', maxWidth: '50vw', height: '100vh', margin: 0, overflow: 'hidden' }}>
+                    <img
+                      src="assets/img/auth/auth-1.png"
+                      alt="Logo"
+                      className="border-rounded login-banner-image"
+                      style={{ width: '70%', maxWidth: '100vw', objectFit: 'contain', zIndex: 1 }}
+                    />
+                    <div className="login-banner-text position-absolute text-center" style={{ top: '10%', left: 0, width: '100%', height: '100%', zIndex: 2, color: '#fff', padding: '16px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                      <div style={{ maxWidth: '70%', margin: '0 auto' }}>
+                        <h3 className="mb-2 text-light">
+                          Empower your journey - Learn <br /> or Teach with Ease
+                        </h3>
+                        <p className="text-light">
+                          Platform designed to help organizations, educators, and learners manage, deliver, and track learning and training activities.
+                        </p>
                       </div>
                     </div>
                   </div>
                 </div>
+              </div>
             </div>
-            {/* /Login Banner */}
             <div className="col-md-6 login-wrap-bg">
-              {/* Login */}
-              <div className="login-wrapper">
-                <div className="loginbox">
+              <div className="login-wrapper d-flex align-items-center justify-content-center" style={{ minHeight: '100vh' }}>
+                <div className="loginbox w-100" style={{ maxWidth: 520, padding: 20 }}>
                   <div className="w-100">
                     <div className="d-flex align-items-center justify-content-between login-header">
                       <Image
@@ -345,7 +332,9 @@ const microsoftAuthHandler = async () => {
                         Back to Home
                       </Link>
                     </div>
+
                     <h1 className="fs-32 fw-bold topic">Sign up</h1>
+
                     <form onSubmit={handleSubmit} className="mb-3 pb-3">
                       <div className="mb-3 position-relative">
                         <label className="form-label">
@@ -363,6 +352,7 @@ const microsoftAuthHandler = async () => {
                           </span>
                         </div>
                       </div>
+
                       <div className="mb-3 position-relative">
                         <label className="form-label">
                           Email<span className="text-danger ms-1">*</span>
@@ -380,6 +370,7 @@ const microsoftAuthHandler = async () => {
                           </span>
                         </div>
                       </div>
+
                       <div className="mb-3 position-relative">
                         <label className="form-label">
                           New Password <span className="text-danger"> *</span>
@@ -394,11 +385,11 @@ const microsoftAuthHandler = async () => {
                           />
                           <span
                             onClick={onEyeClick}
-                            className={`toggle-passwords text-gray-7 fs-14 isax isax-eye-slash" ${
-                              eye ? "isax-eye-slash" : "isax-eye"
-                            }`}
+                            className={`toggle-passwords text-gray-7 fs-14 ${eye ? "isax-eye-slash" : "isax-eye"}`}
+                            style={{ cursor: "pointer", position: "absolute", right: "10px", top: "50%", transform: "translateY(-50%)" }}
                           />
                         </div>
+
                         <div
                           id="passwordStrength"
                           style={{ display: "flex" }}
@@ -421,6 +412,7 @@ const microsoftAuthHandler = async () => {
                         </div>
                         <div id="passwordInfo">{messages()}</div>
                       </div>
+
                       <div className="mb-3 position-relative">
                         <label className="form-label">
                           Confirm Password{" "}
@@ -435,9 +427,7 @@ const microsoftAuthHandler = async () => {
                             required
                           />
                           <span
-                            className={`isax toggle-passworda ${
-                              eyeConfirmPassword ? "isax-eye-slash" : "isax-eye"
-                            } text-gray-7 fs-14`}
+                            className={`isax toggle-passworda ${eyeConfirmPassword ? "isax-eye-slash" : "isax-eye"} text-gray-7 fs-14`}
                             onClick={() =>
                               setEyeConfirmPassword((prev) => !prev)
                             }
@@ -451,6 +441,7 @@ const microsoftAuthHandler = async () => {
                           />
                         </div>
                       </div>
+
                       <div className="d-flex align-items-center justify-content-between mb-4">
                         <div className="remember-me d-flex align-items-center">
                           <input
@@ -461,20 +452,21 @@ const microsoftAuthHandler = async () => {
                             required
                           />
                           <label
-                            className="form-check-label mb-0 d-inline-flex remember-me fs-14"
+                            className="form-check-label mb-0 d-flex flex-wrap align-items-center gap-1 remember-me fs-7"
                             htmlFor="flexCheckDefault"
                           >
-                            I agree with{" "}
-                            <Link to={route.termsConditions} className="link-2 mx-2">
+                            I agree with
+                            <Link to={route.termsConditions} className="link-2 mx-1">
                               Terms of Service
-                            </Link>{" "}
-                            and{" "}
-                            <Link to={route.privacyPolicy} className="link-2 mx-2">
+                            </Link>
+                            and
+                            <Link to={route.privacyPolicy} className="link-2 mx-1">
                               Privacy Policy
                             </Link>
                           </label>
                         </div>
                       </div>
+
                       {error && (
                         <div className="alert alert-danger" role="alert">
                           {error}
@@ -485,6 +477,7 @@ const microsoftAuthHandler = async () => {
                           {verificationSent}
                         </div>
                       )}
+
                       <div className="d-grid">
                         <button
                           className="btn btn-secondary btn-lg"
@@ -494,17 +487,17 @@ const microsoftAuthHandler = async () => {
                           {isSubmitting ? "Signing up..." : (<><span>Sign Up</span> <i className="isax isax-arrow-right-3 ms-1" /></>)}
                         </button>
                       </div>
-                      {/* Removed manual send verification button, now sent automatically after registration */}
                     </form>
+
                     <div className="d-flex align-items-center justify-content-center or fs-14 mb-3">
                       Or
                     </div>
-                    <div className="d-flex align-items-center justify-content-center mb-3">
+
+                    <div className="d-flex align-items-center justify-content-center mb-3 flex-wrap">
                       <button
                         type="button"
                         className="btn btn-light me-2 d-flex align-items-center justify-content-center"
                         onClick={googleAuthHandler}
-                        // disabled={isSubmitting}
                       >
                         <ImageWithBasePath
                           src="assets/img/icons/google.svg"
@@ -513,11 +506,11 @@ const microsoftAuthHandler = async () => {
                         />
                         Google
                       </button>
+
                       <button
                         type="button"
                         className="btn btn-light me-2 d-flex align-items-center justify-content-center"
                         onClick={microsoftAuthHandler}
-                        // disabled={isSubmitting}
                       >
                         <Image
                           src="assets/img/icons/microsoft.svg"
@@ -527,20 +520,9 @@ const microsoftAuthHandler = async () => {
                         />
                         Microsoft
                       </button>
-                      {/* <button
-                        type="button"
-                        className="btn btn-light me-2 d-flex align-items-center justify-content-center"
-                        onClick={facebookAuthHandler}
-                        // disabled={isSubmitting}
-                      >
-                        <ImageWithBasePath
-                          src="assets/img/icons/facebook.svg"
-                          alt="img"
-                          className="me-2"
-                        />
-                        Facebook
-                      </button> */}
+                  
                     </div>
+
                     <div className="fs-14 fw-normal d-flex align-items-center justify-content-center">
                       Already you have an account?
                       <Link to={route.login} className="link-2 ms-1">
@@ -555,7 +537,7 @@ const microsoftAuthHandler = async () => {
             </div>
           </div>
         </div>
-      </div>
+      </div> 
       {/* /Main Wrapper */}
     </>
   );

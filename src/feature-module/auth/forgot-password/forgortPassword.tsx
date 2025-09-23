@@ -50,39 +50,76 @@ const ForgortPassword = () => {
       <div className="main-wrapper">
         <div className="login-content">
           <div className="row">
-            {/* Login Banner */}
+            {/* Login Banner - exactly same desktop markup, unchanged */}
             <div className="col-md-6 d-none d-lg-flex">
               <div className="login-carousel">
-                  <div className="login-carousel-section mb-3">
-                    <div className="login-banner position-relative" style={{ width: '50vw', maxWidth: '50vw', height: '100vh', margin: 0, overflow: 'hidden' }}>
-                      <img
-                        src="assets/img/auth/auth-1.png"
-                        alt="Logo"
-                        className="border-rounded login-banner-image"
-                        style={{ width: '70%', maxWidth: '100vw', objectFit: 'contain', zIndex: 1 }}
-                      />
-                      <div className="login-banner-text position-absolute text-center" style={{ top: '10%', left: 0, width: '100%', height: '100%', zIndex: 2, color: '#fff', padding: '16px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                        <div style={{ maxWidth: '70%', margin: '0 auto' }}>
-                          <h3 className="mb-2 text-light">
-                            Empower your journey - Learn <br /> or Teach with Ease 
-                          </h3>
-                          <p className="text-light">
-                            Platform designed to help organizations, educators, and learners manage, deliver, and track learning and training activities.
-                          </p>
-                        </div>
+                <div className="login-carousel-section mb-3">
+                  <div
+                    className="login-banner position-relative"
+                    style={{
+                      width: '50vw',
+                      maxWidth: '50vw',
+                      height: '100vh',
+                      margin: 0,
+                      overflow: 'hidden'
+                    }}
+                  >
+                    <img
+                      src="assets/img/auth/auth-1.png"
+                      alt="Logo"
+                      className="border-rounded login-banner-image"
+                      style={{
+                        width: '70%',
+                        maxWidth: '100vw',
+                        objectFit: 'contain',
+                        zIndex: 1
+                      }}
+                    />
+                    <div
+                      className="login-banner-text position-absolute text-center"
+                      style={{
+                        top: '10%',
+                        left: 0,
+                        width: '100%',
+                        height: '100%',
+                        zIndex: 2,
+                        color: '#fff',
+                        padding: '16px',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center'
+                      }}
+                    >
+                      <div style={{ maxWidth: '70%', margin: '0 auto' }}>
+                        <h3 className="mb-2 text-light">
+                          Empower your journey - Learn <br /> or Teach with Ease 
+                        </h3>
+                        <p className="text-light">
+                          Platform designed to help organizations, educators, and learners manage, deliver, and track learning and training activities.
+                        </p>
                       </div>
                     </div>
                   </div>
                 </div>
+              </div>
             </div>
             {/* /Login Banner */}
+
+
+            {/* Login Column - desktop classes preserved; responsive helpers added for mobile */}
             <div className="col-md-6 login-wrap-bg">
-              {/* Login */}
-              <div className="login-wrapper">
-                <div className="loginbox">
+              {/* Make the form centered & vertically aligned on small screens; desktop layout stays same */}
+              <div
+                className="login-wrapper d-flex align-items-center justify-content-center"
+                style={{ minHeight: '100vh' }}
+              >
+                <div
+                  className="loginbox w-100"
+                  style={{ maxWidth: 520, padding: 20 }}
+                >
                   <div className="w-100">
                     <div className="d-flex align-items-center justify-content-between login-header">
-                        <Image
+                      <Image
                         src="assets/img/logo.png"
                         className="img-fluid"
                         alt="Logo"
@@ -92,12 +129,14 @@ const ForgortPassword = () => {
                         Back to Home
                       </Link>
                     </div>
+
                     <div className="topic">
                       <h1 className="fs-32 fw-bold mb-3">Forgot Password</h1>
                       <p className="fs-14 fw-normal mb-0">
                         Enter your email to reset your password.
                       </p>
                     </div>
+
                     <form onSubmit={handleSubmit} className="mb-3 pb-3">
                       <div className="mb-3 position-relative">
                         <label className="form-label">
@@ -116,6 +155,7 @@ const ForgortPassword = () => {
                           </span>
                         </div>
                       </div>
+
                       {error && (
                         <div className="alert alert-danger" role="alert">
                           {error}
@@ -126,16 +166,25 @@ const ForgortPassword = () => {
                           {success}
                         </div>
                       )}
+
                       <div className="d-grid">
                         <button
                           className="btn btn-secondary btn-lg"
                           type="submit"
                           disabled={isSubmitting}
                         >
-                          {isSubmitting ? "Submitting..." : (<><span>Submit</span> <i className="isax isax-arrow-right-3 ms-1" /></>)}
+                          {isSubmitting ? (
+                            "Submitting..."
+                          ) : (
+                            <>
+                              <span>Submit</span>{" "}
+                              <i className="isax isax-arrow-right-3 ms-1" />
+                            </>
+                          )}
                         </button>
                       </div>
                     </form>
+
                     <p className="fs-14 fw-normal d-flex align-items-center justify-content-center">
                       Remember Password?
                       <Link to={route.login} className="link-2 ms-1">
@@ -148,6 +197,7 @@ const ForgortPassword = () => {
                 </div>
               </div>
             </div>
+
           </div>
         </div>
       </div>

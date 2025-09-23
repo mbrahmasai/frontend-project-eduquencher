@@ -22,7 +22,7 @@ const strengthColor = (count: number): string => {
   if (count < 2) return "weak";
   if (count < 3) return "strong";
   if (count < 4) return "heavy";
-  return "poor"; // Default return to ensure it's always a string
+  return "poor";
 };
 
 const SetPassword = () => {
@@ -43,11 +43,13 @@ const SetPassword = () => {
   const [strength, setStrength] = useState<string>("");
   const [eyeConfirmPassword, setEyeConfirmPassword] = useState<boolean>(true);
   const navigate = useNavigate();
+
   const handleSubmit = (event: React.FormEvent) => {
-      event.preventDefault(); 
-      const Path = route.instructorDashboard; 
-      navigate(Path);
-    };
+    event.preventDefault();
+    const Path = route.instructorDashboard;
+    navigate(Path);
+  };
+
   const onEyeClick = () => {
     setEye((prev) => !prev);
   };
@@ -72,47 +74,66 @@ const SetPassword = () => {
     }
   };
 
-
   const messages = () => {
     switch (validationError) {
       case 2:
         return (
           <span
             id="poor"
-            className="active mt-2"
-            style={{ fontSize: 14, color: "#DC3545",marginTop:'8px' }}
+            className="active mt-2 d-inline-flex align-items-center"
+            style={{ fontSize: 14, color: "#DC3545", marginTop: "8px" }}
           >
-            <ImageWithBasePath src="assets/img/icon/angry.svg" className="me-2" alt="" /> Weak. Must contain at least 8 characters
+            <ImageWithBasePath
+              src="assets/img/icon/angry.svg"
+              className="me-2"
+              alt=""
+            />{" "}
+            Weak. Must contain at least 8 characters
           </span>
         );
       case 3:
         return (
           <span
             id="weak"
-            className="active  mt-2"
-            style={{ fontSize: 14, color: "#FFC107",marginTop:'8px' }}
+            className="active mt-2 d-inline-flex align-items-center"
+            style={{ fontSize: 14, color: "#FFC107", marginTop: "8px" }}
           >
-            <ImageWithBasePath src="assets/img/icon/anguish.svg" className="me-2" alt="" /> Average. Must contain at least 1 letter or number
+            <ImageWithBasePath
+              src="assets/img/icon/anguish.svg"
+              className="me-2"
+              alt=""
+            />{" "}
+            Average. Must contain at least 1 letter or number
           </span>
         );
       case 4:
         return (
           <span
             id="strong"
-            className="active  mt-2"
-            style={{ fontSize: 14, color: "#0D6EFD",marginTop:'8px' }}
+            className="active mt-2 d-inline-flex align-items-center"
+            style={{ fontSize: 14, color: "#0D6EFD", marginTop: "8px" }}
           >
-            <ImageWithBasePath src="assets/img/icon/smile.svg" className="me-2" alt="" /> Almost. Must contain special symbol
+            <ImageWithBasePath
+              src="assets/img/icon/smile.svg"
+              className="me-2"
+              alt=""
+            />{" "}
+            Almost. Must contain special symbol
           </span>
         );
       case 5:
         return (
           <span
             id="heavy"
-            className="active  mt-2"
-            style={{ fontSize: 14, color: "#4BB543",marginTop:'8px' }}
+            className="active mt-2 d-inline-flex align-items-center"
+            style={{ fontSize: 14, color: "#4BB543", marginTop: "8px" }}
           >
-            <ImageWithBasePath src="assets/img/icon/smile.svg" className="me-2" alt="" /> Awesome! You have a secure password.
+            <ImageWithBasePath
+              src="assets/img/icon/smile.svg"
+              className="me-2"
+              alt=""
+            />{" "}
+            Awesome! You have a secure password.
           </span>
         );
       default:
@@ -146,7 +167,6 @@ const SetPassword = () => {
     }
   }, [password]);
 
-
   return (
     <>
       {/* Main Wrapper */}
@@ -156,40 +176,76 @@ const SetPassword = () => {
             {/* Login Banner */}
             <div className="col-md-6 d-none d-lg-flex">
               <div className="login-carousel">
-                  <div className="login-carousel-section mb-3">
-                    <div className="login-banner position-relative" style={{ width: '50vw', maxWidth: '50vw', height: '100vh', margin: 0, overflow: 'hidden' }}>
-                      <img
-                        src="assets/img/auth/auth-1.png"
-                        alt="Logo"
-                        className="border-rounded login-banner-image"
-                        style={{ width: '70%', maxWidth: '100vw', objectFit: 'contain', zIndex: 1 }}
-                      />
-                      <div className="login-banner-text position-absolute text-center" style={{ top: '10%', left: 0, width: '100%', height: '100%', zIndex: 2, color: '#fff', padding: '16px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                        <div style={{ maxWidth: '70%', margin: '0 auto' }}>
-                          <h3 className="mb-2 text-light">
-                            Empower your journey - Learn <br /> or Teach with Ease 
-                          </h3>
-                          <p className="text-light">
-                            Platform designed to help organizations, educators, and learners manage, deliver, and track learning and training activities.
-                          </p>
-                        </div>
+                <div className="login-carousel-section mb-3">
+                  <div
+                    className="login-banner position-relative"
+                    style={{
+                      width: "50vw",
+                      maxWidth: "50vw",
+                      height: "100vh",
+                      margin: 0,
+                      overflow: "hidden",
+                    }}
+                  >
+                    <img
+                      src="assets/img/auth/auth-1.png"
+                      alt="Logo"
+                      className="border-rounded login-banner-image"
+                      style={{
+                        width: "70%",
+                        maxWidth: "100vw",
+                        objectFit: "contain",
+                        zIndex: 1,
+                      }}
+                    />
+                    <div
+                      className="login-banner-text position-absolute text-center"
+                      style={{
+                        top: "10%",
+                        left: 0,
+                        width: "100%",
+                        height: "100%",
+                        zIndex: 2,
+                        color: "#fff",
+                        padding: "16px",
+                        display: "flex",
+                        flexDirection: "column",
+                        alignItems: "center",
+                      }}
+                    >
+                      <div style={{ maxWidth: "70%", margin: "0 auto" }}>
+                        <h3 className="mb-2 text-light">
+                          Empower your journey - Learn <br /> or Teach with Ease{" "}
+                        </h3>
+                        <p className="text-light">
+                          Platform designed to help organizations, educators,
+                          and learners manage, deliver, and track learning and
+                          training activities.
+                        </p>
                       </div>
                     </div>
                   </div>
                 </div>
+              </div>
             </div>
             {/* /Login Banner */}
+
             <div className="col-md-6 login-wrap-bg">
-              {/* Login */}
-              <div className="login-wrapper">
-                <div className="loginbox">
+              <div
+                className="login-wrapper d-flex align-items-center justify-content-center"
+                style={{ minHeight: "100vh", padding: 20 }}
+              >
+                <div
+                  className="loginbox w-100"
+                  style={{ maxWidth: 520, width: "100%", padding: 20 }}
+                >
                   <div className="w-100">
                     <div className="d-flex align-items-center justify-content-between login-header">
                       <Image
                         src="assets/img/logo.png"
                         className="img-fluid"
                         alt="Logo"
-                        style={{ width: '10%' }}
+                        style={{ width: "10%" }}
                       />
                       <Link to={route.homethree} className="link-1">
                         Back to Home
@@ -202,10 +258,7 @@ const SetPassword = () => {
                         password
                       </p>
                     </div>
-                    <form
-                    onSubmit={handleSubmit}
-                      className="mb-3 pb-3"
-                    >
+                    <form onSubmit={handleSubmit} className="mb-3 pb-3">
                       <div className="mb-3 position-relative">
                         <label className="form-label">
                           New Password <span className="text-danger"> *</span>
@@ -215,17 +268,29 @@ const SetPassword = () => {
                             className="form-control pass-input"
                             type={eye ? "password" : "text"}
                             onChange={handlePasswordChange}
+                            value={password}
+                            aria-describedby="passwordInfo"
                           />
+                       
                           <span
                             onClick={onEyeClick}
-                            className={`toggle-passwords text-gray-7 fs-14 isax isax-eye-slash" ${
+                            className={`toggle-passwords text-gray-7 fs-14 isax ${
                               eye ? "isax-eye-slash" : "isax-eye"
                             }`}
+                            style={{
+                              cursor: "pointer",
+                              position: "absolute",
+                              right: 12,
+                              top: "50%",
+                              transform: "translateY(-50%)",
+                            }}
                           />
                         </div>
+
+                        
                         <div
                           id="passwordStrength"
-                          style={{ display: "flex" }}
+                          style={{ display: "flex", gap: 6, marginTop: 12 }}
                           className={`password-strength ${
                             strength === "poor"
                               ? "poor-active"
@@ -238,17 +303,34 @@ const SetPassword = () => {
                               : ""
                           }`}
                         >
-                          <span id="poor" className="active"></span>
-                          <span id="weak" className="active"></span>
-                          <span id="strong" className="active"></span>
-                          <span id="heavy" className="active"></span>
+                          <span
+                            id="poor"
+                            className="active"
+                            style={{ width: 22, height: 6, borderRadius: 4 }}
+                          ></span>
+                          <span
+                            id="weak"
+                            className="active"
+                            style={{ width: 22, height: 6, borderRadius: 4 }}
+                          ></span>
+                          <span
+                            id="strong"
+                            className="active"
+                            style={{ width: 22, height: 6, borderRadius: 4 }}
+                          ></span>
+                          <span
+                            id="heavy"
+                            className="active"
+                            style={{ width: 22, height: 6, borderRadius: 4 }}
+                          ></span>
                         </div>
+
                         <div id="passwordInfo">{messages()}</div>
                       </div>
+
                       <div className="mb-3 position-relative">
                         <label className="form-label">
-                          Confirm Password{" "}
-                          <span className="text-danger"> *</span>
+                          Confirm Password <span className="text-danger"> *</span>
                         </label>
                         <div className="position-relative">
                           <input
@@ -274,13 +356,10 @@ const SetPassword = () => {
                           />
                         </div>
                       </div>
+
                       <div className="d-grid">
-                        <button
-                          className="btn btn-secondary btn-lg"
-                          type="submit"
-                        >
-                          Reset Password{" "}
-                          <i className="isax isax-arrow-right-3 ms-1" />
+                        <button className="btn btn-secondary btn-lg" type="submit">
+                          Reset Password <i className="isax isax-arrow-right-3 ms-1" />
                         </button>
                       </div>
                     </form>
@@ -291,7 +370,7 @@ const SetPassword = () => {
             </div>
           </div>
         </div>
-      </div>
+      </div> 
       {/* /Main Wrapper */}
     </>
   );
