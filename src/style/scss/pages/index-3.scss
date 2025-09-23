@@ -579,8 +579,6 @@
 					font-size: $font-size-14;
 				} 
 			}
-
-
 		}
 		@include respond-below(md) {
 			padding-bottom: 0;
@@ -1246,10 +1244,8 @@
 		}
 	}
 
+	
 }
-
-
-
 .expert-item {
 	border: 1px solid $border-color;
 	@include rounded(20px);

@@ -13,7 +13,6 @@ const Master = () => {
             <section className="master-skills-sec pt-5">
                 <div>
                     <div className="row">
-
                         {/* Homework help banner */}
 
                         <div className="col-lg-10 mx-auto" data-aos="fade-up">
@@ -40,6 +39,7 @@ const Master = () => {
                                 </div>
                             </div>
                         </div>
+
 
 
                         {/* What We Stand For - Content Only Section */}

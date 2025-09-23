@@ -22,19 +22,6 @@ import { MaintenanceWrapper } from './components/maintenance';
 async function initializeApp() {
   
   // Initialize API configuration
-  // Log environment variables so it's easy to verify the correct .env file is picked up
-  // Open the browser console and look for these logs after reloading the page.
-  try {
-    // eslint-disable-next-line no-console
-    console.log('REACT_APP_ENVIRONMENT=', process.env.REACT_APP_ENVIRONMENT);
-    // eslint-disable-next-line no-console
-    console.log('REACT_APP_API_BASE_URL=', process.env.REACT_APP_API_BASE_URL);
-    // eslint-disable-next-line no-console
-    console.log('REACT_APP_IS_DOWNTIME=', process.env.REACT_APP_IS_DOWNTIME);
-  } catch (e) {
-    // ignore
-  }
-
   initializeApi();
   
   // Render the app
