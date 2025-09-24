@@ -656,3 +656,17 @@ button {
     color: $white !important;
   }
 }
+
+/* Make list bullets / checkmarks larger and bolder inside section headers */
+.section-header .list-unstyled li {
+  font-weight: 600;
+  margin-bottom: .5rem;
+  span.me-2 {
+    display: inline-block;
+    font-size: 1.2rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-right: .6rem;
+    vertical-align: middle;
+  }
+}

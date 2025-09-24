@@ -13,6 +13,34 @@ const Master = () => {
             <section className="master-skills-sec pt-5">
                 <div>
                     <div className="row">
+                        {/* Homework help banner */}
+
+                        <div className="col-lg-10 mx-auto" data-aos="fade-up">
+                            <div className="eq-card section-header text-center bg-light rounded-4 shadow-sm p-4 p-md-5 position-relative ">
+                                <span className="badge bg-warning text-dark text-uppercase mb-3">
+                                New • Tutoring Rooms
+                                </span>
+                                <h2 className="fw-bold display-6 mb-3">After-School Homework Support - For Everyone</h2>
+
+                                    <ul className="list-unstyled heading-color mb-4">
+                                        <li className="mb-2"><span className="me-2">✓</span>Small-group tutoring that finishes the homework</li>
+                                        <li className="mb-2"><span className="me-2">✓</span>4-hour after-school rooms led by tutors who care</li>
+                                        <li className="mb-2"><span className="me-2">✓</span>$40/day  •  flexible passes  •  easy scheduling </li>
+                                    </ul>
+
+
+                                <div className="d-flex justify-content-center flex-wrap gap-2">
+                                <Link to={all_routes.homeworkPlans} className="btn btn-primary btn-xl mx-4" aria-label="Get a Day Pass">
+                                    Get a Day Pass
+                                </Link>
+                                <Link to={all_routes.homeworkPlans} className="btn btn-outline-secondary btn-xl mx-4" aria-label="See Plans">
+                                    See Plans
+                                </Link>
+                                </div>
+                            </div>
+                        </div>
+
+
 
                         {/* What We Stand For - Content Only Section */}
                         <div className="skills-item  mt-5 mb-5">

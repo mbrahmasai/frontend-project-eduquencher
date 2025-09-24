@@ -66,6 +66,15 @@ const Banner = () => {
                                             >
                                                 Start Learning Now
                                             </Link>
+                                            <Link
+                                                to={{
+                                                    pathname: all_routes.homeworkPlans,
+                                                }}
+                                                className="btn bg-success btn-xl"
+                                            >
+                                                Get Homework Help
+                                            </Link>
+
                                         </div>
                                 </div>
 

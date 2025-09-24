@@ -146,6 +146,9 @@ import TutorQuestionnaireDetailPage from "../Main/Explore/tutor/Tutorquestionnai
 import TutorQuestionnaireProfilesPages from "../Main/Explore/tutor/TutorQuestionnariesProfilePage";
 import Successpage from "../Main/Successpage";
 
+// Homework help
+import HomeworkPlans from "../Pages/homework/HomeworkPlans";
+
 const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY!);
 
 
@@ -308,12 +311,16 @@ export const publicRoutes = [
     element: <Browsetutor />,
     route: Route,
   },
-    {
+ {
   path: routes.paymentSuccess,
   element: <PaymentSuccessPage />,
   route: Route,
-},
-
+ },
+ {
+  path: routes.homeworkPlans,
+  element: <HomeworkPlans />,
+  route: Route,
+ },
   {
     path: routes.talentlmscourses,
     element: <TalentlmsCourses />,
