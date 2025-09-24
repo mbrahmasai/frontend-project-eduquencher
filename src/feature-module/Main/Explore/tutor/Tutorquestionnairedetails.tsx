@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { useAuth } from '../../../../context/AuthContext';
-import { Link, useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { apiService } from '../../../../services/api/api.service';
 import { all_routes } from '../../../router/all_routes';
 
@@ -8,7 +8,6 @@ interface AnswerInfo {
   answer_text: string;
   answer_type: string;
 }
-
 interface Question {
   question_id: string;
   question_text: string;
@@ -23,10 +22,7 @@ interface Section {
   questions: Question[];
 }
 
-interface DetailedAnswer {
-  questionnaire_info: any;
-  sections: Record<string, Section>;
-}
+
 
 const TutorQuestionnaireDetailPage: React.FC = () => {
   // Helper to get Yes/No for certifications
@@ -249,7 +245,7 @@ const TutorQuestionnaireDetailPage: React.FC = () => {
 
 
 // Fetch tutor profiles based on user ID
-const fetchTutors = async () => {
+const fetchTutors = useCallback(async () => {
   try {
     const profileRes = await apiService.getProfileId(id as string);
     console.log("Profile Res:", profileRes);
@@ -266,12 +262,12 @@ const fetchTutors = async () => {
     console.error("Error fetching tutor profiles:", err);
     setTutorProfiles([]); // Set empty array on error
   }
-};
+}, [id]);
 
 
   useEffect(() => {
     fetchTutors();
-  }, [id]);
+  }, [fetchTutors]);
 
   if (loading) {
     return (
@@ -292,13 +288,36 @@ const fetchTutors = async () => {
   const detailed = detailed_answers && detailed_answers[0];
   const sections = detailed ? Object.values(detailed.sections) as Section[] : [];
 
+  // Contact Us handler
+  const handleContactUs = async () => {
+    try {
+      const contactData = {
+        name: user_info?.display_name || 'Anonymous',
+        email: user_info?.email || 'No email provided',
+        phone: '', // Optional field
+        subject: 'Tutor Profile Inquiry',
+        category: 'Course Issues',
+        message: `Hello, I am interested in connecting with the tutor: ${user_info?.display_name || 'this tutor'}. Please help me get in touch.`
+      };
+      
+      console.log('Contact request data:', contactData);
+      // Call the API to create a contact ticket
+      await apiService.createContactTicket(contactData, idToken || '');
+      alert('Contact request sent successfully! We will get back to you soon.');
+      
+    } catch (error) {
+      console.error('Error sending contact request:', error);
+      alert('Failed to send contact request. Please try again.');
+    }
+  };
+
   return (
     <div className="container py-4">
       <div className="row justify-content-center">
           <div className="card shadow border-0 mb-4 p-4">
             <div className="col-lg-12">
             <button
-            className="btn bg-primary rounded-pill mb-4"
+            className="btn btn-primary rounded-pill mb-4"
             style={{ minWidth: 100 }}
             onClick={() => navigate(-1)}
           >
@@ -362,8 +381,20 @@ const fetchTutors = async () => {
               <div className='border-bottom mb-4'></div>
               <div className="row">
                 {tutorProfiles.length === 0 && (
-                        <div className="text-muted"><b>No Available Slots? No Worries!</b>
-                          It looks like this tutor doesn’t have any open slots at the moment — but we’ve got you covered</div>
+                  <div className="text-muted position-relative p-4 border rounded bg-light">
+                    <div className="pe-5">
+                      <b>No Available Slots? No Worries!</b>
+                      <br />
+                      It looks like this tutor doesn't have any open slots at the moment — but we've got you covered
+                    </div>
+                    <button 
+                      className='btn btn-primary position-absolute' 
+                      style={{ top: '35px', right: '15px' }}
+                      onClick={handleContactUs}
+                    >
+                      Contact Us
+                    </button>
+                  </div>
                 )}
                 {tutorProfiles.map((profile: any) => (
                   <div key={profile.profile_id} className="col-md-4 mb-4">

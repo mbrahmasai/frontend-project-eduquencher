@@ -911,7 +911,7 @@ class ApiService {
   // =============================
   // Contact Us APIs
   // =============================
-  async createContactTicket(ticketData: any, token: string) {
+  async createContactTicket(ticketData: any, token?: string) {
     return this.request(API_ENDPOINTS.contactus.createTicket, {
       method: 'POST',
       body: JSON.stringify(ticketData),
