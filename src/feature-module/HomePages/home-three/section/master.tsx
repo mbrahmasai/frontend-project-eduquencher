@@ -69,7 +69,7 @@ const Master = () => {
                         </div>
 
                         {/* What We Stand For - Content Only Section */}
-                        <div className="skills-item  mt-5 mb-5">
+                        <div className="skills-item  mt-2 mb-5">
                             <div className="skills-wrap">
                                 <div className="row align-items-center">
                                     <div className="col-lg-6 col-12" data-aos="fade-up">
@@ -113,7 +113,7 @@ const Master = () => {
                             </div>
                         </div>
 
-                        <div className="col-lg-10 mx-auto mt-5 mb-4" data-aos="fade-up">
+                        <div className="col-lg-10 mx-auto mt-2 mb-4" data-aos="fade-up">
                             <div className="section-header text-center">
                                 <span className="fw-medium text-secondary fs-18 fw-bold mb-2 d-inline-block">
                                     Our Mission
@@ -146,12 +146,12 @@ const Master = () => {
                     {/* Course Info*/}
                     <div className="course-info-two">
                         {/* Section 1: Teach and Earn - Image Right, Content Left */}
-                        <div className="skills-item rounded-4 mt-5 mb-5" style={{ boxShadow: "0px 8px 24px 0px rgba(149, 157, 165, 0.1803921569)", border: "1px solid var(--gray-100)" }}>
+                        <div className="skills-item rounded-4 mt-2 mb-2" style={{ boxShadow: "0px 8px 24px 0px rgba(149, 157, 165, 0.1803921569)", border: "1px solid var(--gray-100)" }}>
                             <div className="skills-wrap">
                                 <div className="row align-items-center">
                                     {/* Content */}
                                     <div className="col-xl-6 col-lg-6 col-md-12" data-aos="fade-up">
-                                        <div className="p-5">
+                                        <div className="p-3 p-md-5">
                                             <span className="fw-medium text-secondary fs-18 fw-bold mb-2 d-inline-block">
                                                 Teach and Earn on Your Terms
                                             </span>
@@ -183,7 +183,7 @@ const Master = () => {
                                                     Learners can request a tutor based on the need
                                                 </li>
                                             </ul>
-                                            <div className="d-flex gap-3">
+                                            <div className="d-flex gap-3 flex-wrap">
                                                 <Link
                                                     to={{ pathname: all_routes.pricingPlan }}
                                                     className="btn btn-secondary btn-xl"
@@ -208,7 +208,7 @@ const Master = () => {
                             </div>
                         </div>
                       
-                        <div className="skills-item rounded-4 mt-5 mb-5" style={{ boxShadow: "0px 8px 24px 0px rgba(149, 157, 165, 0.1803921569)", border: "1px solid var(--gray-100)" }}>
+                        <div className="skills-item rounded-4 mt-2 mb-5" style={{ boxShadow: "0px 8px 24px 0px rgba(149, 157, 165, 0.1803921569)", border: "1px solid var(--gray-100)" }}>
                             <div className="skills-wrap skill-center">
                                 <div className="row  row-gap-4 align-items-center">
                                     {/* Master skills Content */}
@@ -276,7 +276,7 @@ const Master = () => {
                                 <div className="row align-items-center">
                                     {/* Content */}
                                     <div className="col-xl-6 col-lg-6 col-md-12" data-aos="fade-up">
-                                        <div className="p-5">
+                                        <div className="p-3 p-md-5">
                                             <span className="fw-medium text-secondary fs-18 fw-bold mb-2 d-inline-block">
                                                 Skill-Based Learning That Pays Off
                                             </span>
@@ -334,7 +334,7 @@ const Master = () => {
                                     </div>
                                     {/* Content */}
                                     <div className="col-xl-6 col-lg-6 col-md-12" data-aos="fade-up">
-                                        <div className="p-5">
+                                        <div className="p-3 p-md-5">
                                             <span className="fw-medium text-secondary fs-18 fw-bold mb-2 d-inline-block">
                                                 Flexible Learning for Every Style
                                             </span>
@@ -358,7 +358,7 @@ const Master = () => {
                                                     Group activities to encourage peer collaboration
                                                 </li>
                                             </ul>
-                                            <div className="d-flex gap-3">
+                                            <div className="d-flex gap-3 flex-wrap">
                                                 {!user?
                                                 <Link
                                                     to={{
@@ -381,7 +381,7 @@ const Master = () => {
                                 <div className="row align-items-center">
                                     {/* Content */}
                                     <div className="col-xl-6 col-lg-6 col-md-12" data-aos="fade-up">
-                                        <div className="p-5">
+                                        <div className="p-3 p-md-5">
                                         <span className="fw-medium text-secondary fs-18 fw-bold mb-2 d-inline-block">
                                             Community-Powered Learning Platform
                                         </span>
@@ -407,7 +407,7 @@ const Master = () => {
                                                 Feedback channels to improve course quality
                                             </li>
                                         </ul>
-                                        <div className="d-flex gap-3">
+                                        <div className="d-flex gap-3 flex-wrap">
                                             {/* <Link
                                                 to="/dummy-category"
                                                 className="btn btn-secondary btn-xl"
@@ -453,7 +453,7 @@ const Master = () => {
                                     </div>
                                     {/* Content */}
                                     <div className="col-xl-6 col-lg-6 col-md-12" data-aos="fade-up">
-                                        <div className="p-5">
+                                        <div className="p-3 p-md-5">
                                             <span className="fw-medium text-secondary fs-18 fw-bold mb-2 d-inline-block">
                                                 Family Subscription Plan
                                             </span>
@@ -477,7 +477,7 @@ const Master = () => {
                                                     One account, one affordable monthly plan, zero complexity
                                                 </li>
                                             </ul>
-                                            <div className="d-flex gap-3">
+                                            <div className="d-flex gap-3 flex-wrap">
                                                 <Link
                                                     to={{
                                                         pathname: all_routes.pricingPlan,
@@ -570,7 +570,7 @@ const Master = () => {
                                 </div>
                             </div>
                         </div> */}
-                        <div className="skills-item bg-light rounded-4 p-5 mt-5 mb-5">
+                        <div className="skills-item bg-light rounded-4 p-3 p-md-5 mt-2 mb-5">
                             <div className="skills-wrap">
                                 <div className="row">
                                     <div className="col-12" data-aos="fade-up">
@@ -612,7 +612,7 @@ const Master = () => {
                                                 },
                                             ].map((item, index) => (
                                                 <div className="col" key={index}>
-                                                    <div className="p-4 h-100 border rounded-3 bg-white shadow-sm">
+                                                    <div className="p-3 p-md-4 h-100 border rounded-3 bg-white shadow-sm">
                                                         <div className="d-flex align-items-start mb-2">
                                                             <i className="isax isax-tick-circle5 text-success fs-24 me-3" />
                                                             <h5 className="mb-0">{item.title}</h5>
@@ -638,7 +638,7 @@ const Master = () => {
 
                        
                         {/* What We Stand For - Content Only Section */}
-                        <div className="skills-item bg-light rounded-4 p-5 mt-5 mb-5">
+                        <div className="skills-item bg-light rounded-4 p-3 p-md-5 mt-2 mb-5">
                             <div className="skills-wrap">
                                 <div className="row align-items-center">
                                     <div className="col-12" data-aos="fade-up">
@@ -654,7 +654,7 @@ const Master = () => {
 
                                             <li className="d-flex mb-3 aos-init">
                                                 <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
-                                                <strong>	Resume Templates: </strong> Build a standout resume with guided templates and expert-designed layouts
+                                                <strong>	Resume Templates: </strong>  Build a standout resume with guided templates and expert-designed layouts
                                             </li>
                                             <li className="d-flex mb-3 aos-init">
                                                 <i className="isax isax-tick-circle5 text-success fs-24 me-2" />
@@ -682,7 +682,7 @@ const Master = () => {
 
                         
                         {/* What We Stand For - Content Only Section */}
-                        <div className="skills-item bg-light rounded-4 p-5 mt-5 mb-5">
+                        <div className="skills-item bg-light rounded-4 p-3 p-md-5 mt-5 mb-5">
                             <div className="skills-wrap">
                                 <div className="row align-items-center">
                                     <div className="col-12" data-aos="fade-up">
@@ -1302,7 +1302,7 @@ const Master = () => {
                 <div>
                     <div className="row">
                         {/* What We Stand For - Content Only Section */}
-                        <div className="skills-item bg-light rounded-4 p-5 mt-5 mb-5">
+                        <div className="skills-item bg-light rounded-4 p-3 p-md-5 mt-2 mb-5">
                             <div className="skills-wrap">
                                 <div className="row align-items-center">
                                     <div className="col-12" data-aos="fade-up">
@@ -1343,7 +1343,7 @@ const Master = () => {
                                                 </p>
                                             </div>
                                         </div>
-                                        <div className="d-flex gap-3">
+                                        <div className="d-flex gap-3 flex-wrap">
                                             <Link
                                                 to={{
                                                     pathname: all_routes.pricingPlan,

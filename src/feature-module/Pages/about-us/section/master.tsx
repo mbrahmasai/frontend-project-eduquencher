@@ -93,10 +93,10 @@ const Master = () => {
           </div>
           {/* Course Info*/}
           <div className="course-info-two">
-            <div className="skills-item bg-light rounded-4 p-5">
+            <div className="skills-item bg-light rounded-4 p-3 p-md-5">
               <div className="skills-wrap">
                 <div className="row justify-content-between align-items-center">
-                  <div className="col-md-6 d-flex flex-column justify-content-center align-items-start" data-aos="fade-up">
+                  <div className="col-md-6 d-flex flex-column justify-content-center align-items-start mb-4 mb-md-3" data-aos="fade-up">
                     <h2>Students </h2>
                     <p className="text-start">
                       You can use our e-learning app for academics to find help with school subjects. Take live or recorded lessons, complete practice activities, and work with verified educators. The platform supports school success across grades and topics.
@@ -114,7 +114,7 @@ const Master = () => {
               </div>
             </div>
             <hr className="border my-5" />
-            <div className="skills-item bg-light rounded-4 p-5">
+            <div className="skills-item bg-light rounded-4 p-3 p-md-5">
               <div className="skills-wrap">
                 <div className="row align-items-center justify-content-center">
                   {/* Master skills Image */}
@@ -128,7 +128,7 @@ const Master = () => {
                     />
                     {/* /> */}
                   </div>
-                  <div className="col-md-6 d-flex flex-column justify-content-center align-items-start" data-aos="fade-up">
+                  <div className="col-md-6 d-flex flex-column justify-content-center align-items-start mb-4 mb-md-3" data-aos="fade-up">
                     <h2>Professionals </h2>
                     <p>
                       Use our e-learning application for professional courses to learn new skills for your career. Our platform includes self-paced classes, live sessions, and skill-based certification courses across business, coding, design, and more.
@@ -138,11 +138,11 @@ const Master = () => {
               </div>
             </div>
             <hr className="border my-5" />
-            <div className="skills-item bg-light rounded-4 p-5">
+            <div className="skills-item bg-light rounded-4 p-3 p-md-5">
               <div className="skills-wrap">
                 <div className="row row-gap-4 align-items-center justify-content-center text-center">
                   {/* Master skills Content */}
-                  <div className="col-md-6 d-flex flex-column justify-content-center align-items-start" data-aos="fade-up">
+                  <div className="col-md-6 d-flex flex-column justify-content-center align-items-start mb-4 mb-md-3" data-aos="fade-up">
                     <h2>Families </h2>
                     <p className="text-start" >
                       With our family subscription education plan, you get access for children and adults in one account. You don't need to juggle different platforms or payments. We make it easy to manage learning at home.
@@ -160,13 +160,12 @@ const Master = () => {
               </div>
             </div>
             <hr className="border my-5" />
-            <div className="skills-item bg-light rounded-4 p-5">
+            <div className="skills-item bg-light rounded-4 p-3 p-md-5">
               <div className="skills-wrap">
                 <div className="row align-items-center justify-content-center">
 
                   {/* Master skills Image */}
                   <div className="col-md-6 d-flex justify-content-start align-items-center" data-aos="fade-up">
-
                     <Image
                       src="/assets_new/images/aboutus/AboutUsImg4.png"
                       alt="Img"
@@ -174,7 +173,7 @@ const Master = () => {
                       style={{ maxHeight: '320px', objectFit: 'cover' }}
                     />
                   </div>
-                  <div className="col-md-6 d-flex flex-column justify-content-center" data-aos="fade-up">
+                  <div className="col-md-6 d-flex flex-column justify-content-center mb-4 mb-md-3" data-aos="fade-up">
 
                     <h2>Tutors and Educators </h2>
                     <p className="text-start">
@@ -186,7 +185,7 @@ const Master = () => {
             </div>
             <hr className="border my-5" />
             {/* What EduQuencher Offers - Content Section */}
-            <div className="skills-item bg-light rounded-4 p-5 mt-5">
+            <div className="skills-item bg-light rounded-4 p-3 p-md-5 mt-5">
               <div className="skills-wrap">
                 <div className="row align-items-center">
                   <div className="col-12" data-aos="fade-up">
@@ -307,7 +306,7 @@ const Master = () => {
 
             <hr className="border my-5" />
             {/* What We Stand For - Content Only Section */}
-            <div className="skills-item bg-light rounded-4 p-5 mt-5">
+            <div className="skills-item bg-light rounded-4 p-3 p-md-5 mt-5">
               <div className="skills-wrap">
                 <div className="row align-items-center">
                   <div className="col-12" data-aos="fade-up">
@@ -350,16 +349,16 @@ const Master = () => {
                     </div>
                     {/* End Table Section */}
 
-                    <div className="features-item bg-light rounded-4 p-3 p-md-5 mt-5">
-                      <div className="features-wrap">
-                        <div className="row">
-                          <div className="col-12" data-aos="fade-up">
-                            <h2 className="mb-3 text-center text-md-start">Features That Support You</h2>
-                            <p className="mb-4 mb-md-5 text-center text-md-start">
-                              EduQuencher is designed to make learning feel personal, productive, and community-driven.
-                            </p>
+            <div className="features-item bg-light rounded-4 p-3 p-md-5 mt-5">
+              <div className="features-wrap">
+                <div className="row">
+                  <div className="col-12" data-aos="fade-up">
+                    <h2 className="mb-3 text-center text-md-start">Features That Support You</h2>
+                    <p className="mb-4 mb-md-5 text-center text-md-start">
+                      EduQuencher is designed to make learning feel personal, productive, and community-driven.
+                    </p>
 
-                            <div className="row row-cols-1 row-cols-md-2 row-cols-lg-2 g-3 g-md-4">
+                    <div className="row row-cols-1 row-cols-md-2 row-cols-lg-2 g-3 g-md-4">
                               {[
                                 {
                                   title: "Hybrid Learning Platform",
@@ -395,12 +394,12 @@ const Master = () => {
                                   </div>
                                 </div>
                               ))}
-                            </div>
-
-                          </div>
-                        </div>
-                      </div>
                     </div>
+
+                  </div>
+                </div>
+              </div>
+            </div>
 
 
                   </div>
@@ -411,7 +410,7 @@ const Master = () => {
             <section id="our-values">
               <hr className="border my-5" />
               {/* What We Stand For - Content Only Section */}
-              <div className="skills-item bg-light rounded-4 p-5 mt-5">
+              <div className="skills-item bg-light rounded-4 p-3 p-md-5 mt-5">
                 <div className="skills-wrap">
                   <div className="row align-items-center">
                     <div className="col-12" data-aos="fade-up">
@@ -461,18 +460,12 @@ const Master = () => {
               </div>
             </section>
 
-
-
-
-
             <hr className="border my-5" />
             {/* What We Stand For - Content Only Section */}
-            <div className="skills-item bg-light rounded-4 p-5 mt-5">
+            <div className="skills-item bg-light rounded-4 p-3 p-md-5 mt-5">
               <div className="skills-wrap">
                 <div className="row align-items-center">
                   <div className="col-12" data-aos="fade-up">
-
-
                     <h2 className=" mb-3">
                       A Platform That Adapts to You
                     </h2>
@@ -482,10 +475,6 @@ const Master = () => {
                       <br />
                       We support online learning platforms for students who need school support. We also support online learning platforms for professionals who want to grow at work. You can choose what works for your pace and goals.
                     </p>
-
-
-
-
                   </div>
                 </div>
               </div>
@@ -494,7 +483,7 @@ const Master = () => {
 
             <hr className="border my-5" />
             {/* What We Stand For - Content Only Section */}
-            <div className="skills-item bg-light rounded-4 p-5 mt-5">
+            <div className="skills-item bg-light rounded-4 p-3 p-md-5 mt-5">
               <div className="skills-wrap">
                 <div className="row align-items-center">
                   <div className="col-12" data-aos="fade-up">
@@ -508,7 +497,7 @@ const Master = () => {
                       You can start small or aim high. You can teach, learn, or do both. EduQuencher gives you the space and tools to make it happen.
                     </p>
 
-                    <div className="d-flex gap-3">
+                    <div className="d-flex flex-wrap gap-3 justify-content-center justify-content-md-start">
                       <Link
                         to={{
                           pathname: all_routes.pricingPlan,
