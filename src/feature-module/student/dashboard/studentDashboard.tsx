@@ -30,44 +30,44 @@ const StudentDashboard = () => {
   };
 
   useEffect(() => {
-      async function fetchUpcomingSession() {
-        const today = new Date();
-        const start_date = today.toISOString().split("T")[0];
-        const end_date = addMonths(today, 2).toISOString().split("T")[0];
-  
-        try {
-          const response = await apiService.getCalendarEvents(
-            { start_date, end_date, view: "month" },
-            idToken || ""
-          );
-  
-          const apiEvents = response?.data?.events || [];
-  
-          const mapped = apiEvents.map((ev: any) => ({
-            ...ev,
-            startDate: ev.start ? new Date(ev.start) : null,
-            endDate: ev.end ? new Date(ev.end) : null,
-          })).filter((ev: any) => ev.startDate && ev.endDate);
-  
-          const upcomingAll = mapped
-            .filter((ev: any) => ev.startDate > today)
-            .sort((a: any, b: any) => a.startDate.getTime() - b.startDate.getTime());
+    async function fetchUpcomingSession() {
+      const today = new Date();
+      const start_date = today.toISOString().split("T")[0];
+      const end_date = addMonths(today, 2).toISOString().split("T")[0];
 
-          const upcoming = upcomingAll[0] || null;
-          const upcomingGroupSession = upcomingAll.find((ev: any) => ev.session_format === "group") || null;
-  
-          setUpcomingSession(upcoming || null);
-          setUpcomingGroup(upcomingGroupSession || null);
-        } catch (err) {
-          console.error("Error fetching upcoming session:", err);
-          setUpcomingSession(null);
-        }
+      try {
+        const response = await apiService.getCalendarEvents(
+          { start_date, end_date, view: "month" },
+          idToken || ""
+        );
+
+        const apiEvents = response?.data?.events || [];
+
+        const mapped = apiEvents.map((ev: any) => ({
+          ...ev,
+          startDate: ev.start ? new Date(ev.start) : null,
+          endDate: ev.end ? new Date(ev.end) : null,
+        })).filter((ev: any) => ev.startDate && ev.endDate);
+
+        const upcomingAll = mapped
+          .filter((ev: any) => ev.startDate > today)
+          .sort((a: any, b: any) => a.startDate.getTime() - b.startDate.getTime());
+
+        const upcoming = upcomingAll[0] || null;
+        const upcomingGroupSession = upcomingAll.find((ev: any) => ev.session_format === "group") || null;
+
+        setUpcomingSession(upcoming || null);
+        setUpcomingGroup(upcomingGroupSession || null);
+      } catch (err) {
+        console.error("Error fetching upcoming session:", err);
+        setUpcomingSession(null);
       }
-  
-      fetchUpcomingSession();
-    }, [idToken]);
+    }
 
-    useEffect(() => {
+    fetchUpcomingSession();
+  }, [idToken]);
+
+  useEffect(() => {
     const fetchData = async () => {
       try {
         const templateRes = await apiService.getQuestionnaireTemplates(idToken!);
@@ -202,11 +202,10 @@ const StudentDashboard = () => {
 
               <div className="row mb-4 d-flex align-items-stretch">
                 <h4 className="mb-3 w-100">Quick Actions</h4>
-                <div className="col-md-4 d-flex">
+                <div className="col-md-4 d-flex mb-3">
                   <div className="card text-white h-100 w-100 bg-secondary">
                     <div className="card-body d-flex flex-column">
                       <h6 className="mb-2 fw-bold text-white">Group Session</h6>
-
                       {upcomingGroup ? (
                         <>
                           <p className="mb-1 text-white fw-semibold">
@@ -234,7 +233,7 @@ const StudentDashboard = () => {
                     </div>
                   </div>
                 </div>
-                <div className="col-md-4 d-flex">
+                <div className="col-md-4 d-flex mb-3">
                   <div className="card text-white h-100 w-100 bg-secondary">
                     <div className="card-body d-flex flex-column">
                       <h6 className="mb-3 fw-bold text-white">My Sessions</h6>
@@ -264,7 +263,7 @@ const StudentDashboard = () => {
                     </div>
                   </div>
                 </div>
-                <div className="col-md-4 d-flex">
+                <div className="col-md-4 d-flex mb-3">
                   <div className="card text-white h-100 w-100 bg-secondary">
                     <div className="card-body d-flex flex-column h-100">
                       <h6 className="mb-2 fw-bold text-white">Book a Tutor</h6>
