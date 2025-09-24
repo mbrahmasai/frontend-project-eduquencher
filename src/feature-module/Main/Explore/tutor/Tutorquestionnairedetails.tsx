@@ -72,7 +72,7 @@ const TutorQuestionnaireDetailPage: React.FC = () => {
   // Modal for subscription prompt
   const [showSubscriptionModal, setShowSubscriptionModal] = useState(false);
   const navigate = useNavigate();
-  const { idToken } = useAuth();
+  const { idToken, apiUser } = useAuth();
   // Get id from route params
   const { id } = useParams<{ id: string }>();
   const [data, setData] = useState<any>(null);
@@ -291,16 +291,28 @@ const fetchTutors = useCallback(async () => {
   // Contact Us handler
   const handleContactUs = async () => {
     try {
+      // Debug logging
+      console.log('Debug info:', {
+        id: id,
+        user_info: user_info,
+        idToken: idToken ? 'Present' : 'Missing',
+        apiUser: apiUser,
+        'apiUser.data': apiUser?.data,
+        'logged-in user name': apiUser?.data?.display_name,
+        'logged-in user email': apiUser?.data?.email
+      });
+
       const contactData = {
-        name: user_info?.display_name || 'Anonymous',
-        email: user_info?.email || 'No email provided',
+        name: apiUser?.data?.display_name || 'Anonymous',
+        email: apiUser?.data?.email || 'No email provided',
         phone: '', // Optional field
         subject: 'Tutor Profile Inquiry',
         category: 'Course Issues',
-        message: `Hello, I am interested in connecting with the tutor: ${user_info?.display_name || 'this tutor'}. Please help me get in touch.`
+        message: `USER ID : ${user_info?.id || 'Not available'} , NAME : ${user_info?.display_name || 'this tutor'} , EMAIL: ${user_info?.email || 'No email provided'}`,
       };
       
       console.log('Contact request data:', contactData);
+      
       // Call the API to create a contact ticket
       await apiService.createContactTicket(contactData, idToken || '');
       alert('Contact request sent successfully! We will get back to you soon.');
