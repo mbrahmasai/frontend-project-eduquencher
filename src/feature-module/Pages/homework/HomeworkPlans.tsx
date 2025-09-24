@@ -192,7 +192,7 @@ const HomeworkPlans = () => {
                           Contact Sales
                         </a>
                       ) : (
-                        <button className="btn btn-start-free w-100" onClick={() => navigate(all_routes.login)}>
+                        <button className="btn btn-start-free w-100" onClick={() => navigate(all_routes.homeworkQuestionnaire)}>
                           Buy Now
                         </button>
                       )}

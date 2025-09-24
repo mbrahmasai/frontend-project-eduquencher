@@ -206,6 +206,7 @@ export const all_routes = {
 
     // homework help
     homeworkPlans: "/homework/plans",
+    homeworkQuestionnaire: "/homework/questionnaire",
   
 
     // support

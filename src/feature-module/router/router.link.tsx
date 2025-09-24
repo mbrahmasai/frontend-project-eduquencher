@@ -146,6 +146,7 @@ import TutorQuestionnaireDetailPage from "../Main/Explore/tutor/Tutorquestionnai
 
 // Homework help
 import HomeworkPlans from "../Pages/homework/HomeworkPlans";
+import HomeworkQuestionnaire from "../Pages/homework/HomeworkQuestionnaire";
 
 const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY!);
 
@@ -314,6 +315,12 @@ export const publicRoutes = [
   element: <HomeworkPlans />,
   route: Route,
  },
+   {
+    path: routes.homeworkQuestionnaire,
+    element: <HomeworkQuestionnaire />,
+    route: Route,
+  },
+
   {
     path: routes.talentlmscourses,
     element: <TalentlmsCourses />,
@@ -863,7 +870,6 @@ export const privateRoutes = [
     />,
     route: Route,
   },
-
 
   // Group sessions
   {
