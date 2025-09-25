@@ -101,22 +101,24 @@ const Footer = () => {
                     <h6 className="footer-title">Course Categories</h6>
                     <div className="d-flex gap-4 flex-nowrap w-100">
                       <div style={{ flex: 1, minWidth: 0 }}>
-                        <Link to={all_routes.courseDetails} className="fw-semibold">Academics</Link>
-                        <ul className="mt-4 ps-3 small">
-                          <li><Link to="#">English Language Arts</Link></li>
-                          <li><Link to="#">Mathematics</Link></li>
-                          <li><Link to="#">Science</Link></li>
-                          <li><Link to="#">Social Studies</Link></li>
-                          <li><Link to="#">World Languages and more</Link></li>
+                        
+                        <ul className='text-white'>
+                          <li className="fw-semibold">Academics</li>
+                          <li>English Language Arts</li>
+                          <li>Mathematics</li>
+                          <li>Science</li>
+                          <li>Social Studies</li>
+                          <li>World Languages and more</li>
                         </ul>
                       </div>
                       <div style={{ flex: 1, minWidth: 0 }}>
-                        <Link to={all_routes.studentCertificates} className="fw-semibold">Professional Development</Link>
-                        <ul className="mt-2 ps-3 small">
-                          <li><Link to="#">Business Skills</Link></li>
-                          <li><Link to="#">Technology</Link></li>
-                          <li><Link to="#">Leadership and Management</Link></li>
-                          <li><Link to="#">Personal Development</Link></li>
+                        {/* <h6 className="fw-semibold">Professional Development</h6> */}
+                        <ul className="text-white">
+                          <li className="fw-semibold">Professional Development</li>
+                          <li>Business Skills</li>
+                          <li>Technology</li>
+                          <li>Leadership and Management</li>
+                          <li>Personal Development</li>
                         </ul>
                       </div>
                     </div>
