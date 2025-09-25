@@ -81,9 +81,18 @@ const InstructorGrid = () => {
       return false;
     }
 
-    // Instructor filter
-    if (selectedInstructor && profile.display_name !== selectedInstructor) {
-      return false;
+    // Certification filter
+    if (selectedInstructor) {
+      const hasEducation = profile.extracted_info.education && profile.extracted_info.education !== '-' && profile.extracted_info.education.trim() !== '';
+      const hasGraduation = profile.extracted_info.graduation && profile.extracted_info.graduation !== '-' && profile.extracted_info.graduation.trim() !== '';
+      const isCertified = hasEducation || hasGraduation;
+      
+      if (selectedInstructor === 'certified' && !isCertified) {
+        return false;
+      }
+      if (selectedInstructor === 'not-certified' && isCertified) {
+        return false;
+      }
     }
 
     // Price filter
@@ -97,13 +106,13 @@ const InstructorGrid = () => {
       }
     }
 
-    // Level filter (based on experience years)
+    // Level filter (based on ratings)
     if (selectedLevel) {
-      const exp = Number(profile.extracted_info.experience_years);
-      if (selectedLevel === 'beginner' && (exp < 0 || exp >= 2)) return false;
-      if (selectedLevel === 'intermediate' && (exp < 2 || exp >= 5)) return false;
-      if (selectedLevel === 'advanced' && (exp < 5 || exp >= 10)) return false;
-      if (selectedLevel === 'expert' && exp < 10) return false;
+      const rating = Number(profile.extracted_info.reviews_experience);
+      if (selectedLevel === '1-2' && (rating < 1 || rating >= 2)) return false;
+      if (selectedLevel === '2-3' && (rating < 2 || rating >= 3)) return false;
+      if (selectedLevel === '3-4' && (rating < 3 || rating >= 4)) return false;
+      if (selectedLevel === '4-5' && (rating < 4 || rating > 5)) return false;
     }
 
     // Range filter
@@ -207,15 +216,29 @@ const InstructorGrid = () => {
                     </select>
                   </div>
                   
-                  {/* Instructors Dropdown - based on all completed profiles */}
-                  {/* <div style={{ minWidth: 180 }}>
+                  {/* Certifications Dropdown - based on all completed profiles */}
+                  <div style={{ minWidth: 180 }}>
                     <select className="form-select" value={selectedInstructor} onChange={e => setSelectedInstructor(e.target.value)}>
-                      <option value="">Select Instructors</option>
-                      {Array.from(new Set(subjectFilteredProfiles.map(p => p.display_name || 'Anonymous'))).map((name, idx) => (
-                        <option key={idx} value={name}>{name}</option>
-                      ))}
+                      <option value="">Select Certifications</option>
+                      {(() => {
+                        const certified = subjectFilteredProfiles.filter(p => {
+                          // Check if tutor has certifications (assuming it's indicated by education or graduation field)
+                          const hasEducation = p.extracted_info.education && p.extracted_info.education !== '-' && p.extracted_info.education.trim() !== '';
+                          const hasGraduation = p.extracted_info.graduation && p.extracted_info.graduation !== '-' && p.extracted_info.graduation.trim() !== '';
+                          return hasEducation || hasGraduation;
+                        }).length;
+                        const notCertified = subjectFilteredProfiles.filter(p => {
+                          const hasEducation = p.extracted_info.education && p.extracted_info.education !== '-' && p.extracted_info.education.trim() !== '';
+                          const hasGraduation = p.extracted_info.graduation && p.extracted_info.graduation !== '-' && p.extracted_info.graduation.trim() !== '';
+                          return !(hasEducation || hasGraduation);
+                        }).length;
+                        return [
+                          <option key="certified" value="certified">Certified ({certified})</option>,
+                          <option key="not-certified" value="not-certified">Not Certified ({notCertified})</option>
+                        ];
+                      })()}
                     </select>
-                  </div> */}
+                  </div>
                   
                   {/* Price Dropdown - based on all completed profiles */}
                   <div style={{ minWidth: 140, maxWidth: 140 }}>
@@ -234,32 +257,32 @@ const InstructorGrid = () => {
                     </select>
                   </div>
                   
-                  {/* Level Dropdown - based on all completed profiles */}
+                  {/* Level Dropdown - based on ratings */}
                   <div style={{ minWidth: 140, maxWidth: 140 }}>
                     <select className="form-select" value={selectedLevel} onChange={e => setSelectedLevel(e.target.value)} style={{ width: '140px' }}>
-                      <option value="">Select Level</option>
+                      <option value="">Select Rating</option>
                       {(() => {
-                        const beginner = subjectFilteredProfiles.filter(p => {
-                          const exp = Number(p.extracted_info.experience_years);
-                          return exp >= 0 && exp < 2;
+                        const oneToTwo = subjectFilteredProfiles.filter(p => {
+                          const rating = Number(p.extracted_info.reviews_experience);
+                          return rating >= 1 && rating < 2;
                         }).length;
-                        const intermediate = subjectFilteredProfiles.filter(p => {
-                          const exp = Number(p.extracted_info.experience_years);
-                          return exp >= 2 && exp < 5;
+                        const twoToThree = subjectFilteredProfiles.filter(p => {
+                          const rating = Number(p.extracted_info.reviews_experience);
+                          return rating >= 2 && rating < 3;
                         }).length;
-                        const advanced = subjectFilteredProfiles.filter(p => {
-                          const exp = Number(p.extracted_info.experience_years);
-                          return exp >= 5 && exp < 10;
+                        const threeToFour = subjectFilteredProfiles.filter(p => {
+                          const rating = Number(p.extracted_info.reviews_experience);
+                          return rating >= 3 && rating < 4;
                         }).length;
-                        const expert = subjectFilteredProfiles.filter(p => {
-                          const exp = Number(p.extracted_info.experience_years);
-                          return exp >= 10;
+                        const fourToFive = subjectFilteredProfiles.filter(p => {
+                          const rating = Number(p.extracted_info.reviews_experience);
+                          return rating >= 4 && rating <= 5;
                         }).length;
                         return [
-                          <option key="beginner" value="beginner">Beginner ({beginner})</option>,
-                          <option key="intermediate" value="intermediate">Intermediate ({intermediate})</option>,
-                          <option key="advanced" value="advanced">Advanced ({advanced})</option>,
-                          <option key="expert" value="expert">Expert ({expert})</option>
+                          <option key="1-2" value="1-2">1-2 Stars ({oneToTwo})</option>,
+                          <option key="2-3" value="2-3">2-3 Stars ({twoToThree})</option>,
+                          <option key="3-4" value="3-4">3-4 Stars ({threeToFour})</option>,
+                          <option key="4-5" value="4-5">4-5 Stars ({fourToFive})</option>
                         ];
                       })()}
                     </select>
