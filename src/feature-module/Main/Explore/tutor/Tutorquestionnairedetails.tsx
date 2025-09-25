@@ -329,7 +329,7 @@ const fetchTutors = useCallback(async () => {
           <div className="card shadow border-0 mb-4 p-4">
             <div className="col-lg-12">
             <button
-            className="btn btn-primary rounded-pill mb-4"
+            className="btn bg-primary rounded-pill mb-4"
             style={{ minWidth: 100 }}
             onClick={() => navigate(-1)}
           >
@@ -393,31 +393,84 @@ const fetchTutors = useCallback(async () => {
               <div className='border-bottom mb-4'></div>
               <div className="row">
                 {tutorProfiles.length === 0 && (
-                  <div className="text-muted position-relative p-4 border rounded bg-light">
-                    <div className="pe-5">
-                      <b>No Available Slots? No Worries!</b>
-                      <br />
-                      It looks like this tutor doesn't have any open slots at the moment — but we've got you covered
+                  <div className="text-muted border rounded bg-light">
+                    {/* Desktop/Tablet layout - flexbox layout with content and button */}
+                    <div className="d-none d-sm-flex p-4 align-items-center">
+                      <div className="flex-grow-1">
+                        <div><b>No Available Slots? No Worries!</b></div>
+                        <div>It looks like this tutor doesn't have any open slots at the moment — but we've got you covered</div>
+                      </div>
+                      <div className="ms-3">
+                        <button 
+                          className='btn btn-primary text-nowrap' 
+                          onClick={handleContactUs}
+                        >
+                          Contact Us
+                        </button>
+                      </div>
                     </div>
-                    <button 
-                      className='btn btn-primary position-absolute' 
-                      style={{ top: '35px', right: '15px' }}
-                      onClick={handleContactUs}
-                    >
-                      Contact Us
-                    </button>
+                    
+                    {/* Mobile layout - stacked vertically */}
+                    <div className="d-block d-sm-none p-4">
+                      <div className="mb-3">
+                        <div><b>No Available Slots? No Worries!</b></div>
+                        <div>It looks like this tutor doesn't have any open slots at the moment — but we've got you covered</div>
+                      </div>
+                      <div className="text-center">
+                        <button 
+                          className='btn btn-primary text-nowrap' 
+                          onClick={handleContactUs}
+                        >
+                          Contact Us
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 )}
                 {tutorProfiles.map((profile: any) => (
                   <div key={profile.profile_id} className="col-md-4 mb-4">
                     <div className="card h-100" style={{ minHeight: 120, display: 'flex', flexDirection: 'column' }}>
                       <div className="card-body d-flex flex-column" style={{ flex: 1 }}>
-                        <h5 className="card-title"> <span className='value'>{profile.display_name || 'Anonymous Tutor'}</span> </h5>
-                        <p className="card-text mb-1 d-flex justify-content-between"><span className='title'>Title:</span> <span className='value'>{profile.title || '-'}</span></p>
-                        <p className="card-text mb-1 d-flex justify-content-between"><span className='title'>Specialization:</span> <span className='value'>{Array.isArray(profile.specialization) ? profile.specialization.join(', ') : '-'}</span></p>
-                        {/* <p className="card-text mb-1"><b>Education:</b> {Array.isArray(profile.education) ? profile.education.join(', ') : '-'}</p> */}
-                        <p className="card-text mb-1 d-flex justify-content-between"><span className='title'>Experience:</span> <span className='value'>{profile.experience_years || '-'} years</span></p>
-                        <p className="card-text mb-3 d-flex justify-content-between"><span className='title'>Hourly Rate:</span> <span className='value'>{profile.hourly_rate || '-'} {profile.currency || ''}</span></p>
+                        <h5 className="card-title mb-3"> 
+                          <span className='value'>{profile.display_name || 'Anonymous Tutor'}</span> 
+                        </h5>
+                        
+                        <div className="row mb-1">
+                          <div className="col-6 text-start ps-0">
+                            <span className='title ms-1'>Title:</span>
+                          </div>
+                          <div className="col-6 text-start ps-0">
+                            <span className='value ms-1'>{profile.title || '-'}</span>
+                          </div>
+                        </div>
+                        
+                        <div className="row mb-1">
+                          <div className="col-6 text-start ps-0">
+                            <span className='title ms-1'>Specialization:</span>
+                          </div>
+                          <div className="col-6 text-start ps-0">
+                            <span className='value ms-1'>{Array.isArray(profile.specialization) ? profile.specialization.join(', ') : '-'}</span>
+                          </div>
+                        </div>
+                        
+                        <div className="row mb-1">
+                          <div className="col-6 text-start ps-0">
+                            <span className='title ms-1'>Experience:</span>
+                          </div>
+                          <div className="col-6 text-start ps-0">
+                            <span className='value ms-1'>{profile.experience_years || '-'} years</span>
+                          </div>
+                        </div>
+                        
+                        <div className="row mb-3">
+                          <div className="col-6 text-start ps-0">
+                            <span className='title ms-1'>Hourly Rate:</span>
+                          </div>
+                          <div className="col-6 text-start ps-0">
+                            <span className='value ms-1'>{profile.hourly_rate || '-'} {profile.currency || ''}</span>
+                          </div>
+                        </div>
+                        
                         <div className="mt-auto d-flex align-items-end">
                           <button
                             className="btn btn-primary w-100"
@@ -453,11 +506,51 @@ const fetchTutors = useCallback(async () => {
                                               className="rounded mb-3"
                                               style={{ width: 120, height: 120, objectFit: 'cover', border: '2px solid #eee' }}
                                             />
-                                            <div className="mb-2 d-flex justify-content-between"><span className='title'>Title:</span> <span className='value'>{selectedProfile.title || '-'}</span></div>
-                                            <div className="mb-2 d-flex justify-content-between"><span className='title'>Specialization:</span> <span className='value'>{Array.isArray(selectedProfile.specialization) ? selectedProfile.specialization.join(', ') : '-'}</span></div>
-                                            <div className="mb-2 d-flex justify-content-between"><span className='title'>Education:</span> <span className='value'>{Array.isArray(selectedProfile.education) ? selectedProfile.education.join(', ') : '-'}</span></div>
-                                            <div className="mb-2 d-flex justify-content-between"><span className='title'>Experience:</span> <span className='value'>{selectedProfile.experience_years || '-'} years</span></div>
-                                            <div className="mb-2 d-flex justify-content-between"><span className='title'>Hourly Rate:</span> <span className='value'>{selectedProfile.hourly_rate || '-'} {selectedProfile.currency || ''}</span></div>
+                                            {/* modal content */}
+                                            <div className="row mb-2">
+                                              <div className="col-6 text-start ps-0">
+                                                <span className='title ms-1'>Title:</span>
+                                              </div>
+                                              <div className="col-6 text-start ps-0">
+                                                <span className='value ms-1'>{selectedProfile.title || '-'}</span>
+                                              </div>
+                                            </div>
+                                            
+                                            <div className="row mb-2">
+                                              <div className="col-6 text-start ps-0">
+                                                <span className='title ms-1'>Specialization:</span>
+                                              </div>
+                                              <div className="col-6 text-start ps-0">
+                                                <span className='value ms-1'>{Array.isArray(selectedProfile.specialization) ? selectedProfile.specialization.join(', ') : '-'}</span>
+                                              </div>
+                                            </div>
+                                            
+                                            <div className="row mb-2">
+                                              <div className="col-6 text-start ps-0">
+                                                <span className='title ms-1'>Education:</span>
+                                              </div>
+                                              <div className="col-6 text-start ps-0">
+                                                <span className='value ms-1'>{Array.isArray(selectedProfile.education) ? selectedProfile.education.join(', ') : '-'}</span>
+                                              </div>
+                                            </div>
+                                            
+                                            <div className="row mb-2">
+                                              <div className="col-6 text-start ps-0">
+                                                <span className='title ms-1'>Experience:</span>
+                                              </div>
+                                              <div className="col-6 text-start ps-0">
+                                                <span className='value ms-1'>{selectedProfile.experience_years || '-'} years</span>
+                                              </div>
+                                            </div>
+                                            
+                                            <div className="row mb-2">
+                                              <div className="col-6 text-start ps-0">
+                                                <span className='title ms-1'>Hourly Rate:</span>
+                                              </div>
+                                              <div className="col-6 text-start ps-0">
+                                                <span className='value ms-1'>{selectedProfile.hourly_rate || '-'} {selectedProfile.currency || ''}</span>
+                                              </div>
+                                            </div>
                                           </div>
                                           <div className="col-md-8">
                                             <h6>Availability</h6>

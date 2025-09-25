@@ -356,7 +356,7 @@ const InstructorGrid = () => {
                 ) : (
                   <div className="col-12 text-center">
                     <div className="alert alert-info">No tutor profiles found for this subject.</div>
-                    <div className="btn btn-secondary mt-3" onClick={() => navigate(all_routes.contactUs || '#')}>
+                    <div className="btn btn-secondary mt-3 " onClick={() => navigate(all_routes.contactUs || '#')}>
                       Contact Us for more tutors
                     </div>
                   </div>
