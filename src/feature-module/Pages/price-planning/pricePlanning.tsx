@@ -359,7 +359,7 @@ const handlePaymentMethodCreated = (paymentMethodId: string) => {
                               onClick={() => handleBuyNowClick(plan.id)}
                               disabled={loading}
                             >
-                              Buy Now
+                              Enroll now
                             </button>
                           )
                         )}
