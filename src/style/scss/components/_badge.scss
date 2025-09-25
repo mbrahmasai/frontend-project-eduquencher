@@ -127,23 +127,3 @@
     background: $purple-100 !important;
     color: $purple !important;
 }
-
-// Prominent badge for the After-School / master section — size only
-.master-skills-sec {
-    .section-header {
-        .badge {
-            font-size: $font-size-18;
-            font-weight: $font-weight-bold;
-            padding: 0.45rem 0.95rem;
-            border-radius: 0.75rem;
-            line-height: 1;
-            letter-spacing: 0.3px;
-            display: inline-block;
-
-            @include respond-below(md) {
-                font-size: $font-size-16;
-                padding: 0.35rem 0.7rem;
-            }
-        }
-    }
-}
