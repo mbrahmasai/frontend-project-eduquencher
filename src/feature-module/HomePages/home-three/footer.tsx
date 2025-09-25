@@ -13,8 +13,14 @@ const Footer = () => {
             <div className="col-lg-3 col-md-12">
               {/* Footer Widget */}
               <div className="footer-widget footer-about">
-                <div className="footer-logo">
-                  <ImageWithBasePath src="assets/img/logo.png" alt="logo" />
+                <div className="footer-logo align-items-center d-flex align-self-center">
+                  <div style={{ filter: 'brightness(0) invert(1)' }}>
+                    <ImageWithBasePath 
+                      className="img-fluid" 
+                      src="assets/img/logo.png" 
+                      alt="logo"
+                    />
+                  </div>
                 </div>
                 <div className="footer-about-content">
                   <p>
