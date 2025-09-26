@@ -520,12 +520,12 @@ const handlePaymentMethodCreated = (paymentMethodId: string) => {
           }
           setActiveRole(activeRole);
           // Navigate to professional dashboard if activeRole is professional
-          if (activeRole === 'Professional') {
-            console.log('Navigating to professional dashboard...');
-            setTimeout(() => {
-              navigate(route.professionalDashboard);
-            }, 2000); 
-          }
+          // if (activeRole === 'Professional') {
+          //   console.log('Navigating to professional dashboard...');
+          //   setTimeout(() => {
+          //     navigate(route.professionalDashboard);
+          //   }, 2000); 
+          // }
         }
         
         // Show success modal
