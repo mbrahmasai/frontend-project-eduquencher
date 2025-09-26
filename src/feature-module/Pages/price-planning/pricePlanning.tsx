@@ -207,7 +207,7 @@ function FreeTrialModal({ open, onClose, plan, onConfirm, loading }: {
               </div>
               <h4 className="text-success mb-3">Your 90-Day Free Trial is Ready!</h4>
               <p className="text-muted mb-4">
-                Welcome to <strong>{plan?.name || 'Premium'}</strong> plan! You're about to start your 90-day free trial with full access to all premium features.
+                Welcome to <strong>{plan?.name || 'Premium'}</strong> plan! You're about to start your 90-day free trial. { plan.name?.toLowerCase() === 'professional' ? '' : 'with full access to all premium features.'}
               </p>
             </div>
 
