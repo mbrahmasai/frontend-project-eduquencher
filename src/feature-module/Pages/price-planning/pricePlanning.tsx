@@ -196,7 +196,7 @@ function FreeTrialModal({ open, onClose, plan, onConfirm, loading }: {
     <div className="modal show" style={{ display: 'block', background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(2px)' }}>
       <div className="modal-dialog modal-dialog-centered">
         <div className="modal-content border-0 shadow-lg rounded-4">
-          <div className="modal-header bg-success text-white rounded-top-4 border-0">
+          <div className="modal-header bg-secondary text-white rounded-top-4 border-0">
             <h5 className="modal-title fw-bold text-white">🎉 Congratulations!</h5>
             <button type="button" className="btn-close btn-close-white" onClick={onClose}></button>
           </div>
