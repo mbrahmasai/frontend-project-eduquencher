@@ -71,6 +71,9 @@ const TutorQuestionnaireDetailPage: React.FC = () => {
   };
   // Modal for subscription prompt
   const [showSubscriptionModal, setShowSubscriptionModal] = useState(false);
+  // Contact us success modal
+  const [showContactSuccessModal, setShowContactSuccessModal] = useState(false);
+  const [contactLoading, setContactLoading] = useState(false);
   const navigate = useNavigate();
   const { idToken, apiUser } = useAuth();
   // Get id from route params
@@ -187,6 +190,69 @@ const TutorQuestionnaireDetailPage: React.FC = () => {
     </div>
   );
 
+  // Contact success modal
+  const ContactSuccessModal = () => (
+    <div className="modal fade show" style={{ display: 'block', background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(2px)' }} tabIndex={-1}>
+      <div className="modal-dialog modal-dialog-centered">
+        <div className="modal-content border-0 shadow-lg rounded-4">
+          <div className="modal-header bg-success text-white rounded-top-4 border-0">
+            <h5 className="modal-title fw-bold text-white">
+              <i className="fas fa-check-circle me-2"></i>
+              Message Sent Successfully!
+            </h5>
+            <button type="button" className="btn-close btn-close-white" onClick={() => setShowContactSuccessModal(false)}></button>
+          </div>
+          <div className="modal-body p-4 text-center">
+            <div className="mb-4">
+              <div className="avatar avatar-xl bg-success-transparent rounded-circle mx-auto mb-3">
+                <i className="fas fa-envelope text-success" style={{ fontSize: '2rem' }}></i>
+              </div>
+              <h4 className="text-success mb-3">Thank You!</h4>
+              <p className="text-muted mb-4">
+                Your inquiry has been sent successfully. Our team will get back to you soon regarding this tutor profile.
+              </p>
+            </div>
+
+            <div className="bg-success bg-opacity-10 border border-success rounded-3 p-3 mb-4">
+              <h6 className="fw-bold text-success mb-2">
+                <i className="fas fa-info-circle me-2"></i>
+                What happens next?
+              </h6>
+              <ul className="list-unstyled text-start mb-0">
+                <li className="mb-2">
+                  <i className="fas fa-clock text-success me-2"></i>
+                  <small className="text-success">We'll review your inquiry within 24 hours</small>
+                </li>
+                <li className="mb-2">
+                  <i className="fas fa-user-tie text-success me-2"></i>
+                  <small className="text-success">Our team will contact the tutor on your behalf</small>
+                </li>
+                <li className="mb-2">
+                  <i className="fas fa-phone text-success me-2"></i>
+                  <small className="text-success">You'll receive an update via email or phone</small>
+                </li>
+                <li>
+                  <i className="fas fa-calendar-check text-success me-2"></i>
+                  <small className="text-success">We'll help arrange a suitable time for both parties</small>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div className="modal-footer border-0 pb-4 pt-0 d-flex justify-content-center">
+            <button 
+              type="button" 
+              className="btn btn-success px-5 fw-semibold shadow-sm" 
+              onClick={() => setShowContactSuccessModal(false)}
+            >
+              <i className="fas fa-thumbs-up me-2"></i>
+              Got it!
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
   // Book slot handler
   const handleBookSlot = async () => {
     if (modalSelectedSlotIdx === null) {
@@ -290,6 +356,7 @@ const fetchTutors = useCallback(async () => {
 
   // Contact Us handler
   const handleContactUs = async () => {
+    setContactLoading(true);
     try {
       // Debug logging
       console.log('Debug info:', {
@@ -315,11 +382,14 @@ const fetchTutors = useCallback(async () => {
       
       // Call the API to create a contact ticket
       await apiService.createContactTicket(contactData, idToken || '');
-      alert('Contact request sent successfully! We will get back to you soon.');
+      setShowContactSuccessModal(true);
       
     } catch (error) {
       console.error('Error sending contact request:', error);
+      // You can add an error modal here too if needed
       alert('Failed to send contact request. Please try again.');
+    } finally {
+      setContactLoading(false);
     }
   };
 
@@ -404,8 +474,19 @@ const fetchTutors = useCallback(async () => {
                         <button 
                           className='btn btn-primary text-nowrap' 
                           onClick={handleContactUs}
+                          disabled={contactLoading}
                         >
-                          Contact Us
+                          {contactLoading ? (
+                            <>
+                              <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                              Sending...
+                            </>
+                          ) : (
+                            <>
+                              <i className="fas fa-envelope me-2"></i>
+                              Contact Us
+                            </>
+                          )}
                         </button>
                       </div>
                     </div>
@@ -420,8 +501,19 @@ const fetchTutors = useCallback(async () => {
                         <button 
                           className='btn btn-primary text-nowrap' 
                           onClick={handleContactUs}
+                          disabled={contactLoading}
                         >
-                          Contact Us
+                          {contactLoading ? (
+                            <>
+                              <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                              Sending...
+                            </>
+                          ) : (
+                            <>
+                              <i className="fas fa-envelope me-2"></i>
+                              Contact Us
+                            </>
+                          )}
                         </button>
                       </div>
                     </div>
@@ -489,6 +581,7 @@ const fetchTutors = useCallback(async () => {
                         </div>
                               {/* Modal for tutor details, availability, cost breakdown, booking */}
                           {showSubscriptionModal && <SubscriptionModal />}
+                          {showContactSuccessModal && <ContactSuccessModal />}
                           {showModal && selectedProfile && (
                                 <div className="modal fade show" style={{ display: 'block', background: 'rgba(0,0,0,0.3)' }} tabIndex={-1}>
                                   <div className="modal-dialog modal-lg modal-dialog-centered">
