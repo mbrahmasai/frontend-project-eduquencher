@@ -27,8 +27,6 @@ interface AuthContextType {
   setRoles: (roles: string[]) => void;
   justRegistered: boolean;
   setJustRegistered: (val: boolean) => void;
-  trailsuccess: boolean;
-  setTrailsuccess: (val: boolean) => void;
 }
  
 const AuthContext = createContext<AuthContextType>({
@@ -50,19 +48,18 @@ const AuthContext = createContext<AuthContextType>({
   sendVerificationEmail: async () => {},
   justRegistered: false,
   setJustRegistered: () => {},
-  trailsuccess: false,
-  setTrailsuccess: (val: boolean) => {},
 });
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [justRegistered, setJustRegistered] = useState(false);
+
   const [user, setUser] = useState<User | null>(null);
   const [apiUser, setApiUser] = useState<any>(null); // <-- Add this
   const [idToken, setIdToken] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [roles, setRoles] = useState<string[]>([]);
   const [activeRole, setActiveRole] = useState<string>(''); // default empty
-  const [trailsuccess, setTrailsuccess] = useState<boolean>(false);
+  
 
   // Handle user state changes
   useEffect(() => {
@@ -240,8 +237,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       sendVerificationEmail,
       justRegistered,
       setJustRegistered,
-      trailsuccess,
-      setTrailsuccess,
     }}>
       {children}
     </AuthContext.Provider>

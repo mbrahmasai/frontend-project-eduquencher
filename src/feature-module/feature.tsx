@@ -18,7 +18,7 @@ const Feature = () => {
 
   const location = useLocation();
   const navigate = useNavigate();
-  const { user, apiUser, activeRole, setActiveRole, idToken, justRegistered, trailsuccess, setTrailsuccess } = useAuth();
+  const { user, apiUser, activeRole, setActiveRole, idToken, justRegistered } = useAuth();
   const [showSidebar, setShowSidebar] = useState(false);
   const [showProfileCard, setShowProfileCard] = useState(false);
   const [showQuestionnaire, setShowQuestionnaire] = useState(false);
@@ -232,8 +232,7 @@ const Feature = () => {
   };
 
   useEffect(() => {
-    if (justRegistered) return;
-    if (trailsuccess) return;
+    if (justRegistered) return; 
     if (activeRole) {
       // Map role to dashboard route
       let dashboardRoute = '/pages/about-us';
