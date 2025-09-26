@@ -667,7 +667,7 @@ const handlePaymentMethodCreated = (paymentMethodId: string) => {
                           )}
                         </h1>
                         <p>
-                          {plan.subscription_type === 'default' ? 'Free access to basic features.' : `Billed ${plan.billing_interval}, ${plan.trial_period_days} days free trial.`}
+                          {plan.subscription_type === 'default' ? 'Free access to basic features.' : `Billed ${plan.billing_interval}, ${plan.trial_period_days} days free trial.`} <b>No credit card required</b>
                         </p>
                         <div className="border-top pt-3 mt-3 flex-grow-1">
                           {Array.isArray(plan.plan_features) && plan.plan_features.length > 0 ? (
