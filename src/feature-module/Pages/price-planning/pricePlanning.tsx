@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from "react";
-import Breadcrumb from "../../../core/common/Breadcrumb/breadcrumb";
-import ImageWithBasePath from "../../../core/common/imageWithBasePath";
-import { Link, Routes, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { all_routes } from "../../router/all_routes";
 import { apiService } from "../../../services/api/api.service";
 import { useAuth } from "../../../context/AuthContext";
@@ -97,6 +95,217 @@ function PaymentMethodModal({ open, onClose, onPaymentMethodCreated, plan }: { o
   );
 }
 
+// Success Modal for Free Trial Activation
+function TrialSuccessModal({ open, onClose, plan, trialInfo }: { 
+  open: boolean; 
+  onClose: () => void; 
+  plan?: any;
+  trialInfo?: any;
+}) {
+  if (!open) return null;
+
+  return (
+    <div className="modal show" style={{ display: 'block', background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(2px)' }}>
+      <div className="modal-dialog modal-dialog-centered">
+        <div className="modal-content border-0 shadow-lg rounded-4">
+          <div className="modal-header bg-success text-white rounded-top-4 border-0">
+            <h5 className="modal-title fw-bold text-white">
+              <i className="fa fa-check-circle me-2"></i>
+              Trial Activated!
+            </h5>
+            <button type="button" className="btn-close btn-close-white" onClick={onClose}></button>
+          </div>
+          <div className="modal-body p-4 text-center">
+            <div className="mb-4">
+              <div className="avatar avatar-xl bg-success-transparent rounded-circle mx-auto mb-3">
+                <i className="fa fa-rocket text-success fs-1"></i>
+              </div>
+              <h4 className="text-success mb-3">Welcome to {plan?.name}!</h4>
+              <p className="text-muted mb-4">
+                Your 90-day free trial has been successfully activated. You now have full access to all premium features!
+              </p>
+            </div>
+
+            {trialInfo && (
+              <div className="mb-4 p-3 bg-light rounded-3">
+                <div className="row text-center">
+                  <div className="col-6">
+                    <div className="border-end">
+                      <h6 className="text-success mb-1">Trial Status</h6>
+                      <p className="mb-0 fw-bold text-capitalize">{trialInfo.status}</p>
+                    </div>
+                  </div>
+                  <div className="col-6">
+                    <h6 className="text-primary mb-1">Trial Ends</h6>
+                    <p className="mb-0 fw-bold">{trialInfo.trial_end_date}</p>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <div className="bg-primary bg-opacity-10 border border-primary rounded-3 p-3 mb-4">
+              <h6 className="fw-bold text-primary mb-2">What's Next?</h6>
+              <ul className="list-unstyled text-start mb-0">
+                <li className="mb-2">
+                  <i className="fa fa-play-circle text-primary me-2"></i>
+                  <small className="text-primary">Start exploring all premium features</small>
+                </li>
+                <li className="mb-2">
+                  <i className="fa fa-user-cog text-primary me-2"></i>
+                  <small className="text-primary">Set up your profile and preferences</small>
+                </li>
+                <li className="mb-2">
+                  <i className="fa fa-calendar text-primary me-2"></i>
+                  <small className="text-primary">We'll notify you before your trial expires</small>
+                </li>
+                <li>
+                  <i className="fa fa-cog text-primary me-2"></i>
+                  <small className="text-primary">Manage your subscription in account settings</small>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div className="modal-footer border-0 pb-4 pt-0 d-flex justify-content-center">
+            <button 
+              type="button" 
+              className="btn btn-success px-5 fw-semibold shadow-sm" 
+              onClick={onClose}
+            >
+              <i className="fa fa-rocket me-2"></i>
+              Let's Get Started!
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Free Trial Success Modal
+function FreeTrialModal({ open, onClose, plan, onConfirm, loading }: { 
+  open: boolean; 
+  onClose: () => void; 
+  plan?: any; 
+  onConfirm: () => void;
+  loading: boolean;
+}) {
+  if (!open) return null;
+
+  return (
+    <div className="modal show" style={{ display: 'block', background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(2px)' }}>
+      <div className="modal-dialog modal-dialog-centered">
+        <div className="modal-content border-0 shadow-lg rounded-4">
+          <div className="modal-header bg-success text-white rounded-top-4 border-0">
+            <h5 className="modal-title fw-bold text-white">🎉 Congratulations!</h5>
+            <button type="button" className="btn-close btn-close-white" onClick={onClose}></button>
+          </div>
+          <div className="modal-body p-4 text-center">
+            <div className="mb-4">
+              <div className="avatar avatar-xl bg-success-transparent rounded-circle mx-auto mb-3">
+                <i className="fa fa-check-circle text-success fs-1"></i>
+              </div>
+              <h4 className="text-success mb-3">Your 90-Day Free Trial is Ready!</h4>
+              <p className="text-muted mb-4">
+                Welcome to <strong>{plan?.name || 'Premium'}</strong> plan! You're about to start your 90-day free trial with full access to all premium features.
+              </p>
+            </div>
+
+            {/* Plan Details */}
+            {plan && (
+              <div className="mb-4 p-3 bg-light rounded-3">
+                <h6 className="fw-semibold text-primary mb-2">{plan.name}</h6>
+                <div className="mb-2">
+                  <span className="text-success fw-bold">FREE for 90 days</span>
+                  {plan.price > 0 && (
+                    <span className="text-muted ms-2">
+                      (Then {plan.currency}{plan.price}/{plan.billing_interval})
+                    </span>
+                  )}
+                </div>
+                {Array.isArray(plan.plan_features) && plan.plan_features.length > 0 && (
+                  <div className="text-start">
+                    <small className="text-muted">What's included:</small>
+                    <ul className="list-unstyled mt-2">
+                      {plan.plan_features.slice(0, 3).map((feature: any, idx: number) => (
+                        <li key={feature.id || idx} className="mb-1">
+                          <i className="fa fa-check text-success me-2"></i>
+                          <small>{feature.name}</small>
+                        </li>
+                      ))}
+                      {plan.plan_features.length > 3 && (
+                        <li className="text-muted">
+                          <small>+ {plan.plan_features.length - 3} more features</small>
+                        </li>
+                      )}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            )}
+
+            <div className="bg-primary bg-opacity-10 border border-primary rounded-3 p-3 mb-4">
+              <h6 className="fw-bold text-primary mb-2">
+                <i className="fa fa-info-circle me-2"></i>
+                Important Notes:
+              </h6>
+              <ul className="list-unstyled text-start mb-0">
+                <li className="mb-1">
+                  <i className="fa fa-calendar text-primary me-2"></i>
+                  <small className="text-primary">Your trial starts immediately and lasts for 90 days</small>
+                </li>
+                <li className="mb-1">
+                  <i className="fa fa-credit-card text-primary me-2"></i>
+                  <small className="text-primary">No payment required during trial period</small>
+                </li>
+                <li className="mb-1">
+                  <i className="fa fa-times text-primary me-2"></i>
+                  <small className="text-primary">Cancel anytime before trial ends</small>
+                </li>
+                <li>
+                  <i className="fa fa-bell text-primary me-2"></i>
+                  <small className="text-primary">We'll notify you before trial expires</small>
+                </li>
+              </ul>
+            </div>
+
+            <p className="text-muted small mb-4">
+              By continuing, you agree to start your free trial. You can manage or cancel your subscription anytime in your account settings.
+            </p>
+          </div>
+          <div className="modal-footer border-0 pb-4 pt-0 d-flex justify-content-center gap-3">
+            <button 
+              type="button" 
+              className="btn btn-outline-secondary px-4" 
+              onClick={onClose}
+              disabled={loading}
+            >
+              Cancel
+            </button>
+            <button 
+              type="button" 
+              className="btn btn-success px-4 fw-semibold shadow-sm" 
+              onClick={onConfirm}
+              disabled={loading}
+            >
+              {loading ? (
+                <>
+                  <span className="spinner-border spinner-border-sm me-2" role="status"></span>
+                  Starting Trial...
+                </>
+              ) : (
+                <>
+                  <i className="fa fa-rocket me-2"></i>
+                  Start My Free Trial
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const PricePlanning = () => {
   // Modal for buy error
   const BuyErrorModal = ({ open, message, onClose }: { open: boolean; message: string; onClose: () => void }) => (
@@ -128,6 +337,10 @@ const PricePlanning = () => {
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [selectedPlanId, setSelectedPlanId] = useState<string | null>(null);
   const [selectedPlan, setSelectedPlan] = useState<any | null>(null);
+  const [showFreeTrialModal, setShowFreeTrialModal] = useState(false);
+  const [freeTrialLoading, setFreeTrialLoading] = useState(false);
+  const [showTrialSuccessModal, setShowTrialSuccessModal] = useState(false);
+  const [trialInfo, setTrialInfo] = useState<any>(null);
 
   useEffect(() => {
     const fetchPlans = async () => {
@@ -243,10 +456,21 @@ const PricePlanning = () => {
       setBuyError('You already have this plan active or in trial.');
       return;
     }
+    
     const plan = plans.find((p) => p.id === planId);
     setSelectedPlan(plan);
     setSelectedPlanId(planId);
-    setShowPaymentModal(true);
+    
+    // Check if this is a free trial plan (price is 0 or has trial_period_days > 0)
+    const isFreeTrialPlan = plan && (Number(plan.price) === 0 || plan.trial_period_days > 0);
+    
+    if (isFreeTrialPlan) {
+      // Show free trial modal instead of payment modal
+      setShowFreeTrialModal(true);
+    } else {
+      // Show payment modal for paid plans
+      setShowPaymentModal(true);
+    }
   };
 
 const handlePaymentMethodCreated = (paymentMethodId: string) => {
@@ -254,6 +478,45 @@ const handlePaymentMethodCreated = (paymentMethodId: string) => {
     handleSubscribe(selectedPlanId, paymentMethodId, selectedPlan.name);
   }
 };
+
+  // Handle Free Trial Subscription
+  const handleFreeTrialSubscription = async () => {
+    if (!selectedPlanId) return;
+    
+    setFreeTrialLoading(true);
+    try {
+      const token = idToken || '';
+      if (!token) {
+        navigate(route.login);
+        return;
+      }
+
+      console.log('Starting free trial for plan:', selectedPlanId);
+      
+      // Call the selectFreeSubscriptionPlan API
+      const response = await apiService.selectFreeSubscriptionPlan(selectedPlanId, token);
+      console.log('Free trial subscription response:', response);
+
+      if (response.success) {
+        // Close the trial modal
+        setShowFreeTrialModal(false);
+        
+        // Store trial information
+        setTrialInfo(response.data?.trial_info || response.data);
+        
+        
+        // Show success modal
+        setShowTrialSuccessModal(true);
+      } else {
+        setError(response.message || 'Failed to start free trial');
+      }
+    } catch (err: any) {
+      console.error('Free trial subscription error:', err);
+      setError(err.message || 'Failed to start free trial');
+    } finally {
+      setFreeTrialLoading(false);
+    }
+  };
 
   return (
     <>
@@ -266,6 +529,26 @@ const handlePaymentMethodCreated = (paymentMethodId: string) => {
           plan={selectedPlan}
         />
       </Elements>
+      
+      {/* Free Trial Modal */}
+      <FreeTrialModal
+        open={showFreeTrialModal}
+        onClose={() => setShowFreeTrialModal(false)}
+        plan={selectedPlan}
+        onConfirm={handleFreeTrialSubscription}
+        loading={freeTrialLoading}
+      />
+      
+      {/* Trial Success Modal */}
+      <TrialSuccessModal
+        open={showTrialSuccessModal}
+        onClose={() => {
+          setShowTrialSuccessModal(false);
+          window.location.reload();
+        }}
+        plan={selectedPlan}
+        trialInfo={trialInfo}
+      />
       <section className="pricing-plan-sec">
         <div className="container">
           <div className="row">
@@ -359,7 +642,7 @@ const handlePaymentMethodCreated = (paymentMethodId: string) => {
                               onClick={() => handleBuyNowClick(plan.id)}
                               disabled={loading}
                             >
-                              Enroll now
+                              Enroll Now
                             </button>
                           )
                         )}

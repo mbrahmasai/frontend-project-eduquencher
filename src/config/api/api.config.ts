@@ -160,6 +160,8 @@ export interface ApiEndpoints {
   subscribe: {
     subscribePlan: string; // POST
     verifySubscription: string; // GET
+    subscribeStatus : string; // GET
+    FreeSubscribePlan : string; // POST
   };
   contactus: {
     createTicket: string; // POST
@@ -494,6 +496,8 @@ export const API_ENDPOINTS: ApiEndpoints = {
   subscribe: {
     subscribePlan: '/user/recurring/subscribe-recurring', // POST
     verifySubscription: '/user/subscription-details', // GET
+    subscribeStatus : '/user/subscription-plans/status', // GET
+    FreeSubscribePlan :'/user/subscription-plans/select-plan', // POST
   },
 
   contactus: {

@@ -882,6 +882,19 @@ class ApiService {
     return this.request(API_ENDPOINTS.subscriptions.getSubscriptions, {}, token);
   }
 
+  async getSubscriptionStatus(token: string) {
+    return this.request(API_ENDPOINTS.subscriptions.getSubscriptions, {}, token);
+  }
+
+  async selectFreeSubscriptionPlan(planId: string, token: string) {
+    return this.request(API_ENDPOINTS.subscribe.FreeSubscribePlan, {
+      method: 'POST',
+      body: JSON.stringify({ plan_id: planId }),
+    }, token);
+  }
+
+  
+
   // =============================
   // Navigation APIs
   // =============================
