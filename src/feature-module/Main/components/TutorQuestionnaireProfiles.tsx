@@ -142,8 +142,8 @@ const TutorQuestionnaireProfiles: React.FC<TutorQuestionnaireProfilesProps> = ({
                       title="View Details"
                     >
                       <img
-                        src={profile.photo_url || 'assets/img/user/user.png'}
-                        alt={profile.display_name}
+                        src={profile.photo_url || '/assets/img/user/user.png'}
+                        alt={profile.display_name || 'Tutor Profile'}
                         className="card-img-top"
                         style={{ objectFit: 'contain', height: 180 }}
                       />
