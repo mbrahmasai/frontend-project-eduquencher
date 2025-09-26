@@ -13,7 +13,7 @@ function PaymentMethodModal({ open, onClose, onPaymentMethodCreated, plan }: { o
   const elements = useElements();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
+ const { apiUser, activeRole, setActiveRole } = useAuth();
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -330,7 +330,7 @@ const PricePlanning = () => {
   );
   const route = all_routes;
   const navigate = useNavigate();
-  const { idToken } = useAuth(); // Assuming useAuth is imported from context
+  const { idToken, setActiveRole } = useAuth(); // Assuming useAuth is imported from context
   const [plans, setPlans] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -504,6 +504,29 @@ const handlePaymentMethodCreated = (paymentMethodId: string) => {
         // Store trial information
         setTrialInfo(response.data?.trial_info || response.data);
         
+        // Update setActiveRole  activeRole based on selected plan
+
+        
+        if (selectedPlan) {
+          const planName = selectedPlan.name.toLowerCase();
+          let activeRole = 'User'; // default role
+          
+          if (planName.includes('tutor')) {
+            activeRole = 'Tutor';
+          } else if (planName.includes('professional')) {
+            activeRole = 'Professional';
+          } else if (planName.includes('learner') || planName.includes('student')) {
+            activeRole = 'Learner';
+          }
+          setActiveRole(activeRole);
+          // Navigate to professional dashboard if activeRole is professional
+          if (activeRole === 'Professional') {
+            console.log('Navigating to professional dashboard...');
+            setTimeout(() => {
+              navigate(route.professionalDashboard);
+            }, 2000); 
+          }
+        }
         
         // Show success modal
         setShowTrialSuccessModal(true);
