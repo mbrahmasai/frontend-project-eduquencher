@@ -517,18 +517,7 @@ const handlePaymentMethodCreated = (paymentMethodId: string) => {
       console.log('Free trial subscription response:', response);
 
       if (response.success) {
-        // Show success alert
-        alert('🎉 Congratulations! Your 90-day free trial has been activated successfully!');
-        
-        // Close the trial modal
-        setShowFreeTrialModal(false);
-        
-        // Store trial information
-        setTrialInfo(response.data?.trial_info || response.data);
-        
-        // Update setActiveRole  activeRole based on selected plan
 
-        
         if (selectedPlan) {
           const planName = selectedPlan.name.toLowerCase();
           let activeRole = 'User'; // default role
@@ -541,6 +530,19 @@ const handlePaymentMethodCreated = (paymentMethodId: string) => {
             activeRole = 'Learner';
           }
           setActiveRole(activeRole);
+        // Show success alert
+        alert('🎉 Congratulations! Your 90-day free trial has been activated successfully!');
+        
+        // Close the trial modal
+        setShowFreeTrialModal(false);
+        
+        // Store trial information
+        setTrialInfo(response.data?.trial_info || response.data);
+        
+        // Update setActiveRole  activeRole based on selected plan
+
+        
+
           // Navigate to professional dashboard if activeRole is professional
           // if (activeRole === 'Professional') {
           //   console.log('Navigating to professional dashboard...');
