@@ -52,8 +52,23 @@ const TutorQuestionnaireProfiles: React.FC<TutorQuestionnaireProfilesProps> = ({
       setLoading(true);
       setError('');
       try {
-        const res = await apiService.gettutorquestionnaireprofiles();
-        setProfiles(res.profiles || []);
+        // Fetch all profiles without pagination limit to get completed ones
+        const res = await apiService.gettutorquestionnaireprofiles({ limit: 100 }); // Increase limit to get more profiles
+        console.log('TutorQuestionnaireProfiles - Fetched profiles:', res.profiles);
+        console.log('TutorQuestionnaireProfiles - All questionnaire statuses:', res.profiles?.map((p:any) => p.questionnaire_status));
+        
+        // Filter to show only completed questionnaire profiles
+        const completedProfiles = (res.profiles || []).filter(
+          (profile :any) => {
+            const isCompleted = profile.questionnaire_status && 
+            (profile.questionnaire_status.toLowerCase() === 'completed' || profile.questionnaire_status === 'Completed');
+            console.log(`Profile ${profile.email}: status="${profile.questionnaire_status}", isCompleted=${isCompleted}`);
+            return isCompleted;
+          }
+        );
+        
+        console.log('TutorQuestionnaireProfiles - Completed profiles count:', completedProfiles.length);
+        setProfiles(completedProfiles);
       } catch (err) {
         setError('Failed to load tutor profiles');
       } finally {
