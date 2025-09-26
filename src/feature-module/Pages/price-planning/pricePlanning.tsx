@@ -5,6 +5,7 @@ import { apiService } from "../../../services/api/api.service";
 import { useAuth } from "../../../context/AuthContext";
 import { Elements, useStripe, useElements, CardElement } from '@stripe/react-stripe-js';
 import { loadStripe } from '@stripe/stripe-js';
+import { Alert } from "react-bootstrap";
 
 const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY || '');
 
@@ -492,12 +493,33 @@ const handlePaymentMethodCreated = (paymentMethodId: string) => {
       }
 
       console.log('Starting free trial for plan:', selectedPlanId);
-      
+      const userData = await apiService.getProfile(token);
+      // setApiUser(userData);
+      if (userData.data?.subscription_plans) {
+        console.log('User subscription plans:', userData.data.subscription_plans);
+        const existingPlan = userData.data.subscription_plans.find((p: any) => p.plan_id === selectedPlanId);
+        if (existingPlan) {
+          console.log('User already has an active or trialing plan:', existingPlan);
+          
+          // Show alert for existing plan
+          alert(`You already have an active ${existingPlan.plan_name || 'subscription'} plan!`);
+          
+          setFreeTrialLoading(false);
+          setShowFreeTrialModal(false);
+          return;
+        } else {
+          console.log('No existing active or trialing plan found for this subscription.');
+        }
+      }
+
       // Call the selectFreeSubscriptionPlan API
       const response = await apiService.selectFreeSubscriptionPlan(selectedPlanId, token);
       console.log('Free trial subscription response:', response);
 
       if (response.success) {
+        // Show success alert
+        alert('🎉 Congratulations! Your 90-day free trial has been activated successfully!');
+        
         // Close the trial modal
         setShowFreeTrialModal(false);
         
@@ -531,11 +553,17 @@ const handlePaymentMethodCreated = (paymentMethodId: string) => {
         // Show success modal
         setShowTrialSuccessModal(true);
       } else {
-        setError(response.message || 'Failed to start free trial');
+        // Show error alert
+        const errorMessage = response.message || 'Failed to start free trial';
+        alert(`❌ Error: ${errorMessage}`);
+        setError(errorMessage);
       }
     } catch (err: any) {
       console.error('Free trial subscription error:', err);
-      setError(err.message || 'Failed to start free trial');
+      const errorMessage = err.message || 'Failed to start free trial';
+      // Show error alert
+      alert(`❌ Something went wrong: ${errorMessage}`);
+      setError(errorMessage);
     } finally {
       setFreeTrialLoading(false);
     }
