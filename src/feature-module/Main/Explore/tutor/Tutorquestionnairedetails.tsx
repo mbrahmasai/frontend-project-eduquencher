@@ -396,7 +396,8 @@ const fetchTutors = useCallback(async () => {
       console.error('Error sending contact request:', error);
       
       // Show error message
-      message.error('Unable to send your inquiry at this time. Please try again or contact our support team.');
+      message.error('Unable to send your inquiry at this time. You need to login or create an account first.');
+      navigate(all_routes.login);
     } finally {
       setContactLoading(false);
     }
