@@ -20,7 +20,7 @@ const DashboardHeader = () => {
   const location = useLocation();
   const dataTheme = useSelector((state: any) => state.themeSetting.dataTheme);
   const navigate = useNavigate();
-  const { apiUser, activeRole, setActiveRole, refreshUserData } = useAuth();
+  const { apiUser, activeRole, setActiveRole } = useAuth();
 
   const handleDataThemeChange = (theme: string) => {
     dispatch(setDataTheme(theme));
@@ -81,30 +81,6 @@ const DashboardHeader = () => {
     const pathArray = path.split("/").filter(Boolean); // Removes empty strings from the split result
     setBasePath(pathArray[0])
   }, [location.pathname])
-
-  // Listen for subscription plan updates
-  useEffect(() => {
-    const handleSubscriptionUpdate = () => {
-      console.log('Subscription plans updated, refreshing user data...');
-      if (refreshUserData) {
-        refreshUserData();
-      }
-    };
-    // Listen for custom events for subscription updates
-    window.addEventListener('subscriptionPlansUpdated', handleSubscriptionUpdate);
-    // Listen for storage changes in case subscription status is updated elsewhere
-    const handleStorageChange = (e: StorageEvent) => {
-      if (e.key === 'subscriptionUpdated' && e.newValue === 'true') {
-        handleSubscriptionUpdate();
-        localStorage.removeItem('subscriptionUpdated'); // Clean up flag
-      }
-    };
-    window.addEventListener('storage', handleStorageChange);
-    return () => {
-      window.removeEventListener('subscriptionPlansUpdated', handleSubscriptionUpdate);
-      window.removeEventListener('storage', handleStorageChange);
-    };
-  }, [refreshUserData])
 
 
   const handleLogout = async () => {
@@ -417,12 +393,7 @@ const DashboardHeader = () => {
                         .filter((roleObj: any) => roleObj?.name?.toLowerCase() !== 'user')
                         .map((roleObj: any) => {
                           const roleName = roleObj?.name || '';
-                          // Check if this role is currently active AND if the subscription is active/trialing
-                          const hasActiveSubscription = roleObj?.status === 'active' || roleObj?.status === 'trialing';
-                          const isCurrentlySelected = activeRole?.toLowerCase() === roleName.toLowerCase();
-                          
-                          // Only show as checked if it's the currently active role AND has valid subscription
-                          const isActive = isCurrentlySelected && hasActiveSubscription;
+                          const isActive = activeRole === roleName;
 
                           return (
                             <li key={roleObj.id || roleName} className="px-1 py-1">
@@ -433,20 +404,17 @@ const DashboardHeader = () => {
                                   role="switch"
                                   id={`switch-${roleName}`}
                                   checked={isActive}
-                                  disabled={!hasActiveSubscription}
                                   onChange={() => {
-                                    if (hasActiveSubscription) {
-                                      setActiveRole(roleName);
-                                      localStorage.setItem('activeRole', roleName);
-                                      if (roleName.toLowerCase() === 'learner') {
-                                        navigate(all_routes.studentDashboard);
-                                      } else if (roleName.toLowerCase() === 'tutor') {
-                                        navigate(all_routes.tutordashboard);
-                                      } else if (roleName.toLowerCase() === 'professional') {
-                                        navigate(all_routes.professionalDashboard);
-                                      } else {
-                                        navigate(all_routes.homethree); // fallback
-                                      }
+                                    setActiveRole(roleName);
+                                    localStorage.setItem('activeRole', roleName);
+                                    if (roleName.toLowerCase() === 'learner') {
+                                      navigate(all_routes.studentDashboard);
+                                    } else if (roleName.toLowerCase() === 'tutor') {
+                                      navigate(all_routes.tutordashboard);
+                                    } else if (roleName.toLowerCase() === 'professional') {
+                                      navigate(all_routes.professionalDashboard);
+                                    } else {
+                                      navigate(all_routes.homethree); // fallback
                                     }
                                   }}
                                 />

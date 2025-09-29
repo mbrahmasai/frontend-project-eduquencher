@@ -5,7 +5,6 @@ import { apiService } from "../../../services/api/api.service";
 import { useAuth } from "../../../context/AuthContext";
 import { Elements, useStripe, useElements, CardElement } from '@stripe/react-stripe-js';
 import { loadStripe } from '@stripe/stripe-js';
-import { handleSubscriptionChange } from "../../../core/common/utils/subscriptionUpdates";
 
 const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY || '');
 
@@ -331,7 +330,7 @@ const PricePlanning = () => {
   );
   const route = all_routes;
   const navigate = useNavigate();
-  const { idToken, setActiveRole, refreshUserData } = useAuth(); 
+  const { idToken, setActiveRole } = useAuth(); // Assuming useAuth is imported from context
   const [plans, setPlans] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -390,14 +389,6 @@ const PricePlanning = () => {
       // Force navigation regardless of response format - for debugging
       if (response && (response.success || response.message)) {
         console.log("Forcing navigation to payment success page...");
-        
-        // Notify about subscription plan updates to refresh header dropdown
-        handleSubscriptionChange();
-        
-        // Also refresh user data directly for immediate update
-        if (refreshUserData) {
-          refreshUserData();
-        }
         
         // Use setTimeout to ensure navigation happens after any alerts
         setTimeout(() => {
@@ -512,12 +503,6 @@ const handlePaymentMethodCreated = (paymentMethodId: string) => {
         
         // Store trial information
         setTrialInfo(response.data?.trial_info || response.data);
-        // Notify about subscription plan updates to refresh header dropdown
-        handleSubscriptionChange();
-        // Also refresh user data directly for immediate update
-        if (refreshUserData) {
-          refreshUserData();
-        }
         
         // Update setActiveRole  activeRole based on selected plan
 

@@ -1,11 +1,9 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import SubscriptionDetails from "./components/paymentdetails/SubscriptionDetails";
 import OneOnOneDetails from "./components/paymentdetails/OneOnOneDetails";
 import GroupDetails from "./components/paymentdetails/GroupDetails";
 import { all_routes } from "../router/all_routes";
-import { useAuth } from "../../context/AuthContext";
-import { handleSubscriptionChange } from "../../core/common/utils/subscriptionUpdates";
 
 const PaymentSuccessPage: React.FC = () => {
   const location = useLocation();
@@ -22,24 +20,9 @@ const PaymentSuccessPage: React.FC = () => {
     role
   } = location.state || {};
 
-  const { refreshUserData } = useAuth();
-
     const handleClick = () => {
     navigate(all_routes.getmylearnerbookings);
   }
-
-  // Trigger subscription update notification for subscription payments
-  useEffect(() => {
-    if (paymentType === "subscription") {
-      console.log("Subscription payment successful, notifying about plan updates");
-      handleSubscriptionChange();
-      
-      // Also refresh user data directly for immediate update
-      if (refreshUserData) {
-        refreshUserData();
-      }
-    }
-  }, [paymentType, refreshUserData]);
 
   return (
     <div className="container py-5 text-center">

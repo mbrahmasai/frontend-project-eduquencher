@@ -27,7 +27,6 @@ interface AuthContextType {
   setRoles: (roles: string[]) => void;
   justRegistered: boolean;
   setJustRegistered: (val: boolean) => void;
-  refreshUserData: () => Promise<void>;
 }
  
 const AuthContext = createContext<AuthContextType>({
@@ -49,7 +48,6 @@ const AuthContext = createContext<AuthContextType>({
   sendVerificationEmail: async () => {},
   justRegistered: false,
   setJustRegistered: () => {},
-  refreshUserData: async () => {},
 });
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -219,35 +217,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setIdToken(null);
     setApiUser(null);
   };
-  
-  // Function to refresh user data without re-authentication
-  const refreshUserData = async () => {
-    if (user && idToken) {
-      try {
-        const userData = await apiService.getProfile(idToken);
-        setApiUser(userData);
-        // Update roles based on new subscription plans
-        const rolesArr = userData?.data?.subscription_plans?.map((r: any) => (r.name || '').toLowerCase()) || [];
-        setRoles(rolesArr);
-        // Maintain current active role if it still exists, otherwise reset to default
-        const currentActiveRole = localStorage.getItem('activeRole')?.toLowerCase();
-        if (currentActiveRole && rolesArr.includes(currentActiveRole)) {
-          setActiveRole(currentActiveRole);
-        } else {
-          // Priority: learner > tutor > professional > user
-          let defaultRole = '';
-          if (rolesArr.includes('learner')) defaultRole = 'learner';
-          else if (rolesArr.includes('tutor')) defaultRole = 'tutor';
-          else if (rolesArr.includes('professional')) defaultRole = 'professional';
-          else if (rolesArr.includes('user')) defaultRole = 'user';
-          setActiveRole(defaultRole);
-          localStorage.setItem('activeRole', defaultRole);
-        }
-      } catch (err) {
-        console.error('Failed to refresh user data:', err);
-      }
-    }
-  };
   return (
     <AuthContext.Provider value={{
       user,
@@ -268,7 +237,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       sendVerificationEmail,
       justRegistered,
       setJustRegistered,
-      refreshUserData,
     }}>
       {children}
     </AuthContext.Provider>
