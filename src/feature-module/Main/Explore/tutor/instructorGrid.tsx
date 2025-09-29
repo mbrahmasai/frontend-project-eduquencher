@@ -52,7 +52,7 @@ const InstructorGrid = () => {
   const [selectedInstructor, setSelectedInstructor] = useState('');
   const [selectedPrice, setSelectedPrice] = useState('');
   const [selectedLevel, setSelectedLevel] = useState('');
-  const [selectedRange, setSelectedRange] = useState<[number, number]>([0, 1000]);
+  const [selectedRange, setSelectedRange] = useState<[number, number] | null>(null);
   const [meta, setMeta] = useState({ page: 1, limit: 9, total: 0 });
 
   // Get URL params for subject filtering
@@ -130,12 +130,10 @@ const InstructorGrid = () => {
     }
 
     // Range filter
-    if (selectedRange) {
-      const rate = Number(profile.extracted_info.hourly_rate);
-      if (!isNaN(rate) && rate > 0) {
-        if (rate < selectedRange[0] || rate > selectedRange[1]) {
-          return false;
-        }
+    if (selectedRange && selectedRange[0] !== selectedRange[1]) {
+      const rate = Number(profile.extracted_info.hourly_rate) || 0;
+      if (rate < selectedRange[0] || rate > selectedRange[1]) {
+        return false;
       }
     }
 
@@ -230,11 +228,8 @@ const InstructorGrid = () => {
                       setSelectedInstructor('');
                       setSelectedPrice('');
                       setSelectedLevel('');
-                      // Reset range to min/max based on subject-filtered profiles
-                      const rates = subjectFilteredProfiles.map(p => Number(p.extracted_info.hourly_rate)).filter(r => !isNaN(r) && r > 0);
-                      const minRate = rates.length ? Math.min(...rates) : 0;
-                      const maxRate = rates.length ? Math.max(...rates) : 1000;
-                      setSelectedRange([minRate, maxRate]);
+                      // Reset range to null (will use dynamic min/max)
+                      setSelectedRange(null);
                     }}
                   >
                     Clear
@@ -353,16 +348,30 @@ const InstructorGrid = () => {
                   <div style={{ minWidth: 180, maxWidth: 180 }}>
                     <label className="mb-1">Select Range</label>
                     {(() => {
-                      const rates = subjectFilteredProfiles.map(p => Number(p.extracted_info.hourly_rate)).filter(r => !isNaN(r) && r > 0);
-                      const minRate = rates.length ? Math.min(...rates) : 0;
-                      const maxRate = rates.length ? Math.max(...rates) : 1000;
+                      const rates = subjectFilteredProfiles.map(p => Number(p.extracted_info.hourly_rate) || 0);
+                      const validRates = rates.filter(r => !isNaN(r));
+                      
+                      if (validRates.length === 0) {
+                        return <div className="text-muted small">No rate data available</div>;
+                      }
+                      
+                      const minRate = Math.min(...validRates);
+                      const maxRate = Math.max(...validRates);
+                      
+                      // Prevent infinite or invalid ranges
+                      if (minRate === maxRate) {
+                        return <div className="text-muted small">All tutors have same rate: ${minRate}</div>;
+                      }
+                      
+                      const currentValue = selectedRange || [minRate, maxRate];
+                      
                       return (
                         <Slider
                           range
                           tooltip={{ formatter }}
                           min={minRate}
                           max={maxRate}
-                          value={selectedRange}
+                          value={currentValue}
                           onChange={val => setSelectedRange(val as [number, number])}
                           style={{ width: '140px' }}
                         />
