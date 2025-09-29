@@ -9,7 +9,7 @@ const Latestblog = () => {
     return (
         <section id="latest-blog">
             {/* Latest Blog */}
-            <div className="section latest-blog mt-5">
+            <div className="section latest-blog">
                 <div className="mb-5">
                     <div className="section-header text-center aos" data-aos="fade-up">
                         <h2>Latest blogs</h2>

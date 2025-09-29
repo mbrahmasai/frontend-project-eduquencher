@@ -39,7 +39,7 @@ interface TutorProfile {
   };
 }
 
-const CARD_HEIGHT = 430;
+
 
 const TutorQuestionnaireProfiles: React.FC<TutorQuestionnaireProfilesProps> = ({ title = "Tutor Questionnaire Profiles" }) => {
   const [profiles, setProfiles] = useState<TutorProfile[]>([]);
@@ -67,35 +67,24 @@ const TutorQuestionnaireProfiles: React.FC<TutorQuestionnaireProfilesProps> = ({
 
   const sliderSettings = {
     dots: true,
-    infinite: true,
+    infinite: false,
     speed: 500,
-    slidesToShow: 3,
+    slidesToShow: 4,
     slidesToScroll: 1,
     arrows: true,
-    centerMode: true,
     swipeToSlide: true,
-    focusOnSelect: true,
     responsive: [
-      { breakpoint: 992, settings: { slidesToShow: 2, centerMode: false } },
-      { breakpoint: 576, settings: { slidesToShow: 1, centerMode: false } }
+      { breakpoint: 1024, settings: { slidesToShow: 3, arrows: true, centerMode: true, centerPadding: '10px' } },
+      { breakpoint: 768, settings: { slidesToShow: 2, arrows: true, centerMode: true, centerPadding: '10px' } },
+      { breakpoint: 576, settings: { slidesToShow: 1, arrows: true, centerMode: true, centerPadding: '10px' } }
     ]
   };
 
-  const sliderArrowStyle = `
-    .custom-slider-arrows .slick-prev {
-      left: -40px !important;
-      z-index: 2;
-    }
-    .custom-slider-arrows .slick-next {
-      right: -40px !important;
-      z-index: 2;
-    }
-  `;
-
   return (
-    <div className="container py-4">
-      <style>{sliderArrowStyle}</style>
-      <h2 className="mb-4 text-center">{title}</h2>
+    <div className="feature-instructors">
+      <div className="section-header text-center aos aos-init aos-animate" data-aos="fade-up">
+        <h2>{title}</h2>
+      </div>
       {loading ? (
         <div className="text-center py-5">
           <span className="spinner-border" role="status" aria-hidden="true"></span>
@@ -105,64 +94,92 @@ const TutorQuestionnaireProfiles: React.FC<TutorQuestionnaireProfilesProps> = ({
         <div className="alert alert-danger">{error}</div>
       ) : (
         profiles.length > 0 ? (
-          <div style={{ padding: '0 10px' }}>
-            <Slider {...sliderSettings} className="custom-slider-arrows">
+          <div className="instructors-course aos aos-init aos-animate" data-aos="fade-up">
+            <Slider 
+              {...sliderSettings}
+              className="custom-slider-arrows"
+              dotsClass="slick-dots custom-slider-dots"
+            >
               {profiles.map((profile) => {
                 return (
-                  <div key={profile.user_id} className="p-2" style={{ display: 'flex', justifyContent: 'center' }}>
-                    <div
-                      className="card h-100 shadow-sm"
-                      style={{
-                        minHeight: CARD_HEIGHT,
-                        maxHeight: CARD_HEIGHT,
-                        height: CARD_HEIGHT,
-                        width: '100%',
-                        maxWidth: 400,
-                        margin: '0 auto',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        cursor: 'pointer'
-                      }}
-                      onClick={() => navigate(all_routes.tutorDetails.replace(':id', profile.user_id))}
-                      title="View Details"
-                    >
-                      <img
-                        src={profile.photo_url || 'assets/img/user/user.png'}
-                        alt={profile.display_name}
-                        className="card-img-top"
-                        style={{ objectFit: 'contain', height: 180 }}
-                      />
-                      <div className="card-body d-flex flex-column flex-grow-1 justify-content-between">
-                        <h5 className="mb-2 text-primary" style={{ cursor: 'pointer', textDecoration: 'underline' }}>
-                          {profile.display_name || 'Anonymous'}
-                        </h5>
+                  <div key={profile.user_id}>
+                    <div className="instructor-item instructor-item-two">
+                      <div className="instructors-img">
+                        <a 
+                          href="#" 
+                          onClick={(e) => {
+                            e.preventDefault();
+                            navigate(all_routes.tutorDetails.replace(':id', profile.user_id));
+                          }}
+                        >
+                          <img 
+                            className="img-fluid" 
+                            alt={profile.display_name}
+                            src={profile.photo_url || 'assets/img/user/user.png'}
+                          />
+                        </a>
+                        <div className="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-3">
+                          <span className="verify">
+                            <i className="isax isax-verify5"></i>
+                          </span>
+                          <span className="course-count ms-auto">
+                            {profile.extracted_info.subjects_to_teach?.length || 0} Subjects
+                          </span>
+                        </div>
+                      </div>
+                      <div className="instructor-content">
+                        <h3 className="title">
+                          <a 
+                            href="#" 
+                            onClick={(e) => {
+                              e.preventDefault();
+                              navigate(all_routes.tutorDetails.replace(':id', profile.user_id));
+                            }}
+                          >
+                            {profile.display_name || 'Anonymous'}
+                          </a>
+                        </h3>
+                        <span className="designation">
+                          {profile.extracted_info.education || 'Educator'}
+                        </span>
+                        
+                        {/* Education & Graduation */}
+                        <div className="course-info d-flex align-items-center mb-2">
+                          <div className="course-lesson d-flex align-items-center">
+                            <i className="fas fa-graduation-cap me-2 text-primary"></i>
+                            <p className="mb-0 small">
+                              {profile.extracted_info.graduation 
+                                ? (profile.extracted_info.graduation.length > 20 
+                                    ? profile.extracted_info.graduation.substring(0, 20) + "..." 
+                                    : profile.extracted_info.graduation)
+                                : 'Graduate'
+                              }
+                            </p>
+                          </div>
+                        </div>
 
-                        <p className="mb-1">
-                          <b>Education:</b>{" "}
-                          {profile.extracted_info.education
-                            ? profile.extracted_info.education.length > 40
-                              ? profile.extracted_info.education.substring(0, 40) + "... (more)"
-                              : profile.extracted_info.education
-                            : "-"}
-                        </p>
-                        <p className="mb-1">
-                          <b>Graduation:</b>{" "}
-                          {profile.extracted_info.graduation
-                            ? profile.extracted_info.graduation.length > 30
-                              ? profile.extracted_info.graduation.substring(0, 30) + "... (more)"
-                              : profile.extracted_info.graduation
-                            : "-"}
-                        </p>
-                        <p className="mb-1"><b>Experience Years:</b> {profile.extracted_info.experience_years || '-'}</p>
-                        <p className="mb-1"><b>Ratings:</b> {profile.extracted_info.reviews_experience || '-'}</p>
-                        <p className="mb-1">
-                          <b>Subjects to Teach:</b>{" "}
-                          {profile.extracted_info.subjects_to_teach?.length
-                            ? profile.extracted_info.subjects_to_teach.join(", ").length > 30
-                              ? profile.extracted_info.subjects_to_teach.join(", ").substring(0, 30) + "... (more)"
-                              : profile.extracted_info.subjects_to_teach.join(", ")
-                            : "-"}
-                        </p>
+                        {/* Experience & Rating */}
+                        <div className="course-info d-flex align-items-center mb-2">
+                          <div className="course-lesson d-flex align-items-center me-3">
+                            <i className="fas fa-clock me-2 text-success"></i>
+                            <p className="mb-0 small">{profile.extracted_info.experience_years || '0'} Years</p>
+                          </div>
+                          <div className="course-time d-flex align-items-center">
+                            <i className="fas fa-star me-2 text-warning"></i>
+                            <p className="mb-0 small">{profile.extracted_info.reviews_experience || 'New'}</p>
+                          </div>
+                        </div>
+
+                        {/* Subjects */}
+                        <div className="student-count">
+                          <i className="isax isax-book me-2 text-info"></i>
+                          <span className="small">
+                            {profile.extracted_info.subjects_to_teach?.length
+                              ? profile.extracted_info.subjects_to_teach.slice(0, 2).join(", ") +
+                                (profile.extracted_info.subjects_to_teach.length > 2 ? ` +${profile.extracted_info.subjects_to_teach.length - 2} more` : "")
+                              : "General Subjects"}
+                          </span>
+                        </div>
                       </div>
                     </div>
                   </div>
