@@ -167,7 +167,7 @@ const QuestionnaireStatic: React.FC<QuestionnaireProps> = ({ uqId, templateId, o
 
 const fetchSection = async () => {
   const key = (templateId || "").toLowerCase();
-  const mock = MOCK_TEMPLATES[key] ?? MOCK_TEMPLATES["tmpl_trial"];
+  const mock = MOCK_TEMPLATES[key] ?? MOCK_TEMPLATES["tmpl_standard"];
   setSections(mock);
 };
 
