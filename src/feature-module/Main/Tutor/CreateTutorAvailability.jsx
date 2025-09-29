@@ -80,8 +80,10 @@ export default function CreateTutorAvailability() {
     if (!form.class_level) newErrors.class_level = 'Class level is required.';
     // Check that end time is after start time
     if (form.start_time && form.end_time) {
-      const start = new Date(form.start_time);
-      const end = new Date(form.end_time);
+      console.log('Validating times:', form.start_time, form.end_time);
+      const start = new Date(form.start_time).toLocaleString();
+      const end = new Date(form.end_time).toLocaleString();
+      console.log('Parsed times:', start, end);
       if (end <= start) {
         newErrors.end_time = 'End time must be after start time.';
       }

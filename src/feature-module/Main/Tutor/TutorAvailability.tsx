@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { format } from "date-fns";
+import { format, parseISO } from "date-fns";
+import { toZonedTime } from 'date-fns-tz';
 
 import {
   FaChalkboardTeacher,
@@ -55,6 +56,13 @@ const TutorAvailability: React.FC = () => {
       total: 0,
       totalPages: 0,
     });
+
+  // Helper function to format time in user's local timezone
+  const formatLocalTime = (dateString: string, formatPattern: string = "PPpp") => {
+    const userTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const zonedDate = toZonedTime(new Date(dateString), userTimeZone);
+    return format(zonedDate, formatPattern);
+  };
 
 
   useEffect(() => {
@@ -153,7 +161,11 @@ const TutorAvailability: React.FC = () => {
             <div className="row">
                 <div className="d-flex align-items-center">
                 <FaClock className="me-2 text-secondary" />
-                <strong className="me-1">Time: </strong>{format(new Date(slot.start_time), "PPpp")} - {format(new Date(slot.end_time), "PPpp")}
+                <strong className="me-1">Time: </strong>
+                {formatLocalTime(slot.start_time)} - {formatLocalTime(slot.end_time)}
+                <span className="ms-2 badge bg-light text-dark small">
+                  ({Intl.DateTimeFormat().resolvedOptions().timeZone})
+                </span>
                 </div>
             </div>
 

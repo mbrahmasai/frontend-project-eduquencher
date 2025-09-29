@@ -112,15 +112,20 @@ const TutorQuestionnaireDetailPage: React.FC = () => {
         // Fetch all available slots
         const res = await apiService.getAvailableTutors();
         let allSlots = Array.isArray(res) ? res : (res.data || res.availability || []);
+        console.log("All Slots:", allSlots);
+        console.log("Selected Profile:", selectedProfile);
         // Filter slots for the selected tutor
         const filteredSlots = allSlots.filter((slot: any) => {
-          return slot.tutorId === selectedProfile.profile_id || slot.tutorId === selectedProfile.id;
+          return slot.tutorId === selectedProfile.user_id || slot.tutorId === selectedProfile.id;
         });
+        console.log("Filtered Slots for Tutor:", filteredSlots);
         // Further filter by selected month and year
         const monthSlots = filteredSlots.filter((slot: any) => {
           const start = new Date(slot.start_time);
+          console.log("Slot Start Time:", start, "Month:", start.getUTCMonth(), "Year:", start.getUTCFullYear());
           return start.getUTCFullYear() === modalYear && start.getUTCMonth() === modalMonth;
         });
+        console.log("Filtered Slots:", monthSlots);
         setModalAvailability(monthSlots);
       } catch (err) {
         setModalError("Failed to load availability");
@@ -673,9 +678,9 @@ const fetchTutors = useCallback(async () => {
                                                 {modalAvailability.map((slot: any, idx: number) => {
                                                   const start = new Date(slot.start_time);
                                                   const end = new Date(slot.end_time);
-                                                  const dateLabel = start.toISOString().slice(0, 10);
-                                                  const startTime = `${start.getUTCHours().toString().padStart(2, '0')}:${start.getUTCMinutes().toString().padStart(2, '0')}`;
-                                                  const endTime = `${end.getUTCHours().toString().padStart(2, '0')}:${end.getUTCMinutes().toString().padStart(2, '0')}`;
+                                                  const dateLabel = start.toLocaleDateString();
+                                                  const startTime = start.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+                                                  const endTime = end.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
                                                   const isSelected = modalSelectedSlotIdx === idx;
                                                   return (
                                                     <button
@@ -694,7 +699,10 @@ const fetchTutors = useCallback(async () => {
                                                       }}
                                                       onClick={() => handleSlotSelect(idx)}
                                                     >
-                                                      <span style={{ fontSize: '1rem', color: '#222', fontWeight: 700, marginBottom: 2 }}>{dateLabel} | {startTime} - {endTime}</span>
+                                                      <span style={{ fontSize: '1rem', color: '#222', fontWeight: 700, marginBottom: 2 }}>
+                                                        {dateLabel} | {startTime} - {endTime}
+                                                        <small style={{ fontSize: '0.8rem', color: '#666', marginLeft: '8px' }}>({Intl.DateTimeFormat().resolvedOptions().timeZone})</small>
+                                                      </span>
                                                       <span style={{ fontSize: '0.95rem', color: '#555', fontWeight: 600, marginTop: 4 }}>
                                                         Price: {slot.price_override ? `${slot.price_override}` : `${selectedProfile.hourly_rate}`}
                                                       </span>
