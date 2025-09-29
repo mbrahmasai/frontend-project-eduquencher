@@ -3,6 +3,7 @@ import { useAuth } from '../../../../context/AuthContext';
 import { useParams, useNavigate } from 'react-router-dom';
 import { apiService } from '../../../../services/api/api.service';
 import { all_routes } from '../../../router/all_routes';
+import { Button, Modal, Input, message, Spin } from 'antd';
 
 interface AnswerInfo {
   answer_text: string;
@@ -387,12 +388,15 @@ const fetchTutors = useCallback(async () => {
       
       // Call the API to create a contact ticket
       await apiService.createContactTicket(contactData, idToken || '');
-      setShowContactSuccessModal(true);
+      
+      // Show success message
+      message.success('Thank you! Your inquiry has been sent successfully. Our team will contact you within 24 hours.');
       
     } catch (error) {
       console.error('Error sending contact request:', error);
-      // You can add an error modal here too if needed
-      alert('Failed to send contact request. Please try again.');
+      
+      // Show error message
+      message.error('Unable to send your inquiry at this time. Please try again or contact our support team.');
     } finally {
       setContactLoading(false);
     }

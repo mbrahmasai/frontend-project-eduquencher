@@ -196,16 +196,16 @@ function FreeTrialModal({ open, onClose, plan, onConfirm, loading }: {
     <div className="modal show" style={{ display: 'block', background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(2px)' }}>
       <div className="modal-dialog modal-dialog-centered">
         <div className="modal-content border-0 shadow-lg rounded-4">
-          <div className="modal-header bg-success text-white rounded-top-4 border-0">
+          <div className="modal-header bg-primary text-white rounded-top-4 border-0">
             <h5 className="modal-title fw-bold text-white">🎉 Congratulations!</h5>
             <button type="button" className="btn-close btn-close-white" onClick={onClose}></button>
           </div>
           <div className="modal-body p-4 text-center">
             <div className="mb-4">
-              <div className="avatar avatar-xl bg-success-transparent rounded-circle mx-auto mb-3">
-                <i className="fa fa-check-circle text-success fs-1"></i>
+              <div className="avatar avatar-xl bg-primary-transparent rounded-circle mx-auto mb-3">
+                <i className="fa fa-check-circle text-primary fs-1"></i>
               </div>
-              <h4 className="text-success mb-3">Your 90-Day Free Trial is Ready!</h4>
+              <h4 className="text-primary mb-3">Your 90-Day Free Trial is Ready!</h4>
               <p className="text-muted mb-4">
                 Welcome to <strong>{plan?.name || 'Premium'}</strong> plan! You're about to start your 90-day free trial with full access to all premium features.
               </p>
@@ -216,7 +216,7 @@ function FreeTrialModal({ open, onClose, plan, onConfirm, loading }: {
               <div className="mb-4 p-3 bg-light rounded-3">
                 <h6 className="fw-semibold text-primary mb-2">{plan.name}</h6>
                 <div className="mb-2">
-                  <span className="text-success fw-bold">FREE for 90 days</span>
+                  <span className="text-primary fw-bold">FREE for 90 days</span>
                   {plan.price > 0 && (
                     <span className="text-muted ms-2">
                       (Then {plan.currency}{plan.price}/{plan.billing_interval})
@@ -229,7 +229,7 @@ function FreeTrialModal({ open, onClose, plan, onConfirm, loading }: {
                     <ul className="list-unstyled mt-2">
                       {plan.plan_features.slice(0, 3).map((feature: any, idx: number) => (
                         <li key={feature.id || idx} className="mb-1">
-                          <i className="fa fa-check text-success me-2"></i>
+                          <i className="fa fa-check text-primary me-2"></i>
                           <small>{feature.name}</small>
                         </li>
                       ))}
@@ -284,7 +284,7 @@ function FreeTrialModal({ open, onClose, plan, onConfirm, loading }: {
             </button>
             <button 
               type="button" 
-              className="btn btn-success px-4 fw-semibold shadow-sm" 
+              className="btn btn-primary px-4 fw-semibold shadow-sm" 
               onClick={onConfirm}
               disabled={loading}
             >
