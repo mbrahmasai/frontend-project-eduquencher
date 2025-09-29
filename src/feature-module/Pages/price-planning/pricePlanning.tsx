@@ -532,8 +532,10 @@ const handlePaymentMethodCreated = (paymentMethodId: string) => {
             activeRole = 'Professional';
           } else if (planName.includes('learner') || planName.includes('student')) {
             activeRole = 'Learner';
-          }
+          }    
+          // Update both state and localStorage
           setActiveRole(activeRole);
+          localStorage.setItem('activeRole', activeRole);
           // Navigate to professional dashboard if activeRole is professional
           if (activeRole === 'Professional') {
             console.log('Navigating to professional dashboard...');
