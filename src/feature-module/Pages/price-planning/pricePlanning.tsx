@@ -207,7 +207,7 @@ function FreeTrialModal({ open, onClose, plan, onConfirm, loading }: {
               </div>
               <h4 className="text-primary mb-3">Your 90-Day Free Trial is Ready!</h4>
               <p className="text-muted mb-4">
-                Welcome to <strong>{plan?.name || 'Premium'}</strong> plan! You're about to start your 90-day free trial with full access to all premium features.
+               Welcome to <strong>{plan?.name || 'Premium'}</strong> plan! You're about to start your 90-day free trial. { plan.name?.toLowerCase() === 'professional' ? '' : 'with full access to all premium features.'}
               </p>
             </div>
 
@@ -654,7 +654,7 @@ const handlePaymentMethodCreated = (paymentMethodId: string) => {
                           )}
                         </h1>
                         <p>
-                          {plan.subscription_type === 'default' ? 'Free access to basic features.' : `Billed ${plan.billing_interval}, ${plan.trial_period_days} days free trial.`}
+                          {plan.subscription_type === 'default' ? 'Free access to basic features.' : `Billed ${plan.billing_interval}, ${plan.trial_period_days} days free trial.`} <b>No credit card required</b>
                         </p>
                         <div className="border-top pt-3 mt-3 flex-grow-1">
                           {Array.isArray(plan.plan_features) && plan.plan_features.length > 0 ? (
