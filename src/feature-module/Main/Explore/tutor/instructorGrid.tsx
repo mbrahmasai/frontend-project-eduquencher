@@ -53,7 +53,7 @@ const InstructorGrid = () => {
   const [selectedPrice, setSelectedPrice] = useState('');
   const [selectedLevel, setSelectedLevel] = useState('');
   const [selectedRange, setSelectedRange] = useState<[number, number]>([0, 1000]);
-  const [meta, setMeta] = useState({ page: 1, limit: 10, total: 0 });
+  const [meta, setMeta] = useState({ page: 1, limit: 9, total: 0 });
 
   // Get URL params for subject filtering
   const params = new URLSearchParams(location.search);
@@ -97,13 +97,27 @@ const InstructorGrid = () => {
 
     // Price filter
     if (selectedPrice) {
-      const rate = profile.extracted_info.hourly_rate;
-      if (selectedPrice === 'free' && rate && rate !== '0.00' && rate !== '0') {
+      const rate = Number(profile.extracted_info.hourly_rate) || 0;
+      console.log(`Price Filter - Rate: ${rate}, Selected: ${selectedPrice}`);
+      
+      if (selectedPrice === '$0-$40' && (rate < 0 || rate > 40)) {
+        console.log(`Filtered out: Rate ${rate} not in $0-$40 range`);
         return false;
       }
-      if (selectedPrice === 'paid' && (!rate || rate === '0.00' || rate === '0')) {
+      if (selectedPrice === '$40-$60' && (rate <= 40 || rate > 60)) {
+        console.log(`Filtered out: Rate ${rate} not in $40-$60 range`);
         return false;
       }
+      if (selectedPrice === '$60-$80' && (rate <= 60 || rate > 80)) {
+        console.log(`Filtered out: Rate ${rate} not in $60-$80 range`);
+        return false;
+      }
+      if (selectedPrice === '$80-above' && rate <= 80) {
+        console.log(`Filtered out: Rate ${rate} not in $80+ range`);
+        return false;
+      }
+      
+      console.log(`Price filter passed for rate: ${rate}`);
     }
 
     // Level filter (based on ratings)
@@ -128,12 +142,30 @@ const InstructorGrid = () => {
     return true;
   });
 
+  // Calculate paginated profiles
+  const startIndex = (meta.page - 1) * meta.limit;
+  const endIndex = startIndex + meta.limit;
+  const paginatedProfiles = filteredProfiles.slice(startIndex, endIndex);
 
+  // Update meta when filteredProfiles change
+  useEffect(() => {
+    setMeta(prev => ({ ...prev, total: filteredProfiles.length, page: 1 }));
+  }, [filteredProfiles.length]);
+
+  const handlePageChange = (newPage: number) => {
+    setMeta(prev => ({ ...prev, page: newPage }));
+  };
 
   const fetchQuestionnaireProfiles = useCallback(async () => {
     try {
-      const res = await apiService.gettutorquestionnaireprofiles();
-      return res.profiles || [];
+      const res = await apiService.gettutorquestionnaireprofiles({ limit: 100 }); // Increase limit to get more profiles
+      // Filter to show only completed questionnaire profiles
+      const completedProfiles = (res.profiles || []).filter(
+        (profile: TutorProfile) => profile.questionnaire_status && 
+        (profile.questionnaire_status.toLowerCase() === 'completed' || profile.questionnaire_status === 'Completed')
+      );
+      console.log('InstructorGrid - Completed profiles:', completedProfiles.length);
+      return completedProfiles;
     } catch (error) {
       console.error('Failed to fetch questionnaire profiles:', error);
       return [];
@@ -149,8 +181,15 @@ const InstructorGrid = () => {
       // Fetch only questionnaire profiles
       const questionnaireData = await fetchQuestionnaireProfiles();
       
+      // Debug: Log hourly rates to understand the data
+      console.log('Fetched profiles with hourly rates:', questionnaireData.map((p:any) => ({
+        name: p.extracted_info.name,
+        hourlyRate: p.extracted_info.hourly_rate,
+        rateAsNumber: Number(p.extracted_info.hourly_rate) || 0
+      })));
+      
       setProfiles(questionnaireData);
-      setMeta({ page: 1, limit: 10, total: questionnaireData.length });
+      setMeta({ page: 1, limit: 9, total: questionnaireData.length });
     } catch (error) {
       console.error('Failed to fetch data:', error);
       setError('Failed to load tutor profiles');
@@ -245,13 +284,35 @@ const InstructorGrid = () => {
                     <select className="form-select" value={selectedPrice} onChange={e => setSelectedPrice(e.target.value)} style={{ width: '140px' }}>
                       <option value="">Select Price</option>
                       {(() => {
-                        const freeCount = subjectFilteredProfiles.filter(p => p.extracted_info.hourly_rate === '0.00' || p.extracted_info.hourly_rate === '0' || !p.extracted_info.hourly_rate).length;
-                        const paidCount = subjectFilteredProfiles.filter(p => p.extracted_info.hourly_rate && p.extracted_info.hourly_rate !== '0.00' && p.extracted_info.hourly_rate !== '0').length;
-                        const totalCount = subjectFilteredProfiles.length;
+                        const range0to40 = subjectFilteredProfiles.filter(p => {
+                          const rate = Number(p.extracted_info.hourly_rate) || 0;
+                          return rate >= 0 && rate <= 40;
+                        }).length;
+                        const range40to60 = subjectFilteredProfiles.filter(p => {
+                          const rate = Number(p.extracted_info.hourly_rate) || 0;
+                          return rate > 40 && rate <= 60;
+                        }).length;
+                        const range60to80 = subjectFilteredProfiles.filter(p => {
+                          const rate = Number(p.extracted_info.hourly_rate) || 0;
+                          return rate > 60 && rate <= 80;
+                        }).length;
+                        const range80above = subjectFilteredProfiles.filter(p => {
+                          const rate = Number(p.extracted_info.hourly_rate) || 0;
+                          return rate > 80;
+                        }).length;
+                        
+                        console.log('Price Range Counts:', {
+                          '$0-$40': range0to40,
+                          '$40-$60': range40to60,
+                          '$60-$80': range60to80,
+                          '$80+': range80above,
+                          totalProfiles: subjectFilteredProfiles.length
+                        });
                         return [
-                          <option key="all" value="all">All ({totalCount})</option>,
-                          <option key="free" value="free">Free ({freeCount})</option>,
-                          <option key="paid" value="paid">Paid ({paidCount})</option>
+                          <option key="0-40" value="$0-$40">$0-$40 ({range0to40})</option>,
+                          <option key="40-60" value="$40-$60">$40-$60 ({range40to60})</option>,
+                          <option key="60-80" value="$60-$80">$60-$80 ({range60to80})</option>,
+                          <option key="80-above" value="$80-above">$80 and above ({range80above})</option>
                         ];
                       })()}
                     </select>
@@ -313,9 +374,9 @@ const InstructorGrid = () => {
                 {/* Questionnaire Profiles Section */}
                 {filteredProfiles.length > 0 ? (
                   <div className="mb-5">
-                    <h4 className="mb-3">Available Tutors</h4>
+                    <h4 className="mb-3">Available Tutors ({filteredProfiles.length} total)</h4>
                     <div className="row g-4">
-                      {filteredProfiles.map((profile) => (
+                      {paginatedProfiles.map((profile) => (
                         <div key={profile.user_id} className="col-12 col-sm-6 col-lg-4">
                           <div className="card h-100 shadow-sm" style={{ cursor: 'pointer' }}>
                             <img
@@ -363,7 +424,7 @@ const InstructorGrid = () => {
                 )}
 
                 {/* Pagination - only show if there are profiles */}
-                {filteredProfiles.length > 0 && (
+                {filteredProfiles.length > meta.limit && (
                   <div className="row align-items-center mt-4">
                     <div className="col-md-2">
                       <p className="pagination-text">
@@ -373,19 +434,41 @@ const InstructorGrid = () => {
                     <div className="col-md-10">
                       <ul className="pagination lms-page justify-content-center justify-content-md-end mt-2 mt-md-0">
                         <li className={`page-item prev ${meta.page === 1 ? "disabled" : ""}`}>
-                          <Link className="page-link" to="#" tabIndex={-1}>
+                          <Link 
+                            className="page-link" 
+                            to="#" 
+                            tabIndex={-1}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              if (meta.page > 1) handlePageChange(meta.page - 1);
+                            }}
+                          >
                             <i className="fas fa-angle-left" />
                           </Link>
                         </li>
                         {Array.from({ length: Math.ceil(meta.total / meta.limit) || 1 }, (_, i) => (
                           <li key={i} className={`page-item ${meta.page === i + 1 ? "active" : ""}`}>
-                            <Link className="page-link" to="#">
+                            <Link 
+                              className="page-link" 
+                              to="#"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                handlePageChange(i + 1);
+                              }}
+                            >
                               {i + 1}
                             </Link>
                           </li>
                         ))}
                         <li className={`page-item next ${meta.page === Math.ceil(meta.total / meta.limit) ? "disabled" : ""}`}>
-                          <Link className="page-link" to="#">
+                          <Link 
+                            className="page-link" 
+                            to="#"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              if (meta.page < Math.ceil(meta.total / meta.limit)) handlePageChange(meta.page + 1);
+                            }}
+                          >
                             <i className="fas fa-angle-right" />
                           </Link>
                         </li>
