@@ -1,7 +1,7 @@
 import React from "react";
 // ⬇️ Update this path to your actual Questionnaire file location
 // e.g. "../../../feature-module/Questionnaire/Questionnaire"
-import Questionnaire from "../../Main/Quesstionnaires/QuestionnaireStatic";
+import Questionnaire from "../Main/Quesstionnaires/QuestionnaireStatic";
 
 const HomeworkQuestionnaire = () => {
   return (

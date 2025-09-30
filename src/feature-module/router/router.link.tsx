@@ -145,8 +145,8 @@ import Demo from "../Main/demo";
 import TutorQuestionnaireDetailPage from "../Main/Explore/tutor/Tutorquestionnairedetails";
 
 // Homework help
-import HomeworkPlans from "../Pages/homework/HomeworkPlans";
-import HomeworkQuestionnaire from "../Pages/homework/HomeworkQuestionnaire";
+import HomeworkPlans from "../homework/HomeworkPlans";
+import HomeworkQuestionnaire from "../homework/HomeworkQuestionnaire";
 
 const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY!);
 
