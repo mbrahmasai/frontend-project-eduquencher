@@ -542,7 +542,7 @@ const fetchTutors = useCallback(async () => {
                             <span className='title ms-1'>Title:</span>
                           </div>
                           <div className="col-6 text-start ps-0">
-                            <span className='value ms-1'>{profile.title || '-'}</span>
+                            <span className='value '>{profile.title || '-'}</span>
                           </div>
                         </div>
                         
@@ -551,7 +551,7 @@ const fetchTutors = useCallback(async () => {
                             <span className='title ms-1'>Specialization:</span>
                           </div>
                           <div className="col-6 text-start ps-0">
-                            <span className='value ms-1'>{Array.isArray(profile.specialization) ? profile.specialization.join(', ') : '-'}</span>
+                            <span className='value '>{Array.isArray(profile.specialization) ? profile.specialization.join(', ') : '-'}</span>
                           </div>
                         </div>
                         
@@ -560,7 +560,7 @@ const fetchTutors = useCallback(async () => {
                             <span className='title ms-1'>Experience:</span>
                           </div>
                           <div className="col-6 text-start ps-0">
-                            <span className='value ms-1'>{profile.experience_years || '-'} years</span>
+                            <span className='value '>{profile.experience_years || '-'} years</span>
                           </div>
                         </div>
                         
@@ -569,7 +569,7 @@ const fetchTutors = useCallback(async () => {
                             <span className='title ms-1'>Hourly Rate:</span>
                           </div>
                           <div className="col-6 text-start ps-0">
-                            <span className='value ms-1'>{profile.hourly_rate || '-'} {profile.currency || ''}</span>
+                            <span className='value '>{profile.hourly_rate || '-'} {profile.currency || ''}</span>
                           </div>
                         </div>
                         
@@ -615,7 +615,7 @@ const fetchTutors = useCallback(async () => {
                                                 <span className='title ms-1'>Title:</span>
                                               </div>
                                               <div className="col-6 text-start ps-0">
-                                                <span className='value ms-1'>{selectedProfile.title || '-'}</span>
+                                                <span className='value '>{selectedProfile.title || '-'}</span>
                                               </div>
                                             </div>
                                             
@@ -624,7 +624,7 @@ const fetchTutors = useCallback(async () => {
                                                 <span className='title ms-1'>Specialization:</span>
                                               </div>
                                               <div className="col-6 text-start ps-0">
-                                                <span className='value ms-1'>{Array.isArray(selectedProfile.specialization) ? selectedProfile.specialization.join(', ') : '-'}</span>
+                                                <span className='value'>{Array.isArray(selectedProfile.specialization) ? selectedProfile.specialization.join(', ') : '-'}</span>
                                               </div>
                                             </div>
                                             
@@ -633,7 +633,7 @@ const fetchTutors = useCallback(async () => {
                                                 <span className='title ms-1'>Education:</span>
                                               </div>
                                               <div className="col-6 text-start ps-0">
-                                                <span className='value ms-1'>{Array.isArray(selectedProfile.education) ? selectedProfile.education.join(', ') : '-'}</span>
+                                                <span className='value'>{Array.isArray(selectedProfile.education) ? selectedProfile.education.join(', ') : '-'}</span>
                                               </div>
                                             </div>
                                             
@@ -642,7 +642,7 @@ const fetchTutors = useCallback(async () => {
                                                 <span className='title ms-1'>Experience:</span>
                                               </div>
                                               <div className="col-6 text-start ps-0">
-                                                <span className='value ms-1'>{selectedProfile.experience_years || '-'} years</span>
+                                                <span className='value'>{selectedProfile.experience_years || '-'} years</span>
                                               </div>
                                             </div>
                                             
@@ -651,7 +651,7 @@ const fetchTutors = useCallback(async () => {
                                                 <span className='title ms-1'>Hourly Rate:</span>
                                               </div>
                                               <div className="col-6 text-start ps-0">
-                                                <span className='value ms-1'>{selectedProfile.hourly_rate || '-'} {selectedProfile.currency || ''}</span>
+                                                <span className='value '>{selectedProfile.hourly_rate || '-'} {selectedProfile.currency || ''}</span>
                                               </div>
                                             </div>
                                           </div>
@@ -716,8 +716,29 @@ const fetchTutors = useCallback(async () => {
                                                 })}
                                               </div>
                                             ) : (
+                                              <div>
                                               <div className="text-muted"><b>No Available Slots? No Worries!</b>
                                                 It looks like this tutor doesn’t have any open slots at the moment — but we’ve got you covered</div>
+                                              <div className="text-center mt-3">
+                                                 <button
+                                                   className='btn btn-secondary text-nowrap'
+                                                   onClick={handleContactUs}
+                                                   disabled={contactLoading}
+                                                 >
+                                                   {contactLoading ? (
+                                                   <>
+                                                      <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                                                      Sending...
+                                                    </>
+                                                  ) : (
+                                                    <>
+                                                     <i className="fas fa-envelope me-2"></i>
+                                                        Contact Us
+                                                    </>
+                                                 )}
+                                                   </button>
+                                                </div>
+                                               </div>
                                             )}
                                             {/* Cost breakdown */}
                                             {modalSelectedSlotIdx !== null && (
