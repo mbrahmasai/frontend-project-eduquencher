@@ -20,7 +20,7 @@ const DashboardHeader = () => {
   const location = useLocation();
   const dataTheme = useSelector((state: any) => state.themeSetting.dataTheme);
   const navigate = useNavigate();
-  const { apiUser, activeRole, setActiveRole } = useAuth();
+  const { user ,apiUser, activeRole, setActiveRole } = useAuth();
 
   const handleDataThemeChange = (theme: string) => {
     dispatch(setDataTheme(theme));
@@ -327,7 +327,7 @@ const DashboardHeader = () => {
               >
                 <span className="avatar">
                   <Image
-                    src={apiUser?.data?.photo_url || "assets/img/user/user-02.jpg"}
+                    src={(apiUser || user)?.data?.photo_url || "assets/img/user/user-02.jpg"}
                     alt="Img"
                     className="img-fluid rounded-circle"
                   />
@@ -337,14 +337,14 @@ const DashboardHeader = () => {
                 <div className="profile-header d-flex align-items-center">
                   <div className="avatar">
                     <Image
-                      src={apiUser?.data?.photo_url || "assets/img/user/user-01.jpg"}
+                      src={(apiUser || user)?.data?.photo_url || "assets/img/user/user-01.jpg"}
                       alt="Img"
                       className="img-fluid rounded-circle"
                     />
                   </div>
                   <div>
-                    <h6>{apiUser?.data?.display_name || "User Name"}</h6>
-                    <p>{apiUser?.data?.email || "user@example.com"}</p>
+                    <h6>{(apiUser || user)?.data?.display_name || "User Name"}</h6>
+                    <p>{(apiUser || user)?.data?.email || "user@example.com"}</p>
                   </div>
                 </div>
                 <ul className="profile-body">
@@ -380,41 +380,47 @@ const DashboardHeader = () => {
                     </Link>
                   </li> */}
                   {/* Role Switcher: show if user has multiple roles */}
-                  {Array.isArray(apiUser?.data.subscription_plans) && apiUser?.data.subscription_plans.length > 1 && (
-                    <>
-                      <li><hr /></li>
-                      <li className="dropdown-header">Switch Dashboard</li>
-                      {apiUser.data.subscription_plans
-                        .filter((roleObj: any) => roleObj?.name?.toLowerCase() !== 'user')
-                        .map((roleObj: any) => {
-                          const roleName = roleObj?.name || '';
-                          return (
-                            <li key={roleObj.id || roleName}>
-                              <button
-                                className={`dropdown-item d-inline-flex align-items-center rounded fw-medium${activeRole === roleName ? ' active' : ''}`}
-                                style={{ width: '100%', textAlign: 'left' }}
-                                onClick={() => {
-                                  setActiveRole(roleName);
-                                  localStorage.setItem('activeRole', roleName);
-                                  if (roleName.toLowerCase() === 'learner') {
-                                    navigate(all_routes.studentDashboard);
-                                  } else if (roleName.toLowerCase() === 'tutor') {
-                                    navigate(all_routes.tutordashboard);
-                                  } else if (roleName.toLowerCase() === 'professional') {
-                                    navigate(all_routes.professionalDashboard);
-                                  } else {
-                                    navigate(all_routes.homethree); // fallback
-                                  }
-                                }}
-                              >
-                                <i className="isax isax-refresh me-2" />
-                                Switch to {roleName.charAt(0).toUpperCase() + roleName.slice(1)} Dashboard
-                              </button>
-                            </li>
-                          );
-                        })}
-                    </>
-                  )}
+                  {(() => {
+                    const currentUser = apiUser || user;
+                    const subscriptionPlans = currentUser?.data?.subscription_plans || [];
+                    
+                    return Array.isArray(subscriptionPlans) && subscriptionPlans.length >= 1 && (
+                      <>
+                        <li><hr /></li>
+                        <li className="dropdown-header">Switch Dashboard</li>
+                        {subscriptionPlans
+                          .map((roleObj: any) => {
+                            const roleName = roleObj?.name || '';
+                            return (
+                              <li key={roleObj.id || roleName}>
+                                <button
+                                  className={`dropdown-item d-inline-flex align-items-center rounded fw-medium${activeRole === roleName ? ' active' : ''}`}
+                                  style={{ width: '100%', textAlign: 'left' }}
+                                  onClick={() => {
+                                    setActiveRole(roleName);
+                                    localStorage.setItem('activeRole', roleName);
+                                    if (roleName.toLowerCase() === 'learner') {
+                                      navigate(all_routes.studentDashboard);
+                                    } else if (roleName.toLowerCase() === 'tutor') {
+                                      navigate(all_routes.tutordashboard);
+                                    } else if (roleName.toLowerCase() === 'professional') {
+                                      navigate(all_routes.professionalDashboard);
+                                    } else if (roleName.toLowerCase() === 'user') {
+                                      navigate(all_routes.homeworkDashboard);
+                                    } else {
+                                      navigate(all_routes.homethree); // fallback
+                                    }
+                                  }}
+                                >
+                                  <i className="isax isax-refresh me-2" />
+                                  Switch to {roleName.charAt(0).toUpperCase() + roleName.slice(1)} Dashboard
+                                </button>
+                              </li>
+                            );
+                          })}
+                      </>
+                    );
+                  })()}
                 </ul>
                 <div className="profile-footer">
                   {/* <Link

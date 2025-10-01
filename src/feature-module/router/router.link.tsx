@@ -145,6 +145,7 @@ import Demo from "../Main/demo";
 import TutorQuestionnaireDetailPage from "../Main/Explore/tutor/Tutorquestionnairedetails";
 
 // Homework help
+import HomeworkDashboard from "../homework/HomeworkDashboard";
 import HomeworkPlans from "../homework/HomeworkPlans";
 import HomeworkQuestionnaire from "../homework/HomeworkQuestionnaire";
 
@@ -1021,7 +1022,14 @@ export const privateRoutes = [
     path: routes.tutorDetails,
     element: <TutorQuestionnaireDetailPage />,
     route: Route,
-  }
+  },
+  {
+  path:routes.homeworkDashboard,
+  element : <HomeworkDashboard />,
+  route: Route,
+ }
+
+
 
 ];
 

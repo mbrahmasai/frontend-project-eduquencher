@@ -67,20 +67,14 @@ const Register: React.FC = () => {
       // Automatically send verification email
       await sendVerificationEmail();
       setVerificationSent("Verification email sent! Please check your inbox.");
-      // Block navigation until verified
-      // if (user 
-      //   && user.emailVerified === false
-      // ) {
-      //   setError("Please verify your email to access your account. Check your inbox for a verification link.");
-      //   setIsSubmitting(false);
-      //   return;
-      // }
+
       const rolesArray = user?.data?.subscription_plans ?? [];
       const roleNames = rolesArray.map((r: any) => r.name?.toLowerCase());
       if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
         navigate(route.studentDashboard);
       } else {
-        navigate(route.about_us);
+        localStorage.setItem('activeRole', 'user');
+        navigate(route.homeworkDashboard);
       }
     } catch (err: any) {
       // Firebase and many backends return a specific error code for existing email

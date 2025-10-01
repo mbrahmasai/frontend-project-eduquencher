@@ -36,8 +36,15 @@ const Feature = () => {
   // Use activeRole directly for UI logic
 
   const fetchUserData = async () => {
-    if (!user || !activeRole || activeRole === 'user') {
+    if (!user || !activeRole ) {
       setShowSidebar(false);
+      setShowProfileCard(false);
+      setShowQuestionnaire(false);
+      setQuestionnaireUqId(null);
+      return;
+    }
+      if ( activeRole.toLowerCase() === 'user') {
+      setShowSidebar(true);
       setShowProfileCard(false);
       setShowQuestionnaire(false);
       setQuestionnaireUqId(null);
@@ -236,7 +243,8 @@ const Feature = () => {
       if (activeRole.toLowerCase() === 'learner') dashboardRoute = all_routes.studentDashboard;
       else if (activeRole.toLowerCase() === 'tutor') dashboardRoute = all_routes.tutordashboard;
       else if (activeRole.toLowerCase() === 'professional') dashboardRoute = all_routes.professionalDashboard;
-      else if (activeRole.toLowerCase() === 'user') dashboardRoute = '/pages/about-us';
+      else if (activeRole.toLowerCase() === 'user') dashboardRoute = all_routes.homeworkDashboard;
+      // else if (activeRole.toLowerCase() === 'user') dashboardRoute = '/pages/about-us';
 
       // Get allowed prefixes for current role
       const roleKey = activeRole.toLowerCase();
@@ -257,7 +265,7 @@ const Feature = () => {
         navigate(dashboardRoute, { replace: true });
       }
     }
-  }, [activeRole, navigate, location.pathname, questionnaireCompleted]);
+  }, [user,activeRole, navigate, location.pathname, questionnaireCompleted]);
 
   // Callback to recheck progress after questionnaire completion
   const handleQuestionnaireComplete = () => {
