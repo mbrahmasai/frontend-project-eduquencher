@@ -146,7 +146,9 @@ const TutorDashboard = () => {
 
               <div className="row mb-4 d-flex align-items-stretch">
                 <h4 className="mb-3 w-100">Quick Actions</h4>
-                <div className="col-12 d-flex gap-4">
+                
+                {/* Desktop Layout */}
+                <div className="col-12 d-none d-md-flex gap-4">
                   <div className="card text-white h-100 flex-fill bg-secondary">
                     <Link to={all_routes.groupSession}>
                       <div className="card-body">
@@ -204,17 +206,78 @@ const TutorDashboard = () => {
                     <div className="card-body d-flex flex-column h-100">
                       <h6 className="mb-2 fw-bold text-white">Earnings Summary</h6>
                       <p className="mb-3 text-white">N/A</p>
-                      {/* <div className="d-flex flex-wrap gap-2 mb-3">
-                        <span className="badge rounded-pill bg-primary">JavaScript</span>
-                        <span className="badge rounded-pill bg-pink">Design</span>
-                        <span className="badge rounded-pill bg-danger">Business</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Mobile Layout */}
+                <div className="col-12 d-md-none">
+                  <div className="row g-3">
+                    <div className="col-12">
+                      <div className="card text-white bg-secondary">
+                        <div className="card-body">
+                          <h6 className="mb-2 fw-bold text-white">Schedule Session</h6>
+                          <p className="mb-3 text-white">Choose Format</p>
+                          <div className="d-flex gap-2 justify-content-center">
+                            <Link
+                              to={all_routes.CreateGroupSession}
+                              className="btn btn-white btn-sm rounded-pill flex-fill"
+                            >
+                              GROUP
+                            </Link>
+                            <Link
+                              to={all_routes.createtutoravailability}
+                              className="btn btn-white btn-sm rounded-pill flex-fill"
+                            >
+                              1:1
+                            </Link>
+                          </div>
+                        </div>
                       </div>
-                      <Link
-                        to={all_routes.instructorGrid}
-                          className="btn btn-dark btn-sm rounded-pill"
-                      >
-                        book a tutor
-                      </Link> */}
+                    </div>
+                    
+                    <div className="col-12">
+                      <div className="card text-white bg-secondary">
+                        <div className="card-body">
+                          <h6 className="mb-3 fw-bold text-white">My Sessions</h6>
+                          {upcomingSession ? (
+                            <>
+                              <p className="mb-1 text-white fw-semibold">
+                                {upcomingSession.title || "Untitled Session"}
+                              </p>
+                              <p className="mb-2 text-white">
+                                {format(upcomingSession.startDate, "MMM d, eee, h:mm a")}
+                              </p>
+                              <p className="mb-1 text-white">
+                                {upcomingSession.session_details?.subject || "No subject"}
+                              </p>
+                              <p className="mb-3 text-white">
+                                {upcomingSession.session_format === "group" ? "Group Session" : "1:1 Session"}
+                              </p>
+                              {upcomingSession.session_details?.zoom_join_url && (
+                                <button
+                                  onClick={() => handleJoin(upcomingSession)}
+                                  className="btn btn-white btn-sm rounded-pill w-100"
+                                  disabled={differenceInMinutes(new Date(upcomingSession.startDate), new Date()) > 5}
+                                >
+                                  Join Session
+                                </button>
+                              )}
+                            </>
+                          ) : (
+                            <p className="text-white">No upcoming sessions</p>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="col-12">
+                      <div className="card text-white bg-secondary">
+                        <div className="card-body text-center">
+                          <h6 className="mb-2 fw-bold text-white">Earnings Summary</h6>
+                          <p className="mb-0 text-white">N/A</p>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>

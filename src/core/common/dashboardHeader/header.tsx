@@ -32,6 +32,7 @@ const DashboardHeader = () => {
   const onhandleCloseMenu = () => {
     const root = document.getElementsByTagName("html")[0];
     root.classList.remove("menu-opened");
+    // Don't prevent navigation or API calls when closing menu
   };
 
   const toggleSidebar = (title: any) => {
@@ -82,7 +83,7 @@ const DashboardHeader = () => {
     setBasePath(pathArray[0])
   }, [location.pathname])
 
-  // Listen for subscription plan updates
+    // Listen for subscription plan updates
   useEffect(() => {
     const handleSubscriptionUpdate = () => {
       console.log('Subscription plans updated, refreshing user data...');
@@ -150,13 +151,14 @@ const DashboardHeader = () => {
    'header-three':location.pathname === '/index-4' ?'header-four':location.pathname === '/index-5' ?'header-five header-two': 'header-two'} ${scrolled ? "fixed" : ""}`}>
     <div className="container">
       <div className="header-nav">
-        <div className="navbar-header">
+        <div className="navbar-header d-flex align-items-center position-relative">
           <Link id="mobile_btn" to="#" onClick={() => onHandleMobileMenu()}>
             <span className="bar-icon">
               <i className="isax isax-menu"></i>
             </span>
           </Link>
-          <div className="navbar-logo d-flex align-items-center">
+          
+          <div className="navbar-logo d-flex align-items-center flex-grow-1">
             <Link className="logo-white header-logo" to={all_routes.homethree}>
             {location.pathname === '/index'  ?
                 <ImageWithBasePath src="assets/img/logo-white.svg" className="logo" alt="Logo" width={200}/> :
@@ -171,25 +173,138 @@ const DashboardHeader = () => {
                 alt="Logo"
               />
             </Link>
-            <div style={{ marginLeft: '2rem' }}>
+            <div className="d-none d-lg-block" style={{ marginLeft: '2rem' }}>
               <Explore />
             </div>
+          </div>
+          
+          {/* Mobile Profile - positioned 90% from left (40% right of center) */}
+          <div className="d-lg-none position-absolute" style={{ left: '85%', transform: 'translateX(-50%)' }}>
+            <div className="dropdown profile-dropdown">
+              <Link
+                to="#"
+                className="d-flex align-items-center"
+                data-bs-toggle="dropdown"
+              >
+                <span className="avatar">
+                  <Image
+                    src={apiUser?.data?.photo_url || "assets/img/user/user-02.jpg"}
+                    alt="Img"
+                    className="img-fluid rounded-circle"
+                  />
+                </span>
+              </Link>
+              <div className="dropdown-menu dropdown-menu-end">
+                <div className="profile-header d-flex align-items-center">
+                  <div className="avatar">
+                    <Image
+                      src={apiUser?.data?.photo_url || "assets/img/user/user-01.jpg"}
+                      alt="Img"
+                      className="img-fluid rounded-circle"
+                    />
+                  </div>
+                  <div>
+                    <h6>{apiUser?.data?.display_name || "User Name"}</h6>
+                    <p>{apiUser?.data?.email || "user@example.com"}</p>
+                  </div>
+                </div>
+                <ul className="profile-body">
+                  {Array.isArray(apiUser?.data.subscription_plans) && apiUser?.data.subscription_plans.length > 1 && (
+                    <>
+                      <li><hr /></li>
+                      <li className="dropdown-header">Switch Dashboard</li>
+                      {apiUser.data.subscription_plans
+                        .filter((roleObj: any) => roleObj?.name?.toLowerCase() !== 'user')
+                        .map((roleObj: any) => {
+                          const roleName = roleObj?.name || '';
+                          const isActive = activeRole === roleName;
 
+                          return (
+                            <li key={roleObj.id || roleName} className="px-1 py-1">
+                              <div className="form-check form-switch d-flex align-items-center">
+                                <input
+                                  className="form-check-input"
+                                  type="checkbox"
+                                  role="switch"
+                                  id={`mobile-switch-${roleName}`}
+                                  checked={isActive}
+                                  onChange={() => {
+                                    setActiveRole(roleName);
+                                    localStorage.setItem('activeRole', roleName);
+                                    if (roleName.toLowerCase() === 'learner') {
+                                      navigate(all_routes.studentDashboard);
+                                    } else if (roleName.toLowerCase() === 'tutor') {
+                                      navigate(all_routes.tutordashboard);
+                                    } else if (roleName.toLowerCase() === 'professional') {
+                                      navigate(all_routes.professionalDashboard);
+                                    } else {
+                                      navigate(all_routes.homethree);
+                                    }
+                                  }}
+                                />
+                                <label
+                                  className="form-check-label ms-2"
+                                  htmlFor={`mobile-switch-${roleName}`}
+                                >
+                                  {roleName.charAt(0).toUpperCase() + roleName.slice(1)}
+                                </label>
+                              </div>
+                            </li>
+                          );
+                        })}
+                    </>
+                  )}
+                </ul>
+                <div className="profile-footer">
+                  <button
+                    className="btn btn-secondary d-inline-flex align-items-center justify-content-center w-100"
+                    onClick={handleLogout}
+                  >
+                    <i className="isax isax-logout me-2" />
+                    Logout
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-        <div className={`main-menu-wrapper ${isMegaMenu ? 'active' : ''}`}>
-          <div className="menu-header">
-            <Link to={all_routes.homeone} className="menu-logo">
-              <ImageWithBasePath src="assets/img/logo.svg" className="img-fluid" alt="Logo" />
+        <div className={`main-menu-wrapper ${isMegaMenu ? 'active' : ''}`} style={{ zIndex: 1050 }}>
+          <div className="menu-header d-flex justify-content-between align-items-center p-3 d-lg-none">
+            <Link to={all_routes.homethree} className="menu-logo">
+              {location.pathname === '/index'  ?
+                <ImageWithBasePath src="assets/img/logo-white.svg" className="logo" alt="Logo" width={120}/> : 
+                <ImageWithBasePath src="assets/img/logo.png" className="logo" alt="Logo" width={120} />
+              }
             </Link>
             <Link
               id="menu_close"
               className="menu-close"
               to="#"
-              onClick={() => onhandleCloseMenu()}
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                onhandleCloseMenu();
+              }}
             >
               <i className="fas fa-times" />
             </Link>
+          </div>
+
+          <div className="d-lg-none mb-4 mx-3 mt-3">
+            <div onClick={(e) => {
+              // Check if this is a navigation action (link click)
+              const target = e.target as HTMLElement;
+              const isNavigationAction = target.closest('a') || target.closest('[role="button"]');
+              
+              if (isNavigationAction) {
+                // Allow API call to start, then close menu after brief delay
+                setTimeout(() => {
+                  onhandleCloseMenu();
+                }, 200);
+              }
+            }}>
+              <Explore />
+            </div>
           </div>
           <ul className={`main-nav ${isMegaMenu ? 'active' : ''}`}>
             {header.map((mainMenus: any, mainIndex: number) => (
@@ -348,7 +463,7 @@ const DashboardHeader = () => {
           </div> */}
 
          
-         <div className="dropdown profile-dropdown">
+         <div className="dropdown profile-dropdown d-none d-lg-block">
               <Link
                 to="#"
                 className="d-flex align-items-center"
@@ -417,12 +532,7 @@ const DashboardHeader = () => {
                         .filter((roleObj: any) => roleObj?.name?.toLowerCase() !== 'user')
                         .map((roleObj: any) => {
                           const roleName = roleObj?.name || '';
-                          // Check if this role is currently active AND if the subscription is active/trialing
-                          const hasActiveSubscription = roleObj?.status === 'active' || roleObj?.status === 'trialing';
-                          const isCurrentlySelected = activeRole?.toLowerCase() === roleName.toLowerCase();
-                          
-                          // Only show as checked if it's the currently active role AND has valid subscription
-                          const isActive = isCurrentlySelected && hasActiveSubscription;
+                          const isActive = activeRole === roleName;
 
                           return (
                             <li key={roleObj.id || roleName} className="px-1 py-1">
@@ -433,20 +543,17 @@ const DashboardHeader = () => {
                                   role="switch"
                                   id={`switch-${roleName}`}
                                   checked={isActive}
-                                  disabled={!hasActiveSubscription}
                                   onChange={() => {
-                                    if (hasActiveSubscription) {
-                                      setActiveRole(roleName);
-                                      localStorage.setItem('activeRole', roleName);
-                                      if (roleName.toLowerCase() === 'learner') {
-                                        navigate(all_routes.studentDashboard);
-                                      } else if (roleName.toLowerCase() === 'tutor') {
-                                        navigate(all_routes.tutordashboard);
-                                      } else if (roleName.toLowerCase() === 'professional') {
-                                        navigate(all_routes.professionalDashboard);
-                                      } else {
-                                        navigate(all_routes.homethree); // fallback
-                                      }
+                                    setActiveRole(roleName);
+                                    localStorage.setItem('activeRole', roleName);
+                                    if (roleName.toLowerCase() === 'learner') {
+                                      navigate(all_routes.studentDashboard);
+                                    } else if (roleName.toLowerCase() === 'tutor') {
+                                      navigate(all_routes.tutordashboard);
+                                    } else if (roleName.toLowerCase() === 'professional') {
+                                      navigate(all_routes.professionalDashboard);
+                                    } else {
+                                      navigate(all_routes.homethree); // fallback
                                     }
                                   }}
                                 />
@@ -500,4 +607,4 @@ const DashboardHeader = () => {
   )
 }
 
-export default DashboardHeader
+export default DashboardHeader;
