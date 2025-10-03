@@ -24,12 +24,15 @@ type Question = {
     | "drop-down"
     | "file"
     | "calendar"
-    | "image";
+    | "image"
+    | "weekday"
+    | "date"; // Added "date" type
   options?: QuestionOption[];
   value?: string; // Add this line to support image questions
   label?: string; // Add this line to fix the error
   ease_read_only?: boolean; // Add this line to support read-only fields
   is_readonly?: boolean; // Add this line to fix the error
+  weekday_limit?: number; // For weekday type, max days selectable
 };
 
 interface QuestionnaireProps {
@@ -426,6 +429,100 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onCompl
             {error && <div className="text-danger small mt-1">This field is required.</div>}
           </>
         );
+      case "weekday": {
+          const limit =
+            typeof (question as any).weekday_limit === "number"
+              ? (question as any).weekday_limit
+              : 1; // default: pick up to 1 day
+
+          const picked: string[] = Array.isArray(allAnswers[sectionIdx]?.[key])
+            ? allAnswers[sectionIdx][key]
+            : [];
+
+          const weekdays = [
+            { value: "mon", label: "Monday" },
+            { value: "tue", label: "Tuesday" },
+            { value: "wed", label: "Wednesday" },
+            { value: "thu", label: "Thursday" },
+            { value: "fri", label: "Friday" },
+          ];
+
+          const toggle = (val: string, checked: boolean) => {
+            if (checked) {
+              if (picked.includes(val)) return;
+              if (picked.length >= limit) return; // enforce max
+              handleInputChange(sectionIdx, key, [...picked, val]);
+            } else {
+              handleInputChange(sectionIdx, key, picked.filter((v) => v !== val));
+            }
+          };
+
+          return (
+            <>
+              <div className="d-flex flex-wrap gap-3">
+                {weekdays.map((wd) => (
+                  <div key={wd.value} className="form-check">
+                    <input
+                      className="form-check-input"
+                      type="checkbox"
+                      id={`wd-${sectionIdx}-${key}-${wd.value}`}
+                      checked={picked.includes(wd.value)}
+                      disabled={picked.length >= limit && !picked.includes(wd.value)}
+                      onChange={(e) => toggle(wd.value, e.target.checked)}
+                      readOnly={isReadOnly}
+                    />
+                    <label className="form-check-label" htmlFor={`wd-${sectionIdx}-${key}-${wd.value}`}>
+                      {wd.label}
+                    </label>
+                  </div>
+                ))}
+              </div>
+              <small className="text-muted">Select up to {limit} weekday{limit > 1 ? "s" : ""} (Mon–Fri).</small>
+              {error && <div className="text-danger small mt-1">This field is required.</div>}
+            </>
+          );
+        }
+        case "date": {
+          // Weekday-only date picker (Mon–Fri)
+          const val = allAnswers[sectionIdx]?.[key] || "";
+          const isWeekend = (yyyy_mm_dd: string) => {
+            if (!yyyy_mm_dd) return false;
+            const d = new Date(yyyy_mm_dd + "T00:00:00");
+            const day = d.getDay(); // 0=Sun, 6=Sat
+            return day === 0 || day === 6;
+          };
+
+          const onDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+            const v = e.target.value;
+            const input = e.target as HTMLInputElement;
+            if (v && isWeekend(v)) {
+              // Block weekends and show a native validation message
+              input.setCustomValidity("Please choose a weekday (Mon–Fri).");
+              input.reportValidity();
+              return; // do NOT update state
+            }
+            input.setCustomValidity("");
+            handleInputChange(sectionIdx, key, v);
+          };
+
+          return (
+            <>
+              <input
+                type="date"
+                className="form-control"
+                placeholder={question.text || "Select a weekday"}
+                title={question.text}
+                value={val}
+                onChange={onDateChange}
+                readOnly={isReadOnly}
+                style={isReadOnly ? { backgroundColor: "#f0f0f0" } : {}}
+              />
+              {error && (
+                <div className="text-danger small mt-1">This field is required.</div>
+              )}
+            </>
+          );
+        }
       case "number":
         return (
           <>
@@ -503,9 +600,9 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ uqId, templateId, onCompl
                   <input
                     className="form-check-input"
                     type="radio"
-                    name={`radio-${sectionIdx}-${optIdx}`}
+                    name={`radio-${sectionIdx}-${optIdx}-${key}`}
                     value={opt.value}
-                    id={`radio-${sectionIdx}-${optIdx}`}
+                    id={`radio-${sectionIdx}-${optIdx}-${key}`}
                     checked={allAnswers[sectionIdx]?.[key] === opt.value}
                     onChange={e => handleInputChange(sectionIdx, key, opt.value)}
                   />

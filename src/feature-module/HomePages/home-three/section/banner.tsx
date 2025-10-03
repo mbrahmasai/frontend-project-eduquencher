@@ -60,12 +60,13 @@ const Banner = () => {
                                             : null}
                                             <Link
                                                 to={{
-                                                    pathname: all_routes.pricingPlan,
+                                                    pathname: all_routes.homeworkPlans,
                                                 }}
                                                 className="btn bg-primary btn-xl"
                                             >
-                                                Start Learning Now
+                                                Get Homework Help
                                             </Link>
+
                                         </div>
                                 </div>
 

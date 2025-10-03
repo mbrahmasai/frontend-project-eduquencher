@@ -204,6 +204,11 @@ export const all_routes = {
     professionalDashboard: "/professional/dashboard",
     yoodliPaymentPage: "/professional/yoodli-ai/payment",
 
+    // homework help
+    homeworkPlans: "/homework/plans",
+    homeworkQuestionnaire: "/homework/questionnaire",
+  
+
     // support
     support: "/support",
 

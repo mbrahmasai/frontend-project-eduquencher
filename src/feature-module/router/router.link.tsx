@@ -143,8 +143,10 @@ import MyRecordings from "../Main/Tutor/Myrecordings";
 import TalentlmsCourses from "../Main/Explore/professionalCourses/TalentLMScourses";
 import Demo from "../Main/demo";
 import TutorQuestionnaireDetailPage from "../Main/Explore/tutor/Tutorquestionnairedetails";
-import TutorQuestionnaireProfilesPages from "../Main/Explore/tutor/TutorQuestionnariesProfilePage";
-import Successpage from "../Main/Successpage";
+
+// Homework help
+import HomeworkPlans from "../homework/HomeworkPlans";
+import HomeworkQuestionnaire from "../homework/HomeworkQuestionnaire";
 
 const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY!);
 
@@ -312,7 +314,17 @@ export const publicRoutes = [
   path: routes.paymentSuccess,
   element: <PaymentSuccessPage />,
   route: Route,
-},
+ },
+ {
+  path: routes.homeworkPlans,
+  element: <HomeworkPlans />,
+  route: Route,
+ },
+   {
+    path: routes.homeworkQuestionnaire,
+    element: <HomeworkQuestionnaire />,
+    route: Route,
+  },
 
   {
     path: routes.talentlmscourses,
@@ -868,7 +880,6 @@ export const privateRoutes = [
     />,
     route: Route,
   },
-
 
   // Group sessions
   {
