@@ -11,6 +11,8 @@ import Browsetutor from '../Main/components/Browsetutor'
 import { studentSidebarData } from '../../core/common/data/json/student-sidebar'
 import ProfileCard from '../student/common/profileCard'
 import CommonSidebar from '../student/common/CommonSidebar'
+import HomeworkGrid from './HomeworkGrid'
+
 
 
 
@@ -30,7 +32,7 @@ const HomeworkDashboard = () => {
           <div className="row">
             <div className="col-lg-12">
               <div className="row mb-4 d-flex align-items-stretch">
-                <h4 className="mb-3 w-100">Quick Actions</h4>
+                {/* <h4 className="mb-3 w-100">Quick Actions</h4>
                 <div className="col-md-3 d-flex">
                   <div className="card text-white h-100 w-100 bg-secondary">
                     <Link to={all_routes.groupSession}>
@@ -97,14 +99,11 @@ const HomeworkDashboard = () => {
                       </div>
                     </div>
                   </div>
-                </div>
+                </div> */}
               </div>
-              <h3 className="mb-3">Featured Tutors</h3>
-              <Browsetutor title='' />
-
-              <PaymentHistory />
-
-            </div>
+              <h3 className="mb-3">Available Homework Sessions</h3>
+              <HomeworkGrid />
+              </div>
           </div>
         </div>
       </div>
