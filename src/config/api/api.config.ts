@@ -132,6 +132,7 @@ export interface ApiEndpoints {
   };
   subscriptions: {
     getSubscriptions: string;
+    getHomeworkSubscriptions: string;
   };
   questionnaire: {
     getTemplates: string;
@@ -463,6 +464,7 @@ export const API_ENDPOINTS: ApiEndpoints = {
 
   subscriptions: {
     getSubscriptions: '/user/subscriptions', // GET
+    getHomeworkSubscriptions: '/user/homework/packages', // GET
   },
 
   questionnaire: {

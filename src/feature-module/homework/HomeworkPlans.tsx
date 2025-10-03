@@ -1,109 +1,59 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { all_routes } from "../router/all_routes";
+import apiService from "../../services/api/api.service";
 
-type PlanFeature = { id: string | number; name: string };
 type Plan = {
   id: string;
   name: string;
-  subscription_type: "default" | "paid";
-  price?: number;
-  currency?: string;
-  billing_interval?: string;
-  trial_period_days?: number;
-  plan_features: PlanFeature[];
-  blurb?: string;
-  contactSales?: boolean;
+  description: string | null;
+  price: string;
+  currency: string;
+  duration_hours: number;
+  sessions_included: number;
+  hours_per_session: string;
+  max_students_per_session: number;
+  features: string[];
+  display_order: number;
 };
-
-const STATIC_PLANS: Plan[] = [
-    {
-    id: "trial",
-    name: "Trial Session (Try It Out)",
-    subscription_type: "paid",
-    price: 40,
-    currency: "$",
-    billing_interval: "day",
-    blurb: "Try a class for a day before you commit.",
-    trial_period_days: 0,
-    plan_features: [
-      { id: 1, name: "Pick one room at checkout (Math, English, Science)" },
-      { id: 2, name: "Join for one weekday between 4–8 PM CT" },
-      { id: 3, name: "In-room chat with peers and tutors for one days" },
-      { id: 4, name: "Pay as you go: $10/hour. Only 3 trials allowed." },
-    ],
-  },
-  {
-    id: "basic",
-    name: "Basic (Start Basic)",
-    subscription_type: "paid",
-    price: 160,
-    currency: "$",
-    billing_interval: "month",
-    blurb: "Stay on track with a weekly check-in.",
-    trial_period_days: 7,
-    plan_features: [
-      { id: 1, name: "General rooms (Math, English, Science)" },
-      { id: 2, name: "Choose 1 weekday; drop in 4–8 PM CT" },
-      { id: 3, name: "Live small-group help + in-class chat" },
-      { id: 4, name: "Roughly 16 hours/month of guided study" },
-    ],
-  },
-  {
-    id: "essential",
-    name: "Essential (Stay Driven)",
-    subscription_type: "paid",
-    price: 299,
-    currency: "$",
-    billing_interval: "month",
-    blurb: "Twice the support, steady momentum.",
-    trial_period_days: 7,
-    plan_features: [
-      { id: 1, name: "General rooms (Math, English, Science)" },
-      { id: 2, name: "Choose any 2 weekdays; 4–8 PM CT" },
-      { id: 3, name: "In-class + out-of-class chat to collaborate all week" },
-      { id: 4, name: "Roughly 32 hours/month of guided study" },
-    ],
-  },
-  {
-    id: "standard",
-    name: "Standard (Get Focused)",
-    subscription_type: "paid",
-    price: 450,
-    currency: "$",
-    billing_interval: "month",
-    blurb: "Built for results without the 1-on-1 price tag.",
-    plan_features: [
-      { id: 1, name: "General rooms + Test Prep (SAT/ACT)" },
-      { id: 2, name: "Choose any 3 weekdays; 4–8 PM CT" },
-      { id: 3, name: "In-class + full out-of-class chat (DMs & study groups)" },
-      { id: 4, name: "Roughly 48 hours/month of guided study" },
-    ],
-  },
-  {
-    id: "premium",
-    name: "Premium (All-In, Daily)",
-    subscription_type: "paid",
-    price: 675,
-    currency: "$",
-    billing_interval: "month",
-    blurb: "All-in help plus an assigned tutor for personalized support.",
-    plan_features: [
-      { id: 1, name: "All rooms (General + Test Prep), Mon–Fri" },
-      { id: 2, name: "Available every weekday; 4–8 PM CT daily" },
-      { id: 3, name: "In-class + full out-of-class chat & study groups" },
-      { id: 4, name: "Assigned tutor for asynchronous help between sessions" },
-    ],
-  },
-];
 
 const HomeworkPlans = () => {
   const route = all_routes;
   const navigate = useNavigate();
 
+  const [plans, setPlans] = useState<Plan[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fetchPlans = async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        const response = await apiService.getHomeworkSubscriptions();
+        if (response?.success && response?.packages && Array.isArray(response.packages)) {
+          const sortedPlans = response.packages.sort((a: any, b: any) => {
+            if (a.display_order !== b.display_order) {
+              return a.display_order - b.display_order;
+            }
+            return parseFloat(a.price) - parseFloat(b.price);
+          });
+          setPlans(sortedPlans);
+        } else {
+          setError("No homework subscription packages available");
+        }
+      } catch (err: any) {
+        console.error("Error fetching homework subscriptions:", err);
+        setError("Failed to load subscription packages. Please try again later.");
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchPlans();
+  }, []);
+
   return (
     <>
-      {/* Local styles for layout & visual polish */}
       <section className="pricing-plan-sec mb-5 mt-4">
         <div className="container">
           <div className="rows">
@@ -117,88 +67,139 @@ const HomeworkPlans = () => {
               </div>
             </div>
           </div>
-
-          {/* one-line cards */}
           <div className="mb-2 text-bold text-center">
-          <p className="text-black py-2 fw-bold">We offer 4 tutoring rooms: Math, English, Science, SAT/ACT. 
-                  Each room accommodates 3 to 12 students. 
-                  Currently, sessions are available for high schoolers. 
-                  The sessions will be running from 4PM ET to 8PM ET Monday – Friday. 
-                  Contact us to inquire about other grade levels or for weekend slots.</p>
+            <p className="text-black py-2 fw-bold">We offer 4 tutoring rooms: Math, English, Science, SAT/ACT.
+              Each room accommodates 3 to 12 students.
+              Currently, sessions are available for high schoolers.
+              The sessions will be running from 4PM ET to 8PM ET Monday – Friday.
+              Contact us to inquire about other grade levels or for weekend slots.</p>
           </div>
-          <div className="row pricing-cover flex-nowrap overflow-auto align-items-stretch">
-          {STATIC_PLANS.map((plan) => {
-            const showFree = plan.subscription_type === "default";
-            const showContact = !!plan.contactSales;
-            const isFeatured = plan.id === "standard";
-            const isTrial = plan.id === "trial";
 
-            return (
-              <div className="col-xl-3 col-md-6 px-2 d-flex" key={plan.id}>
-                <div className="pricing-item flex-fill d-flex flex-column h-100">
-                  {/* Title + tagline */}
-                  <h5 className="mb-2">{plan.name}</h5>
-                  {plan.blurb && <p className="plan-tagline">{plan.blurb}</p>}
+          {loading && (
+            <div className="text-center py-4">
+              <div className="spinner-border text-primary" role="status">
+                <span className="visually-hidden">Loading...</span>
+              </div>
+              <p className="mt-2">Loading homework packages...</p>
+            </div>
+          )}
+          {error && (
+            <div className="alert alert-warning text-center" role="alert">
+              {error}
+            </div>
+          )}
+          <div className="row pricing-cover d-none d-md-flex flex-nowrap overflow-auto align-items-stretch">
+            {plans.map((plan: Plan) => {
+              const isTrial = plan.name.toLowerCase().includes("trial");
+              const currencySymbol = plan.currency === "USD" ? "$" : plan.currency;
+              return (
+                <div className="col-xl-3 col-md-6 px-2 d-flex" key={plan.id}>
+                  <div className="pricing-item flex-fill d-flex flex-column h-100">
+                    <h5 className="mb-2">{plan.name}</h5>
+                    {plan.description && <p className="plan-tagline">{plan.description}</p>}
 
-                  {/* Price */}
-                  <h2 className="mb-2">
-                    {showContact ? (
-                      <span className="amount" style={{ color: "#5b5bd6" }}>Call for Price</span>
-                    ) : showFree ? (
-                      <>
-                        <span className="currency">{plan.currency || "$"}</span>
-                        <span className="amount">0</span>
-                        <span className="period">/ {plan.billing_interval || "month"}</span>
-                      </>
-                    ) : (
-                      <>
-                        <span className="currency">{plan.currency || "$"}</span>
-                        <span className="amount">{plan.price}</span>
-                        <span className="period">/ {plan.billing_interval || "month"}</span>
-                      </>
-                    )}
-                  </h2>
+                    <div className="plan-details mb-3">
+                      <small className="text-muted">
+                        {plan.duration_hours} hours • {plan.sessions_included} sessions
+                      </small>
+                    </div>
 
-                  {/* Features */}
-                  <ul className="border-top pt-3 mt-3">
-                    {Array.isArray(plan.plan_features) && plan.plan_features.length > 0 ? (
-                      plan.plan_features.map((feature) => (
-                        <li key={feature.id} className="d-flex align-items-center mb-3">
-                          <span>{feature.name}</span>
+                    <h2 className="mb-2 text-center">
+                      <span className="currency">{currencySymbol}</span>
+                      <span className="amount">{parseFloat(plan.price).toFixed(0)}</span>
+                      <span className="period">/monthly</span>
+                    </h2>
+
+                    <ul className="border-top pt-3 mt-3">
+                      {Array.isArray(plan.features) && plan.features.length > 0 ? (
+                        plan.features.map((feature: string, index: number) => (
+                          <li key={index} className="d-flex align-items-center mb-3">
+                            <span>{feature}</span>
+                          </li>
+                        ))
+                      ) : (
+                        <li className="d-flex align-items-center mb-3">
+                          <span>No extra features</span>
                         </li>
-                      ))
-                    ) : (
-                      <li className="d-flex align-items-center mb-3">
-                        <span>No extra features</span>
-                      </li>
-                    )}
-                  </ul>
+                      )}
 
-                  {/* CTA */}
-                  <div className="plan-cta mt-auto">
-                    {showFree ? (
-                      <Link to={all_routes.courseCheckout} className="btn btn-start-free w-100">
-                        Start For Free
-                      </Link>
-                    ) : showContact ? (
-                      <a href="mailto:sales@eduquencher.com" className="btn btn-start-free w-100">
-                        Contact Sales
-                      </a>
-                    ) : (
+                      <li className="d-flex align-items-center mb-3">
+                        <span>Max {plan.max_students_per_session} students per session</span>
+                      </li>
+                      <li className="d-flex align-items-center mb-3">
+                        <span>{plan.hours_per_session} hours per session</span>
+                      </li>
+                    </ul>
+
+                    <div className="plan-cta mt-auto">
                       <button
                         className="btn btn-start-free w-100"
                         onClick={() => navigate(all_routes.homeworkQuestionnaire)}
                       >
-                        Buy Now
+                        {isTrial ? "Start Trial" : "Buy Now"}
                       </button>
-                    )}
+                    </div>
                   </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+          <div className="row pricing-cover d-md-none justify-content-center">
+            {plans.map((plan: Plan) => {
+              const isTrial = plan.name.toLowerCase().includes("trial");
+              const currencySymbol = plan.currency === "USD" ? "$" : plan.currency;
+              return (
+                <div className="col-12 col-sm-8 col-md-6 px-2 mb-4 d-flex" key={`mobile-${plan.id}`}>
+                  <div className="pricing-item flex-fill d-flex flex-column h-100">
+                    <h5 className="mb-2">{plan.name}</h5>
+                    {plan.description && <p className="plan-tagline">{plan.description}</p>}
 
+                    <div className="plan-details mb-3">
+                      <small className="text-muted">
+                        {plan.duration_hours} hours • {plan.sessions_included} sessions
+                      </small>
+                    </div>
+
+                    <h2 className="mb-2 text-center">
+                      <span className="currency">{currencySymbol}</span>
+                      <span className="amount">{parseFloat(plan.price).toFixed(0)}</span>
+                      <span className="period"> / monthly</span>
+                    </h2>
+
+                    <ul className="border-top pt-3 mt-3">
+                      {Array.isArray(plan.features) && plan.features.length > 0 ? (
+                        plan.features.map((feature: string, index: number) => (
+                          <li key={index} className="d-flex align-items-center mb-3">
+                            <span>{feature}</span>
+                          </li>
+                        ))
+                      ) : (
+                        <li className="d-flex align-items-center mb-3">
+                          <span>No extra features</span>
+                        </li>
+                      )}
+
+                      <li className="d-flex align-items-center mb-3">
+                        <span>Max {plan.max_students_per_session} students per session</span>
+                      </li>
+                      <li className="d-flex align-items-center mb-3">
+                        <span>{plan.hours_per_session} hours per session</span>
+                      </li>
+                    </ul>
+
+                    <div className="plan-cta mt-auto">
+                      <button
+                        className="btn btn-start-free w-100"
+                        onClick={() => navigate(all_routes.homeworkQuestionnaire)}
+                      >
+                        {isTrial ? "Start Trial" : "Buy Now"}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
     </>

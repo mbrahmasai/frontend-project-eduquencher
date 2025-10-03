@@ -882,6 +882,10 @@ class ApiService {
     return this.request(API_ENDPOINTS.subscriptions.getSubscriptions, {}, token);
   }
 
+  async getHomeworkSubscriptions() {
+    return this.request(API_ENDPOINTS.subscriptions.getHomeworkSubscriptions);
+  }
+
   async getSubscriptionStatus(token: string) {
     return this.request(API_ENDPOINTS.subscriptions.getSubscriptions, {}, token);
   }
