@@ -80,19 +80,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           else if (rolesArr.includes('tutor')) defaultRole = 'tutor';
           else if (rolesArr.includes('professional')) defaultRole = 'professional';
           else if (rolesArr.includes('user')) defaultRole = 'user';
-          else defaultRole = 'user'; // Set to 'user' if no roles are found
-
           setActiveRole(defaultRole);
         } catch (err) {
           setApiUser(null);
           setRoles([]);
-          setActiveRole('user'); // Default to 'user' role on error
+          setActiveRole('');
         }
       } else {
         setIdToken(null);
         setApiUser(null);
         setRoles([]);
-        setActiveRole('user'); // Default to 'user' role if no user is logged in
+        setActiveRole('');
       }
       setLoading(false);
     });

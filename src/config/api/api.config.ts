@@ -169,6 +169,9 @@ export interface ApiEndpoints {
   talentlms: {
     createUser: string; // POST
   };
+  homework: {
+    getAvailableSlots: string; // GET
+  };
   booking: {
     createBooking: string; // POST
     getBooking: string; // GET
@@ -455,6 +458,9 @@ export const API_ENDPOINTS: ApiEndpoints = {
     tutorGroupCourses: '/user/booking/learner/tutors/:tutor_id/group-courses', // GET (query params)
 
     learnerBooking: '/user/booking/learner/bookings', // GET
+  },
+    homework: {
+    getAvailableSlots: '/user/homework/slots', // GET
   },
 
   subscriptions: {
