@@ -414,7 +414,7 @@ const DashboardHeader = () => {
                       <li><hr /></li>
                       <li className="dropdown-header">Switch Dashboard</li>
                       {apiUser.data.subscription_plans
-                        .filter((roleObj: any) => roleObj?.name?.toLowerCase() !== 'user')
+                        // .filter((roleObj: any) => roleObj?.name?.toLowerCase() !== 'user')
                         .map((roleObj: any) => {
                           const roleName = roleObj?.name || '';
                           // Check if this role is currently active AND if the subscription is active/trialing
@@ -444,6 +444,8 @@ const DashboardHeader = () => {
                                         navigate(all_routes.tutordashboard);
                                       } else if (roleName.toLowerCase() === 'professional') {
                                         navigate(all_routes.professionalDashboard);
+                                      } else if (roleName.toLowerCase() === 'user') {
+                                        navigate(all_routes.homeworkDashboard);
                                       } else {
                                         navigate(all_routes.homethree); // fallback
                                       }

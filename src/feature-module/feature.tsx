@@ -243,10 +243,11 @@ const Feature = () => {
     if (activeRole) {
       // Map role to dashboard route
       let dashboardRoute = '/pages/about-us';
-      if (activeRole.toLowerCase() === 'learner') dashboardRoute = all_routes.studentDashboard;
+      if (activeRole.toLowerCase() === 'user') dashboardRoute = all_routes.homeworkDashboard;
+      else if (activeRole.toLowerCase() === 'learner') dashboardRoute = all_routes.studentDashboard;
       else if (activeRole.toLowerCase() === 'tutor') dashboardRoute = all_routes.tutordashboard;
       else if (activeRole.toLowerCase() === 'professional') dashboardRoute = all_routes.professionalDashboard;
-      else if (activeRole.toLowerCase() === 'user') dashboardRoute = all_routes.homeworkDashboard;
+      
       // else if (activeRole.toLowerCase() === 'user') dashboardRoute = '/pages/about-us';
 
       // Get allowed prefixes for current role
