@@ -332,15 +332,6 @@ class ApiService {
     }, token);
   }
 
-
-  //==================================
-  // Homework APIs
-  //====================================
-
-  async getAvailableSlots() {
-    return this.request(API_ENDPOINTS.homework.getAvailableSlots, {});
-  }
-
     // =============================
   // Course APIs
   // =============================

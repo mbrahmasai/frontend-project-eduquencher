@@ -68,7 +68,10 @@ const Login = () => {
       }
 
       console.log("User roles:", roleNames);
-      if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
+      if (roleNames.includes('user')) {
+        localStorage.setItem('activeRole', 'user');
+        navigate(route.homeworkDashboard);
+      } else if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
         navigate(route.studentDashboard);
       } else {
         navigate(route.about_us);
@@ -101,11 +104,13 @@ const Login = () => {
       return;
     }
 
-    if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
-      navigate(route.studentDashboard);
-    } else {
-      navigate(route.about_us);
-    }
+      if (roleNames.includes('user')) {
+        navigate(route.homeworkDashboard);
+      } else if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
+        navigate(route.studentDashboard);
+      } else {
+        navigate(route.about_us);
+      }
   } catch (error: any) {
     // Alert.name = "Google Sign-In Error";
     // Alert.message = error.message || "An error occurred during Google sign-in.";
@@ -127,7 +132,9 @@ const Login = () => {
         navigate(route.pricingPlan);
         return;
       }
-      if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
+      if (roleNames.includes('user')) {
+        navigate(route.homeworkDashboard);
+      } else if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
         navigate(route.studentDashboard);
       } else {
         navigate(route.about_us);
@@ -153,7 +160,9 @@ const Login = () => {
         navigate(route.pricingPlan);
         return;
       }
-      if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
+      if (roleNames.includes('user')) {
+        navigate(route.homeworkDashboard);
+      } else if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
         navigate(route.studentDashboard);
       } else {
         navigate(route.about_us);
