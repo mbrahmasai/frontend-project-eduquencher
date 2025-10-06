@@ -259,7 +259,8 @@ const Master = () => {
                                         className="col-xl-6 col-lg-6 col-md-12 order-lg-3 order-md-2 order-2"
                                         data-aos="fade-up"
                                     >
-                                        <span className="fw-medium text-secondary fs-18 fw-bold mb-2 d-inline-block">
+                                        <div className="p-3 p-md-5">
+                                            <span className="fw-medium text-secondary fs-18 fw-bold mb-2 d-inline-block">
                                             Tutors from the world’s leading institutions Stanford &amp; Harvard University
                                         </span>
                                         <h3>Find a Tutor Online Quickly</h3>
@@ -277,7 +278,7 @@ const Master = () => {
                                             This process saves time, reduces stress, and helps you
                                             stay focused on results.
                                         </p>
-                                        <div className="d-flex gap-3">
+                                        <div className="d-flex gap-3 flex-wrap justify-content-center justify-content-md-start">
                                             {/* <Link
                                                 to="/dummy-category"
                                                 className="btn btn-secondary btn-xl"
@@ -292,6 +293,7 @@ const Master = () => {
                                             >
                                                 Browse Tutors
                                             </Link>
+                                        </div>
                                         </div>
                                     </div>
                                     {/* /Master skills Image */}

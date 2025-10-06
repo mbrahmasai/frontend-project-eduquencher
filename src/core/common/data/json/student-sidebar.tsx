@@ -64,7 +64,7 @@ export const studentSidebarData = [
         title:'Messages',
         icon:'isax isax-messages-35',
         route: all_routes.studentMessage
-    },
+    }, 
     {
         title:'Support Tickets',
         icon:'isax isax-ticket5',

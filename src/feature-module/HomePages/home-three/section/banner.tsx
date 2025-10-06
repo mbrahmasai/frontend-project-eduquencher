@@ -20,7 +20,7 @@ const Banner = () => {
     return (
         <>
             {/* Home Banner */}
-            <section className="banner-section-three px-0" style={{ width: '100%', backgroundColor: '#f8f9fa' }}>
+            <section className="home-slide-face aos aos-init aos-animate">
                 {/* className="master-skills-sec pt-5" */}
                 {/* <ImageWithBasePath
                     src="assets/img/bg/bg-3.png"
@@ -116,8 +116,8 @@ const Banner = () => {
 
                             </div>
                         </div>
-                        <div className="col-lg-6 d-flex align-items-center">
-                            <div className="banner-image aos" data-aos="fade-up">
+                        <div className="col-lg-6 d-none d-lg-flex align-items-center">
+                            <div className="banner-image aos aos-init aos-animate" data-aos="fade-up">
                                 <ImageWithBasePath src="assets_new/images/Home/hero-2.jpg" alt="Img" />
                             </div>
                         </div>
@@ -126,12 +126,12 @@ const Banner = () => {
             </section>
             {/* /Home Banner */}
 
-            <div className="section student-course">
+            <div className="section student-course mt-3 mt-lg-0">
                 <div className="container">
                     <div className="course-widget">
                         <div className="row row-gap-4">
                             <div className="col-lg-3 col-md-6 d-flex">
-                                <div className="expert-item flex-fill aos" data-aos="fade-up">
+                                <div className="expert-item flex-fill aos aos-init aos-animate" data-aos="fade-up">
                                     <div className="expert-img">
                                         <ImageWithBasePath src="assets/img/icons/icon-24.svg" alt="Img" />
                                     </div>

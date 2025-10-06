@@ -130,58 +130,92 @@ const TalentlmstrendingCoursesComponent: React.FC<TalentlmstrendingCoursesProps>
           speed={500}
           slidesToShow={3}
           slidesToScroll={1}
-          responsive={[{ breakpoint: 992, settings: { slidesToShow: 2 } }, { breakpoint: 576, settings: { slidesToShow: 1 } }]}
+          responsive={[
+            { breakpoint: 992, settings: { slidesToShow: 2 } }, 
+            { breakpoint: 576, settings: { slidesToShow: 1 } }
+          ]}
           dotsClass='slick-dots custom-slider-dots'
           className='custom-slider-arrows'
         >
           {courses.map((course, idx) => (
-            <div key={idx} style={{ display: 'flex', alignItems: 'stretch', height: '100%' }}>
-              <div className="card shadow-sm d-flex flex-column" style={{ height: '75vh', minHeight: '320px', width: '100%', overflow: 'hidden' }}>
-                <img
-                  src={course.big_avatar && course.big_avatar.includes('unknown_small.png')
-                    ? 'https://d3j0t7vrtr92dk.cloudfront.net/eduquencher/1755116203_fulllogo_transparent.png'
-                    : course.big_avatar}
-                  alt={course.title}
-                  className="card-img-top"
-                  style={{ objectFit: 'cover' }}
-                />
-                <div className="card-body d-flex flex-column justify-content-between" style={{ flex: 1, height: '100%' }}>
-                  <h5 className="mb-2">{course.title || 'Untitled'}</h5>
-                  <p className="mb-1"><b>Category:</b> {
-                    (() => {
-                      // Find subcategory name by course.category_id
-                      let subCatName = '-';
-                      for (const parent of categories) {
-                        if (Array.isArray(parent.children)) {
-                          const sub = parent.children.find((child: any) => child.id === course.category_id);
-                          if (sub) {
-                            subCatName = sub.title;
-                            break;
+            <div key={idx} className="slick-slide-wrapper d-flex px-3">
+              <div className="course-item course-item-three mx-0 flex-fill aos aos-init aos-animate" data-aos="fade-up">
+                <div className="course-img">
+                  <a href="#" onClick={(e) => { e.preventDefault(); setSelectedCourse(course); }}>
+                    <img 
+                      className="img-fluid" 
+                      alt={course.title}
+                      src={course.big_avatar && course.big_avatar.includes('unknown_small.png')
+                        ? 'https://d3j0t7vrtr92dk.cloudfront.net/eduquencher/1755116203_fulllogo_transparent.png'
+                        : course.big_avatar}
+                        style={{
+                        border: '2px solid #e0e0e0',
+                        boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)',
+                        borderRadius: '4px'
+                      }}
+                    />
+                  </a>
+                  <div className="price" 
+                  style={{
+                        border: '2px solid #e0e0e0',
+                        boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)',
+                        borderRadius: '4px'
+                      }}>
+                    <h3>${course.price || '0'}</h3>
+                  </div>
+                </div>
+                <div className="course-content">
+                  <h3 className="title">
+                    <a href="#" onClick={(e) => { e.preventDefault(); setSelectedCourse(course); }}>
+                      {course.title || 'Untitled'}
+                    </a>
+                  </h3>
+                  <div className="course-info d-flex align-items-center">
+                    <div className="course-lesson d-flex align-items-center">
+                      <i className="fas fa-tag me-2"></i>
+                      <p>{
+                        (() => {
+                          // Find category name by course.category_id
+                          let catName = 'General';
+                          for (const parent of categories) {
+                            if (Array.isArray(parent.children)) {
+                              const sub = parent.children.find((child: any) => child.id === course.category_id);
+                              if (sub) {
+                                catName = sub.title;
+                                break;
+                              }
+                            }
+                            if (parent.id === course.category_id) {
+                              catName = parent.title;
+                              break;
+                            }
                           }
-                        }
-                        if (parent.id === course.category_id) {
-                          subCatName = parent.title;
-                          break;
-                        }
-                      }
-                      return subCatName;
-                    })()
-                  }</p>
-                  {/* <p className="mb-1"><b>Level:</b> {course.level || '-'} </p> */}
-                  <p className="mb-1"><b>Price:</b> ${course.price || '-'} </p>
-                  <p className="mb-1"><b>Certification:</b> {course.certification ? 'Yes' : 'No'} </p>
-                  {/* <p className="mb-1"><b>Duration:</b> {course.certification_duration || '-'} </p> */}
-                  {/* <p className="mb-1"><b>Code:</b> {course.code || '-'} </p> */}
-                  {/* <p className="mb-1"><b>Provider:</b> {course.lms_provider || '-'} </p> */}
-                  <p className="mb-1"><b>Description:</b> {
-                    course.description
+                          return catName;
+                        })()
+                      }</p>
+                    </div>
+                    <div className="course-time d-flex align-items-center ms-3">
+                      <i className="fas fa-certificate me-2"></i>
+                      <p>{course.certification ? 'Certified' : 'Non-Certified'}</p>
+                    </div>
+                  </div>
+                  <p className="course-description mb-3">
+                    {course.description
                       ? (() => {
                         const text = course.description.replace(/<[^>]+>/g, '').replace(/\r?\n/g, ' ');
-                        return text.length > 70 ? text.slice(0, 70) + '...' : text || '-';
+                        return text.length > 100 ? text.slice(0, 100) + '...' : text || 'No description available';
                       })()
-                      : '-'
-                  }</p>
-                  <button className="btn btn-secondary mt-auto" onClick={() => setSelectedCourse(course)}>View Details</button>
+                      : 'No description available'
+                    }
+                  </p>
+                  <div className="d-flex align-items-center justify-content-center">
+                    <button 
+                      className="btn bg-primary btn-xl d-inline-flex align-items-center" 
+                      onClick={() => setSelectedCourse(course)}
+                    >
+                      <i className="fas fa-eye me-2"></i>View Details
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
