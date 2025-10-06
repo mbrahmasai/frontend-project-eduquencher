@@ -174,7 +174,27 @@ export interface ApiEndpoints {
     createUser: string; // POST
   };
   homework: {
+    // Package Management
+    getPackages: string; // GET
+    getPackageById: string; // GET
+    
+    // Booking Management
+    createBooking: string; // POST
+    getMyBookings: string; // GET
+    getBookingById: string; // GET
+    
+    // Available Slots
     getAvailableSlots: string; // GET
+    getSlotById: string; // GET
+    
+    // Session Enrollments
+    enrollInSession: string; // POST
+    getMyEnrollments: string; // GET
+    updateEnrollment: string; // PUT
+    cancelEnrollment: string; // DELETE
+    
+    // User Stats
+    getMyStats: string; // GET
   };
   booking: {
     createBooking: string; // POST
@@ -464,8 +484,28 @@ export const API_ENDPOINTS: ApiEndpoints = {
 
     learnerBooking: '/user/booking/learner/bookings', // GET
   },
-    homework: {
+  homework: {
+    // Package Management
+    getPackages: '/user/homework/packages', // GET
+    getPackageById: '/user/homework/packages/:packageId', // GET
+    
+    // Booking Management
+    createBooking: '/user/homework/bookings', // POST
+    getMyBookings: '/user/homework/bookings', // GET
+    getBookingById: '/user/homework/bookings/:bookingId', // GET
+    
+    // Available Slots
     getAvailableSlots: '/user/homework/slots', // GET
+    getSlotById: '/user/homework/slots/:slotId', // GET
+    
+    // Session Enrollments
+    enrollInSession: '/user/homework/enrollments', // POST
+    getMyEnrollments: '/user/homework/enrollments', // GET
+    updateEnrollment: '/user/homework/enrollments/:enrollmentId', // PUT
+    cancelEnrollment: '/user/homework/enrollments/:enrollmentId', // DELETE
+    
+    // User Stats
+    getMyStats: '/user/homework/stats', // GET
   },
 
   subscriptions: {

@@ -340,11 +340,200 @@ class ApiService {
 
 
   //==================================
-  // Homework APIs
+  // Homework APIs - Complete Module
   //====================================
 
-  async getAvailableSlots() {
-    return this.request(API_ENDPOINTS.homework.getAvailableSlots, {});
+  // =============================
+  // Package Management
+  // =============================
+  
+  /**
+   * Get all available homework packages
+   * @returns Promise with packages list
+   */
+  async getHomeworkPackages() {
+    return this.request(API_ENDPOINTS.homework.getPackages, {});
+  }
+
+  /**
+   * Get specific homework package by ID
+   * @param packageId - UUID of the homework package
+   * @returns Promise with package details
+   */
+  async getHomeworkPackageById(packageId: string) {
+    const endpoint = API_ENDPOINTS.homework.getPackageById.replace(':packageId', packageId);
+    return this.request(endpoint, {});
+  }
+
+  // =============================
+  // Booking Management
+  // =============================
+  
+  /**
+   * Create new homework package booking with payment
+   * @param bookingData - Booking and payment information
+   * @param token - Firebase JWT token
+   * @returns Promise with booking confirmation
+   */
+  async createHomeworkBooking(bookingData: {
+    package_id: string;
+    grade_level: 'elementary' | 'middle' | 'high' | 'college';
+    subject: 'math' | 'english' | 'science' | 'history' | 'sat_act' | 'other';
+    needs_test_prep?: boolean;
+    preferred_days?: string[];
+    additional_notes?: string;
+    payment_method_id: string;
+  }, token: string) {
+    return this.request(API_ENDPOINTS.homework.createBooking, {
+      method: 'POST',
+      body: JSON.stringify(bookingData),
+    }, token);
+  }
+
+  /**
+   * Get all homework bookings for authenticated user
+   * @param token - Firebase JWT token
+   * @returns Promise with user's bookings
+   */
+  async getMyHomeworkBookings(token: string) {
+    return this.request(API_ENDPOINTS.homework.getMyBookings, {}, token);
+  }
+
+  /**
+   * Get specific homework booking by ID
+   * @param bookingId - UUID of the booking
+   * @param token - Firebase JWT token
+   * @returns Promise with booking details
+   */
+  async getHomeworkBookingById(bookingId: string, token: string) {
+    const endpoint = API_ENDPOINTS.homework.getBookingById.replace(':bookingId', bookingId);
+    return this.request(endpoint, {}, token);
+  }
+
+  // =============================
+  // Available Slots
+  // =============================
+  
+  /**
+   * Get available homework session slots with optional filters
+   * @param filters - Optional filters for slots
+   * @returns Promise with available slots
+   */
+  async getAvailableSlots(filters?: {
+    room_type?: 'math' | 'english' | 'science' | 'sat_act';
+    date?: string; // YYYY-MM-DD format
+    start_date?: string;
+    end_date?: string;
+  }) {
+    let endpoint = API_ENDPOINTS.homework.getAvailableSlots;
+    
+    if (filters && Object.keys(filters).length > 0) {
+      const queryParams = new URLSearchParams();
+      Object.entries(filters).forEach(([key, value]) => {
+        if (value) queryParams.append(key, value);
+      });
+      endpoint += `?${queryParams.toString()}`;
+    }
+    
+    return this.request(endpoint, {});
+  }
+
+  /**
+   * Get specific homework slot by ID
+   * @param slotId - UUID of the slot
+   * @returns Promise with slot details
+   */
+  async getHomeworkSlotById(slotId: string) {
+    const endpoint = API_ENDPOINTS.homework.getSlotById.replace(':slotId', slotId);
+    return this.request(endpoint, {});
+  }
+
+  // =============================
+  // Session Enrollments
+  // =============================
+  
+  /**
+   * Enroll in a homework session using existing booking
+   * @param enrollmentData - Enrollment information
+   * @param token - Firebase JWT token
+   * @returns Promise with enrollment confirmation
+   */
+  async enrollInHomeworkSession(enrollmentData: {
+    homework_booking_id: string;
+    slot_id: string;
+    student_notes?: string;
+  }, token: string) {
+    return this.request(API_ENDPOINTS.homework.enrollInSession, {
+      method: 'POST',
+      body: JSON.stringify(enrollmentData),
+    }, token);
+  }
+
+  /**
+   * Get all homework session enrollments for authenticated user
+   * @param token - Firebase JWT token
+   * @param filters - Optional filters
+   * @returns Promise with user's enrollments
+   */
+  async getMyHomeworkEnrollments(token: string, filters?: {
+    status?: 'scheduled' | 'confirmed' | 'attended' | 'missed' | 'cancelled';
+    upcoming?: boolean;
+  }) {
+    let endpoint = API_ENDPOINTS.homework.getMyEnrollments;
+    
+    if (filters && Object.keys(filters).length > 0) {
+      const queryParams = new URLSearchParams();
+      Object.entries(filters).forEach(([key, value]) => {
+        if (value !== undefined) queryParams.append(key, value.toString());
+      });
+      endpoint += `?${queryParams.toString()}`;
+    }
+    
+    return this.request(endpoint, {}, token);
+  }
+
+  /**
+   * Update homework enrollment (notes, rating, etc.)
+   * @param enrollmentId - UUID of the enrollment
+   * @param updateData - Data to update
+   * @param token - Firebase JWT token
+   * @returns Promise with updated enrollment
+   */
+  async updateHomeworkEnrollment(enrollmentId: string, updateData: {
+    student_notes?: string;
+    session_rating?: number; // 1-5 rating
+  }, token: string) {
+    const endpoint = API_ENDPOINTS.homework.updateEnrollment.replace(':enrollmentId', enrollmentId);
+    return this.request(endpoint, {
+      method: 'PUT',
+      body: JSON.stringify(updateData),
+    }, token);
+  }
+
+  /**
+   * Cancel homework session enrollment
+   * @param enrollmentId - UUID of the enrollment
+   * @param token - Firebase JWT token
+   * @returns Promise with cancellation confirmation
+   */
+  async cancelHomeworkEnrollment(enrollmentId: string, token: string) {
+    const endpoint = API_ENDPOINTS.homework.cancelEnrollment.replace(':enrollmentId', enrollmentId);
+    return this.request(endpoint, {
+      method: 'DELETE',
+    }, token);
+  }
+
+  // =============================
+  // User Statistics
+  // =============================
+  
+  /**
+   * Get comprehensive homework statistics for authenticated user
+   * @param token - Firebase JWT token
+   * @returns Promise with user's homework stats
+   */
+  async getMyHomeworkStats(token: string) {
+    return this.request(API_ENDPOINTS.homework.getMyStats, {}, token);
   }
 
     // =============================

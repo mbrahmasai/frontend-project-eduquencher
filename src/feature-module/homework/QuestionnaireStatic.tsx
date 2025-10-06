@@ -1,9 +1,9 @@
 import React, { useState, useEffect, act } from "react";
 import { useNavigate } from "react-router-dom";
-import Breadcrumb from "../../../core/common/Breadcrumb/breadcrumb";
-import { all_routes } from "../../router/all_routes";
-import { useAuth } from "../../../context/AuthContext";
-import apiService from "../../../services/api/api.service";
+import Breadcrumb from "../../core/common/Breadcrumb/breadcrumb";
+import { all_routes } from "../router/all_routes";
+import { useAuth } from "../../context/AuthContext";
+import apiService from "../../services/api/api.service";
 
 type SectionTemplate = { section: { title: string }; questions: Question[] };
 
@@ -48,65 +48,14 @@ const TUTORING_NEEDS_SECTION: SectionTemplate = {
   ]
 };
 
-// Plan-specific scheduling sections
-const TRIAL_SCHEDULE: SectionTemplate = {
-  section: { title: "Pick Your Trial Date" },
-  questions: [
-    {
-      id: "trial_date",
-      text: "Choose your trial date",
-      type: "date",      // ← trial uses calendar
-      is_required: true
-    }
-  ]
-};
+// All plans now use only the tutoring needs section - no scheduling sections needed
 
-const BASIC_SCHEDULE: SectionTemplate = {
-  section: { title: "Weekly Schedule" },
-  questions: [
-    {
-      id: "weekday",
-      text: "Choose your weekly day",
-      type: "weekday",       // ← weekday picker
-      is_required: true,
-      weekday_limit: 1
-    }
-  ]
-};
-
-const ESSENTIAL_SCHEDULE: SectionTemplate = {
-  section: { title: "Weekly Schedule" },
-  questions: [
-    {
-      id: "weekdays",
-      text: "Choose two weekly days",
-      type: "weekday",
-      is_required: true,
-      weekday_limit: 2
-    }
-  ]
-};
-
-const STANDARD_SCHEDULE: SectionTemplate = {
-  section: { title: "Weekly Schedule" },
-  questions: [
-    {
-      id: "weekdays",
-      text: "Choose three weekly days",
-      type: "weekday",
-      is_required: true,
-      weekday_limit: 3
-    }
-  ]
-};
-
-// Full mock templates per plan (Tutoring Needs + plan scheduling)
+// Full mock templates per plan (Only Tutoring Needs section)
 const MOCK_TEMPLATES: Record<string, SectionTemplate[]> = {
-  tmpl_trial:    [TUTORING_NEEDS_SECTION, TRIAL_SCHEDULE],
-  tmpl_basic:    [TUTORING_NEEDS_SECTION, BASIC_SCHEDULE],
-  tmpl_essential:[TUTORING_NEEDS_SECTION, ESSENTIAL_SCHEDULE],
-  tmpl_standard: [TUTORING_NEEDS_SECTION, STANDARD_SCHEDULE],
-  // Premium: no scheduling question — just Tutoring Needs
+  tmpl_trial:    [TUTORING_NEEDS_SECTION],
+  tmpl_basic:    [TUTORING_NEEDS_SECTION],
+  tmpl_essential:[TUTORING_NEEDS_SECTION],
+  tmpl_standard: [TUTORING_NEEDS_SECTION],
   tmpl_premium:  [TUTORING_NEEDS_SECTION]
 };
 
@@ -144,10 +93,11 @@ type Question = {
 interface QuestionnaireProps {
   uqId: string;
   templateId?: string; // Optional if you want to pass templateId directly
-  onComplete?: () => void;
+  onComplete?: (answers?: any) => void; // Allow passing answers to callback
+  initialAnswers?: any; // Add support for initial answers
 }
 
-const QuestionnaireStatic: React.FC<QuestionnaireProps> = ({ uqId, templateId, onComplete }) => {
+const QuestionnaireStatic: React.FC<QuestionnaireProps> = ({ uqId, templateId, onComplete, initialAnswers }) => {
   // const { apiUser } = useAuth();
   // Get display name and email from apiUser
   const { user, apiUser, idToken, activeRole } = useAuth();
@@ -242,10 +192,10 @@ const fetchSection = async () => {
   // Use uqId for saving answers as well
   const AnsuqId = uqId;
   const [currentStep, setCurrentStep] = useState(1);
-  // Store answers for all sections/questions
+  // Store answers for all sections/questions - initialize with initialAnswers if provided
   const [allAnswers, setAllAnswers] = useState<
     Record<number, Record<string | number, any>>
-  >({});
+  >(initialAnswers || {});
   // Track required field errors per section
   const [requiredErrors, setRequiredErrors] = useState<Record<number, Record<string | number, boolean>>>({});
 
@@ -276,6 +226,42 @@ const fetchSection = async () => {
   // Submit all answers for all sections
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    // Validate all required fields before submission
+    const errors: Record<number, Record<string | number, boolean>> = {};
+    let hasErrors = false;
+    
+    sections.forEach((sectionObj: any, sectionIdx: number) => {
+      const questions = sectionObj.questions || [];
+      questions.forEach((q: Question, qIdx: number) => {
+        const key = q.id ?? qIdx;
+        const answer = allAnswers[sectionIdx]?.[key];
+        
+        // Check if field is required and empty
+        if (q.is_required) {
+          const isEmpty = !answer || 
+                         (typeof answer === 'string' && answer.trim() === '') ||
+                         (Array.isArray(answer) && answer.length === 0);
+          
+          if (isEmpty) {
+            if (!errors[sectionIdx]) errors[sectionIdx] = {};
+            errors[sectionIdx][key] = true;
+            hasErrors = true;
+          }
+        }
+      });
+    });
+    
+    // If there are validation errors, show them and don't submit
+    if (hasErrors) {
+      setRequiredErrors(errors);
+      alert("Please complete all required fields before submitting.");
+      return;
+    }
+    
+    // Clear any previous errors
+    setRequiredErrors({});
+    
     interface Answer {
       questionId: string | number;
       answer_text: string;
@@ -298,27 +284,15 @@ const fetchSection = async () => {
     });
 
     try {
-      //await apiService.saveQuestionnaireAnswers(AnsuqId, { answers: allAnswersArr }, idToken || "");
-      //await apiService.submitQuestionnaireAnswers(AnsuqId, { answers: allAnswersArr }, idToken || "");
-      // After submit, check progress
-      const progress = await apiService.getQuestionnaireProgress(AnsuqId, idToken || "");
-      if (progress?.overall_progress?.completion_percentage === 100) {
-        // Notify parent to recheck progress
-        if (onComplete) onComplete();
-        // Navigate to dashboard based on role
-        if (activeRole.toLowerCase() === 'learner') {
-          navigate(all_routes.studentDashboard);
-        } else if (activeRole.toLowerCase() === 'tutor') {
-          navigate(all_routes.tutordashboard);
-        } else if (activeRole.toLowerCase() === 'professional') {
-          navigate(all_routes.professionalDashboard);
-        } else {
-          navigate(all_routes.homethree); // fallback
-        }
-      } else {
-        // Optionally show error or stay on form
-        alert("Please complete all required questions.");
+      // Instead of API calls and navigation, call onComplete with the current form state
+      if (onComplete) {
+        onComplete(allAnswers);
       }
+      
+      // Optional: Log the answers for debugging
+      console.log('Questionnaire answers:', allAnswersArr);
+      console.log('All answers state:', allAnswers);
+      
     } catch (err) {
       console.error("Submit answers error:", err);
       alert("Error submitting questionnaire. Please try again.");
@@ -326,93 +300,12 @@ const fetchSection = async () => {
   };
 
   const handleNext = () => {
-    // const sectionIdx = currentStep - 1;
-    // const sectionQuestions = sections[sectionIdx]?.questions || [];
-    // interface Answer {
-    //   questionId: string | number;
-    //   answer_text: string;
-    // }
-
-    // // Ensure readonly fields are present in allAnswers before validation
-    // sectionQuestions.forEach((q: Question, qIdx: number) => {
-    //   const key: string | number = q.id ?? qIdx;
-    //   const isReadOnly = !!q.is_readonly;
-    //   let answer: any = allAnswers[sectionIdx]?.[key];
-    //   if (isReadOnly && (!answer || String(answer).trim() === "")) {
-    //     // Autofill value for readonly fields
-    //     if (q.text && q.text.toLowerCase().includes("full name")) {
-    //       handleInputChange(sectionIdx, key, displayName);
-    //     } else if (q.text && q.text.toLowerCase().includes("email")) {
-    //       handleInputChange(sectionIdx, key, email);
-    //     }
-    //   }
-    // });
-
-    // // Validate required fields
-    // const sectionErrors: Record<string | number, boolean> = {};
-    // let hasError = false;
-    // sectionQuestions.forEach((q: Question, qIdx: number) => {
-    //   if (q.is_required) {
-    //     const key: string | number = q.id ?? qIdx;
-    //     let answer: any = allAnswers[sectionIdx]?.[key];
-    //     const isReadOnly = !!q.is_readonly;
-    //     // If readonly and missing, use autofill value for validation
-    //     if (!answer || String(answer).trim() === "") {
-    //       if (q.text && q.text.toLowerCase().includes("full name")) {
-    //         answer = displayName;
-    //       } else if (q.text && q.text.toLowerCase().includes("email")) {
-    //         answer = email;
-    //       }
-    //     }
-    //     if (q.type === "multi-select" && Array.isArray(answer)) {
-    //       if (!answer || answer.length === 0) {
-    //         sectionErrors[key] = true;
-    //         hasError = true;
-    //       }
-    //     } else if (q.type === "file") {
-    //       if (!answer) {
-    //         sectionErrors[key] = true;
-    //         hasError = true;
-    //       }
-    //     } else {
-    //       if (!answer || String(answer).trim() === "") {
-    //         sectionErrors[key] = true;
-    //         hasError = true;
-    //       }
-    //     }
-    //   }
-    // });
-    // setRequiredErrors((prev) => ({ ...prev, [sectionIdx]: sectionErrors }));
-    // if (hasError) {
-    //   // Do not proceed if errors
-    //   return;
-    // }
-
-    // const answersArr: Answer[] = sectionQuestions
-    //   .map((q: Question, qIdx: number): Answer => {
-    //     const key: string | number = q.id ?? qIdx;
-    //     let answer: any = allAnswers[sectionIdx]?.[key];
-    //     if (Array.isArray(answer)) answer = answer.join(", ");
-    //     return {
-    //       questionId: q.id as string | number,
-    //       answer_text: answer ?? "",
-    //     };
-    //   })
-    //   .filter((ans: Answer) => ans.questionId);
-    // // Call save API
-    // apiService
-    //   .saveQuestionnaireAnswers(AnsuqId, { answers: answersArr }, idToken || "")
-    //   .then((res: any) => {
-    //     // Optionally show success message
-    //     console.log("Answers saved:", res);
-    //     setCurrentStep(currentStep + 1);
-    //   })
-    //   .catch((err: any) => {
-    //     console.error("Save answers error:", err);
-    //     // Optionally show error message
-    //   });
+    // Since we now only have single-step questionnaires, this function should not be used
+    // But if called, prevent stepping beyond available sections
+    if (currentStep < sections.length) {
       console.log("Answers saved");
       setCurrentStep(currentStep + 1);
+    }
   };
 
   const handlePrev = () => {
@@ -876,7 +769,7 @@ const fetchSection = async () => {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form>
       {/* <Breadcrumb title="Add New Course" /> */}
       <div className="content w-full">
         <div className="container w-full">
@@ -884,38 +777,40 @@ const fetchSection = async () => {
             <div className="col-lg-12 mx-auto">
               <div className="add-course-item">
                 <div className="wizard">
-                  {/* Navigation Steps */}
-                  <ul className="form-wizard-steps" id="progressbar2">
-                    {sections.map((sectionObj, idx) => (
-                      <li
-                        key={idx}
-                        className={
-                          currentStep === idx + 1
-                            ? "progress-active"
-                            : currentStep > idx + 1
-                            ? "progress-activated"
-                            : ""
-                        }
-                      >
-                        <div className="profile-step">
-                          <span className="dot-active mb-2">
-                            <span className="number">
-                              {String(idx + 1).padStart(2, "0")}
+                  {/* Navigation Steps - Only show when there are multiple sections */}
+                  {sections.length > 1 && (
+                    <ul className="form-wizard-steps" id="progressbar2">
+                      {sections.map((sectionObj, idx) => (
+                        <li
+                          key={idx}
+                          className={
+                            currentStep === idx + 1
+                              ? "progress-active"
+                              : currentStep > idx + 1
+                              ? "progress-activated"
+                              : ""
+                          }
+                        >
+                          <div className="profile-step">
+                            <span className="dot-active mb-2">
+                              <span className="number">
+                                {String(idx + 1).padStart(2, "0")}
+                              </span>
+                              <span className="tickmark">
+                                <i className="fa-solid fa-check" />
+                              </span>
                             </span>
-                            <span className="tickmark">
-                              <i className="fa-solid fa-check" />
-                            </span>
-                          </span>
-                          <div className="step-section">
-                            <p>
-                              {sectionObj.section?.title ||
-                                `Section ${idx + 1}`}
-                            </p>
+                            <div className="step-section">
+                              <p>
+                                {sectionObj.section?.title ||
+                                  `Section ${idx + 1}`}
+                              </p>
+                            </div>
                           </div>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   {/* Section Form */}
                   <div className="initialization-form-set">
                     {sections.length > 0 && (
@@ -943,47 +838,66 @@ const fetchSection = async () => {
                                         )}
                                       </label>
                                     )}
-                                    {renderQuestion(q)}
+                                    <div className={requiredErrors[currentStep - 1]?.[q.id ?? qIdx] ? 'border border-danger rounded p-1' : ''}>
+                                      {renderQuestion(q)}
+                                    </div>
                                   </div>
                                 </div>
                               );
                             }
                           )}
                         </div>
-                        {/* Navigation Buttons */}
-                        <div className="add-form-btn widget-next-btn submit-btn d-flex justify-content-end mb-0">
-                          <div className="btn-left">
-                            {currentStep > 1 && (
-                              <button
-                                type="button"
-                                className="btn btn-light main-btn prev_btns"
-                                onClick={handlePrev}
-                              >
-                                <i className="isax isax-arrow-left-2 me-1" />
-                                Prev
-                              </button>
-                            )}
+                        {/* Navigation Buttons - Only show when there are multiple sections */}
+                        {sections.length > 1 && (
+                          <div className="add-form-btn widget-next-btn submit-btn d-flex justify-content-end mb-0">
+                            <div className="btn-left">
+                              {currentStep > 1 && (
+                                <button
+                                  type="button"
+                                  className="btn btn-light main-btn prev_btns"
+                                  onClick={handlePrev}
+                                >
+                                  <i className="isax isax-arrow-left-2 me-1" />
+                                  Prev
+                                </button>
+                              )}
+                            </div>
+                            <div className="btn-left">
+                              {currentStep < sections.length ? (
+                                <button
+                                  type="button"
+                                  className="btn main-btn next_btns"
+                                  onClick={handleNext}
+                                >
+                                  Next{" "}
+                                  <i className="isax isax-arrow-right-3 ms-1" />
+                                </button>
+                              ) : (
+                                <button
+                                  type="button"
+                                  className="btn btn-secondary main-btn next_btns"
+                                  onClick={(e) => handleSubmit(e)}
+                                >
+                                  Submit
+                                </button>
+                              )}
+                            </div>
                           </div>
-                          <div className="btn-left">
-                            {currentStep < sections.length ? (
+                        )}
+                        {/* Submit button for single-section questionnaires */}
+                        {sections.length === 1 && (
+                          <div className="add-form-btn widget-next-btn submit-btn d-flex justify-content-end mb-0">
+                            <div className="btn-left">
                               <button
                                 type="button"
-                                className="btn main-btn next_btns"
-                                onClick={handleNext}
-                              >
-                                Next{" "}
-                                <i className="isax isax-arrow-right-3 ms-1" />
-                              </button>
-                            ) : (
-                              <button
-                                type="submit"
                                 className="btn btn-secondary main-btn next_btns"
+                                onClick={(e) => handleSubmit(e)}
                               >
                                 Submit
                               </button>
-                            )}
+                            </div>
                           </div>
-                        </div>
+                        )}
                       </fieldset>
                     )}
                   </div>
