@@ -84,7 +84,6 @@ const Header = () => {
     setBasePath(pathArray[0])
   }, [location.pathname])
 
-
   const handleLogout = async () => {
     await logout();
     navigate(all_routes.homethree);
@@ -92,7 +91,7 @@ const Header = () => {
   };
   const DarkButton = () => {
     return (
-      <div className={`icon-btn  ${location.pathname === '/index' ? '' : 'me-2'}`}>
+      <div className={`icon-btn ${location.pathname === '/index' ? '' : 'me-2'}`}>
         <Link
           to="#"
           id="dark-mode-toggle"
@@ -144,12 +143,11 @@ const Header = () => {
                     alt="Logo"
                   />
                 </Link>
-
                 <div className="d-none d-lg-block" style={{ marginLeft: '2rem' }}>
                   <Explore />
                 </div>
-
               </div>
+
             </div>
             <div className={`main-menu-wrapper ${isMegaMenu ? 'active' : ''}`}>
               <div className="menu-header">
@@ -160,14 +158,31 @@ const Header = () => {
                   id="menu_close"
                   className="menu-close"
                   to="#"
-                  onClick={() => onhandleCloseMenu()}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    onhandleCloseMenu();
+                  }}
                 >
                   <i className="fas fa-times" />
                 </Link>
               </div>
 
-              <div className="d-lg-none mb-3 mx-3">
-                <Explore />
+              <div className="d-lg-none mb-4 mx-3 mt-3">
+                <div onClick={(e) => {
+                  // Check if this is a navigation action (link click)
+                  const target = e.target as HTMLElement;
+                  const isNavigationAction = target.closest('a') || target.closest('[role="button"]');
+
+                  if (isNavigationAction) {
+                    // Allow API call to start, then close menu after brief delay
+                    setTimeout(() => {
+                      onhandleCloseMenu();
+                    }, 200);
+                  }
+                }}>
+                  <Explore />
+                </div>
               </div>
 
 
@@ -243,7 +258,7 @@ const Header = () => {
                 ))}
 
               </ul>
-              <div className="mobile-auth-btns mt-3 mx-3 d-flex flex-column gap-2 d-lg-none">
+              <div className="mobile-auth-btns mt-3 d-flex gap-2 d-lg-none">
                 <Link
                   to={all_routes.login}
                   className="btn btn-light w-100"
@@ -368,12 +383,12 @@ const Header = () => {
                           Log in as Student
                         </Link>
                         {/* <Link
-                    to={all_routes.homeone}
-                    className="btn btn-secondary d-inline-flex align-items-center justify-content-center w-100"
-                  >
-                    <i className="isax isax-logout me-2" />
-                    Logout
-                  </Link> */}
+to={all_routes.homeone}
+className="btn btn-secondary d-inline-flex align-items-center justify-content-center w-100"
+>
+<i className="isax isax-logout me-2" />
+Logout
+</Link> */}
                         <button
                           className="btn btn-secondary d-inline-flex align-items-center justify-content-center w-100"
                           onClick={handleLogout}
@@ -481,12 +496,12 @@ const Header = () => {
                             Log in as Instructor
                           </Link>
                           {/* <Link
-                    to={all_routes.homeone}
-                    className="btn btn-secondary d-inline-flex align-items-center justify-content-center w-100"
-                  >
-                    <i className="isax isax-logout me-2" />
-                    Logout
-                  </Link> */}
+to={all_routes.homeone}
+className="btn btn-secondary d-inline-flex align-items-center justify-content-center w-100"
+>
+<i className="isax isax-logout me-2" />
+Logout
+</Link> */} 
                           <button
                             className="btn btn-secondary d-inline-flex align-items-center justify-content-center w-100"
                             onClick={handleLogout}
@@ -580,13 +595,13 @@ const Header = () => {
                     }
                     {/* <DarkButton/> */}
                     {/* <div className="icon-btn me-3">
-            <Link to={all_routes.cart} className="position-relative">
-              <i className="isax isax-shopping-cart5" />
-              <span className="count-icon bg-success p-1 rounded-pill text-white fs-10 fw-bold">
-                1
-              </span>
-            </Link>
-          </div> */}
+<Link to={all_routes.cart} className="position-relative">
+<i className="isax isax-shopping-cart5" />
+<span className="count-icon bg-success p-1 rounded-pill text-white fs-10 fw-bold">
+1
+</span>
+</Link>
+</div> */}
                     {/* <Explore /> */}
                     <Link
                       to={all_routes.login}
@@ -614,4 +629,4 @@ const Header = () => {
   )
 }
 
-export default Header
+export default Header 
