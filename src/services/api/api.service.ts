@@ -538,7 +538,7 @@ class ApiService {
 
 
   async getHomeworkStats(token?: string) {
-    return this.request(API_ENDPOINTS.homework.getHomeworkStats, {}, token);
+    return this.request(API_ENDPOINTS.homework.getMyStats, {}, token);
   }
   // =============================
   // Course APIs
