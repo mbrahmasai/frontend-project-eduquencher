@@ -341,7 +341,11 @@ class ApiService {
     return this.request(API_ENDPOINTS.homework.getAvailableSlots, {});
   }
 
-    // =============================
+
+  async getHomeworkStats(token?: string) {
+    return this.request(API_ENDPOINTS.homework.getHomeworkStats, {}, token);
+  }
+  // =============================
   // Course APIs
   // =============================
 

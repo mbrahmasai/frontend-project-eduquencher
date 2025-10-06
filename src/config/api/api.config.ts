@@ -171,6 +171,7 @@ export interface ApiEndpoints {
   };
   homework: {
     getAvailableSlots: string; // GET
+    getHomeworkStats : string// GET
   };
   booking: {
     createBooking: string; // POST
@@ -461,6 +462,7 @@ export const API_ENDPOINTS: ApiEndpoints = {
   },
     homework: {
     getAvailableSlots: '/user/homework/slots', // GET
+    getHomeworkStats : '/user/homework/stats', // GET
   },
 
   subscriptions: {
