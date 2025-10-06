@@ -106,7 +106,7 @@ useEffect(() => {
 
             // Fetch user's bookings
             const bookingsRes = await apiService.getMyHomeworkBookings(idToken);
-            const bookings = Array.isArray(bookingsRes?.data) ? bookingsRes.data : [];
+            const bookings = Array.isArray(bookingsRes?.bookings) ? bookingsRes.bookings : [];
             setMyBookings(bookings);
           } catch (error) {
             console.error('Failed to fetch packages/bookings:', error);
@@ -218,8 +218,18 @@ useEffect(() => {
       return;
     }
 
-    // Use the first available booking ID
-    const homeworkBookingId = myBookings[0].id;
+    // Find a booking with remaining sessions
+    const availableBooking = myBookings.find((booking: any) => 
+      (booking.status === 'active' || booking.status === 'paid') && 
+      booking.sessions_remaining > 0 && 
+      booking.payment_status === 'paid'
+    );
+    if (!availableBooking) {
+      alert('No available sessions found. All your homework packages have been used or are inactive.');
+      return;
+    }
+    // Use the booking ID with available sessions
+    const homeworkBookingId = availableBooking.id;
 
     setBookingLoading(true);
     try {
