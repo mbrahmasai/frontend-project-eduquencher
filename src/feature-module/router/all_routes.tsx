@@ -208,6 +208,8 @@ export const all_routes = {
     homeworkDashboard: "/homework/dashboard",
     homeworkPlans: "/homework/plans",
     homeworkQuestionnaire: "/homework/questionnaire",
+    homeworkStats: "/homework/stats",
+    homeworkGrid: "/homework/homeworkgrid",
   
 
     // support

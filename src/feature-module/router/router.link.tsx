@@ -150,6 +150,9 @@ import HomeworkPlans from "../homework/HomeworkPlans";
 import HomeworkQuestionnaire from "../homework/HomeworkQuestionnaire";
 import Successpage from "../Main/Successpage";
 import TutorQuestionnaireProfilesPages from "../Main/Explore/tutor/TutorQuestionnariesProfilePage";
+import HomeworkStatsCard from "../homework/HomeworkStats";
+import HomeworkGrid from "../homework/HomeworkGrid";
+
 
 const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY!);
 
@@ -1059,6 +1062,16 @@ export const privateRoutes = [
   },
 
 
+  {
+    path: routes.homeworkStats,
+    element: <HomeworkStatsCard />,
+    route: Route,
+  },
+  {
+    path: routes.homeworkGrid,
+    element: <HomeworkGrid />,
+    route: Route,
+  },
 
 ];
 
