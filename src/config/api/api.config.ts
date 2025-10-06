@@ -499,11 +499,11 @@ export const API_ENDPOINTS: ApiEndpoints = {
     getSlotById: '/user/homework/slots/:slotId', // GET
     
     // Session Enrollments
-    enrollInSession: '/user/homework/enrollments', // POST
-    getMyEnrollments: '/user/homework/enrollments', // GET
-    updateEnrollment: '/user/homework/enrollments/:enrollmentId', // PUT
-    cancelEnrollment: '/user/homework/enrollments/:enrollmentId', // DELETE
-    
+    enrollInSession: '/user/homework/slots/book', // POST
+    getMyEnrollments: '/user/homework/sessions', // GET
+    updateEnrollment: '/user/homework/sessions/:enrollmentId', // PUT
+    cancelEnrollment: '/user/homework/sessions/:enrollmentId', // DELETE
+
     // User Stats
     getMyStats: '/user/homework/stats', // GET
   },

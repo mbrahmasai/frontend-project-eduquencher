@@ -310,22 +310,51 @@ const HomeworkPlans = () => {
     }
 
     // Basic validation
-    if (!bookingForm.package_id || !bookingForm.grade_level || !bookingForm.subject || !bookingForm.payment_method_id) {
+    if (!bookingForm.package_id || !bookingForm.payment_method_id) {
       alert('Please fill in all required fields');
       return;
     }
 
     setBookingLoading(true);
     try {
-      // Add additional metadata to help backend understand this is a package booking
+      // Extract questionnaire answers and merge with booking form
+      let mergedData = { ...bookingForm };
+      
+      if (questionnaireData?.answers) {
+        const answers = questionnaireData.answers;
+        
+        // Directly use questionnaire answers, overriding form defaults
+        Object.keys(answers).forEach(key => {
+          const answerData = answers[key];
+          if (answerData) {
+            // Use questionnaire answers directly without transformation
+            if (answerData.grade_level) {
+              mergedData.grade_level = answerData.grade_level;
+            }
+            
+            if (answerData.subject_help) {
+              mergedData.subject = answerData.subject_help;
+            }
+            
+            if (answerData.test_prep) {
+              mergedData.needs_test_prep = answerData.test_prep.toLowerCase() === 'yes';
+            }
+            
+            // Add any other questionnaire fields directly
+            if (answerData.preferred_days && Array.isArray(answerData.preferred_days)) {
+              mergedData.preferred_days = answerData.preferred_days;
+            }
+          }
+        });
+      }
+
+      // Add additional metadata
       const bookingData = {
-        ...bookingForm,
-        booking_type: 'package_subscription', // Indicate this is a package booking, not immediate payment
-        process_payment: false, // Don't process payment immediately, just store payment method
-        questionnaire_data: questionnaireData // Include questionnaire responses
+        ...mergedData,
+        process_payment: false // Don't process payment immediately, just store payment method
       };
 
-      console.log('Submitting booking with questionnaire data:', bookingData);
+      console.log('Submitting booking with integrated questionnaire data:', bookingData);
 
       const response = await apiService.createHomeworkBooking(bookingData, idToken);
       if (response.success) {
@@ -346,7 +375,7 @@ const HomeworkPlans = () => {
         setQuestionnaireData(null);
         
         // Navigate to homework grid to see available slots
-        navigate('/homework/grid');
+        navigate(all_routes.homeworkGrid);
       } else {
         // Handle specific payment-related errors
         const errorMessage = response.error?.message || 'Failed to book package. Please try again.';
@@ -604,75 +633,10 @@ const HomeworkPlans = () => {
                       <h6 className="fw-bold mb-3">Payment Information</h6>
                       <div className="alert alert-success mb-3">
                         <i className="fas fa-check-circle me-2"></i>
-                        Profile completed! Now let's set up your payment method.
+                        Profile completed! Your questionnaire responses have been saved.
                       </div>
                       
                       <form>
-                        <div className="mb-3">
-                          <label className="form-label">Grade Level <span className="text-danger">*</span></label>
-                          <select 
-                            className="form-select"
-                            value={bookingForm.grade_level}
-                            onChange={(e) => handleBookingFormChange('grade_level', e.target.value)}
-                          >
-                            {gradeLevels.map(level => (
-                              <option key={level} value={level}>
-                                {level.charAt(0).toUpperCase() + level.slice(1)}
-                              </option>
-                            ))}
-                          </select>
-                        </div>
-
-                        <div className="mb-3">
-                          <label className="form-label">Subject <span className="text-danger">*</span></label>
-                          <select 
-                            className="form-select"
-                            value={bookingForm.subject}
-                            onChange={(e) => handleBookingFormChange('subject', e.target.value)}
-                          >
-                            {subjects.map(subject => (
-                              <option key={subject} value={subject}>
-                                {subject.charAt(0).toUpperCase() + subject.slice(1)}
-                              </option>
-                            ))}
-                          </select>
-                        </div>
-
-                        <div className="mb-3">
-                          <div className="form-check">
-                            <input 
-                              className="form-check-input" 
-                              type="checkbox" 
-                              checked={bookingForm.needs_test_prep}
-                              onChange={(e) => handleBookingFormChange('needs_test_prep', e.target.checked)}
-                            />
-                            <label className="form-check-label">
-                              Needs Test Preparation
-                            </label>
-                          </div>
-                        </div>
-
-                        <div className="mb-3">
-                          <label className="form-label">Preferred Days</label>
-                          <div className="row">
-                            {daysOfWeek.map(day => (
-                              <div key={day} className="col-6 col-md-4">
-                                <div className="form-check">
-                                  <input 
-                                    className="form-check-input" 
-                                    type="checkbox" 
-                                    checked={(bookingForm.preferred_days || []).includes(day)}
-                                    onChange={(e) => handlePreferredDaysChange(day, e.target.checked)}
-                                  />
-                                  <label className="form-check-label">
-                                    {day.charAt(0).toUpperCase() + day.slice(1)}
-                                  </label>
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-
                         <div className="mb-3">
                           <label className="form-label">Payment Method <span className="text-danger">*</span></label>
                           
@@ -750,14 +714,17 @@ const HomeworkPlans = () => {
                         </div>
 
                         <div className="mb-3">
-                          <label className="form-label">Additional Notes</label>
+                          <label className="form-label">Additional Notes (Optional)</label>
                           <textarea 
                             className="form-control"
                             rows={3}
-                            placeholder="Any special requirements or notes..."
+                            placeholder="Any additional notes or special requirements..."
                             value={bookingForm.additional_notes}
                             onChange={(e) => handleBookingFormChange('additional_notes', e.target.value)}
                           />
+                          <small className="form-text text-muted">
+                            Optional: Add any special requirements not covered in your questionnaire responses.
+                          </small>
                         </div>
                       </form>
                     </div>
