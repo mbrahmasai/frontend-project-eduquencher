@@ -544,17 +544,21 @@ const DashboardHeader = () => {
                                   id={`switch-${roleName}`}
                                   checked={isActive}
                                   onChange={() => {
-                                    setActiveRole(roleName);
-                                    localStorage.setItem('activeRole', roleName);
-                                    if (roleName.toLowerCase() === 'learner') {
-                                      navigate(all_routes.studentDashboard);
-                                    } else if (roleName.toLowerCase() === 'tutor') {
-                                      navigate(all_routes.tutordashboard);
-                                    } else if (roleName.toLowerCase() === 'professional') {
-                                      navigate(all_routes.professionalDashboard);
-                                    } else {
-                                      navigate(all_routes.homethree); // fallback
-                                    }
+                                    // if (hasActiveSubscription) {
+                                      setActiveRole(roleName);
+                                      localStorage.setItem('activeRole', roleName);
+                                      if (roleName.toLowerCase() === 'learner') {
+                                        navigate(all_routes.studentDashboard);
+                                      } else if (roleName.toLowerCase() === 'tutor') {
+                                        navigate(all_routes.tutordashboard);
+                                      } else if (roleName.toLowerCase() === 'professional') {
+                                        navigate(all_routes.professionalDashboard);
+                                      } else if (roleName.toLowerCase() === 'user') {
+                                        navigate(all_routes.homeworkDashboard);
+                                      } else {
+                                        navigate(all_routes.homethree); // fallback
+                                      }
+                                    // }
                                   }}
                                 />
                                 <label
