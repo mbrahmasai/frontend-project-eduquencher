@@ -278,16 +278,68 @@ const BlogLeftSidebar = () => {
             {/* /Blog Sidebar */}
 
             <div className="col-lg-12">
-              {/* Search and Categories in a row */}
-              <div className="d-flex align-items-start mb-4" style={{ gap: '1rem' }}>
-                {/* Search */}
-                <div className="search-widget blog-search flex-fill" style={{ minWidth: 0 }}>
-                  <div>
+              {/* Search and Categories - Responsive Layout */}
+              <div className="mb-4">
+                {/* Desktop Layout */}
+                <div className="d-none d-md-flex align-items-start" style={{ gap: '1rem' }}>
+                  {/* Search */}
+                  <div className="search-widget blog-search flex-fill" style={{ minWidth: 0 }}>
+                    <div>
+                      <form className="search-form" onSubmit={e => e.preventDefault()}>
+                        <div className="position-relative">
+                          <input
+                            type="text"
+                            placeholder="Search..."
+                            className="form-control"
+                            value={searchTerm}
+                            onChange={e => {
+                              setSearchTerm(e.target.value);
+                              setCurrentPage(1);
+                            }}
+                          />
+                          <button type="submit" className="search-btn">
+                            <i className="isax isax-search-normal-1" />
+                          </button>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                  {/* Sort By Row */}
+                  <div className="d-flex align-items-center" style={{ minWidth: 220, gap: '0.5rem' }}>
+                    <span style={{ whiteSpace: 'nowrap', fontWeight: 500 }}>Sort by:</span>
+                    <select className="form-select" style={{ minWidth: 120 }} value={sortBy} onChange={e => { setSortBy(e.target.value); setCurrentPage(1); }}>
+                      <option value="desc">Latest</option>
+                      <option value="asc">Oldest</option>
+                    </select>
+                  </div>
+                  {/* Categories Dropdown */}
+                  <div className="" style={{ minWidth: 200 }}>
+                    <div className="categories-list">
+                      <select className="form-select" value={selectedCategory} onChange={e => { setSelectedCategory(e.target.value); setCurrentPage(1); }}>
+                        <option value="">Select Category</option>
+                        {allCategories.length === 0 ? (
+                          <option disabled>No categories found.</option>
+                        ) : (
+                          allCategories.map((category) => (
+                            <option value={String(category.id)} key={category.id}>
+                              {category.name} ({category.blogCount || 0})
+                            </option>
+                          ))
+                        )}
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Mobile Layout */}
+                <div className="d-md-none">
+                  {/* Search */}
+                  <div className="search-widget blog-search mb-3">
                     <form className="search-form" onSubmit={e => e.preventDefault()}>
                       <div className="position-relative">
                         <input
                           type="text"
-                          placeholder="Search..."
+                          placeholder="Search blogs..."
                           className="form-control"
                           value={searchTerm}
                           onChange={e => {
@@ -301,30 +353,31 @@ const BlogLeftSidebar = () => {
                       </div>
                     </form>
                   </div>
-                </div>
-                {/* Sort By Row */}
-                <div className="d-flex align-items-center" style={{ minWidth: 220, gap: '0.5rem' }}>
-                  <span style={{ whiteSpace: 'nowrap', fontWeight: 500 }}>Sort by:</span>
-                  <select className="form-select" style={{ minWidth: 120 }} value={sortBy} onChange={e => { setSortBy(e.target.value); setCurrentPage(1); }}>
-                    <option value="desc">Latest</option>
-                    <option value="asc">Oldest</option>
-                  </select>
-                </div>
-                {/* Categories Dropdown */}
-                <div className="" style={{ minWidth: 200 }}>
-                  <div className="categories-list">
-                    <select className="form-select" value={selectedCategory} onChange={e => { setSelectedCategory(e.target.value); setCurrentPage(1); }}>
-                      <option value="">Select Category</option>
-                      {allCategories.length === 0 ? (
-                        <option disabled>No categories found.</option>
-                      ) : (
-                        allCategories.map((category) => (
-                          <option value={String(category.id)} key={category.id}>
-                            {category.name} ({category.blogCount || 0})
-                          </option>
-                        ))
-                      )}
-                    </select>
+                  
+                  {/* Filters Row */}
+                  <div className="row g-2 mb-3">
+                    <div className="col-6">
+                      <label className="form-label small text-muted mb-1">Sort by</label>
+                      <select className="form-select form-select-sm" value={sortBy} onChange={e => { setSortBy(e.target.value); setCurrentPage(1); }}>
+                        <option value="desc">Latest</option>
+                        <option value="asc">Oldest</option>
+                      </select>
+                    </div>
+                    <div className="col-6">
+                      <label className="form-label small text-muted mb-1">Category</label>
+                      <select className="form-select form-select-sm" value={selectedCategory} onChange={e => { setSelectedCategory(e.target.value); setCurrentPage(1); }}>
+                        <option value="">All Categories</option>
+                        {allCategories.length === 0 ? (
+                          <option disabled>No categories found.</option>
+                        ) : (
+                          allCategories.map((category) => (
+                            <option value={String(category.id)} key={category.id}>
+                              {category.name} ({category.blogCount || 0})
+                            </option>
+                          ))
+                        )}
+                      </select>
+                    </div>
                   </div>
                 </div>
               </div>
