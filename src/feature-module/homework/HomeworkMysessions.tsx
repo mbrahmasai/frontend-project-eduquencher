@@ -301,7 +301,8 @@ const HomeworkMysessions = () => {
       {/* Header */}
       <div className="row mb-4">
         <div className="col-12">
-          <div className="d-flex justify-content-between align-items-center">
+          {/* Desktop Layout */}
+          <div className="d-none d-md-flex justify-content-between align-items-center">
             <div>
               <h3 className="mb-1">
                 <i className="fas fa-calendar-check me-2 text-primary"></i>
@@ -310,6 +311,23 @@ const HomeworkMysessions = () => {
               <p className="text-muted mb-0">Manage your scheduled tutoring sessions</p>
             </div>
             <div className="d-flex gap-2 align-items-center">
+              <Link to={route.homeworkGrid} className="btn btn-primary">
+                <i className="fas fa-plus me-2"></i>
+                Book Session
+              </Link>
+            </div>
+          </div>
+
+          {/* Mobile Layout */}
+          <div className="d-md-none">
+            <div className="text-center mb-3">
+              <h4 className="mb-1">
+                <i className="fas fa-calendar-check me-2 text-primary"></i>
+                My Sessions
+              </h4>
+              <p className="text-muted mb-0 small">Manage your tutoring sessions</p>
+            </div>
+            <div className="d-grid">
               <Link to={route.homeworkGrid} className="btn btn-primary">
                 <i className="fas fa-plus me-2"></i>
                 Book New Session
@@ -328,8 +346,8 @@ const HomeworkMysessions = () => {
                 <i className="fas fa-filter me-2 text-primary"></i>
                 Filter Sessions
               </h5>
-              <div className="row">
-                <div className="col-md-4">
+              <div className="row g-3">
+                <div className="col-md-4 col-12">
                   <label className="form-label">Status</label>
                   <select
                     name="status"
@@ -345,7 +363,7 @@ const HomeworkMysessions = () => {
                     <option value="cancelled">Cancelled</option>
                   </select>
                 </div>
-                <div className="col-md-4">
+                <div className="col-md-4 col-12">
                   <label className="form-label">Show Only</label>
                   <div className="form-check mt-2">
                     <input
@@ -361,11 +379,11 @@ const HomeworkMysessions = () => {
                     </label>
                   </div>
                 </div>
-                <div className="col-md-4 d-flex align-items-end">
+                <div className="col-md-4 col-12 d-flex align-items-end">
                   <button
                     type="button"
                     onClick={clearFilters}
-                    className="btn btn-outline-secondary"
+                    className="btn btn-outline-secondary w-100 w-md-auto"
                   >
                     <i className="fas fa-times me-1"></i>
                     Clear Filters
@@ -384,48 +402,197 @@ const HomeworkMysessions = () => {
         </div>
       )}
 
-      {/* Sessions Display - List View Only */}
+      {/* Sessions Display - Desktop Table View */}
       <div className="row">
         <div className="col-12">
           {sessions.length > 0 ? (
-            <div className="card border-0 shadow-sm">
-              <div className="card-header bg-light">
-                <h6 className="card-title mb-0">
-                  <i className="fas fa-list me-2"></i>
-                  Sessions List ({sessions.length} sessions)
-                </h6>
+            <>
+              {/* Desktop Layout - Hidden on mobile */}
+              <div className="d-none d-md-block">
+                <div className="card border-0 shadow-sm">
+                  <div className="card-header bg-light">
+                    <h6 className="card-title mb-0">
+                      <i className="fas fa-list me-2"></i>
+                      Sessions List ({sessions.length} sessions)
+                    </h6>
+                  </div>
+                  <div className="card-body p-0">
+                    <div className="table-responsive">
+                      <table className="table table-hover mb-0">
+                        <thead className="table-light">
+                          <tr>
+                            <th>Session</th>
+                            <th>Date & Time</th>
+                            <th>Subject</th>
+                            <th>Package</th>
+                            <th>Status</th>
+                            <th>Rating</th>
+                            <th>Zoom Meet</th>
+                            <th>Actions</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {sessions.map((session) => (
+                            <tr key={session.id}>
+                              <td>
+                                <div className="d-flex align-items-center">
+                                  <i className={`fas ${getRoomTypeIcon(session.room_type)} text-primary me-2`}></i>
+                                  <div>
+                                    <div className="fw-bold">{session.room_name}</div>
+                                    <small className="text-muted text-capitalize">
+                                      {session.grade_level} Level
+                                    </small>
+                                  </div>
+                                </div>
+                              </td>
+                              <td>
+                                <div>
+                                  <div className="fw-medium">
+                                    {new Date(session.slot_date).toLocaleDateString('en-US', {
+                                      month: 'short',
+                                      day: 'numeric',
+                                      year: 'numeric'
+                                    })}
+                                  </div>
+                                  <small className="text-muted">
+                                    {formatTime(session.start_time)} - {formatTime(session.end_time)}
+                                  </small>
+                                  {isUpcoming(session) && (
+                                    <div>
+                                      <span className="badge bg-warning text-dark badge-sm">
+                                        <i className="fas fa-clock me-1"></i>
+                                        Upcoming
+                                      </span>
+                                    </div>
+                                  )}
+                                </div>
+                              </td>
+                              <td>
+                                <span className="badge bg-light text-primary text-capitalize">
+                                  {session.room_type}
+                                </span>
+                              </td>
+                              <td>
+                                <span className="badge bg-info text-white">
+                                  {session.package_name}
+                                </span>
+                              </td>
+                              <td>
+                                <span className={`badge text-white ${getStatusBadgeClass(session.status)}`}>
+                                  {session.status.toUpperCase()}
+                                </span>
+                              </td>
+                              <td>
+                                {session.session_rating ? (
+                                  <div className="text-warning">
+                                    {Array.from({ length: 5 }, (_, i) => (
+                                      <i
+                                        key={i}
+                                        className={`fas fa-star ${i < session.session_rating! ? 'text-warning' : 'text-muted'}`}
+                                      ></i>
+                                    ))}
+                                  </div>
+                                ) : (
+                                  <span className="text-muted">-</span>
+                                )}
+                              </td>
+                              <td>
+                                <div className="text-center">
+                                  <button 
+                                    className="btn btn-primary btn-sm"
+                                    onClick={() => handleJoinSession(session)}
+                                    title="Join Zoom Session"
+                                  >
+                                    <i className="fas fa-video me-1"></i>
+                                    Join Session
+                                  </button>
+                
+                                </div>
+                              </td>
+                              <td>
+                                <div className="d-flex gap-1">
+                                  <button
+                                    className="btn btn-outline-primary btn-sm"
+                                    onClick={() => handleViewDetails(session)}
+                                    title="View Details"
+                                  >
+                                    <i className="fas fa-eye"></i>
+                                  </button>
+
+                                  {session.status === 'attended' && !session.session_rating && (
+                                    <button
+                                      className="btn btn-warning btn-sm"
+                                      onClick={() => handleRateSession(session)}
+                                      title="Rate Session"
+                                    >
+                                      <i className="fas fa-star"></i>
+                                    </button>
+                                  )}
+
+                                  {(session.status === 'scheduled' || session.status === 'confirmed') && isUpcoming(session) && (
+                                    <button
+                                      className="btn btn-outline-danger btn-sm"
+                                      onClick={() => cancelEnrollment(session.id)}
+                                      title="Cancel Session"
+                                    >
+                                      <i className="fas fa-times"></i>
+                                    </button>
+                                  )}
+                                </div>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div className="card-body p-0">
-                <div className="table-responsive">
-                  <table className="table table-hover mb-0">
-                    <thead className="table-light">
-                      <tr>
-                        <th>Session</th>
-                        <th>Date & Time</th>
-                        <th>Subject</th>
-                        <th>Package</th>
-                        <th>Status</th>
-                        <th>Rating</th>
-                        <th>Zoom Meet</th>
-                        <th>Actions</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {sessions.map((session) => (
-                        <tr key={session.id}>
-                          <td>
+
+              {/* Mobile Layout - Hidden on desktop */}
+              <div className="d-md-none">
+                <div className="d-flex justify-content-between align-items-center mb-3">
+                  <h6 className="mb-0">
+                    <i className="fas fa-list me-2"></i>
+                    My Sessions ({sessions.length})
+                  </h6>
+                </div>
+                
+                <div className="row g-3">
+                  {sessions.map((session) => (
+                    <div key={session.id} className="col-12">
+                      <div className="card border-0 shadow-sm">
+                        <div className="card-body p-3">
+                          {/* Header Row */}
+                          <div className="d-flex justify-content-between align-items-start mb-3">
                             <div className="d-flex align-items-center">
-                              <i className={`fas ${getRoomTypeIcon(session.room_type)} text-primary me-2`}></i>
+                              <i className={`fas ${getRoomTypeIcon(session.room_type)} text-primary me-2 fa-lg`}></i>
                               <div>
-                                <div className="fw-bold">{session.room_name}</div>
+                                <h6 className="mb-0 fw-bold">{session.room_name}</h6>
                                 <small className="text-muted text-capitalize">
-                                  {session.grade_level} Level
+                                  {session.grade_level} Level • {session.room_type}
                                 </small>
                               </div>
                             </div>
-                          </td>
-                          <td>
-                            <div>
+                            <div className="text-end">
+                              <span className={`badge text-white ${getStatusBadgeClass(session.status)} mb-1`}>
+                                {session.status.toUpperCase()}
+                              </span>
+                              {isUpcoming(session) && (
+                                <div>
+                                  <span className="badge bg-warning text-dark">
+                                    <i className="fas fa-clock me-1"></i>
+                                    Upcoming
+                                  </span>
+                                </div>
+                              )}
+                            </div>
+                          </div>
+
+                          {/* Date & Time */}
+                          <div className="row mb-3">
+                            <div className="col-6">
+                              <small className="text-muted d-block">Date</small>
                               <div className="fw-medium">
                                 {new Date(session.slot_date).toLocaleDateString('en-US', {
                                   month: 'short',
@@ -433,99 +600,88 @@ const HomeworkMysessions = () => {
                                   year: 'numeric'
                                 })}
                               </div>
-                              <small className="text-muted">
+                            </div>
+                            <div className="col-6">
+                              <small className="text-muted d-block">Time</small>
+                              <div className="fw-medium">
                                 {formatTime(session.start_time)} - {formatTime(session.end_time)}
-                              </small>
-                              {isUpcoming(session) && (
-                                <div>
-                                  <span className="badge bg-warning text-dark badge-sm">
-                                    <i className="fas fa-clock me-1"></i>
-                                    Upcoming
-                                  </span>
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* Package & Rating */}
+                          <div className="row mb-3">
+                            <div className="col-6">
+                              <small className="text-muted d-block">Package</small>
+                              <span className="badge bg-info text-white">
+                                {session.package_name}
+                              </span>
+                            </div>
+                            <div className="col-6">
+                              <small className="text-muted d-block">Rating</small>
+                              {session.session_rating ? (
+                                <div className="text-warning">
+                                  {Array.from({ length: 5 }, (_, i) => (
+                                    <i
+                                      key={i}
+                                      className={`fas fa-star ${i < session.session_rating! ? 'text-warning' : 'text-muted'}`}
+                                    ></i>
+                                  ))}
                                 </div>
+                              ) : (
+                                <span className="text-muted">Not rated</span>
                               )}
                             </div>
-                          </td>
-                          <td>
-                            <span className="badge bg-light text-primary text-capitalize">
-                              {session.room_type}
-                            </span>
-                          </td>
-                          <td>
-                            <span className="badge bg-info text-white">
-                              {session.package_name}
-                            </span>
-                          </td>
-                          <td>
-                            <span className={`badge text-white ${getStatusBadgeClass(session.status)}`}>
-                              {session.status.toUpperCase()}
-                            </span>
-                          </td>
-                          <td>
-                            {session.session_rating ? (
-                              <div className="text-warning">
-                                {Array.from({ length: 5 }, (_, i) => (
-                                  <i
-                                    key={i}
-                                    className={`fas fa-star ${i < session.session_rating! ? 'text-warning' : 'text-muted'}`}
-                                  ></i>
-                                ))}
-                              </div>
-                            ) : (
-                              <span className="text-muted">-</span>
-                            )}
-                          </td>
-                          <td>
-                            <div className="text-center">
-                              <button 
-                                className="btn btn-primary btn-sm"
-                                onClick={() => handleJoinSession(session)}
-                                title="Join Zoom Session"
-                              >
-                                <i className="fas fa-video me-1"></i>
-                                Join Session
-                              </button>
-            
-                            </div>
-                          </td>
-                          <td>
-                            <div className="d-flex gap-1">
+                          </div>
+
+                          {/* Action Buttons */}
+                          <div className="d-grid gap-2">
+                            <button 
+                              className="btn btn-primary"
+                              onClick={() => handleJoinSession(session)}
+                            >
+                              <i className="fas fa-video me-2"></i>
+                              Join Session
+                            </button>
+                            
+                            <div className="d-flex gap-2">
                               <button
-                                className="btn btn-outline-primary btn-sm"
+                                className="btn btn-outline-primary flex-fill"
                                 onClick={() => handleViewDetails(session)}
-                                title="View Details"
                               >
-                                <i className="fas fa-eye"></i>
+                                <i className="fas fa-eye me-1"></i>
+                                Details
                               </button>
 
                               {session.status === 'attended' && !session.session_rating && (
                                 <button
-                                  className="btn btn-warning btn-sm"
+                                  className="btn btn-warning flex-fill"
                                   onClick={() => handleRateSession(session)}
-                                  title="Rate Session"
                                 >
-                                  <i className="fas fa-star"></i>
+                                  <i className="fas fa-star me-1"></i>
+                                  Rate
                                 </button>
                               )}
 
                               {(session.status === 'scheduled' || session.status === 'confirmed') && isUpcoming(session) && (
                                 <button
-                                  className="btn btn-outline-danger btn-sm"
+                                  className="btn btn-outline-danger flex-fill"
                                   onClick={() => cancelEnrollment(session.id)}
-                                  title="Cancel Session"
                                 >
-                                  <i className="fas fa-times"></i>
+                                  <i className="fas fa-times me-1"></i>
+                                  Cancel
                                 </button>
                               )}
                             </div>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
-            </div>
+            </>
+            
           ) : (
             <div className="text-center py-5">
               <div className="text-muted">
