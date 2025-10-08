@@ -328,6 +328,11 @@ export const publicRoutes = [
   element: <HomeworkPlans />,
   route: Route,
  },
+   {
+    path: routes.homeworkSchedule,
+    element: <HomeworkRoomSchedule />,
+    route: Route,
+  },
   {
     path: routes.talentlmscourses,
     element: <TalentlmsCourses />,
@@ -341,11 +346,6 @@ export const publicRoutes = [
     {
     path: routes.tutorsquestionnaireprofiles,
     element: <TutorQuestionnaireProfilesPages />,
-    route: Route,
-  },
-  {
-    path: routes.homeworkSchedule,
-    element: <HomeworkRoomSchedule />,
     route: Route,
   },
 ];
@@ -1082,6 +1082,11 @@ export const privateRoutes = [
   {
     path: routes.homeworkMySessions,
     element: <HomeworkMysessions />,
+    route: Route,
+  },
+  {
+    path: routes.homeworkSchedule,
+    element: <HomeworkRoomSchedule />,
     route: Route,
   },
   {
