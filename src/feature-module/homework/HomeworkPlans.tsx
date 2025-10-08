@@ -496,10 +496,14 @@ const HomeworkPlans = () => {
                     </li>
                     <li>
                       <i className="fa-solid fa-circle fs-6 me-2 text-primary" />
-                      The sessions will be running from 4PM ET to 8PM ET Monday – Friday.
+                      The sessions will be running from 5PM to 9PM ET.
                     </li>
                   </ul>
                 </div>
+              </div>
+              <div className="text-center">
+                <h4 className="text-muted small mb-2 fst-italic">Upgrade your plan anytime but downgrades are not allowed at this time</h4>
+                <h5 className="text-muted small fst-italic">** Cancellations are not prorated.**</h5>
               </div>
             </div>
           </div>
@@ -803,38 +807,31 @@ const HomeworkPlans = () => {
 
         {/* Additional Benefits Section */}
         <div className="row mt-4">
-          <div className="col-lg-8 mx-auto">
+          <div className="col-lg-10 mx-auto">
             <h2 className="main-title mb-4 text-center">Additional Benefits</h2>
             <div className="d-flex justify-content-center">
-              <div
-                className="d-flex gap-5"
-                style={{ maxWidth: "800px" }}
-              >
-                <ul className="list-dot" style={{ flex: 1 }}>
-                  <li>
-                    <i className="fa-solid fa-circle fs-6 me-2 text-primary" />
-                    Personalized attention in small groups.
-                  </li>
-                  <li>
-                    <i className="fa-solid fa-circle fs-6 me-2 text-primary" />
-                    Affordable compared to 1-on-1 tutoring.
-                  </li>
-                </ul>
-                <ul className="list-dot" style={{ flex: 1 }}>
-                  <li>
-                    <i className="fa-solid fa-circle fs-6 me-2 text-primary" />
-                    Live tutor support.
-                  </li>
-                  <li>
-                    <i className="fa-solid fa-circle fs-6 me-2 text-primary" />
-                    Collaborative learning
-                  </li>
-                  <li>
-                    <i className="fa-solid fa-circle fs-6 me-2 text-primary" />
-                    Flexible scheduling
-                  </li>
-                </ul>
-              </div>
+              <ul className="list-unstyled d-flex flex-wrap justify-content-center gap-4 text-muted small">
+                <li className="d-flex align-items-center">
+                  <i className="fa-solid fa-circle fs-6 me-2 text-primary" />
+                  Personalized attention in small groups.
+                </li>
+                <li className="d-flex align-items-center">
+                  <i className="fa-solid fa-circle fs-6 me-2 text-primary" />
+                  Affordable compared to 1-on-1 tutoring.
+                </li>
+                <li className="d-flex align-items-center">
+                  <i className="fa-solid fa-circle fs-6 me-2 text-primary" />
+                  Live tutor support.
+                </li>
+                <li className="d-flex align-items-center">
+                  <i className="fa-solid fa-circle fs-6 me-2 text-primary" />
+                  Collaborative learning.
+                </li>
+                <li className="d-flex align-items-center">
+                  <i className="fa-solid fa-circle fs-6 me-2 text-primary" />
+                  Flexible scheduling.
+                </li>
+              </ul>
             </div>
           </div>
         </div>
