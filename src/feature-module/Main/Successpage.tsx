@@ -12,14 +12,20 @@ function Successpage() {
   const handleclick = async () => {
     setLoading(true);
     setJustRegistered(false);
-    // Simulate async or wait for navigation if needed
+     
+    // Check for subscription intent first
     if (localStorage.getItem('intentToSubscribe') === 'true') {
       localStorage.removeItem('intentToSubscribe');
       navigate(route.pricingPlan);
       return;
-      }else{
-        navigate('/pages/about-us');
-      }
+    }
+    // Check for homework plan intent
+    if (localStorage.getItem('intentToHomeworkplan') ) {
+      navigate(route.homeworkPlans);
+      return;
+    }    
+    // Default navigation
+    navigate('/pages/about-us');
     setLoading(false);
   };
 

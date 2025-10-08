@@ -1,14 +1,12 @@
 import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { all_routes } from "../router/all_routes";
-import apiService from "../../services/api/api.service";
+import { apiService } from "../../services/api/api.service";
 import { useAuth } from "../../context/AuthContext";
 import { Elements } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
 import { useStripe, useElements, CardElement } from "@stripe/react-stripe-js";
 import { 
-  HomeworkPackage, 
-  HomeworkBooking, 
   CreateHomeworkBookingRequest 
 } from "../../types/homework.types";
 import QuestionnaireStatic from './QuestionnaireStatic';
@@ -183,10 +181,10 @@ const HomeworkPlans = () => {
     payment_method_id: ''
   });
   
-  // Available options
-  const gradeLevels = ['elementary', 'middle', 'high', 'college'];
-  const subjects = ['math', 'english', 'science', 'history', 'sat_act', 'other'];
-  const daysOfWeek = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+  // Available options (commented out - not currently used)
+  // const gradeLevels = ['elementary', 'middle', 'high', 'college'];
+  // const subjects = ['math', 'english', 'science', 'history', 'sat_act', 'other'];
+  // const daysOfWeek = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
 
   useEffect(() => {
     const fetchPlans = async () => {
@@ -215,8 +213,36 @@ const HomeworkPlans = () => {
     fetchPlans();
   }, []);
 
+  // Post-login redirect check
+  useEffect(() => {
+    if (idToken && plans.length > 0) {
+      const storedIntent = localStorage.getItem('intentToHomeworkplan');
+      if (storedIntent) {
+        try {
+          const intentData = JSON.parse(storedIntent);
+          const intendedPlan = plans.find(plan => plan.id === intentData.planId);
+          if (intendedPlan) {
+            localStorage.removeItem('intentToHomeworkplan');
+            // Directly trigger the modal instead of calling handleBookPlan
+            setSelectedPlan(intendedPlan);
+            setBookingForm(prev => ({ ...prev, package_id: intendedPlan.id }));
+            setQuestionnaireUqId(`static_questionnaire_${intendedPlan.id}_${Date.now()}`);
+            setCurrentFlow('questionnaire');
+            setShowBookingModal(true);
+          }
+        } catch {
+          localStorage.removeItem('intentToHomeworkplan');
+        }
+      }
+    }
+  }, [idToken, plans]);
+
   const handleBookPlan = async (plan: Plan) => {
     if (!idToken) {
+      localStorage.setItem('intentToHomeworkplan', JSON.stringify({
+        planId: plan.id,
+        planName: plan.name
+      }));
       alert('Please log in to book a homework package');
       navigate(route.login);
       return;
@@ -282,14 +308,15 @@ const HomeworkPlans = () => {
     }));
   };
 
-  const handlePreferredDaysChange = (day: string, checked: boolean) => {
-    setBookingForm(prev => ({
-      ...prev,
-      preferred_days: checked 
-        ? [...(prev.preferred_days || []), day]
-        : (prev.preferred_days || []).filter(d => d !== day)
-    }));
-  };
+  // Commented out unused function
+  // const handlePreferredDaysChange = (day: string, checked: boolean) => {
+  //   setBookingForm(prev => ({
+  //     ...prev,
+  //     preferred_days: checked 
+  //       ? [...(prev.preferred_days || []), day]
+  //       : (prev.preferred_days || []).filter(d => d !== day)
+  //   }));
+  // };
 
   const handleCreatePaymentMethod = () => {
     setShowPaymentMethodModal(true);
