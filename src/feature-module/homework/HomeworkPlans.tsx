@@ -6,8 +6,10 @@ import { useAuth } from "../../context/AuthContext";
 import { Elements } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
 import { useStripe, useElements, CardElement } from "@stripe/react-stripe-js";
-import { 
-  CreateHomeworkBookingRequest 
+import {
+  HomeworkPackage,
+  HomeworkBooking,
+  CreateHomeworkBookingRequest
 } from "../../types/homework.types";
 import QuestionnaireStatic from './QuestionnaireStatic';
 
@@ -91,7 +93,7 @@ const DirectPaymentMethodForm: React.FC<{
       <div className="mb-3">
         <label className="form-label">Card Details</label>
         <div className="border rounded p-3 bg-light">
-          <CardElement 
+          <CardElement
             options={{
               style: {
                 base: {
@@ -112,9 +114,9 @@ const DirectPaymentMethodForm: React.FC<{
           {error}
         </div>
       )}
-      <button 
-        type="submit" 
-        className="btn btn-primary w-100" 
+      <button
+        type="submit"
+        className="btn btn-primary w-100"
         disabled={!stripe || loading}
       >
         {loading ? (
@@ -155,13 +157,13 @@ const HomeworkPlans = () => {
   const [plans, setPlans] = useState<Plan[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  
+
   // Flow control states
   const [currentFlow, setCurrentFlow] = useState<'plans' | 'questionnaire' | 'payment'>('plans');
   const [questionnaireUqId, setQuestionnaireUqId] = useState<string>('');
   const [questionnaireData, setQuestionnaireData] = useState<any>(null);
   const [questionnaireAnswers, setQuestionnaireAnswers] = useState<any>(null); // Store actual form answers
-  
+
   // Booking modal states
   const [showBookingModal, setShowBookingModal] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState<Plan | null>(null);
@@ -169,7 +171,7 @@ const HomeworkPlans = () => {
   const [showPaymentMethodModal, setShowPaymentMethodModal] = useState(false);
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<string>('');
   const [useExistingPaymentMethod, setUseExistingPaymentMethod] = useState(true);
-  
+
   // Booking form state
   const [bookingForm, setBookingForm] = useState<CreateHomeworkBookingRequest>({
     package_id: '',
@@ -180,11 +182,11 @@ const HomeworkPlans = () => {
     additional_notes: '',
     payment_method_id: ''
   });
-  
-  // Available options (commented out - not currently used)
-  // const gradeLevels = ['elementary', 'middle', 'high', 'college'];
-  // const subjects = ['math', 'english', 'science', 'history', 'sat_act', 'other'];
-  // const daysOfWeek = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+
+  // Available options
+  const gradeLevels = ['elementary', 'middle', 'high', 'college'];
+  const subjects = ['math', 'english', 'science', 'history', 'sat_act', 'other'];
+  const daysOfWeek = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
 
   useEffect(() => {
     const fetchPlans = async () => {
@@ -247,13 +249,13 @@ const HomeworkPlans = () => {
       navigate(route.login);
       return;
     }
-    
+
     setSelectedPlan(plan);
     setBookingForm(prev => ({
       ...prev,
       package_id: plan.id
     }));
-    
+
     // Generate a static questionnaire ID for this session (only once)
     if (!questionnaireUqId) {
       const staticQuestionnaireId = `static_questionnaire_${plan.id}_${Date.now()}`;
@@ -273,7 +275,7 @@ const HomeworkPlans = () => {
       }
       console.log('Questionnaire completed with data:', completionData);
     }
-    
+
     // When questionnaire is completed, move to payment flow
     setCurrentFlow('payment');
   };
@@ -308,15 +310,14 @@ const HomeworkPlans = () => {
     }));
   };
 
-  // Commented out unused function
-  // const handlePreferredDaysChange = (day: string, checked: boolean) => {
-  //   setBookingForm(prev => ({
-  //     ...prev,
-  //     preferred_days: checked 
-  //       ? [...(prev.preferred_days || []), day]
-  //       : (prev.preferred_days || []).filter(d => d !== day)
-  //   }));
-  // };
+  const handlePreferredDaysChange = (day: string, checked: boolean) => {
+    setBookingForm(prev => ({
+      ...prev,
+      preferred_days: checked
+        ? [...(prev.preferred_days || []), day]
+        : (prev.preferred_days || []).filter(d => d !== day)
+    }));
+  };
 
   const handleCreatePaymentMethod = () => {
     setShowPaymentMethodModal(true);
@@ -346,10 +347,10 @@ const HomeworkPlans = () => {
     try {
       // Extract questionnaire answers and merge with booking form
       let mergedData = { ...bookingForm };
-      
+
       if (questionnaireData?.answers) {
         const answers = questionnaireData.answers;
-        
+
         // Directly use questionnaire answers, overriding form defaults
         Object.keys(answers).forEach(key => {
           const answerData = answers[key];
@@ -358,15 +359,15 @@ const HomeworkPlans = () => {
             if (answerData.grade_level) {
               mergedData.grade_level = answerData.grade_level;
             }
-            
+
             if (answerData.subject_help) {
               mergedData.subject = answerData.subject_help;
             }
-            
+
             if (answerData.test_prep) {
               mergedData.needs_test_prep = answerData.test_prep.toLowerCase() === 'yes';
             }
-            
+
             // Add any other questionnaire fields directly
             if (answerData.preferred_days && Array.isArray(answerData.preferred_days)) {
               mergedData.preferred_days = answerData.preferred_days;
@@ -387,7 +388,7 @@ const HomeworkPlans = () => {
       if (response.success) {
         alert('Homework package booked successfully! You can now book individual sessions.');
         setShowBookingModal(false);
-        
+
         // Reset form
         setBookingForm({
           package_id: '',
@@ -400,7 +401,7 @@ const HomeworkPlans = () => {
         });
         setSelectedPaymentMethod('');
         setQuestionnaireData(null);
-        
+
         // Navigate to homework grid to see available slots
         navigate(all_routes.homeworkGrid);
       } else {
@@ -414,7 +415,7 @@ const HomeworkPlans = () => {
       }
     } catch (error: any) {
       console.error('Booking error:', error);
-      
+
       // Handle specific error types
       if (error.message && error.message.includes('PaymentIntent')) {
         alert('Payment configuration issue detected. Please try using a test payment method (pm_card_visa) or contact support.');
@@ -432,23 +433,103 @@ const HomeworkPlans = () => {
     <>
       <section className="pricing-plan-sec mb-5 mt-4">
         <div className="container">
-          <div className="rows">
+          <div className="row">
             <div className="col-lg-9 mx-auto">
-              <div className="text-center text-white py-3 mb-5 bg-secondary border-2 border-primary rounded-3">
-                <h2 className="fw-bold py-2 text-white">Join the Early Access Program</h2>
-                <p className="text-white py-2">( First 100 subscribers get 50% off )</p>
+              <div className="text-center mb-4">
+                <h2 className="text-primary" style={{ fontWeight: '600' }}>Struggling with Homework? We're Here to Help.</h2>
+                <h4 className="text-muted" style={{ fontWeight: '400' }}>Affordable expert-led support in small groups (3 min / 12 max)</h4>
               </div>
+              <div className="mb-4">
+                <h2 className="text-center mb-3">How It Works</h2>
+                <div className="row g-4 align-items-center text-center">
+                  <div className="col-12 col-md-3">
+                    <div className="d-flex flex-column align-items-center gap-2">
+                      <div
+                        className="border rounded-3 d-flex align-items-center justify-content-center"
+                        style={{ width: 72, height: 72 }}
+                      >
+                        <i className="fa-regular fa-square" aria-hidden="true"></i>
+                      </div>
+                      <div className="small text-uppercase text-muted">Step 1</div>
+                      <div className="fw-medium">Choose your plan</div>
+                    </div>
+                  </div>
+
+                  <div className="col-12 d-md-none d-flex justify-content-center py-2">
+                    <i className="fas fa-chevron-down text-primary fs-3"></i>
+                  </div>
+                  <div className="d-none d-md-flex col-md-1 justify-content-center align-items-center">
+                    <i className="fas fa-chevron-right text-primary fs-2"></i>
+                  </div>
+
+                  <div className="col-12 col-md-3">
+                    <div className="d-flex flex-column align-items-center gap-2">
+                      <div
+                        className="border rounded-3 d-flex align-items-center justify-content-center"
+                        style={{ width: 72, height: 72 }}
+                      >
+                        <i className="fa-regular fa-calendar-check" aria-hidden="true"></i>
+                      </div>
+                      <div className="small text-uppercase text-muted">Step 2</div>
+                      <div className="fw-medium">Book your time slot</div>
+                    </div>
+                  </div>
+
+                  <div className="col-12 d-md-none d-flex justify-content-center py-2">
+                    <i className="fas fa-chevron-down text-primary fs-3"></i>
+                  </div>
+                  <div className="d-none d-md-flex col-md-1 justify-content-center align-items-center">
+                    <i className="fas fa-chevron-right text-primary fs-2"></i>
+                  </div>
+
+                  <div className="col-12 col-md-3">
+                    <div className="d-flex flex-column align-items-center gap-2">
+                      <div
+                        className="border rounded-3 d-flex align-items-center justify-content-center"
+                        style={{ width: 72, height: 72 }}
+                      >
+                        <span className="fs-3">3</span>
+                      </div>
+                      <div className="small text-uppercase text-muted">Step 3</div>
+                      <div className="fw-medium">Join a live tutoring room</div>
+                      <div className="text-muted" style={{ marginTop: -6 }}>
+                        with up to 12 students
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              {/* New banner end */}
+
               <div>
-                <h2 className="main-title mb-4 mt-4 text-center">Choose The Right Plan</h2>
+                <h2 className="main-title mb-2 text-center">Choose The Right Plan</h2>
+                <div
+                  className="text-left m-4"
+                  style={{ width: "100%", display: "flex", gap: "32px" }}
+                >
+                  <ul className="list-dot" style={{ flex: 1 }}>
+                    <li>
+                      <i className="fa-solid fa-circle fs-6 me-2 text-primary" />
+                      We offer 4 tutoring rooms: Math, English, Science, SAT/ACT.
+                    </li>
+                    <li>
+                      <i className="fa-solid fa-circle fs-6 me-2 text-primary" />
+                      Each room accommodates 3 to 12 students.
+                    </li>
+                  </ul>
+                  <ul className="list-dot" style={{ flex: 1 }}>
+                    <li>
+                      <i className="fa-solid fa-circle fs-6 me-2 text-primary" />
+                      Currently, sessions are available for high schoolers.
+                    </li>
+                    <li>
+                      <i className="fa-solid fa-circle fs-6 me-2 text-primary" />
+                      The sessions will be running from 4PM ET to 8PM ET Monday – Friday.
+                    </li>
+                  </ul>
+                </div>
               </div>
             </div>
-          </div>
-          <div className="mb-2 text-bold text-center">
-            <p className="text-black py-2 fw-bold">We offer 4 tutoring rooms: Math, English, Science, SAT/ACT.
-              Each room accommodates 3 to 12 students.
-              Currently, sessions are available for high schoolers.
-              The sessions will be running from 4PM ET to 8PM ET Monday – Friday.
-              Contact us to inquire about other grade levels or for weekend slots.</p>
           </div>
 
           {loading && (
@@ -577,8 +658,46 @@ const HomeworkPlans = () => {
             })}
           </div>
         </div>
+
+        {/* Additional Benefits Section */}
+        <div className="row mt-4">
+          <div className="col-lg-8 mx-auto">
+            <h2 className="main-title mb-4 text-center">Additional Benefits</h2>
+            <div className="d-flex justify-content-center">
+              <div
+                className="d-flex gap-5"
+                style={{ maxWidth: "800px" }}
+              >
+                <ul className="list-dot" style={{ flex: 1 }}>
+                  <li>
+                    <i className="fa-solid fa-circle fs-6 me-2 text-primary" />
+                    Personalized attention in small groups.
+                  </li>
+                  <li>
+                    <i className="fa-solid fa-circle fs-6 me-2 text-primary" />
+                    Affordable compared to 1-on-1 tutoring.
+                  </li>
+                </ul>
+                <ul className="list-dot" style={{ flex: 1 }}>
+                  <li>
+                    <i className="fa-solid fa-circle fs-6 me-2 text-primary" />
+                    Live tutor support.
+                  </li>
+                  <li>
+                    <i className="fa-solid fa-circle fs-6 me-2 text-primary" />
+                    Collaborative learning
+                  </li>
+                  <li>
+                    <i className="fa-solid fa-circle fs-6 me-2 text-primary" />
+                    Flexible scheduling
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
-      
+
       {/* Booking Modal */}
       {showBookingModal && selectedPlan && (
         <div className="modal fade show" style={{ display: 'block', backgroundColor: 'rgba(0,0,0,0.5)' }} tabIndex={-1}>
@@ -587,30 +706,28 @@ const HomeworkPlans = () => {
               <div className="modal-header">
                 <h5 className="modal-title">
                   <i className="fas fa-calendar-plus me-2"></i>
-                  {currentFlow === 'questionnaire' ? 'Complete Your Profile' : 
-                   currentFlow === 'payment' ? 'Payment Information' : 
-                   `Book ${selectedPlan.name} Package`}
+                  {currentFlow === 'questionnaire' ? 'Complete Your Profile' :
+                    currentFlow === 'payment' ? 'Payment Information' :
+                      `Book ${selectedPlan.name} Package`}
                 </h5>
                 <button type="button" className="btn-close" onClick={handleBackToPlans}></button>
               </div>
-              
+
               {/* Progress Indicator */}
               <div className="modal-header border-0 pb-0">
                 <div className="w-100">
                   <div className="d-flex justify-content-between align-items-center mb-3">
                     <div className="d-flex align-items-center">
-                      <div className={`rounded-circle d-flex align-items-center justify-content-center me-2 ${
-                        currentFlow === 'questionnaire' ? 'bg-primary text-white' : 'bg-success text-white'
-                      }`} style={{ width: '30px', height: '30px', fontSize: '14px' }}>
+                      <div className={`rounded-circle d-flex align-items-center justify-content-center me-2 ${currentFlow === 'questionnaire' ? 'bg-primary text-white' : 'bg-success text-white'
+                        }`} style={{ width: '30px', height: '30px', fontSize: '14px' }}>
                         {currentFlow === 'questionnaire' ? '1' : '✓'}
                       </div>
                       <span className={currentFlow === 'questionnaire' ? 'fw-bold' : 'text-muted'}>Questionnaire</span>
                     </div>
                     <div className="flex-grow-1 mx-3" style={{ height: '2px', backgroundColor: currentFlow === 'payment' ? '#28a745' : '#dee2e6' }}></div>
                     <div className="d-flex align-items-center">
-                      <div className={`rounded-circle d-flex align-items-center justify-content-center me-2 ${
-                        currentFlow === 'payment' ? 'bg-primary text-white' : 'bg-light text-muted'
-                      }`} style={{ width: '30px', height: '30px', fontSize: '14px' }}>
+                      <div className={`rounded-circle d-flex align-items-center justify-content-center me-2 ${currentFlow === 'payment' ? 'bg-primary text-white' : 'bg-light text-muted'
+                        }`} style={{ width: '30px', height: '30px', fontSize: '14px' }}>
                         2
                       </div>
                       <span className={currentFlow === 'payment' ? 'fw-bold' : 'text-muted'}>Payment</span>
@@ -627,11 +744,11 @@ const HomeworkPlans = () => {
                       <i className="fas fa-info-circle me-2"></i>
                       <strong>Step 1:</strong> Please complete your profile to help us match you with the best tutoring experience.
                     </div>
-                    <StaticQuestionnaireWrapper 
+                    <StaticQuestionnaireWrapper
                       templateId={selectedPlan.name.toLowerCase().includes('trial') ? 'tmpl_trial' :
-                                 selectedPlan.name.toLowerCase().includes('basic') ? 'tmpl_basic' :
-                                 selectedPlan.name.toLowerCase().includes('essential') ? 'tmpl_essential' :
-                                 selectedPlan.name.toLowerCase().includes('premium') ? 'tmpl_premium' : 'tmpl_standard'}
+                        selectedPlan.name.toLowerCase().includes('basic') ? 'tmpl_basic' :
+                          selectedPlan.name.toLowerCase().includes('essential') ? 'tmpl_essential' :
+                            selectedPlan.name.toLowerCase().includes('premium') ? 'tmpl_premium' : 'tmpl_standard'}
                       onComplete={handleQuestionnaireComplete}
                       uqId={questionnaireUqId}
                       initialAnswers={questionnaireAnswers}
@@ -662,17 +779,17 @@ const HomeworkPlans = () => {
                         <i className="fas fa-check-circle me-2"></i>
                         Profile completed! Your questionnaire responses have been saved.
                       </div>
-                      
+
                       <form>
                         <div className="mb-3">
                           <label className="form-label">Payment Method <span className="text-danger">*</span></label>
-                          
+
                           <div className="card border">
                             <div className="card-body">
                               <div className="form-check mb-3">
-                                <input 
-                                  className="form-check-input" 
-                                  type="radio" 
+                                <input
+                                  className="form-check-input"
+                                  type="radio"
                                   name="paymentOption"
                                   checked={useExistingPaymentMethod}
                                   onChange={() => setUseExistingPaymentMethod(true)}
@@ -681,10 +798,10 @@ const HomeworkPlans = () => {
                                   Use Test Payment Method
                                 </label>
                               </div>
-                              
+
                               {useExistingPaymentMethod && (
                                 <div className="mb-3">
-                                  <select 
+                                  <select
                                     className="form-select"
                                     value={selectedPaymentMethod}
                                     onChange={(e) => {
@@ -704,11 +821,11 @@ const HomeworkPlans = () => {
                                   </div>
                                 </div>
                               )}
-                              
+
                               <div className="form-check mb-3">
-                                <input 
-                                  className="form-check-input" 
-                                  type="radio" 
+                                <input
+                                  className="form-check-input"
+                                  type="radio"
                                   name="paymentOption"
                                   checked={!useExistingPaymentMethod}
                                   onChange={() => setUseExistingPaymentMethod(false)}
@@ -717,10 +834,10 @@ const HomeworkPlans = () => {
                                   Create New Payment Method
                                 </label>
                               </div>
-                              
+
                               {!useExistingPaymentMethod && (
                                 <div className="d-grid">
-                                  <button 
+                                  <button
                                     type="button"
                                     className="btn btn-outline-primary"
                                     onClick={handleCreatePaymentMethod}
@@ -742,7 +859,7 @@ const HomeworkPlans = () => {
 
                         <div className="mb-3">
                           <label className="form-label">Additional Notes (Optional)</label>
-                          <textarea 
+                          <textarea
                             className="form-control"
                             rows={3}
                             placeholder="Any additional notes or special requirements..."
@@ -758,19 +875,19 @@ const HomeworkPlans = () => {
                   </div>
                 )}
               </div>
-              
+
               <div className="modal-footer">
                 {currentFlow === 'questionnaire' && (
                   <>
-                    <button 
-                      type="button" 
-                      className="btn btn-secondary" 
+                    <button
+                      type="button"
+                      className="btn btn-secondary"
                       onClick={handleBackToPlans}
                     >
                       Cancel
                     </button>
-                    <button 
-                      type="button" 
+                    <button
+                      type="button"
                       className="btn btn-primary"
                       disabled
                     >
@@ -778,26 +895,26 @@ const HomeworkPlans = () => {
                     </button>
                   </>
                 )}
-                
+
                 {currentFlow === 'payment' && (
                   <>
-                    <button 
-                      type="button" 
-                      className="btn btn-outline-secondary" 
+                    <button
+                      type="button"
+                      className="btn btn-outline-secondary"
                       onClick={handleBackToQuestionnaire}
                     >
                       <i className="fas fa-arrow-left me-2"></i>
                       Back to Questionnaire
                     </button>
-                    <button 
-                      type="button" 
-                      className="btn btn-secondary" 
+                    <button
+                      type="button"
+                      className="btn btn-secondary"
                       onClick={handleBackToPlans}
                     >
                       Cancel
                     </button>
-                    <button 
-                      type="button" 
+                    <button
+                      type="button"
                       className="btn btn-primary"
                       disabled={bookingLoading || !bookingForm.package_id || !bookingForm.payment_method_id}
                       onClick={handleBookingSubmit}
@@ -821,7 +938,7 @@ const HomeworkPlans = () => {
           </div>
         </div>
       )}
-      
+
       {/* Payment Method Creation Modal */}
       {showPaymentMethodModal && (
         <div className="modal fade show" style={{ display: 'block', backgroundColor: 'rgba(0,0,0,0.5)' }} tabIndex={-1}>
@@ -841,11 +958,11 @@ const HomeworkPlans = () => {
                       <div className="card-body">
                         <h6 className="card-title mb-3">Create Real Payment Method</h6>
                         <p className="text-muted mb-3">Enter your card details to create a real payment method:</p>
-                        
+
                         <Elements stripe={stripePromise}>
                           <DirectPaymentMethodForm onPaymentMethodCreated={handlePaymentMethodCreated} />
                         </Elements>
-                        
+
                         <div className="alert alert-info mt-3">
                           <i className="fas fa-shield-alt me-2"></i>
                           <strong>Secure:</strong> Your card information is processed securely by Stripe.
@@ -858,23 +975,23 @@ const HomeworkPlans = () => {
                       <div className="card-body">
                         <h6 className="card-title mb-3">Or Use Test Payment Methods</h6>
                         <p className="text-muted mb-3">Choose from test payment methods for development:</p>
-                        
+
                         <div className="d-grid gap-2">
-                          <button 
+                          <button
                             className="btn btn-outline-primary"
                             onClick={() => handlePaymentMethodCreated('pm_card_visa')}
                           >
                             <i className="fab fa-cc-visa me-2"></i>
                             Visa Test Card (**** 4242)
                           </button>
-                          <button 
+                          <button
                             className="btn btn-outline-primary"
                             onClick={() => handlePaymentMethodCreated('pm_card_mastercard')}
                           >
                             <i className="fab fa-cc-mastercard me-2"></i>
                             Mastercard Test (**** 5555)
                           </button>
-                          <button 
+                          <button
                             className="btn btn-outline-primary"
                             onClick={() => handlePaymentMethodCreated('pm_card_amex')}
                           >
@@ -882,7 +999,7 @@ const HomeworkPlans = () => {
                             Amex Test Card (**** 0005)
                           </button>
                         </div>
-                        
+
                         <div className="alert alert-warning mt-3">
                           <i className="fas fa-info-circle me-2"></i>
                           <strong>Note:</strong> Test methods for development only.
