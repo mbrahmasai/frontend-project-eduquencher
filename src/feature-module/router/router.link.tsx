@@ -154,7 +154,7 @@ import HomeworkStatsCard from "../homework/HomeworkStats";
 import HomeworkGrid from "../homework/HomeworkGrid";
 import HomeworkMysessions from "../homework/HomeworkMysessions";
 import HomeworkRoomSchedule from "../homework/HomeworkRoomSchedule";
-
+import HomeworkMyBookings from "../homework/HomeworkMybookings";
 
 const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY!);
 
@@ -1083,8 +1083,12 @@ export const privateRoutes = [
     path: routes.homeworkMySessions,
     element: <HomeworkMysessions />,
     route: Route,
+  },
+  {
+    path: routes.homeworkMyBookings,
+    element: <HomeworkMyBookings />,
+    route: Route,
   }
-
 ];
 
 

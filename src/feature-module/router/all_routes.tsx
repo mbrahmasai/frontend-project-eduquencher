@@ -212,6 +212,7 @@ export const all_routes = {
     homeworkGrid: "/homework/homeworkgrid",
     homeworkMySessions: "/homework/Mysessions",
     homeworkSchedule: "/homework/schedule",
+    homeworkMyBookings: "/homework/Mybookings",
   
 
     // support
@@ -219,7 +220,6 @@ export const all_routes = {
 
     // Transactions
     transactions: '/transactions',
-
 
     tutordashboard: '/tutor/dashboard',
 
