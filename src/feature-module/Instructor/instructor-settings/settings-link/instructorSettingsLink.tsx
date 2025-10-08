@@ -4,9 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 
 const InstructorSettingsLink = () => {
     const route = all_routes;
-
     const location = useLocation();
-
   return (
     <>
       <ul className="settings-nav d-flex align-items-center flex-wrap border bg-light-900 rounded">
@@ -20,6 +18,9 @@ const InstructorSettingsLink = () => {
         </li> */}
         <li>
           <Link to={route.instructorPlan} className={`${location.pathname === '/instructor/instructor-plans' ? 'active' : ''}`}>Plans</Link>
+        </li>
+        <li>
+          <Link to={route.homeworkMyBookings} className={`${location.pathname === '/homework/Mybookings' ? 'active' : ''}`}>Homework Plans</Link>
         </li>
         {/* <li>
           <Link to={route.instructorSocialProfiles} className={`${location.pathname === '/instructor/instructor-social-profiles' ? 'active' : ''}`}>Social Profiles</Link>

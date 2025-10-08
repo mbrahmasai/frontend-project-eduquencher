@@ -554,12 +554,9 @@ export const API_ENDPOINTS: ApiEndpoints = {
     uploadAttachment: '/contact-us/upload', // POST
     getCategories: '/contact-us/categories', // GET
   },
-
-
   talentlms: {
     createUser: '/talentlms/user', // POST
   },
-
   booking: {
     createBooking: '/user/booking/create', // POST
     getBooking: '/user/booking/:booking_id', // GET
