@@ -618,11 +618,11 @@ const HomeworkPlans = () => {
                         <h5 className="mb-2">{plan.name}</h5>
                         {plan.description && <p className="plan-tagline">{plan.description}</p>}
 
-                        <div className="plan-details mb-3">
+                        {/* <div className="plan-details mb-3">
                           <small className="text-muted">
                             {plan.duration_hours} hours • {plan.sessions_included} sessions
                           </small>
-                        </div>
+                        </div> */}
 
                         <h1 className="mb-2">
                           <sup className="fs-24 me-1">{currencySymbol}</sup>{parseFloat(plan.price).toFixed(0)}
@@ -756,11 +756,11 @@ const HomeworkPlans = () => {
                         <h5 className="mb-2">{plan.name}</h5>
                         {plan.description && <p className="plan-tagline">{plan.description}</p>}
 
-                        <div className="plan-details mb-3">
+                        {/* <div className="plan-details mb-3">
                           <small className="text-muted">
                             {plan.duration_hours} hours • {plan.sessions_included} sessions
                           </small>
-                        </div>
+                        </div> */}
 
                         <h1 className="mb-2">
                           <sup className="fs-24 me-1">{currencySymbol}</sup>{parseFloat(plan.price).toFixed(0)}
