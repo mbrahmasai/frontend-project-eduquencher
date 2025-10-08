@@ -211,6 +211,7 @@ export const all_routes = {
     homeworkStats: "/homework/stats",
     homeworkGrid: "/homework/homeworkgrid",
     homeworkMySessions: "/homework/Mysessions",
+    homeworkSchedule: "/homework/schedule",
     homeworkMyBookings: "/homework/Mybookings",
   
 
