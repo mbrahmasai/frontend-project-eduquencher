@@ -48,16 +48,35 @@ const TUTORING_NEEDS_SECTION: SectionTemplate = {
   ]
 };
 
-// All plans now use only the tutoring needs section - no scheduling sections needed
 
-// Full mock templates per plan (Only Tutoring Needs section)
-const MOCK_TEMPLATES: Record<string, SectionTemplate[]> = {
-  tmpl_trial:    [TUTORING_NEEDS_SECTION],
-  tmpl_basic:    [TUTORING_NEEDS_SECTION],
-  tmpl_essential:[TUTORING_NEEDS_SECTION],
-  tmpl_standard: [TUTORING_NEEDS_SECTION],
-  tmpl_premium:  [TUTORING_NEEDS_SECTION]
-};
+
+// All plans now use only the tutoring needs section - no scheduling sections needed]\
+
+export function getMockTemplate(templateId:string): SectionTemplate[] {
+
+  if (templateId === "tmpl_premium") {
+    return [TUTORING_NEEDS_SECTION];
+  }
+  const weekdayQuestion: Question = {
+      id: "preferred_days",
+      text: "Preferred tutoring day",
+      type: "weekday",
+      is_required: true,
+      weekday_limit: 1
+    }
+  if (templateId === "tmpl_essential") {
+    weekdayQuestion.weekday_limit = 2;
+  }
+  if (templateId === "tmpl_standard") {
+    weekdayQuestion.weekday_limit = 3;
+  }
+
+  const schedulingSection = structuredClone(TUTORING_NEEDS_SECTION);
+  schedulingSection.questions.push(weekdayQuestion);
+
+  return [schedulingSection];
+   
+}
 
 
 // Define Question and QuestionOption types
@@ -117,7 +136,7 @@ const QuestionnaireStatic: React.FC<QuestionnaireProps> = ({ uqId, templateId, o
 
 const fetchSection = async () => {
   const key = (templateId || "").toLowerCase();
-  const mock = MOCK_TEMPLATES[key] ?? MOCK_TEMPLATES["tmpl_standard"];
+  const mock = getMockTemplate(key);
   setSections(mock);
 };
 
