@@ -91,6 +91,13 @@ const Register: React.FC = () => {
         return;
       }
 
+      // Check for homework plan intent
+      if (localStorage.getItem('intentToHomeworkplan')) {
+        // Don't remove the intent here - let HomeworkPlans component handle it
+        navigate(route.homeworkPlans);
+        return;
+      }
+
       if (
         roleNames.includes('learner') ||
         roleNames.includes('tutor') ||
@@ -120,6 +127,13 @@ const Register: React.FC = () => {
         return;
       }
 
+      // Check for homework plan intent
+      if (localStorage.getItem('intentToHomeworkplan')) {
+        // Don't remove the intent here - let HomeworkPlans component handle it
+        navigate(route.homeworkPlans);
+        return;
+      }
+
       if (
         roleNames.includes('learner') ||
         roleNames.includes('tutor') ||
@@ -146,6 +160,13 @@ const Register: React.FC = () => {
       if (localStorage.getItem('intentToSubscribe') === 'true') {
         localStorage.removeItem('intentToSubscribe');
         navigate(route.pricingPlan);
+        return;
+      }
+
+      // Check for homework plan intent
+      if (localStorage.getItem('intentToHomeworkplan')) {
+        // Don't remove the intent here - let HomeworkPlans component handle it
+        navigate(route.homeworkPlans);
         return;
       }
 
