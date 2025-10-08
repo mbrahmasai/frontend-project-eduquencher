@@ -31,10 +31,10 @@ const Master = () => {
 
                                 <div className="d-flex justify-content-center flex-wrap gap-2">
                                 <Link to={all_routes.homeworkPlans} className="btn btn-primary btn-xl mx-4" aria-label="Get a Day Pass">
-                                    Get a Day Pass
-                                </Link>
-                                <Link to={all_routes.homeworkPlans} className="btn btn-outline-secondary btn-xl mx-4" aria-label="See Plans">
                                     See Plans
+                                </Link>
+                                <Link to={all_routes.homeworkSchedule} className="btn btn-outline-secondary btn-xl mx-4" aria-label="See Plans">
+                                    See Schedule
                                 </Link>
                                 </div>
                             </div>

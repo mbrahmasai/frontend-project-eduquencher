@@ -98,6 +98,22 @@ export const header = [
     route: all_routes.careers,
     // No menu property for direct navigation
   },
+   {
+    tittle: "Homework Plans",
+    base: "api",
+    showAsTab: false,
+    separateRoute: true,
+    route: all_routes.homeworkPlans,
+    // No menu property for direct navigation
+  },
+   {
+    tittle: "Homework Schedule",
+    base: "api",
+    showAsTab: false,
+    separateRoute: true,
+    route: all_routes.homeworkSchedule,
+    // No menu property for direct navigation
+  },
   //   {
   //   tittle: "forums",
   //   base: "api",
