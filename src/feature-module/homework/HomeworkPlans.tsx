@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { all_routes } from "../router/all_routes";
-import apiService from "../../services/api/api.service";
+import { apiService } from "../../services/api/api.service";
 import { useAuth } from "../../context/AuthContext";
 import { Elements } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
@@ -215,8 +215,36 @@ const HomeworkPlans = () => {
     fetchPlans();
   }, []);
 
+  // Post-login redirect check
+  useEffect(() => {
+    if (idToken && plans.length > 0) {
+      const storedIntent = localStorage.getItem('intentToHomeworkplan');
+      if (storedIntent) {
+        try {
+          const intentData = JSON.parse(storedIntent);
+          const intendedPlan = plans.find(plan => plan.id === intentData.planId);
+          if (intendedPlan) {
+            localStorage.removeItem('intentToHomeworkplan');
+            // Directly trigger the modal instead of calling handleBookPlan
+            setSelectedPlan(intendedPlan);
+            setBookingForm(prev => ({ ...prev, package_id: intendedPlan.id }));
+            setQuestionnaireUqId(`static_questionnaire_${intendedPlan.id}_${Date.now()}`);
+            setCurrentFlow('questionnaire');
+            setShowBookingModal(true);
+          }
+        } catch {
+          localStorage.removeItem('intentToHomeworkplan');
+        }
+      }
+    }
+  }, [idToken, plans]);
+
   const handleBookPlan = async (plan: Plan) => {
     if (!idToken) {
+      localStorage.setItem('intentToHomeworkplan', JSON.stringify({
+        planId: plan.id,
+        planName: plan.name
+      }));
       alert('Please log in to book a homework package');
       navigate(route.login);
       return;
@@ -496,10 +524,14 @@ const HomeworkPlans = () => {
                     </li>
                     <li>
                       <i className="fa-solid fa-circle fs-6 me-2 text-primary" />
-                      The sessions will be running from 4PM ET to 8PM ET Monday – Friday.
+                      The sessions will be running from 5PM to 9PM ET.
                     </li>
                   </ul>
                 </div>
+              </div>
+              <div className="text-center">
+                <h4 className="text-muted small mb-2 fst-italic">Upgrade your plan anytime but downgrades are not allowed at this time</h4>
+                <h5 className="text-muted small fst-italic">** Cancellations are not prorated.**</h5>
               </div>
             </div>
           </div>
@@ -517,154 +549,317 @@ const HomeworkPlans = () => {
               {error}
             </div>
           )}
-          <div className="row pricing-cover d-none d-md-flex flex-nowrap overflow-auto align-items-stretch">
-            {plans.map((plan: Plan) => {
-              const isTrial = plan.name.toLowerCase().includes("trial");
-              const currencySymbol = plan.currency === "USD" ? "$" : plan.currency;
-              return (
-                <div className="col-xl-3 col-md-6 px-2 d-flex" key={plan.id}>
-                  <div className="pricing-item flex-fill d-flex flex-column h-100">
-                    <h5 className="mb-2">{plan.name}</h5>
-                    {plan.description && <p className="plan-tagline">{plan.description}</p>}
+          {/* Responsive Plans Layout */}
+          <div className="row pricing-cover justify-content-center position-relative">
+            {/* Mobile Navigation Layout */}
+            <div className="d-md-none position-relative" style={{ padding: '0 20px' }}>
+              {/* Left Arrow - Positioned fully to left */}
+              <button 
+                className="position-absolute"
+                style={{ 
+                  left: '0px',
+                  top: '50%',
+                    transform: 'translateY(-50%)',
+                  zIndex: 10,
+                  width: '30px', 
+                  height: '30px', 
+                  background: 'rgba(255,255,255,0.9)',
+                  border: '1px solid #dee2e6',
+                  borderRadius: '50%',
+                  fontSize: '20px',
+                  color: '#6c757d',
+                  cursor: 'pointer',
+                  boxShadow: '1 2px 4px rgba(0,0,0,0.1)'
+                }}
+                onClick={() => {
+                  const container = document.querySelector('.mobile-slider-container');
+                  if (container) {
+                    const cardWidth = container.children[0]?.getBoundingClientRect().width || 0;
+                    container.scrollBy({ left: -(cardWidth + 50), behavior: 'smooth' });
+                  }
+                }}
+              >
+                &#8249;
+              </button>
+              
+              {/* Right Arrow - Positioned to right side */}
+              <button 
+                className="position-absolute"
+                style={{ 
+                  right: '0px',
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  zIndex: 10,
+                  width: '30px', 
+                  height: '30px', 
+                  background: 'rgba(255,255,255,0.9)',
+                  border: '1px solid #dee2e6',
+                  borderRadius: '50%',
+                  fontSize: '20px',
+                  color: '#6c757d',
+                  cursor: 'pointer',
+                  boxShadow: '1 2px 4px rgba(0,0,0,0.1)'
+                }}
+                onClick={() => {
+                  const container = document.querySelector('.mobile-slider-container');
+                  if (container) {
+                    const cardWidth = container.children[0]?.getBoundingClientRect().width || 0;
+                    container.scrollBy({ left: (cardWidth + 50), behavior: 'smooth' });
+                  }
+                }}
+              >
+                &#8250;
+              </button>
+              
+              {/* Cards Container */}
+              <div 
+                className="mobile-slider-container"
+                style={{
+                  display: 'flex',
+                  overflowX: 'auto',
+                  scrollBehavior: 'smooth',
+                  scrollbarWidth: 'none',
+                  msOverflowStyle: 'none',
+                  scrollSnapType: 'x mandatory',
+                  padding: '0 60px' // Space for buttons on sides
+                }}
+              >
+                <style>{`
+                  .mobile-slider-container::-webkit-scrollbar { display: none; }
+                `}</style>
+                
+                {plans.map((plan: Plan) => {
+                  const isTrial = plan.name.toLowerCase().includes("trial");
+                  const currencySymbol = plan.currency === "USD" ? "$" : plan.currency;
+                  return (
+                    <div 
+                      key={`mobile-${plan.id}`}
+                      className="flex-shrink-0"
+                      style={{ 
+                        width: '280px', // Fixed width for better control
+                        minWidth: '280px',
+                        marginRight: '16px',
+                        scrollSnapAlign: 'center'
+                      }}
+                    >
+                      <div className="pricing-item d-flex flex-column h-100">
+                        <h5 className="mb-2">{plan.name}</h5>
+                        {plan.description && <p className="plan-tagline">{plan.description}</p>}
 
-                    <div className="plan-details mb-3">
-                      <small className="text-muted">
-                        {plan.duration_hours} hours • {plan.sessions_included} sessions
-                      </small>
-                    </div>
+                        {/* <div className="plan-details mb-3">
+                          <small className="text-muted">
+                            {plan.duration_hours} hours • {plan.sessions_included} sessions
+                          </small>
+                        </div> */}
 
-                    <h2 className="mb-2 text-center">
-                      <span className="currency">{currencySymbol}</span>
-                      <span className="amount">{parseFloat(plan.price).toFixed(0)}</span>
-                      <span className="period">/monthly</span>
-                    </h2>
+                        <h1 className="mb-2">
+                          <sup className="fs-24 me-1">{currencySymbol}</sup>{parseFloat(plan.price).toFixed(0)}
+                          <span className="fs-3"> /monthly</span>
+                        </h1>
 
-                    <ul className="border-top pt-3 mt-3">
-                      {Array.isArray(plan.features) && plan.features.length > 0 ? (
-                        plan.features.map((feature: string, index: number) => (
-                          <li key={index} className="d-flex align-items-center mb-3">
-                            <span>{feature}</span>
+                        <ul className="border-top pt-3 mt-3">
+                          {Array.isArray(plan.features) && plan.features.length > 0 ? (
+                            plan.features.map((feature: string, index: number) => (
+                              <li key={index} className="d-flex align-items-center mb-3">
+                                <span>{feature}</span>
+                              </li>
+                            ))
+                          ) : (
+                            <li className="d-flex align-items-center mb-3">
+                              <span>No extra features</span>
+                            </li>
+                          )}
+
+                          <li className="d-flex align-items-center mb-3">
+                            <span>Max {plan.max_students_per_session} students per session</span>
                           </li>
-                        ))
-                      ) : (
-                        <li className="d-flex align-items-center mb-3">
-                          <span>No extra features</span>
-                        </li>
-                      )}
-
-                      <li className="d-flex align-items-center mb-3">
-                        <span>Max {plan.max_students_per_session} students per session</span>
-                      </li>
-                      <li className="d-flex align-items-center mb-3">
-                        <span>{plan.hours_per_session} hours per session</span>
-                      </li>
-                    </ul>
-
-                    <div className="plan-cta mt-auto">
-                      <button
-                        className="btn btn-start-free w-100"
-                        onClick={() => handleBookPlan(plan)}
-                      >
-                        {isTrial ? "Start Trial" : "Book Now"}
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-          <div className="row pricing-cover d-md-none justify-content-center">
-            {plans.map((plan: Plan) => {
-              const isTrial = plan.name.toLowerCase().includes("trial");
-              const currencySymbol = plan.currency === "USD" ? "$" : plan.currency;
-              return (
-                <div className="col-12 col-sm-8 col-md-6 px-2 mb-4 d-flex" key={`mobile-${plan.id}`}>
-                  <div className="pricing-item flex-fill d-flex flex-column h-100">
-                    <h5 className="mb-2">{plan.name}</h5>
-                    {plan.description && <p className="plan-tagline">{plan.description}</p>}
-
-                    <div className="plan-details mb-3">
-                      <small className="text-muted">
-                        {plan.duration_hours} hours • {plan.sessions_included} sessions
-                      </small>
-                    </div>
-
-                    <h2 className="mb-2 text-center">
-                      <span className="currency">{currencySymbol}</span>
-                      <span className="amount">{parseFloat(plan.price).toFixed(0)}</span>
-                      <span className="period"> / monthly</span>
-                    </h2>
-
-                    <ul className="border-top pt-3 mt-3">
-                      {Array.isArray(plan.features) && plan.features.length > 0 ? (
-                        plan.features.map((feature: string, index: number) => (
-                          <li key={index} className="d-flex align-items-center mb-3">
-                            <span>{feature}</span>
+                          <li className="d-flex align-items-center mb-3">
+                            <span>{plan.hours_per_session} hours per session</span>
                           </li>
-                        ))
-                      ) : (
-                        <li className="d-flex align-items-center mb-3">
-                          <span>No extra features</span>
-                        </li>
-                      )}
+                        </ul>
 
-                      <li className="d-flex align-items-center mb-3">
-                        <span>Max {plan.max_students_per_session} students per session</span>
-                      </li>
-                      <li className="d-flex align-items-center mb-3">
-                        <span>{plan.hours_per_session} hours per session</span>
-                      </li>
-                    </ul>
-
-                    <div className="plan-cta mt-auto">
-                      <button
-                        className="btn btn-start-free w-100"
-                        onClick={() => handleBookPlan(plan)}
-                      >
-                        {isTrial ? "Start Trial" : "Book Now"}
-                      </button>
+                        <div className="plan-cta mt-auto">
+                          <button
+                            className="btn btn-start-free w-100"
+                            onClick={() => handleBookPlan(plan)}
+                          >
+                            {isTrial ? "Start Trial" : "Book Now"}
+                          </button>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                </div>
-              );
-            })}
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Desktop Navigation Arrows - Positioned close but outside card area */}
+            <button 
+              className="position-absolute d-none d-md-block"
+              style={{ 
+                left: '-40px',
+                top: '50%',
+                transform: 'translateY(-50%)',
+                zIndex: 10, 
+                width: '40px', 
+                height: '40px', 
+                background: 'rgba(255,255,255,0.9)',
+                border: '1px solid #dee2e6',
+                borderRadius: '50%',
+                fontSize: '20px',
+                color: '#6c757d',
+                cursor: 'pointer',
+                boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
+              }}
+              onClick={() => {
+                const container = document.querySelector('.desktop-slider-container');
+                if (container) {
+                  const cardWidth = container.children[0]?.getBoundingClientRect().width || 0;
+                  container.scrollBy({ left: -(cardWidth + 16), behavior: 'smooth' });
+                }
+              }}
+            >
+              &#8249;
+            </button>
+            
+            <button 
+              className="position-absolute d-none d-md-block"
+              style={{ 
+                right: '-25px', // Closer to the card container
+                top: '50%',
+                transform: 'translateY(-50%)',
+                zIndex: 10, 
+                width: '40px', 
+                height: '40px', 
+                background: 'rgba(255,255,255,0.9)',
+                border: '1px solid #dee2e6',
+                borderRadius: '50%',
+                fontSize: '20px',
+                color: '#6c757d',
+                cursor: 'pointer',
+                boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
+              }}
+              onClick={() => {
+                const container = document.querySelector('.desktop-slider-container');
+                if (container) {
+                  const cardWidth = container.children[0]?.getBoundingClientRect().width || 0;
+                  container.scrollBy({ left: (cardWidth + 16), behavior: 'smooth' });
+                }
+              }}
+            >
+              &#8250;
+            </button>
+
+
+
+            {/* Desktop Layout - Always Slider */}
+            <div className="d-none d-md-block w-100">
+              <div 
+                className="desktop-slider-container d-flex overflow-auto px-3"
+                style={{
+                  scrollBehavior: 'smooth',
+                  scrollbarWidth: 'none',
+                  msOverflowStyle: 'none',
+                  gap: '16px',
+                  scrollSnapType: 'x mandatory'
+                }}
+              >
+                <style>{`
+                  .desktop-slider-container::-webkit-scrollbar { display: none; }
+                `}</style>
+                {plans.map((plan: Plan) => {
+                  const isTrial = plan.name.toLowerCase().includes("trial");
+                  const currencySymbol = plan.currency === "USD" ? "$" : plan.currency;
+                  return (
+                    <div 
+                      key={`desktop-slider-${plan.id}`} 
+                      className="flex-shrink-0"
+                      style={{ 
+                        width: 'calc(25% - 12px)', 
+                        minWidth: '280px',
+                        scrollSnapAlign: 'start'
+                      }}
+                    >
+                      <div className="pricing-item d-flex flex-column h-100">
+                        <h5 className="mb-2">{plan.name}</h5>
+                        {plan.description && <p className="plan-tagline">{plan.description}</p>}
+
+                        {/* <div className="plan-details mb-3">
+                          <small className="text-muted">
+                            {plan.duration_hours} hours • {plan.sessions_included} sessions
+                          </small>
+                        </div> */}
+
+                        <h1 className="mb-2">
+                          <sup className="fs-24 me-1">{currencySymbol}</sup>{parseFloat(plan.price).toFixed(0)}
+                          <span className="fs-3"> /monthly</span>
+                        </h1>
+
+                        <ul className="border-top pt-3 mt-3">
+                          {Array.isArray(plan.features) && plan.features.length > 0 ? (
+                            plan.features.map((feature: string, index: number) => (
+                              <li key={index} className="d-flex align-items-center mb-3">
+                                <span>{feature}</span>
+                              </li>
+                            ))
+                          ) : (
+                            <li className="d-flex align-items-center mb-3">
+                              <span>No extra features</span>
+                            </li>
+                          )}
+
+                          <li className="d-flex align-items-center mb-3">
+                            <span>Max {plan.max_students_per_session} students per session</span>
+                          </li>
+                          <li className="d-flex align-items-center mb-3">
+                            <span>{plan.hours_per_session} hours per session</span>
+                          </li>
+                        </ul>
+
+                        <div className="plan-cta mt-auto">
+                          <button
+                            className="btn btn-start-free w-100"
+                            onClick={() => handleBookPlan(plan)}
+                          >
+                            {isTrial ? "Start Trial" : "Book Now"}
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
 
         {/* Additional Benefits Section */}
         <div className="row mt-4">
-          <div className="col-lg-8 mx-auto">
+          <div className="col-lg-10 mx-auto">
             <h2 className="main-title mb-4 text-center">Additional Benefits</h2>
             <div className="d-flex justify-content-center">
-              <div
-                className="d-flex gap-5"
-                style={{ maxWidth: "800px" }}
-              >
-                <ul className="list-dot" style={{ flex: 1 }}>
-                  <li>
-                    <i className="fa-solid fa-circle fs-6 me-2 text-primary" />
-                    Personalized attention in small groups.
-                  </li>
-                  <li>
-                    <i className="fa-solid fa-circle fs-6 me-2 text-primary" />
-                    Affordable compared to 1-on-1 tutoring.
-                  </li>
-                </ul>
-                <ul className="list-dot" style={{ flex: 1 }}>
-                  <li>
-                    <i className="fa-solid fa-circle fs-6 me-2 text-primary" />
-                    Live tutor support.
-                  </li>
-                  <li>
-                    <i className="fa-solid fa-circle fs-6 me-2 text-primary" />
-                    Collaborative learning
-                  </li>
-                  <li>
-                    <i className="fa-solid fa-circle fs-6 me-2 text-primary" />
-                    Flexible scheduling
-                  </li>
-                </ul>
-              </div>
+              <ul className="list-unstyled d-flex flex-wrap justify-content-center gap-4 text-muted small">
+                <li className="d-flex align-items-center">
+                  <i className="fa-solid fa-circle fs-6 me-2 text-primary" />
+                  Personalized attention in small groups.
+                </li>
+                <li className="d-flex align-items-center">
+                  <i className="fa-solid fa-circle fs-6 me-2 text-primary" />
+                  Affordable compared to 1-on-1 tutoring.
+                </li>
+                <li className="d-flex align-items-center">
+                  <i className="fa-solid fa-circle fs-6 me-2 text-primary" />
+                  Live tutor support.
+                </li>
+                <li className="d-flex align-items-center">
+                  <i className="fa-solid fa-circle fs-6 me-2 text-primary" />
+                  Collaborative learning.
+                </li>
+                <li className="d-flex align-items-center">
+                  <i className="fa-solid fa-circle fs-6 me-2 text-primary" />
+                  Flexible scheduling.
+                </li>
+              </ul>
             </div>
           </div>
         </div>

@@ -65,6 +65,11 @@ const Login = () => {
         navigate(route.pricingPlan);
         return;
       }
+      // Check for homework plan intent
+      if (localStorage.getItem('intentToHomeworkplan')) {
+        navigate(route.homeworkPlans);
+        return;
+      }
 
       console.log("User roles:", roleNames);
       if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
@@ -100,6 +105,12 @@ const Login = () => {
         return;
       }
 
+      // Check for homework plan intent
+      if (localStorage.getItem('intentToHomeworkplan')) {
+        navigate(route.homeworkPlans);
+        return;
+      }  
+
       if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
         navigate(route.studentDashboard);
       } else {
@@ -126,6 +137,11 @@ const Login = () => {
         navigate(route.pricingPlan);
         return;
       }
+       // Check for homework plan intent
+      if (localStorage.getItem('intentToHomeworkplan')) {
+        navigate(route.homeworkPlans);
+        return;
+      }  
       if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
         navigate(route.studentDashboard);
       } else {
@@ -151,7 +167,12 @@ const Login = () => {
         localStorage.removeItem('intentToSubscribe');
         navigate(route.pricingPlan);
         return;
-      }
+      } 
+      // Check for homework plan intent
+      if (localStorage.getItem('intentToHomeworkplan')) {
+        navigate(route.homeworkPlans);
+        return;
+      }  
       if (roleNames.includes('learner') || roleNames.includes('tutor') || roleNames.includes('professional')) {
         navigate(route.studentDashboard);
       } else {
