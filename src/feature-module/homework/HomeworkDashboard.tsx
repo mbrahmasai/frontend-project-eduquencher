@@ -40,6 +40,9 @@ const HomeworkDashboard = () => {
               <h3 className="mb-3">Available Homework Sessions</h3>
               <HomeworkGrid />
               </div>
+              <div>
+                <PaymentHistory />
+              </div>
           </div>
         </div>
       </div>
