@@ -27,7 +27,7 @@ const TUTORING_NEEDS_SECTION: SectionTemplate = {
     {
       id: "subject_help",
       text: "Which subject do you need the most help with?",
-      type: "multi-select",
+      type: "radio",
       is_required: true,
       options: [
         { value: "algebra", label: "Math - Algebra" },
