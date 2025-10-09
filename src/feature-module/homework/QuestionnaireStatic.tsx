@@ -27,17 +27,19 @@ const TUTORING_NEEDS_SECTION: SectionTemplate = {
     {
       id: "subject_help",
       text: "Which subject do you need the most help with?",
-      type: "radio",
+      type: "multi-select",
       is_required: true,
       options: [
-        { value: "math", label: "Math" },
-        { value: "english", label: "English" },
-        { value: "science", label: "Science" }
+        { value: "algebra", label: "Math - Algebra" },
+        { value: "calculus", label: "Math - Calculus" },
+        { value: "trigonometry", label: "Math - Trigonometry" },
+        { value: "english", label: "English Language Arts" },
+        { value: "science", label: "Science - Chemistry" }
       ]
     },
     {
       id: "test_prep",
-      text: "Need test preparation?",
+      text: "Need SAT/ACT test preparation? (Available only for higher plans)?",
       type: "radio",
       is_required: true,
       options: [
