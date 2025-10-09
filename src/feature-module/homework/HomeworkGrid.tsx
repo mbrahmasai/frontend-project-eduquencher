@@ -361,7 +361,7 @@ useEffect(() => {
                       </div>
                     </div>
                     <div className="text-end">
-                      <div className="badge bg-success text-white">
+                      <div className="badge bg-secondary text-white">
                         {slot.available_spots} spots
                       </div>
                     </div>
@@ -375,7 +375,7 @@ useEffect(() => {
                       <i className="fas fa-calendar-alt text-muted me-2"></i>
                       <span className="fw-medium">{formatDate(slot.slot_date)}</span>
                     </div>
-                    <div className="d-flex align-items-center">
+                    {/* <div className="d-flex align-items-center">
                       <i className="fas fa-clock text-muted me-2"></i>
                       <span className="fw-bold text-primary">
                         {formatTime(slot.start_time)} - {formatTime(slot.end_time)}
@@ -383,7 +383,7 @@ useEffect(() => {
                       <span className="badge bg-light text-dark ms-2">
                         {slot.duration_hours}h
                       </span>
-                    </div>
+                    </div> */}
                   </div>
 
                   {/* Session Description */}
@@ -406,12 +406,12 @@ useEffect(() => {
                     </div>
                     <div className="col-4">
                       <div className="border-end">
-                        <div className="h6 mb-0 text-success">{slot.current_bookings}</div>
+                        <div className="h6 mb-0 text-primary">{slot.current_bookings}</div>
                         <small className="text-muted">Booked</small>
                       </div>
                     </div>
                     <div className="col-4">
-                      <div className="h6 mb-0 text-info">{slot.timezone}</div>
+                      <div className="h6 mb-0 text-secondary">{slot.timezone}</div>
                       <small className="text-muted">Timezone</small>
                     </div>
                   </div>
@@ -419,12 +419,12 @@ useEffect(() => {
                   {/* Action Buttons */}
                   <div className="d-grid gap-2">
                     <button 
-                      className="btn btn-primary btn-sm"
+                      className="btn btn-secondary btn-sm"
                       disabled={slot.available_spots < 1}
                       onClick={() => handleBookingSlot(slot)}
                     >
                       <i className="fas fa-calendar-plus me-1"></i>
-                      {slot.available_spots === 0 ? 'Fully Booked' : 'Book Slot'}
+                      {slot.available_spots === 0 ? 'Session Full' : 'Join Session'}
                     </button>
                   </div>
                 </div>
