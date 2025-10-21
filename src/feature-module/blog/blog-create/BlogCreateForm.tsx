@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../../context/AuthContext';
 import apiService from '../../../services/api/api.service';
 import { all_routes } from '../../router/all_routes';
@@ -43,12 +43,14 @@ const initialBlogData: {
 };
 
 const BlogCreateForm = () => {
-  const { idToken } = useAuth();
+  const { idToken, activeRole } = useAuth();
   const [blogData, setBlogData] = useState(initialBlogData);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [categories, setCategories] = useState<any[]>([]);
+  const [categoriesLoading, setCategoriesLoading] = useState(false);
   const navigate = useNavigate();
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -76,6 +78,43 @@ const BlogCreateForm = () => {
   const handleTagIdsChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setBlogData((prev) => ({ ...prev, tag_ids: e.target.value ? e.target.value.split(',').map((id) => id.trim()) : [] }));
   };
+
+  // Update publish_type based on activeRole
+  useEffect(() => {
+    if (activeRole) {
+      const role = activeRole.toLowerCase();
+      if (role === 'tutor' || role === 'professional') {
+        setBlogData(prev => ({
+          ...prev,
+          publish_type: role
+        }));
+      }
+    }
+  }, [activeRole]);
+
+  // Fetch blog categories on component mount
+  useEffect(() => {
+    const fetchCategories = async () => {
+      if (!idToken) return;
+      
+      setCategoriesLoading(true);
+      try {
+        const response = await apiService.getBlogCategories(idToken);
+        console.log('Categories response:', response);
+        
+        // Assuming response structure is { data: categories } or { categories }
+        const categoriesData = response.data || response.categories || response || [];
+        setCategories(Array.isArray(categoriesData) ? categoriesData : []);
+      } catch (err) {
+        console.error('Failed to fetch categories:', err);
+        setCategories([]);
+      } finally {
+        setCategoriesLoading(false);
+      }
+    };
+
+    fetchCategories();
+  }, [idToken]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -123,8 +162,30 @@ const BlogCreateForm = () => {
                   </div>
 
                   <div className="col-md-6">
-                    <label>Category ID<span className='text-danger'>*</span></label>
-                    <input name="category_id" value={blogData.category_id} onChange={handleChange} className="form-control" required />
+                    <label>Category<span className='text-danger'>*</span></label>
+                    <select 
+                      name="category_id" 
+                      value={blogData.category_id} 
+                      onChange={handleChange} 
+                      className="form-control" 
+                      required
+                      disabled={categoriesLoading}
+                    >
+                      <option value="">
+                        {categoriesLoading ? 'Loading categories...' : 'Select a category'}
+                      </option>
+                      {categories.map((category) => (
+                        <option key={category.id} value={category.id}>
+                          {category.name || category.title || `Category ${category.id}`}
+                        </option>
+                      ))}
+                    </select>
+                    {categoriesLoading && (
+                      <small className="form-text text-muted">
+                        <i className="fas fa-spinner fa-spin me-1"></i>
+                        Loading categories...
+                      </small>
+                    )}
                   </div>
                   <div className="col-md-6">
                     <label>Tag IDs (comma separated)</label>
@@ -133,7 +194,15 @@ const BlogCreateForm = () => {
 
                   <div className="col-md-6">
                     <label>Publish Type</label>
-                    <input name="publish_type" value={blogData.publish_type} onChange={handleChange} className="form-control" />
+                    <input 
+                      name="publish_type" 
+                      value={blogData.publish_type} 
+                      onChange={handleChange} 
+                      className="form-control" 
+                      readOnly
+                      style={{backgroundColor: '#f8f9fa'}}
+                      title={`Automatically set based on your role: ${activeRole}`}
+                    />
                   </div>
                   <div className="col-md-6">
                     <label>Status</label>
@@ -191,7 +260,7 @@ const BlogCreateForm = () => {
                     <label>Meta Difficulty</label>
                     <input name="meta_tags.difficulty" value={blogData.meta_tags.difficulty} onChange={handleChange} className="form-control" />
                   </div>
-
+{/* 
                   <div className="col-md-6">
                     <label>Rich Content Read Time</label>
                     <input name="rich_content.readTime" value={blogData.rich_content.readTime} onChange={handleChange} className="form-control" />
@@ -199,7 +268,7 @@ const BlogCreateForm = () => {
                   <div className="col-md-6">
                     <label>Rich Content Code Examples</label>
                     <input name="rich_content.codeExamples" type="number" value={blogData.rich_content.codeExamples} onChange={handleChange} className="form-control" />
-                  </div>
+                  </div> */}
 
                   <div className="col-12 d-grid mt-4">
                     <button type="submit" className="btn bg-primary btn-lg" disabled={loading}>

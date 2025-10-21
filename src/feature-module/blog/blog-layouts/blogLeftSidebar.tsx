@@ -10,25 +10,35 @@ import ProfileCard from '../../student/common/profileCard'
 
 const BlogLeftSidebar = () => {
   const [sortBy, setSortBy] = useState('desc'); // 'desc' for latest, 'asc' for oldest
-  const { idToken } = useAuth();
+  const { idToken, activeRole } = useAuth();
   const [blogs, setBlogs] = useState<any[]>([]);
   const [categories, setCategories] = useState<any[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('');
   const blogsPerPage = 4;
+
+  // Check if user has permission to create blogs (Tutor or Professional role)
+  const canCreateBlog = () => {
+    // Check if activeRole is tutor or professional
+    const role = activeRole?.toLowerCase();
+    return role === 'tutor' || role === 'professional';
+  };
+
   useEffect(() => {
     const fetchBlogs = async () => {
-      const res = await apiService.getBlogs(idToken as string);
-      console.log('Blogs fetched:', res);
-      setBlogs(res.data || []);
+      if (idToken) {
+        const res = await apiService.getBlogs(idToken);
+        console.log('Blogs fetched:', res);
+        setBlogs(res.data || []);
+      }
     };
     fetchBlogs();
 
     return () => {
       document.body.classList.remove('blog-details-page');
     };
-  }, []);
+  }, [idToken]);
   useEffect(() => {
     const blogcategories = async () => {
       const res = await apiService.getBlogCategories(idToken as string);
@@ -383,15 +393,17 @@ const BlogLeftSidebar = () => {
               </div>
               <div className="d-flex align-items-center justify-content-between flex-wrap page-title">
                 <h5>Blogs</h5>
-                <Link
-                  to={all_routes.blogCreateForm}
-                  className="btn btn-secondary rounded-pill"
-                  // data-bs-toggle="modal"
-                  data-bs-target="#add_ticket"
-                >
-                  <i className="isax isax-add-circle me-2 fs-10" />
-                  Create blog
-                </Link>
+                {canCreateBlog() && (
+                  <Link
+                    to={all_routes.blogCreateForm}
+                    className="btn btn-secondary rounded-pill"
+                    // data-bs-toggle="modal"
+                    data-bs-target="#add_ticket"
+                  >
+                    <i className="isax isax-add-circle me-2 fs-10" />
+                    Create blog
+                  </Link>
+                )}
               </div>
               <div className="row">
                 {currentBlogs.length === 0 ? (
@@ -401,7 +413,7 @@ const BlogLeftSidebar = () => {
                     <div className="col-md-6" key={blog.id}>
                       <div className="blog p-3" style={{ borderRadius: '10px' }}>
                         <div className="blog-image">
-                          <Link to={all_routes.blogDetails}>
+                          <Link to={`${all_routes.blogDetails}/${blog.slug}`}>
                             <ImageWithBasePath
                               className="img-fluid"
                               src="./assets/img/course/course-watch-01.jpg"
